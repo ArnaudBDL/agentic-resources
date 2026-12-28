@@ -20,7 +20,7 @@ Le dépôt comprend:
 - **Memory** : Stratégies et configurations de gestion de la mémoire, du contexte et de la persistance des informations des agents.
 - **Templates** : Modèles réutilisables de projets, de code, d'architecture et de documentation.
 - **Schemas**: Structures de données et schémas de validation.
-- **Exemples** : Implémentations de référence et cas d'utilisation pratiques.
+- **Examples** : Implémentations de référence et cas d'utilisation pratiques.
 - **Policies**: Règles de sécurité, permissions et contraintes opérationnelles.
 - **Evaluations**: Tests, benchmarks et évaluations de qualité.
 - **Registry**: Métadonnées permettant la découverte et la sélection des ressources.
