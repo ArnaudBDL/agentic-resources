@@ -1,30 +1,29 @@
 # Agentic Resources
 
-A centralized, reusable, and technology-agnostic repository of resources
-for building, configuring, and orchestrating AI agents.
+Un dépôt centralisé, réutilisable et indépendant des technologies, regroupant des ressources destinées à la conception, à la configuration et à l'orchestration d'agents d'intelligence artificielle.
+
 
 ## Overview
 
-Agentic Resources provides a structured collection of reusable components
-designed to support AI-assisted software engineering and agentic workflows.
+Agentic Resources propose une collection structurée de composants réutilisables destinés à l'ingénierie logicielle assistée par IA et aux workflows agentiques.
 
-The repository includes:
+Le dépôt comprend:
 
-- **Agents**: Specialized AI agent definitions and configurations.
-- **Skills**: Reusable capabilities and task-specific instructions.
-- **Prompts**: System instructions and reusable prompt templates.
-- **Workflows**: Multi-step processes and agent orchestration definitions.
-- **Tools**: Utilities and functions available to AI agents.
-- **MCP**: Model Context Protocol servers and configurations.
-- **Integrations**: Connectors for external platforms and services.
-- **Templates**: Reusable project, code, architecture, and documentation templates.
-- **Schemas**: Data structures and validation schemas.
-- **Examples**: Reference implementations and practical use cases.
-- **Policies**: Security rules, permissions, and operational constraints.
-- **Evaluations**: Tests, benchmarks, and quality assessments.
-- **Registry**: Metadata enabling resource discovery and selection.
+- **Agents** : Définitions et configurations d'agents IA spécialisés.
+- **Skills** : Compétences réutilisables et instructions spécifiques à certaines tâches.
+- **Prompts** : Instructions système et modèles de prompts réutilisables.
+- **Workflows** : Processus en plusieurs étapes et définitions d'orchestration d'agents.
+- **Tools**: Utilitaires et fonctions accessibles aux agents IA.
+- **MCP** : Serveurs et configurations du Model Context Protocol.
+- **Integrations**: Connecteurs vers des plateformes et services externes.
+- **Templates** : Modèles réutilisables de projets, de code, d'architecture et de documentation.
+- **Schemas**: Structures de données et schémas de validation.
+- **Exemples** : Implémentations de référence et cas d'utilisation pratiques.
+- **Policies**: Règles de sécurité, permissions et contraintes opérationnelles.
+- **Evaluations**: Tests, benchmarks et évaluations de qualité.
+- **Registry**: Métadonnées permettant la découverte et la sélection des ressources.
 
-## Repository Structure
+## Structure du dépôt
 
     agentic-resources/
     ├── agents/
@@ -43,48 +42,46 @@ The repository includes:
     ├── evaluations/
     └── registry/
 
-## Supported Technologies
+## Technologies prises en charge
 
-Resources may target specific technologies, including:
+Les ressources peuvent cibler différentes technologies, notamment :
 
 - Symfony / PHP
 - Angular / TypeScript
 - Node.js
 - Go
-- SQL and database systems
-- Docker and DevOps environments
+- SQL et systèmes de bases de données
+- Docker et environnements DevOps
 
-Technology-specific resources coexist with general-purpose components.
+Les ressources spécifiques à une technologie coexistent avec des composants génériques et indépendants des technologies.
 
-## Resource Discovery
+## Découverte des ressources
 
-Resources are designed to be discoverable through structured metadata.
+Les ressources sont conçues pour être découvertes grâce à des métadonnées structurées.
 
-An AI agent or orchestration system can:
+Un agent IA ou un système d'orchestration peut :
 
-1. Identify the project's technology stack.
-2. Analyze the requested task.
-3. Discover compatible resources.
-4. Select relevant agents, skills, templates, and examples.
-5. Load the selected resources.
-6. Execute the task according to project conventions.
+1. Identifier les technologies utilisées par le projet.
+2. Analyser la tâche demandée.
+3. Rechercher les ressources compatibles.
+4. Sélectionner les agents, skills, templates et exemples pertinents.
+5. Charger les ressources sélectionnées.
+6. Exécuter la tâche en respectant les conventions du projet.
 
-Resource discovery and execution depend on the capabilities of the
-connected AI environment.
+La découverte et l'exécution des ressources dépendent des capacités de l'environnement IA connecté.
 
-## Design Principles
+## Principes de conception
 
-- **Modularity**: Each resource should be independently maintainable.
-- **Reusability**: Resources should work across multiple projects.
-- **Extensibility**: New technologies and capabilities can be added.
-- **Discoverability**: Resources should include descriptive metadata.
-- **Interoperability**: Avoid unnecessary dependencies on specific AI providers.
-- **Version Control**: Track changes and evolution through Git.
-- **Security**: Apply explicit permissions and operational boundaries.
+- **Modularité** : Chaque ressource doit pouvoir être maintenue indépendamment.
+- **Réutilisabilité** : Les ressources doivent pouvoir être exploitées dans plusieurs projets.
+- **Extensibilité** : De nouvelles technologies et fonctionnalités peuvent être ajoutées.
+- **Découvrabilité** : Les ressources doivent disposer de métadonnées descriptives.
+- **Interopérabilité** : Éviter les dépendances inutiles envers un fournisseur d'IA particulier.
+- **Gestion des versions** : Suivre les modifications et les évolutions avec Git.
+- **Sécurité** : Appliquer des permissions explicites et des limites opérationnelles.
 
-## Project Status
+## État du projet
 
-This repository is under active development.
+Ce dépôt est en cours de développement.
 
-Its structure, conventions, and resource specifications will evolve
-as new components and integration requirements are introduced.
+Sa structure, ses conventions et les spécifications de ses ressources évolueront progressivement avec l'ajout de nouveaux composants et l'apparition de nouveaux besoins d'intégration.
