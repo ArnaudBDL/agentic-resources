@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentic-resources.local/schemas/checkpoints/checkpoint.schema.json",
+  "title": "Project Execution Checkpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "checkpoint_id",
+    "project",
+    "workflow",
+    "status",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "checkpoint_id": { "type": "string", "minLength": 1 },
+
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root", "context"],
+      "properties": {
+        "root": { "type": "string" },
+        "context": { "type": "string" },
+        "commit": { "type": ["string", "null"] }
+      }
+    },
+
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "current_step"],
+      "properties": {
+        "id": { "type": "string" },
+        "current_step": { "type": "string" },
+        "last_completed_step": { "type": ["string", "null"] },
+        "completed_steps": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+
+    "status": {
+      "enum": ["in_progress", "paused", "blocked", "completed", "failed"]
+    },
+
+    "operations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "in_progress": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "completed": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "blocked": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+
+    "resume": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "next_action": { "type": "string" },
+        "validation_required": { "type": "boolean", "default": false },
+        "instructions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "blockers": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentic-resources.local/schemas/projects/context.schema.json",
+  "title": "Project Context",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "technology",
+    "governance",
+    "resources",
+    "progress"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "status"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "status": {
+          "enum": ["draft", "active", "paused", "delivered", "maintenance"]
+        },
+        "repository": { "type": "string" },
+        "documentation_directory": { "type": "string" }
+      }
+    },
+
+    "technology": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "languages": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "frameworks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "runtime": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "databases": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "tools": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+
+    "architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "documentation": { "type": "string" },
+        "source_directory": { "type": "string" },
+        "components_directory": { "type": "string" }
+      }
+    },
+
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "documentation": { "type": "string" },
+        "features_directory": { "type": "string" },
+        "constraints": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "open_questions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "human_approval_required": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "decision_directory": { "type": "string" },
+        "task_system": { "type": "string" }
+      }
+    },
+
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["registry"],
+      "properties": {
+        "registry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "conventions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "policies": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "agents": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "current_phase": { "type": "string" },
+        "active_tasks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "blocked_tasks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "completed_tasks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "next_actions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "checkpoint": { "type": "string" }
+      }
+    },
+
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_environment": { "type": "string" },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "deliverables": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    }
+  }
+}

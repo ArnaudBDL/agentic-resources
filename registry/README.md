@@ -106,6 +106,7 @@ resources:
     dependencies: []
 
     status: active
+    maturity: validated
 ```
 
 ### Champs obligatoires
@@ -117,6 +118,7 @@ resources:
 | `description` | string | Description de son rôle et de son utilisation |
 | `path` | string | Chemin vers la ressource |
 | `status` | string | État de disponibilité |
+| `maturity` | string | Niveau de validation de la ressource |
 
 ### Champs facultatifs
 
@@ -271,31 +273,53 @@ dépendance obligatoire.
 Les dépendances ne représentent pas nécessairement un ordre
 d'exécution. Cet ordre peut être défini par un workflow.
 
-## Statuts
 
-Le champ `status` indique l'état d'une ressource.
+## Statut, maturité et disponibilité
 
-Trois valeurs sont autorisées :
+Ces trois notions sont indépendantes.
 
-| Statut | Signification |
+### Statut
+
+Le champ `status` décrit le cycle de vie de la ressource :
+
+| Valeur | Signification |
 |---|---|
 | `draft` | Ressource en cours de création ou de validation |
-| `active` | Ressource disponible pour utilisation |
+| `active` | Ressource publiée comme utilisable |
 | `deprecated` | Ressource obsolète, conservée pour compatibilité |
 
-Exemple :
+Une ressource `draft` ne doit pas être sélectionnée automatiquement pour
+un usage normal ou de production. Une ressource `deprecated` doit être
+évitée lorsqu'une alternative compatible existe.
 
-```yaml
-status: active
-```
+### Maturité
 
-Une ressource déclarée `active` doit exister et être utilisable.
+Le champ `maturity` décrit le niveau de validation :
 
-Les ressources `draft` ne doivent pas être sélectionnées
-automatiquement pour une utilisation en production.
+| Valeur | Signification |
+|---|---|
+| `experimental` | Ressource préliminaire, à utiliser avec prudence |
+| `validated` | Ressource évaluée pour son usage déclaré |
+| `stable` | Ressource éprouvée et recommandée pour un usage courant |
 
-Les ressources `deprecated` doivent être évitées lorsqu'une
-alternative active existe.
+Une maturité élevée ne rend pas une ressource `deprecated` utilisable.
+De même, `active` ne signifie pas nécessairement `stable`.
+
+### Disponibilité dans l'environnement
+
+La disponibilité n'est pas une valeur permanente enregistrée dans le catalogue.
+Elle est déterminée par l'environnement au moment du chargement.
+
+Une ressource est :
+
+- `available` si son chemin est accessible, son format est pris en charge et
+  ses dépendances nécessaires sont disponibles ;
+- `unavailable` si le chemin, le format ou une dépendance nécessaire est
+  inaccessible ;
+- `unknown` si l'environnement ne peut pas vérifier ces conditions.
+
+Un agent ne doit pas présenter une ressource comme chargée ou disponible
+lorsque cette information n'a pas été vérifiée.
 
 ## Exemple d'indexation d'un agent
 
@@ -355,18 +379,34 @@ resources:
     status: active
 ```
 
-## Découverte et sélection des ressources
+## Découverte, sélection et chargement
 
-Un système agentique compatible peut utiliser le registre
-selon le processus suivant :
+Un environnement agentique compatible peut suivre ce protocole :
 
 1. Charger `registry/index.yaml`.
-2. Identifier les catalogues pertinents.
-3. Lire les métadonnées des ressources.
-4. Filtrer les ressources selon leurs capacités et technologies.
-5. Vérifier leur statut et leurs dépendances.
-6. Sélectionner les ressources adaptées à la tâche.
-7. Charger leur contenu depuis les chemins déclarés.
+2. Charger les catalogues pertinents pour la tâche.
+3. Identifier les capacités nécessaires.
+4. Rechercher un ensemble de ressources dont les capacités couvrent le besoin.
+5. Vérifier leur compatibilité technologique :
+   - une liste `technologies` vide indique une ressource générique ;
+   - sinon, les technologies déclarées doivent être compatibles avec le projet.
+6. Appliquer les règles de sélection fondées sur `status` et `maturity`.
+7. Résoudre récursivement les dépendances par leur identifiant.
+8. Vérifier la disponibilité réelle des ressources et dépendances.
+9. Résoudre `path` relativement à la racine du dépôt `agentic-resources`.
+10. Charger le contenu des ressources sélectionnées.
+
+Si une dépendance obligatoire est introuvable ou indisponible, l'agent doit
+signaler le problème et ne pas prétendre que la ressource dépendante a été
+chargée complètement.
+
+Une ressource `experimental` ne doit pas être choisie automatiquement pour
+un usage de production. Si aucune ressource compatible n'est disponible,
+l'agent doit le signaler plutôt que de supposer qu'une ressource est adaptée.
+
+Le registre décrit les ressources et la manière de les découvrir. Il ne
+fournit pas lui-même un mécanisme universel de chargement : l'environnement
+agentique doit savoir accéder au dépôt et interpréter le format des ressources.
 
 ### Exemple
 

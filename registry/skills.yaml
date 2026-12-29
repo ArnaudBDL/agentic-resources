@@ -1,0 +1,35 @@
+version: "1.0"
+
+resources:
+  - id: requirements-analysis-skill
+    name: Requirements Analysis
+    description: >
+      Analyzes project needs, scope, constraints, and acceptance criteria.
+    path: skills/methodology/requirements-analysis/SKILL.md
+    tags:
+      - methodology
+      - requirements
+      - analysis
+    technologies: []
+    capabilities:
+      - requirements-analysis
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: architecture-design-skill
+    name: Architecture Design
+    description: >
+      Designs a project's initial architecture, components, responsibilities,
+      interactions, and structural decisions.
+    path: skills/methodology/architecture-design/SKILL.md
+    tags:
+      - methodology
+      - architecture
+      - design
+    technologies: []
+    capabilities:
+      - architecture-design
+    dependencies: []
+    status: draft
+    maturity: experimental

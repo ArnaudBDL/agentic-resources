@@ -1,0 +1,40 @@
+version: "1.0"
+
+resources:
+  - id: project-lifecycle
+    name: Project Lifecycle
+    description: >
+      Coordinates the relevant specialized workflows from project discovery
+      through delivery and maintenance, including the technical architecture
+      phase when a compatible architecture workflow is available.
+    path: workflows/development/project-lifecycle.md
+    tags:
+      - project
+      - lifecycle
+      - orchestration
+      - architecture
+      - delivery
+    technologies: []
+    capabilities:
+      - project-lifecycle-coordination
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: project-resume
+    name: Project Resume
+    description: >
+      Resumes interrupted project work from its context, decisions, tasks,
+      repository state, and latest valid checkpoint.
+    path: workflows/maintenance/project-resume.md
+    tags:
+      - project
+      - resume
+      - continuity
+      - checkpoint
+    technologies: []
+    capabilities:
+      - project-resumption
+    dependencies: []
+    status: draft
+    maturity: experimental

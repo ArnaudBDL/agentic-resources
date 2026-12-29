@@ -19,6 +19,9 @@ l'interopérabilité et la fiabilité du système.
 schemas/
 ├── README.md
 ├── agents/
+├── checkpoints/
+├── decisions/
+├── projects/
 ├── registry/
 ├── skills/
 ├── tasks/
@@ -30,6 +33,9 @@ schemas/
 | Répertoire | Responsabilité |
 |---|---|
 | `agents/` | Validation des métadonnées et définitions structurées des agents |
+| `checkpoints/` |  |
+| `decisions/` | Contrats des décisions de projet et d'architecture |
+| `projects/` |  |
 | `registry/` | Validation des catalogues du registre |
 | `skills/` | Validation des métadonnées des skills |
 | `tasks/` | Structure des tâches et résultats |
@@ -91,6 +97,7 @@ comme référence de validation.
 
 - `registry/` : contient les données à indexer et valider.
 - `agents/` : utilise les contrats de données.
+- `decisions/` : définit la structure des décisions enregistrées et utilisées par les agents.
 - `skills/` : respecte les formats applicables.
 - `workflows/` : organise les échanges structurés.
 - `tools/` : peut valider les entrées et sorties.

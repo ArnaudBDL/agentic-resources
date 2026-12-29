@@ -250,7 +250,24 @@ La découverte ne garantit pas l'exécution.
 
 Un mécanisme de chargement compatible avec l'environnement IA doit permettre d'accéder effectivement aux ressources sélectionnées.
 
-Les incohérences du registre doivent être détectées par des contrôles automatisables, notamment dans les pipelines CI.
+Les incohérences peuvent être vérifiées par l'environnement agentique
+consommateur ou par les moyens de validation dont il dispose. Le registre
+ne garantit pas à lui seul que les ressources ont été chargées ou validées.
+
+Les environnements doivent distinguer :
+
+- le contexte stable du projet ;
+- les décisions validées ;
+- l'état d'exécution ;
+- les tâches terminées ;
+- les opérations en cours ;
+- les prochaines actions ;
+- les informations temporaires ;
+- les informations sensibles.
+
+Le contexte réel appartient au projet. Les schémas, workflows,
+mécanismes de mémoire et règles de reprise restent dans
+`agentic-resources`.
 
 
 ## Exemple d'utilisation
@@ -327,3 +344,12 @@ Les fonctionnalités suivantes seront consolidées progressivement :
 - Évaluations de bout en bout.
 
 La présence d'une ressource dans le dépôt ne garantit pas qu'elle soit immédiatement exploitable par tous les environnements IA.
+
+Les contrats suivants sont désormais requis pour faire fonctionner le système de bout en bout :
+
+- le contrat du contexte projet ;
+- le contrat des décisions ;
+- le contrat du checkpoint ;
+- le chargement des ressources ;
+- la reprise d'un workflow ;
+- la validation automatique des registres.
