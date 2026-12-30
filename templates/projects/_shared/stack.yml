@@ -6,8 +6,8 @@ project:
   name: TODO-nom-du-projet
   type: web-application
 layout:
-  root: [.ai, apps, docker, docs]
-  apps: [web]
+  root: [.ai, .database, .github, app, docker, docs]
+  app: app
   adaptations: []
 assistant:
   target: github-copilot
@@ -16,13 +16,13 @@ stacks:
   - name: TODO-stack
     version: "TODO version choisie à l'interview"
     package_manager: TODO
-    app: web
+    app: app
 data:
   databases: []
 identity:
   anti_phishing_memo:
     enabled: true
-    email_placement: top
+    email_placement: TODO-top-ou-bottom-configurable-par-projet
   registration_fields: [email, password]
 security:
   asvs_level: L1

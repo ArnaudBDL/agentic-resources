@@ -78,8 +78,8 @@ Correspondance en lecture inverse : arc42 couvre surtout 00/03
 (à écrire en explication si le projet les nomme) ; Diátaxis répartit
 les chapitres entre référence (01, 04-11, 19), how-to d'exploitation
 (13-16, en runbooks), explication (00, 03, 12) et tutoriel (hors
-profil : un parcours d'apprentissage se crée à la demande dans
-`docs/tutorials/`).
+profil : un guide d'usage se crée à la demande dans
+`docs/guides/`).
 
 ## Conditionnalité
 

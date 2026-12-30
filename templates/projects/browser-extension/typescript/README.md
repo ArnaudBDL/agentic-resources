@@ -32,7 +32,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 
 ## Layouts et composants partagés
-- Layouts (coquille) : header, top bar, sidebar, footer, breadcrumb, drawer, loader — dans le dossier shell/layouts, jamais dans une feature.
+- Layouts (coquille) : header, top bar, sidebar, footer, breadcrumb, drawer, loader — dans le dossier layouts/, jamais dans une feature.
 - Composants partagés : modal, toast, alerte, accordéon, carousel — dans shared/, réutilisés tels quels par toutes les features.
 - Une feature ne redéfinit ni un layout ni un composant partagé ; elle compose.
 - Chaque composant a une responsabilité, un fichier principal, ses styles SCSS associés.

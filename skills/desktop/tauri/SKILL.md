@@ -12,7 +12,7 @@ maturity: experimental
 
 ## Objectif
 Guider la création d'une application desktop Tauri dans l'architecture imposée du dépôt :
-front web organisé en pages/features/shared/shell, cœur Rust réduit aux commandes natives
+front web organisé en pages/features/shared/layouts, cœur Rust réduit aux commandes natives
 nécessaires, permissions accordées au plus juste. S'utilise avec le starter desktop Tauri,
 sans le remplacer.
 

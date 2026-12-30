@@ -23,7 +23,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- app/src/ : front web (pages, features, shared, shell, styles SCSS)
+- app/src/ : front web (pages, features, shared, layouts, styles SCSS)
 - app/src-tauri/src/ : cœur Rust, commandes exposées au front
 - app/src-tauri/capabilities/ : permissions natives accordées, au plus juste
 - app/tests/ : tests du front ; tests Rust dans src-tauri
@@ -31,7 +31,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 
 ## Layouts et composants partagés
-- Layouts (coquille) : header, top bar, sidebar, footer, breadcrumb, drawer, loader — dans le dossier shell/layouts, jamais dans une feature.
+- Layouts (coquille) : header, top bar, sidebar, footer, breadcrumb, drawer, loader — dans le dossier layouts/, jamais dans une feature.
 - Composants partagés : modal, toast, alerte, accordéon, carousel — dans shared/, réutilisés tels quels par toutes les features.
 - Une feature ne redéfinit ni un layout ni un composant partagé ; elle compose.
 - Chaque composant a une responsabilité, un fichier principal, ses styles SCSS associés.

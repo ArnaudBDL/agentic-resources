@@ -7,7 +7,7 @@
 ## Ce que cet exemple illustre
 
 Une feature Angular autonome et complète, dans l'architecture imposée
-`src/{configs,core,features,pages,shared,shell}` : une feature vit sous
+`src/{configs,core,features,pages,shared,layouts}` : une feature vit sous
 `features/<nom>/`, regroupe ses modèles, services, composants et routes,
 et ne dépend ni d'une autre feature ni des pages qui l'affichent.
 
@@ -40,9 +40,9 @@ src/app/features/items/
     └── item-form/                # création / édition (formulaire typé)
 ```
 
-Le shell (header, top bar, sidebar, footer, breadcrumb) et les
+Les layouts (header, top bar, sidebar, footer, breadcrumb) et les
 composants partagés (modal, toast, alerte, accordéon, carousel) vivent
-hors de la feature, dans `shell/` et `shared/` : la feature les consomme,
+hors de la feature, dans `layouts/` et `shared/` : la feature les consomme,
 elle ne les redéfinit pas.
 
 ## Comment lire cet exemple
