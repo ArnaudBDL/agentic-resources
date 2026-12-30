@@ -943,3 +943,104 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: project-base-structure-convention
+    name: Project Base Structure
+    description: >
+      Imposed root structure for every project: docs/, docker/, .database/ (database builds at root, never in the startup file nor in app/), .github/ (mandatory CI/CD workflows, Copilot agents/skills copied locally), .ai/, app/ different per project with app/assets/ for all; no demo/infrastructure banner in the interface.
+    path: conventions/architecture/general/project-base-structure.md
+    tags:
+      - architecture
+      - project
+      - structure
+    technologies: []
+    capabilities:
+      - project-structure
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: rendering-and-api-architecture-convention
+    name: Rendering and API Architecture
+    description: >
+      Rendering architecture asked at initialization: SSR only, SSR + API (default when an API is requested, SSR front does not consume the API), SPA + API, API only; answer recorded in the project profile.
+    path: conventions/general/rendering-and-api-architecture.md
+    tags:
+      - architecture
+      - rendering
+      - api
+      - ssr
+    technologies: []
+    capabilities:
+      - project-structure
+    dependencies:
+      - project-base-structure-convention
+    status: draft
+    maturity: experimental
+
+  - id: multilingual-application-convention
+    name: Multilingual Application
+    description: >
+      Mandatory French and English application, configurable default language, externalized texts, no hard-coded view text, language selector, hreflang/SEO aligned.
+    path: conventions/general/multilingual-application.md
+    tags:
+      - i18n
+      - multilingual
+      - seo
+    technologies: []
+    capabilities:
+      - project-structure
+    dependencies:
+      - project-base-structure-convention
+    status: draft
+    maturity: experimental
+
+  - id: scss-architecture-convention
+    name: SCSS Architecture
+    description: >
+      Imposed SCSS architecture split into partials (tokens, base, layouts, components, pages), never a single monolithic styles.scss.
+    path: conventions/general/scss-architecture.md
+    tags:
+      - scss
+      - frontend
+      - styles
+    technologies: []
+    capabilities:
+      - project-structure
+    dependencies:
+      - project-base-structure-convention
+    status: draft
+    maturity: experimental
+
+  - id: declarative-config-and-routing-convention
+    name: Declarative Config and Routing
+    description: >
+      config/ declarative only, no execution and no database connection; routes only in config/routes, never src/Routes; execution in src/ bootstrap/services; src/ layered controllers/services/models.
+    path: conventions/general/declarative-config-and-routing.md
+    tags:
+      - config
+      - routing
+      - backend
+    technologies: []
+    capabilities:
+      - project-structure
+    dependencies:
+      - project-base-structure-convention
+    status: draft
+    maturity: experimental
+
+  - id: graphic-reference-fidelity-convention
+    name: Graphic Reference Fidelity
+    description: >
+      Provided mockup/graphic reference as a reinforced verifiable constraint: structure, layout and components reproduced, deviations documented and justified, never a distant resemblance.
+    path: conventions/general/graphic-reference-fidelity.md
+    tags:
+      - design
+      - mockup
+      - frontend
+    technologies: []
+    capabilities:
+      - project-structure
+    dependencies:
+      - project-base-structure-convention
+    status: draft
+    maturity: experimental
