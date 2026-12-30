@@ -117,9 +117,10 @@ resources:
   - id: symfony-crud-skill
     name: Symfony CRUD
     description: >
-      Creates a complete CRUD domain in a Symfony application: entity,
-      repository, form type, controller and templates, following the
-      Symfony convention.
+      Creates a complete Symfony feature for a domain: entity,
+      repository, form type, CRUD controller, templates by domain,
+      validation, access control, fixtures and unit and functional
+      tests, with the Symfony commands aide-memoire.
     path: skills/backend/symfony/symfony-crud/SKILL.md
     tags:
       - backend
@@ -133,6 +134,7 @@ resources:
     dependencies:
       - symfony-convention
       - general-backend-structure-convention
+      - symfony-commands-template
     status: draft
     maturity: experimental
 

@@ -100,14 +100,41 @@ modifier quoi que ce soit.
 
 | Commande | Quand | Prérequis | Effet | Pièges |
 |---|---|---|---|---|
+| `php bin/console doctrine:database:create --env=test` | Première mise en place des tests, ou base de test supprimée | Serveur de base accessible, base de test distincte configurée pour l'environnement `test` | Crée la base de test, isolée de celle de développement | Vérifier que la configuration `test` vise bien une base dédiée : les tests purgent et rechargent leurs données, ils ne doivent jamais toucher une base de développement ou partagée |
+| `php bin/console doctrine:migrations:migrate --env=test` | Après création de la base de test, et après chaque nouvelle migration | Base de test créée | Applique les migrations à la base de test : même schéma qu'en développement | Sans cette étape, les tests échouent sur un schéma périmé ; ne pas « corriger » avec `doctrine:schema:update` |
+| `php bin/console doctrine:fixtures:load --env=test` | Préparer l'état de départ des tests fonctionnels quand ils s'appuient sur les fixtures | Fixtures installées, base de test migrée | **Purge la base de test puis charge les fixtures** | Destructrice par construction : `--env=test` (ou `dev`) uniquement, vérifié deux fois ; données fictives seulement, jamais de vraies données ni de vrais identifiants |
+| `php bin/console make:test` | Nouveau test unitaire ou fonctionnel | MakerBundle (dev) | Génère le squelette du test dans `tests/` | Choisir le type proposé selon le besoin (unitaire, fonctionnel/web) ; le squelette ne remplace pas les cas à couvrir |
 | `php bin/phpunit` | Avant chaque demande de fusion | Dépendances de dev installées, base de test prête | Lance la suite de tests | Un test rouge se corrige ou s'explique, il ne se contourne pas en silence |
 | `php bin/phpunit --filter <NomDuTest>` | Itérer sur un test précis | — | Ne lance que les tests correspondants | Revenir à la suite complète avant de livrer |
+| `php bin/phpunit tests/Controller/` | Lancer les seuls tests fonctionnels (parcours HTTP) d'un domaine ou du projet | Base de test prête et migrée | Exécute les tests du répertoire visé ; adapter le chemin à l'organisation des tests du projet | Un parcours fonctionnel suppose un état de base connu : fixtures ou données créées par le test, jamais l'état laissé par un test précédent |
 | `composer audit` | Contrôle des dépendances vulnérables | Composer | Signale les vulnérabilités connues des paquets installés | Un signalement se traite (mise à jour) ou se trace en issue, pas en silence |
 
 Formateur, analyse statique et leurs commandes relèvent des
 conventions de la stack du projet ; les inscrire ici une fois
 choisis, avec leur mode contrôle (voir
 `conventions/general/formatting.md`).
+
+## Enchaînement : feature complète
+
+Séquence ordonnée pour ajouter un domaine gérable de bout en bout
+(entité, formulaire, contrôleur, templates, fixtures, tests), dans
+l'esprit du skill `symfony-crud` de la bibliothèque. Chaque étape
+se fait au moment indiqué ; on ne passe à la suivante que si la
+vérification de l'étape courante est bonne.
+
+| # | Moment | Commande ou geste | Vérification avant de continuer |
+|---|---|---|---|
+| 1 | Le domaine et ses champs sont définis | `php bin/console make:entity` (ou écriture manuelle de l'entité et de son repository, selon l'habitude du projet) | Code généré relu : champs, relations, contraintes de validation, comportement de suppression explicites |
+| 2 | L'entité est stabilisée | `php bin/console doctrine:migrations:diff` | **Migration relue ligne à ligne** : elle crée exactement le schéma décrit par l'entité, rien de plus, aucune perte de données |
+| 3 | La migration est relue et approuvée | `php bin/console doctrine:migrations:migrate` (environnement `dev`) | `doctrine:migrations:status` à jour ; schéma conforme à l'entité |
+| 4 | Le schéma de développement est en place | `php bin/console make:form` (ou écriture manuelle du form type) | Seuls les champs éditables sont exposés ; validation de saisie et groupes éventuels déclarés |
+| 5 | Le formulaire est prêt | Écriture du contrôleur (cinq actions) et des templates du domaine ; `make:controller` / `make:crud` seulement comme point de départ à reprendre | Contrôle d'accès par périmètre (ou voter) sur chaque action, suppression en POST avec CSRF |
+| 6 | Le parcours répond en développement | `php bin/console debug:router` (filtré sur le domaine), `php bin/console lint:container`, `php bin/console lint:twig templates/` | Routes nommées comme prévu, aucun lint en erreur |
+| 7 | Le domaine fonctionne à vide | Écriture des fixtures du domaine, puis `php bin/console doctrine:fixtures:load` (environnement `dev` vérifié) | Données fictives visibles dans la liste ; au moins deux périmètres représentés pour éprouver les refus |
+| 8 | Les fixtures donnent un état connu | Base de test prête : `doctrine:database:create --env=test` si besoin, puis `doctrine:migrations:migrate --env=test` | Base de test isolée, schéma à jour |
+| 9 | La base de test est prête | Écriture des tests unitaires et fonctionnels (`make:test` pour le squelette), puis `php bin/phpunit --filter <Domaine>` | Parcours CRUD complet, refus hors périmètre, CSRF de suppression et validation couverts et verts |
+| 10 | Les tests du domaine sont verts | `php bin/phpunit` (suite complète), puis parcours manuel en développement | Aucune régression ; comportement réel conforme aux tests |
+| 11 | La feature est livrable | Mettre à jour cet aide-mémoire si une commande nouvelle a été employée, et dater la vérification | Les commandes utilisées figurent ici avec leur moment d'usage |
 
 ## Exploiter
 
