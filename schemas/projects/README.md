@@ -23,7 +23,7 @@ Les informations détaillées doivent rester dans :
 - `docs/decisions/` pour les décisions ;
 - le système de suivi pour les tâches ;
 - un stockage sécurisé pour les secrets ;
-- `.agentic/checkpoint.yaml` pour l'état d'exécution.
+- `.ai/checkpoint.yaml` pour l'état d'exécution.
 
 ## Emplacement
 
