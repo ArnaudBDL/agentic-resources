@@ -34,7 +34,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ## Layouts et composants partagés
 - Layouts : header, top bar, sidebar, footer, breadcrumb, menu mobile offcanvas, barre de navigation basse, drawer, loader — dans layout/site/ et layout/admin/, jamais dans une feature. Admin par défaut : évaluer et demander à l'initialisation si elle est nécessaire.
 - Navigation mobile : responsive obligatoire, site et admin ; menu offcanvas par défaut (apps/web/templates/layout/site/offcanvas-menu.html, idem layout/admin/ : tiroir latéral, Échap et clic extérieur ferment, focus piégé puis rendu au bouton, apps/web/assets/scripts/mobile-nav.js compilé/copié vers static/js/) et, selon l'application, barre de navigation basse (bottom-nav.html, actions principales au pouce, safe-area, contenu réservé via has-bottom-nav, styles dans apps/web/assets/scss/main.scss). Choix à l'initialisation ou selon le type d'application ; les deux peuvent coexister (barre = principal, offcanvas = reste) ; retirer la barre basse si offcanvas seul. Base : templates/layout/site/base.html.
-- Icônes : question à l'initialisation si le brief est muet, Tabler Icons en principale par défaut (Remix Icon — licence propre depuis v4.9, usage logo interdit, ≤ 4.8 Apache 2.0 —, Lucide, Phosphor en alternatives selon le style) ; une seule bibliothèque principale, SVG plutôt que police, imports ciblés, jetons SCSS $icon-*, outline inactif / filled actif, décorative aria-hidden, action avec aria-label, jamais d'icône seule sans texte (convention librairie d'icônes). Déclinaison : placeholder "@tabler/icons": "<version>" dans le package.json front créé à l'initialisation (assets compilés), SVG utilisés dans assets/icons/ compilés vers static/, inclus en inline par le gabarit.
+- Icônes : question à l'initialisation si le brief est muet, Tabler Icons en principale par défaut (Remix Icon — licence propre depuis v4.9, usage logo interdit, ≤ 4.8 Apache 2.0 —, Lucide, Phosphor en alternatives selon le style) ; une seule bibliothèque principale, SVG plutôt que police, imports ciblés, jetons SCSS $icon-*, outline inactif / filled actif, décorative aria-hidden, action avec aria-label, jamais d'icône seule sans texte (convention librairie d'icônes). Déclinaison : templates serveur, mais interface web + SCSS compilé = compilateur front (Vite ou Webpack) et package.json fourni dans apps/web/ (à côté de assets/), "@tabler/icons": "<version>" en dépendance installée (npm install, lockfile versionné), scripts build:css / watch:css (assets/scss/main.scss -> static/css/main.css, base sass ; le compilateur retenu s'ajoute en devDependency et prend le relais des scripts) ; SVG consommés depuis la dépendance installée (imports ciblés, seuls les SVG utilisés compilés/copiés vers static/), inclus en inline par le gabarit. Jamais de note README seule, jamais de CDN en production sans décision tracée.
 - Principes de code : SOLID et DRY sans dogme (règle de trois, source unique de vérité), bonnes pratiques SCSS (convention principes de code).
 - Composants partagés : modal, toast, alerte, accordéon, carousel — dans shared/, réutilisés tels quels par toutes les features.
 - Une feature ne redéfinit ni un layout ni un composant partagé ; elle compose.
@@ -72,7 +72,7 @@ python manage.py test
 - Base de données (PostgreSQL par défaut à confirmer) et hébergement
 - Gabarits serveur seuls ou front séparé consommant une API
 - Navigation mobile : offcanvas seul (défaut), barre basse seule, ou les deux, selon le type d'application ?
-- Librairie d'icônes : Tabler Icons (défaut), Remix Icon, Lucide ou Phosphor selon le style ? Une seule principale par projet.
+- Librairie d'icônes : Tabler Icons (défaut), Remix Icon, Lucide ou Phosphor selon le style ? Une seule principale par projet, dépendance installée dans le `package.json` front fourni ; compilateur front Vite ou Webpack ?
 - Modèle utilisateur personnalisé dès le départ (recommandé)
 - Fichiers statiques et médias : stockage et diffusion
 - Versions exactes de la stack et de l'outillage.
@@ -87,6 +87,7 @@ python manage.py test
 
 ## Vérification du squelette
 - Installer les dépendances avec les versions choisies, lancer le test de fumée fourni, puis le build.
+- **Bloquant** : icônes installées — librairie présente dans `apps/web/package.json`, `npm install` fait (lockfile généré), `npm run build:css` passe, icône de contrôle rendue ; sinon initialisation non terminée.
 - Vérifier que l'écran ou l'endpoint de démarrage répond, et que `.env.example` ne contient aucune valeur.
 - Consigner ce qui a dû être corrigé : c'est la matière pour faire mûrir ce starter.
 

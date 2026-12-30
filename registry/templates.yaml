@@ -8,8 +8,9 @@ resources:
       infrastructure in the same repository: application code, container
       definitions and per-environment Compose files, mobile
       navigation (offcanvas menu by default, bottom navigation bar
-      depending on the application, both may coexist). Not a
-      ready-to-run project.
+      depending on the application, both may coexist), provided
+      front package.json (front compiler, Tabler Icons installed
+      dependency consumed from Twig). Not a ready-to-run project.
     path: templates/projects/web-application/symfony/README.md
     tags:
       - template
@@ -25,6 +26,7 @@ resources:
     dependencies:
       - symfony-convention
       - docker-project-layout-skill
+      - icon-library-convention
     status: draft
     maturity: experimental
 
@@ -222,7 +224,10 @@ resources:
       configuration examples with placeholders, WP-CLI basics, startup
       checklist and theme mobile navigation (offcanvas menu by
       default, bottom navigation bar depending on the application,
-      both may coexist). Not a ready-to-run project.
+      both may coexist), provided theme package.json (front
+      compiler, Tabler Icons installed dependency, local
+      assets/icons/ fallback only if the build is refused). Not a
+      ready-to-run project.
     path: templates/projects/web-application/wordpress/README.md
     tags:
       - template
@@ -237,6 +242,7 @@ resources:
     dependencies:
       - wordpress-convention
       - gitignore-template
+      - icon-library-convention
     status: draft
     maturity: experimental
   - id: copilot-projection-template
@@ -529,7 +535,10 @@ resources:
       components/<component>/, pages/site/<page>/, pages/admin/<page>/,
       pages/errors/), mandatory responsive design with an offcanvas
       mobile menu by default and a bottom navigation bar depending on
-      the application, assets/ sources, SCSS by default, empty
+      the application, assets/ sources, SCSS by default with a
+      provided front package.json (front compiler, Tabler Icons
+      installed dependency, local assets/icons/ fallback only if
+      the build is refused), empty
       .env.example, PSR-4 composer.json with a PHP version placeholder, and a
       commands cheatsheet.
     path: templates/projects/php-vanilla/README.md
@@ -552,6 +561,7 @@ resources:
       - php-skill
       - php-convention
       - view-organization-convention
+      - icon-library-convention
     status: draft
     maturity: experimental
 
@@ -820,7 +830,9 @@ resources:
     name: 'Laravel Web Application Template'
     description: >
       Starter for a Laravel web application with Blade layouts and shared
-      components, SCSS and the imposed User identity rules (unique email
+      components, SCSS with a provided front package.json (front
+      compiler, Tabler Icons installed dependency consumed from
+      Blade), and the imposed User identity rules (unique email
       login, anti-phishing memo, optional gender). Draft, untested, versions
       are placeholders chosen at the framing interview.
     path: templates/projects/web-application/laravel/README.md
@@ -840,6 +852,7 @@ resources:
       - php-convention
       - user-identity-convention
       - anti-phishing-memo-convention
+      - icon-library-convention
     status: draft
     maturity: experimental
 
@@ -1010,7 +1023,7 @@ resources:
       root and architecture, version placeholders chosen at framing interview,
       minimal skeleton with smoke test, mobile navigation (offcanvas
       menu by default, bottom navigation bar depending on the
-      application, both may coexist). Draft, untested.
+      application, both may coexist), provided front package.json in apps/web/ (front compiler, Tabler Icons installed dependency, SCSS built to the served static/ directory). Draft, untested.
     path: templates/projects/web-application/django/README.md
     tags:
       - starter
@@ -1027,6 +1040,7 @@ resources:
       - general-backend-structure-convention
       - user-identity-convention
       - project-root-organization-convention
+      - icon-library-convention
     status: draft
     maturity: experimental
 
@@ -1038,7 +1052,7 @@ resources:
       root and architecture, version placeholders chosen at framing interview,
       minimal skeleton with smoke test, mobile navigation (offcanvas
       menu by default, bottom navigation bar depending on the
-      application, both may coexist). Draft, untested.
+      application, both may coexist), provided front package.json in apps/web/ (front compiler, Tabler Icons installed dependency, SCSS built to the served static/ directory). Draft, untested.
     path: templates/projects/web-application/flask/README.md
     tags:
       - starter
@@ -1055,6 +1069,7 @@ resources:
       - general-backend-structure-convention
       - user-identity-convention
       - project-root-organization-convention
+      - icon-library-convention
     status: draft
     maturity: experimental
 
