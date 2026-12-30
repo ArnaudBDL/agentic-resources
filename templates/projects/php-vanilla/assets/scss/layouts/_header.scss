@@ -1,0 +1,12 @@
+.layout-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space);
+  border-bottom: 1px solid #d8dce1;
+
+  &__brand { font-weight: 700; text-decoration: none; }
+  &__nav { display: flex; gap: var(--space); }
+}

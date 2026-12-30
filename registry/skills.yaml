@@ -628,3 +628,58 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: catalog-cart-skill
+    name: 'catalog-cart'
+    description: >
+      Design and implement a generic catalog and shopping cart in PHP, for
+      guest sessions or user accounts, with totals computed server-side in
+      cents, prices frozen on the order, transactional stock handling and a
+      payment extension point confirmed by signed idempotent webhooks.
+    path: skills/backend/php/catalog-cart/SKILL.md
+    tags:
+      - php
+      - ecommerce
+      - catalog
+      - cart
+      - orders
+      - payments
+    technologies:
+      - php
+      - sql
+    capabilities:
+      - catalog-management
+      - shopping-cart
+      - order-management
+      - stock-handling
+      - payment-integration
+    dependencies:
+      - php-skill
+      - sql-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: named-routes-skill
+    name: 'named-routes'
+    description: >
+      Define and use named routes in framework-free PHP: naming convention,
+      typed parameters, URL generation by route name everywhere, distinct 404
+      and 405 responses, and safe path refactoring without breaking internal
+      links.
+    path: skills/backend/php/named-routes/SKILL.md
+    tags:
+      - php
+      - routing
+      - urls
+      - web
+    technologies:
+      - php
+    capabilities:
+      - named-routing
+      - url-generation
+      - typed-route-parameters
+    dependencies:
+      - php-skill
+    status: draft
+    maturity: experimental
+

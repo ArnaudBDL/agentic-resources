@@ -1,0 +1,13 @@
+// Variables partagées. Les valeurs sont des points de départ
+// à arbitrer par projet (charte graphique), pas des constantes.
+:root {
+  --color-text: #1c1e21;
+  --color-bg: #ffffff;
+  --color-accent: #2456a6;
+  --color-info: #2456a6;
+  --color-success: #1e7d32;
+  --color-warning: #9a6a00;
+  --color-error: #b3261e;
+  --space: 1rem;
+  --radius: 0.375rem;
+}

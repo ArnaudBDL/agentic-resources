@@ -508,3 +508,73 @@ resources:
       - gitignore-template
     status: draft
     maturity: experimental
+  - id: php-vanilla-template
+    name: 'php-vanilla'
+    description: >
+      Starter for a framework-free PHP web application: the skeleton is the
+      content of apps/web/ under the imposed project root
+      (.git/.ai/apps/docker/docs), with a single front controller, named
+      routes with typed parameters and 404/405 handling, example controller,
+      layouts and shared components (alert, toast), SCSS by default, empty
+      .env.example, PSR-4 composer.json with a PHP version placeholder, and a
+      commands cheatsheet.
+    path: templates/projects/php-vanilla/README.md
+    tags:
+      - php
+      - starter
+      - web
+      - no-framework
+      - scss
+    technologies:
+      - php
+      - composer
+      - scss
+    capabilities:
+      - project-scaffolding
+      - front-controller
+      - named-routing
+      - server-rendered-views
+    dependencies:
+      - php-skill
+      - php-convention
+      - view-organization-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: php-vanilla-user-template
+    name: 'php-vanilla-user-account'
+    description: >
+      User account companion skeleton mergeable into apps/web/ of a php-
+      vanilla project: unique email login, password hashing, anti-phishing
+      memo retranscribed in application emails at a configurable position,
+      optional gender field with an expanded value list, light registration,
+      profile with an alert bar while the memo is empty, hashed expiring
+      password-reset tokens, CSRF protection, secure sessions and a generic
+      SQL migration.
+    path: templates/projects/php-vanilla/user-account/README.md
+    tags:
+      - php
+      - starter
+      - authentication
+      - user-account
+      - security
+    technologies:
+      - php
+      - pdo
+      - sql
+    capabilities:
+      - user-registration
+      - login
+      - password-reset
+      - anti-phishing-memo
+      - csrf-protection
+      - secure-sessions
+    dependencies:
+      - php-vanilla-template
+      - user-identity-convention
+      - anti-phishing-memo-convention
+      - authentication-convention
+    status: draft
+    maturity: experimental
+
