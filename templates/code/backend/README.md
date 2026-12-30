@@ -79,7 +79,7 @@ commandes du projet (`docs/`), une par ligne avec leur effet.
   par une représentation explicite.
 - Les snippets ne remplacent pas les conventions de stack.
 
-- Aucun secret dans les fichiers copiés ; `.env.example` ne
+- Aucun secret dans les fichiers copiés ; `.env.dist` ne
   contient que des clés vides.
 - Génération non destructive : diff avant écrasement, fichier
   à retirer vidé avec un commentaire TODO, pas supprimé.

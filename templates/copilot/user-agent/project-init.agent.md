@@ -115,7 +115,7 @@ canonique numérotée 1 à 14 : `BOOTSTRAP.md`. Référence graphique fournie
 = contrainte vérifiable (structure, couleurs, typographie relevées,
 écarts signalés). Projet généré complet : CI/CD GitHub Actions
 présent, `docker/` rempli (base de données démarrable, compose par
-environnement), `.env.example`, routage lisible — ou écart explicite
+environnement), `.env.dist`, routage lisible — ou écart explicite
 signalé, jamais de dossier vide sans explication, jamais de message
 d'infrastructure au visiteur même en démo. Détail : `BOOTSTRAP.md`
 de la bibliothèque.

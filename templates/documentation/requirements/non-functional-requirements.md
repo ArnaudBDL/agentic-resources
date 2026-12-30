@@ -28,7 +28,7 @@
 - **NFR-03** : niveau ASVS retenu au cadrage : <1/2/3>, et
   référentiel NIST si retenu : <lequel>. La relecture sécurité
   vérifie ce niveau, pas un autre.
-- **NFR-04** : aucun secret dans le dépôt ; `.env.example` à clés
+- **NFR-04** : aucun secret dans le dépôt ; `.env.dist` à clés
   vides ; scan de secrets avant commit et en CI du projet.
 - **NFR-05** : authentification conforme aux règles de l'entité
   User : login e-mail unique, mots de passe hachés selon la

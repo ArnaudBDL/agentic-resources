@@ -145,7 +145,7 @@ Convention : `conventions/general/seo-geo.md`.
   explicitement contre Docker (décision tracée). Compose
   fonctionnel pour la base de données et les services du projet
   (application si pertinent selon la stack), compose par
-  environnement, `.env.example` aligné sur les variables du
+  environnement, `.env.dist` aligné sur les variables du
   compose, commande de démarrage documentée dans le README, et
   vérification que la base démarre (démarrage effectif, ou blocage
   d'environnement documenté avec la commande exacte).
@@ -170,7 +170,8 @@ Convention : `conventions/general/seo-geo.md`.
   vérifié sur mobile et desktop, aucun contenu réservé au desktop.
 - **Config et routes** : configuration dans `config/` (pas dans le
   fichier de démarrage), fichier de routage lisible couvrant toute
-  la navigation, `.env.example` à clés vides, `.env` réel hors dépôt.
+  la navigation, `.env.dist` (nom imposé) à clés vides, `.env` réel
+  hors dépôt, aucun gabarit d'environnement sous un autre nom.
 - **Vues** : découpage layouts / composants partagés / pages
   (site, admin, erreurs) conforme à la convention d'organisation
   des vues, aucune logique métier dans les templates.

@@ -190,8 +190,8 @@ ssl/
 # Environment files
 .env
 .env.*
-!.env.example
-!.env.*.example
+!.env.dist
+!.env.*.dist
 
 # Secret directories
 secrets/

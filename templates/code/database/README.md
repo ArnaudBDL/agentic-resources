@@ -70,7 +70,7 @@ commandes du projet (`docs/`), une par ligne avec leur effet.
 - Un retrait de colonne se fait en deux temps.
 - Jamais de donnée réelle dans les données de départ.
 
-- Aucun secret dans les fichiers copiés ; `.env.example` ne
+- Aucun secret dans les fichiers copiés ; `.env.dist` ne
   contient que des clés vides.
 - Génération non destructive : diff avant écrasement, fichier
   à retirer vidé avec un commentaire TODO, pas supprimé.
