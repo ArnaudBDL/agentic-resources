@@ -83,8 +83,13 @@ N'annoncer une famille que si elle contient au moins une ressource.
   multipart si fichiers), navigation mobile si interface web
   (offcanvas par défaut ; barre de navigation basse selon
   l'application, en plus ou à la place ; coexistence possible —
-  barre = principal, offcanvas = reste). Brief complet qui tranche :
-  ne pas reposer, enchaîner. Détail : `BOOTSTRAP.md`.
+  barre = principal, offcanvas = reste), librairie d'icônes si
+  interface (Tabler Icons en principale par défaut ; Remix Icon,
+  Lucide, Phosphor en alternatives selon le style ; une seule
+  principale par projet, SVG plutôt que police, jamais d'icône
+  seule sans texte ni `aria-label`). Brief complet qui tranche :
+  ne pas reposer, enchaîner. Détail : `BOOTSTRAP.md` et
+  `conventions/general/icon-library.md`.
 - Fixtures et seeds obligatoires si base de données : catalogue et
   données métier en BDD, pas en dur dans le code, commande de
   chargement documentée ; comptes fictifs de dev `john@doe.com`

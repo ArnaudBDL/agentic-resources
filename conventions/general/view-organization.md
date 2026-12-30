@@ -220,6 +220,19 @@ au même niveau reprenant les mêmes entrées sans hiérarchie. Pour
 l'administration, offcanvas par défaut ; barre basse seulement si
 l'usage mobile de l'admin le justifie (terrain, saisie fréquente).
 
+## Icônes
+
+Une seule librairie d'icônes principale par projet, choisie à
+l'initialisation (question si le brief est muet) : **Tabler Icons
+par défaut**, Remix Icon, Lucide ou Phosphor en alternatives
+selon le style. SVG plutôt que police quand le build le permet,
+imports ciblés, tailles/traits/couleurs en jetons SCSS, outline
+inactif / filled actif quand la bibliothèque le permet, icône
+décorative `aria-hidden`, icône d'action avec libellé accessible,
+jamais d'icône seule sans texte ni `aria-label` — y compris en
+barre de navigation basse (icône et libellé). Détail et licences :
+`conventions/general/icon-library.md`.
+
 ## Styles : SCSS par défaut
 
 Pour les projets avec styles, **SCSS est le défaut maison**,
@@ -294,6 +307,11 @@ tests, critères de promotion vers `shared/`), à partir du gabarit
 `templates/frontend/angular/shared-components/` (modal, toast,
 alert, accordion, carousel de référence, à copier dans
 `shared/components/` et adapter au projet).
+
+Icônes : convention dédiée `conventions/general/icon-library.md`
+(Tabler par défaut), composant icône de référence dans
+`templates/code/frontend/components/`, dépendance placeholder et
+usage de base dans les starters web.
 
 Navigation mobile : gabarits hors framework dans
 `templates/code/frontend/layouts/` (`offcanvas-menu`,

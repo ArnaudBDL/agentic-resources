@@ -107,6 +107,17 @@ revalider l'ensemble :
    offcanvas par défaut. Brief complet qui tranche déjà : ne pas
    reposer, enchaîner. Détail : convention d'organisation des vues,
    section « Navigation mobile et responsive ».
+9. **Librairie d'icônes ?** (projets avec interface) **Tabler
+   Icons en principale par défaut** (MIT, outline + filled) ;
+   alternatives proposées selon le style du projet : Remix Icon
+   (licence propre depuis v4.9, usage logo interdit ; ≤ 4.8
+   Apache 2.0), Lucide, Phosphor. Si le brief est muet,
+   demander ; sans préférence, Tabler. Une seule bibliothèque
+   principale par projet, SVG plutôt que police quand le build
+   le permet, jamais d'icône seule sans texte ni `aria-label`.
+   Réponse enregistrée dans le profil du projet. Brief complet
+   qui tranche déjà : ne pas reposer, enchaîner. Détail :
+   `conventions/general/icon-library.md`.
 
 Fixtures et seeds obligatoires dès qu'il y a une base de données :
 catalogue et données métier en BDD, pas en dur dans le code,

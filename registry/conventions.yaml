@@ -232,7 +232,7 @@ resources:
   - id: view-organization-convention
     name: View Organization
     description: >
-      Transversal layout versus shared-component organization for any project type, server-rendered views, Angular and other fronts alike: imposed split components/<component>/, pages/site/<page>/ (homepage included), pages/admin/<page>/, pages/errors/, layout/site/ and layout/admin/ (layouts/ plural in component fronts), admin assumed by default and asked at initialization, no partials/, mandatory responsive design with an offcanvas mobile menu by default (accessible drawer, Escape and outside click close, focus trapped then returned) and, depending on the application, a bottom navigation bar for thumb access (choice at initialization or by application type, both may coexist), assets/ sources compiled to public/ by Vite or Webpack, SCSS by default, provided graphic reference as a verifiable constraint.
+      Transversal layout versus shared-component organization for any project type, server-rendered views, Angular and other fronts alike: imposed split components/<component>/, pages/site/<page>/ (homepage included), pages/admin/<page>/, pages/errors/, layout/site/ and layout/admin/ (layouts/ plural in component fronts), admin assumed by default and asked at initialization, no partials/, mandatory responsive design with an offcanvas mobile menu by default (accessible drawer, Escape and outside click close, focus trapped then returned) and, depending on the application, a bottom navigation bar for thumb access (choice at initialization or by application type, both may coexist), assets/ sources compiled to public/ by Vite or Webpack, SCSS by default, provided graphic reference as a verifiable constraint, icon library chosen at initialization (Tabler Icons by default).
     path: conventions/general/view-organization.md
     tags:
       - frontend
@@ -242,6 +242,37 @@ resources:
     capabilities:
       - view-organization
     dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: icon-library-convention
+    name: Icon Library
+    description: >
+      Transversal icon library convention for any project with an
+      interface: Tabler Icons as the main library by default (MIT,
+      outline and filled), Remix Icon, Lucide and Phosphor as
+      alternatives proposed depending on the project style (Remix
+      Icon under its own licence since v4.9, logo use forbidden,
+      versions up to 4.8 under Apache 2.0), one main library per
+      project with no mixing except documented reserve, SVG over
+      icon font when the build allows it with targeted imports and
+      tree-shaking, sizes, stroke and colours as SCSS tokens,
+      outline inactive and filled active states, accessibility
+      (decorative icons aria-hidden, action icons with an accessible
+      label, never an icon alone without text or aria-label), brand
+      logos checked for rights and never used as the product logo;
+      library asked at initialization when the brief is silent,
+      Tabler by default when there is no preference.
+    path: conventions/general/icon-library.md
+    tags:
+      - frontend
+      - icons
+      - accessibility
+    technologies: []
+    capabilities:
+      - icon-library
+    dependencies:
+      - view-organization-convention
     status: draft
     maturity: experimental
 

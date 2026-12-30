@@ -247,7 +247,9 @@ resources:
       examples, VS Code settings, with install and test steps; the
       project-init copies carry the mandatory initialization
       questions, including mobile navigation (offcanvas by default,
-      bottom bar depending on the application, both may coexist).
+      bottom bar depending on the application, both may coexist) and
+      icon library (Tabler Icons main by default, Remix Icon, Lucide,
+      Phosphor as alternatives).
     path: templates/copilot/README.md
     tags:
       - template

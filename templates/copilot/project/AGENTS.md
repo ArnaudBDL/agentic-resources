@@ -55,7 +55,10 @@ TODO commande build
   même en démo. Responsive obligatoire ; navigation mobile :
   TODO choix d'initialisation (offcanvas par défaut, barre de
   navigation basse selon l'application, ou les deux — barre =
-  principal, offcanvas = reste).
+  principal, offcanvas = reste). Icônes : TODO librairie choisie
+  à l'initialisation (Tabler Icons par défaut ; une seule
+  principale, SVG plutôt que police, icône décorative
+  aria-hidden, action avec aria-label, jamais d'icône seule).
 
 ## Pointeurs
 

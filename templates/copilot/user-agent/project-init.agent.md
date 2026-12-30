@@ -72,7 +72,14 @@ OpenAPI (upload multipart si fichiers) ; navigation mobile si
 interface web (offcanvas par défaut ; barre de navigation basse
 selon l'application, en plus ou à la place ; les deux peuvent
 coexister, barre = principal, offcanvas = reste ; brief complet qui
-tranche = ne pas reposer, enchaîner). Référence graphique fournie
+tranche = ne pas reposer, enchaîner) ; librairie d'icônes si
+interface (Tabler Icons en principale par défaut, MIT outline +
+filled ; Remix Icon — licence propre depuis v4.9, usage logo
+interdit, ≤ 4.8 Apache 2.0 —, Lucide, Phosphor en alternatives
+selon le style ; sans préférence, Tabler ; une seule principale
+par projet, SVG plutôt que police, jamais d'icône seule sans
+texte ni aria-label ; brief qui tranche = ne pas reposer).
+Référence graphique fournie
 = contrainte vérifiable (structure, couleurs, typographie relevées,
 écarts signalés). Projet généré complet : CI/CD GitHub Actions
 présent, `docker/` rempli (base de données démarrable, compose par

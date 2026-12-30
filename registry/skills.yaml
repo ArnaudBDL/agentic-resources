@@ -261,7 +261,8 @@ resources:
       questioning from core and optional roles, without inventing answers
       and while tracking open questions; mandatory initialization
       questions when the brief is silent, including mobile navigation
-      (offcanvas by default, bottom bar depending on the application).
+      (offcanvas by default, bottom bar depending on the application)
+      and icon library (Tabler Icons main by default).
     path: skills/methodology/framing-interview/SKILL.md
     tags:
       - methodology

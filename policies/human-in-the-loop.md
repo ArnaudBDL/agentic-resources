@@ -82,7 +82,10 @@ Vite ou Webpack, champs du formulaire de création de compte si
 comptes, version API publique/admin avec documentation OpenAPI,
 navigation mobile si interface web (offcanvas par défaut, barre de
 navigation basse selon l'application, en plus ou à la place,
-coexistence possible).
+coexistence possible), librairie d'icônes si interface (Tabler
+Icons en principale par défaut, Remix Icon / Lucide / Phosphor en
+alternatives selon le style ; sans préférence, Tabler ; une seule
+principale par projet).
 Si le brief est muet sur l'une d'elles, c'est une décision
 structurante non couverte : question courte regroupée, puis reprise
 sans revalider l'ensemble. Si le brief y répond, ne pas reposer.

@@ -78,7 +78,9 @@ resources:
       silent: admin, stakeholder interview start, EJS or HTML, Vite or
       Webpack, account form fields, public/admin API with OpenAPI,
       mobile navigation (offcanvas by default, bottom navigation bar
-      depending on the application, both may coexist);
+      depending on the application, both may coexist), icon library
+      (Tabler Icons main by default, Remix Icon, Lucide, Phosphor as
+      alternatives);
       brief plan presentation then execution chained in the
       same run without separate plan validation) or reframes and
       consolidates an existing one; never overwrites without explicit
