@@ -14,8 +14,8 @@ Les conventions spécifiques à un projet peuvent compléter ou
 remplacer certaines règles lorsqu'elles sont explicitement définies.
 
 Skills associés, gouvernés par la présente convention (qui fait
-foi en cas de conflit) : `skills/databases/sqlite/schema-design/SKILL.md`
-(conception des schémas) et `skills/databases/sqlite/migrations/SKILL.md`
+foi en cas de conflit) : `skills/databases/sqlite/sqlite-schema-design/SKILL.md`
+(conception des schémas) et `skills/databases/sqlite/sqlite-migrations/SKILL.md`
 (évolution des schémas).
 
 ## 2. Principes généraux

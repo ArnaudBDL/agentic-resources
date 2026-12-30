@@ -111,7 +111,7 @@ de page), `e-commerce` (socle + Product/Offer, catalogue publicitaire,
 - **HTTPS partout**, redirection http → https, aucun contenu mixte,
   HSTS en production quand le domaine est stable.
 - **Multilingue** : `hreflang` réciproques entre versions de langue
-  (plus `x-default` si pertinent), une URL par langue, canonical
+  (plus `x-default`, obligatoire en FR/EN), une URL par langue, canonical
   dans la même langue ; jamais de redirection automatique par IP qui
   empêcherait un robot de voir les autres langues.
 - **Fil d'Ariane** visible sur les pages profondes, doublé du

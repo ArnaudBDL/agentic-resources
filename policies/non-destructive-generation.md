@@ -67,7 +67,7 @@ changement du tout : tout est déjà là, tout est rapporté comme
 préservé.
 
 La complétion s'appuie sur l'état existant — en particulier le
-profil machine du projet (`00-META/context/stack.yml`) quand il
+profil machine du projet (`.ai/stack.yml`) quand il
 existe — plutôt que de réinterroger l'humain ou de redéduire ce
 qui est déjà écrit.
 

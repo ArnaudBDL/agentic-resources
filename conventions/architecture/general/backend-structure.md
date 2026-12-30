@@ -165,8 +165,8 @@ portent le même nom de domaine, à un endroit évident.
 ### Base de données hors `src/`
 
 Les migrations SQL vivent **hors de `src/`**, dans `database/` à la
-racine de l'application : `database/migrations/`, et
-`database/seeds/` si des données initiales sont nécessaires. Jamais
+racine de l'application : `.database/migrations/`, et
+`.database/seeds/` si des données initiales sont nécessaires. Jamais
 de fichier de migration dans le code source applicatif. Nommage
 générique provisoire en attendant la syntaxe maison du mainteneur :
 un fichier par migration, préfixe d'ordre croissant et nom explicite
@@ -200,7 +200,7 @@ Tout projet **avec base de données** livre, dès la génération :
 - une **commande documentée** pour charger les fixtures (README et
   aide-mémoire des commandes), vérifiée avant livraison.
 
-Emplacement : `database/fixtures/` et `database/seeds/` à la racine
+Emplacement : `.database/fixtures/` et `.database/seeds/` à la racine
 de l'application, hors `src/` (ou l'emplacement du framework,
 documenté : par exemple `DataFixtures/` en Symfony).
 

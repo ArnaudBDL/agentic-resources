@@ -13,7 +13,7 @@ Le flux décrit ici (`dev` -> `stage` -> `main` -> tag `v*`,
 adaptable pour un nouveau projet sans modèle de branches établi.
 Si un projet a déjà un modèle réel différent, le modèle du projet
 prime et on adapte : la méthode d'adaptation est le skill
-`skills/infrastructure/github-actions/SKILL.md`, coordonnée par le
+`skills/infrastructure/github-actions/github-actions-workflow-setup/SKILL.md`, coordonnée par le
 workflow `workflows/devops/github-actions-initialization.md`.
 
 ## Présent dès la génération

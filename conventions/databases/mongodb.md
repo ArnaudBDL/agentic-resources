@@ -18,8 +18,7 @@ s'effondrent à volume réel. La version de MongoDB (`<version>`) est choisie
   l'interview : données documentaires, schéma évolutif, lectures par
   agrégat ; transactions multi-documents fréquentes et jointures riches
   plaident pour le relationnel.
-- La base tourne via `docker/` du projet (racine imposée : `.git`, `.ai`,
-  `apps`, `docker`, `docs`) ou en service managé choisi à l'interview.
+- La base tourne via `docker/` du projet (racine imposée : `docs/`, `docker/`, `.database/`, `.github/`, `.ai/`, `app/` en mono ou `apps/<nom>/` en multi justifié) ou en service managé choisi à l'interview.
 - Le pilote ou ODM est choisi à l'interview ; cette convention impose la
   discipline de modélisation, pas la bibliothèque.
 

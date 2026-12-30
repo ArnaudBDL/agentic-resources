@@ -40,8 +40,7 @@ défaut. La numérotation ne survit que dans le profil optionnel
 
 - **`app/` en mono, `apps/` en multi** : **mono-application par
   défaut** — `app/` au singulier, le code vit directement dedans
-  (`app/src`, `app/public`, `app/config`, `app/database`,
-  `app/assets` selon la stack), sans niveau intermédiaire type
+  (`app/src`, `app/public`, `app/config`,   `app/assets` selon la stack), sans niveau intermédiaire type
   `web/` : en mono, jamais `apps/`, jamais `apps/web/`, jamais un
   niveau `web/` inutile. **Multi-applications seulement si le
   cadrage le justifie** (front et API séparés, application mobile,

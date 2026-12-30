@@ -40,7 +40,7 @@ caches, Docker, et les langages et frameworks du plan.
 ## Responsabilités
 
 - L'agent d'initialisation de projet
-  (`agents/development/project-initializer.md`) installe le
+  (`agents/development/project-init.md`) installe le
   modèle lors de la création du projet.
 - Le skill d'installation des ressources
   (`skills/resource-installer/SKILL.md`) vérifie sa présence

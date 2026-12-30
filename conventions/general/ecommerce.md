@@ -36,7 +36,7 @@ SOLID/DRY/SCSS, code aéré et commenté simplement.
   catégories et étiquettes, marque si pertinent, statut
   (brouillon, publié, archivé), dates de création et de mise à jour.
   Le catalogue vit en **base de données**, jamais en dur dans le
-  code ; fixtures de démonstration séparées des vraies données.
+  code ; fixtures de développement/test séparées des vraies données.
 - **Variantes** : déclinaisons vendables (taille, couleur, format…)
   portant chacune son SKU, son prix, son stock et son image si elle
   diffère. Le prix et le stock se gèrent au niveau variante dès

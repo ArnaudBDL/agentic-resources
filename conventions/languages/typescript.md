@@ -16,8 +16,7 @@ l'interview de cadrage (`<version>`), jamais figée ici.
   Node.js, scripts d'outillage du projet créé.
 - Ne remplace pas la convention du framework utilisé (Angular, Express…) :
   elle la complète sur le langage.
-- Racine du projet imposée : `.git`, `.ai`, `app` (mono) ou
-  `apps/<nom>/` (multi justifié), `docker`, `docs`. Le code
+- Racine du projet imposée : `docs/`, `docker/`, `.database/`, `.github/`, `.ai/`, `app/` en mono ou `apps/<nom>/` en multi justifié. Le code
   TypeScript vit dans `app/src/` en mono-application, ou
   `apps/<nom>/src/` en multi.
 

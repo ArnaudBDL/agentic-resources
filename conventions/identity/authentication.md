@@ -15,7 +15,7 @@ Il couvre :
 - Les mots de passe, la MFA, les sessions et les jetons.
 - Le modèle d'autorisation : rôles, permissions, scopes,
   séparation des tâches, élévation temporaire, recertification.
-- Le mémo anti-phishing obligatoire pour les utilisateurs.
+- Le champ mémo anti-phishing obligatoire, valeur facultative, mention si vide pour les utilisateurs.
 
 Il ne couvre pas :
 

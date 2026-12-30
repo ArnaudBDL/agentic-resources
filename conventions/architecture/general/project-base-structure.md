@@ -1,6 +1,6 @@
 ---
 name: project-base-structure
-description: Structure de base racine imposée pour tous les projets : docs/, docker/, .database/, .github/, .ai/, app/ différent à chaque projet, app/assets/ pour tous.
+description: Structure de base racine imposée pour tous les projets : docs/, docker/, .database/ (migrations/fixtures/seeds versionnés, builds ignorés), .github/, .ai/, app/ différent à chaque projet, app/assets/ pour tous les projets avec interface.
 status: draft
 maturity: experimental
 ---
@@ -30,14 +30,13 @@ projet ; seul `app/` diffère d'un projet à l'autre selon la stack.
    `.env.example` aligné, commande de démarrage documentée.
    Exception seulement si le brief tranche explicitement contre
    Docker, décision tracée.
-3. **`.database/`** : emplacement racine des **builds de base de
-   données** (base construite, artefacts générés, dumps de travail),
-   au même niveau que `app/`, `.github/`, `.ai/`. La base n'est
+3. **`.database/`** : emplacement racine de la base de données, au
+   même niveau que `app/`, `.github/`, `.ai/` : `migrations/`,
+   `seeds/`, `fixtures/` (**sources versionnées**) et les
+   builds/artefacts (base construite, dumps de travail, **ignorés
+   par Git** sauf décision tracée contraire). La base n'est
    **jamais buildée dans le fichier de démarrage** (`server.js` ou
-   équivalent) **ni dans `app/`**. Migrations, fixtures et seeds
-   vivent hors `src/` (voir convention backend) ; leurs artefacts
-   construits atterrissent dans `.database/`, ignorés par Git sauf
-   décision tracée contraire.
+   équivalent) **ni dans `app/` ni dans `src/`**.
 4. **`.github/`** : `workflows/` CI/CD **obligatoire dès la
    génération, jamais absent** (voir convention GitHub Actions) ;
    `agents/` et `skills/` Copilot **copiés en local** dans le

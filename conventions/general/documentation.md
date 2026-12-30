@@ -102,7 +102,7 @@ mélangées dans un même texte :
 
 | Type | Intention | Dossier | Quand le créer |
 |---|---|---|---|
-| Tutoriel | apprendre en faisant | `docs/tutorials/` | un parcours d'apprentissage guidé existe |
+| Guide d'usage | accomplir une tâche | `docs/guides/` | un parcours guidé d'utilisation existe |
 | Guide pratique (how-to) | accomplir une tâche | `docs/how-to/` | une procédure récurrente mérite d'être écrite |
 | Référence | consulter un fait | `docs/reference/` | API, configuration, aide-mémoire commandes |
 | Explication | comprendre pourquoi | `docs/explanation/` | un choix ou un concept demande du recul |

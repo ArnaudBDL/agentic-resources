@@ -15,7 +15,7 @@ est choisie à l'interview de cadrage, jamais figée ici.
 - S'applique dès qu'un projet créé utilise PostgreSQL, quel que soit le
   langage applicatif.
 - La base tourne en conteneur via `docker/` du projet (racine imposée :
-  `.git`, `.ai`, `apps`, `docker`, `docs`) ou en service managé choisi à
+  `docs/`, `docker/`, `.database/`, `.github/`, `.ai/`, `app/` en mono ou `apps/<nom>/` en multi justifié) ou en service managé choisi à
   l'interview ; les règles ci-dessous valent dans les deux cas.
 - L'outil de migration (natif du framework ou autonome) est choisi à
   l'interview ; cette convention impose la discipline, pas l'outil.

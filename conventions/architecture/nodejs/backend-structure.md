@@ -149,7 +149,7 @@ du serveur et des scripts gérés par le gestionnaire de paquets.
 - `config/` : configuration de l'application et du routage
   (`config/routes…`, lisible pour vérifier toute la navigation).
   Valeurs sensibles par `.env` + `dotenv` ; `.env.example` clés vides.
-- `database/migrations/` (et `database/seeds/` si besoin) :
+- `.database/migrations/` (et `.database/seeds/` si besoin) :
   migrations SQL **hors de `src/`**, nommage générique provisoire en
   attendant la syntaxe maison du mainteneur.
 - `assets/` : sources (`scss/`, `images/`, `fonts/`, `video/`,

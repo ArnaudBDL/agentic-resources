@@ -17,8 +17,7 @@ La version du runtime (navigateur cible ou Node.js `<version>`) est choisie
   sans TypeScript, scripts du projet créé.
 - Si le projet grandit (plusieurs développeurs, contrats d'API partagés),
   proposer la migration TypeScript plutôt que d'empiler des contournements.
-- Racine du projet imposée : `.git`, `.ai`, `app` (mono) ou
-  `apps/<nom>/` (multi justifié), `docker`, `docs`. Le code vit
+- Racine du projet imposée : `docs/`, `docker/`, `.database/`, `.github/`, `.ai/`, `app/` en mono ou `apps/<nom>/` en multi justifié. Le code vit
   directement dans `app/` en mono-application, ou dans
   `apps/<nom>/` en multi, servi ou exécuté depuis là.
 
