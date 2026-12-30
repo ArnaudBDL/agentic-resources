@@ -236,11 +236,18 @@ barre de navigation basse (icône et libellé). Détail et licences :
 ## Styles : SCSS par défaut
 
 Pour les projets avec styles, **SCSS est le défaut maison**,
-quelle que soit la stack front. Exception : un petit projet
-statique type CV n'en a pas forcément besoin ; le choix peut
-faire l'objet d'une question pendant l'interview
-d'initialisation, et la réponse est enregistrée dans le profil
-du projet. Ne pas mélanger CSS et SCSS sans raison écrite.
+quelle que soit la stack front. **SCSS source obligatoire** : les styles s'écrivent en SCSS dans
+`assets/scss/` (point d'entrée `assets/scss/main.scss`), compilés
+vers `public/css/` par le compilateur retenu (Vite/Webpack/sass,
+script `build:css`). **Jamais de CSS écrit à la main dans
+`public/`** — ni `public/style.css`, ni `public/css/*.css`
+manuscrit : le CSS compilé est un **artefact**, pas une source.
+Convention tranchée : artefact en `.gitignore` par défaut (build en
+CI/déploiement) ; commité seulement si l'hébergement n'a pas d'étape
+de build, alors avec en-tête « généré, ne pas éditer » et décision
+tracée dans le profil du projet. Exception unique : petit projet
+statique sans SCSS, décidé à l'initialisation et tracé.
+Ne pas mélanger CSS et SCSS sans raison écrite.
 
 Bonnes pratiques SCSS obligatoires
 (`conventions/general/code-principles.md`, section SCSS) :
@@ -271,8 +278,13 @@ assets/
 
 Elles sont compilées ou copiées vers `public/` (le répertoire servi)
 par **Vite ou Webpack — choix fait à l'initialisation**, pas en
-silence. `public/` ne contient que du servi/compilé : aucune source
-SCSS, aucune image source à retoucher n'y vit. Quand le framework
+silence ; les SCSS de `assets/scss/` compilent vers `public/css/`
+(script `build:css`, exécuté et vérifié en fin d'exécution).
+`public/` ne contient que du servi/compilé : aucune source SCSS,
+aucune image source à retoucher, et **aucun CSS écrit à la main**
+n'y vit — le CSS de `public/css/` est un artefact régénérable
+(`.gitignore` par défaut, commité avec en-tête « généré » seulement
+si l'hébergement n'a pas de build, décision tracée). Quand le framework
 impose son propre emplacement d'assets (par exemple `assets/styles/`
 ou `src/assets/`), on garde son mécanisme mais la même séparation
 sources/servi, et l'écart est documenté.

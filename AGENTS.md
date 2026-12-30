@@ -96,7 +96,13 @@ N'annoncer une famille que si elle contient au moins une ressource.
 - Login User = adresse e-mail unique, quelle que soit la stack.
 - Principes de code, tous projets : **SOLID** décliné par stack
   sans dogme, **DRY** sans abstraction prématurée (règle de
-  trois, source unique de vérité), **bonnes pratiques SCSS**
+  trois, source unique de vérité), **SCSS source obligatoire**
+  dans `assets/scss/` (`main.scss`), compilé vers `public/css/`
+  (`build:css` exécuté), jamais de CSS écrit à la main dans
+  `public/` ; compilé = artefact en `.gitignore` par défaut,
+  commité avec en-tête « généré » seulement si hébergement sans
+  build (décision tracée) ; exception petit projet statique décidé
+  à l'initialisation. **Bonnes pratiques SCSS**
   (jetons, partials, imbrication limitée, nommage, pas de
   valeurs en dur répétées, ordre des imports) —
   `conventions/general/code-principles.md`.

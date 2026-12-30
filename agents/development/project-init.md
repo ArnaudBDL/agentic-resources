@@ -168,7 +168,7 @@ commande de chargement documentée ; comptes fictifs de dev
 production. Projet généré complet : workflow CI/CD GitHub Actions présent,
 `docker/` **obligatoire, jamais absent ni vide** : compose fonctionnel base de données et services (application si pertinent), `.env.example` aligné, commande de démarrage dans le README, vérification que la base démarre ; pas de question, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée). `.env.example`, fichier de routage lisible — ou écart explicite signalé pour chaque autre élément absent. Pas de dossier vide
 livré sans explication. **Vérification bloquante avant de
-terminer** : icônes installées — librairie présente dans le
+terminer** : SCSS source présent (`assets/scss/main.scss`), script `build:css` fonctionnel et exécuté, aucun CSS manuscrit dans `public/` (compilé = artefact, `.gitignore` par défaut ; exception petit projet statique décidé à l'initialisation) ; icônes installées — librairie présente dans le
 manifeste front, lockfile généré, build SCSS qui passe, icône de
 contrôle rendue (ou repli local `assets/icons/` vérifié, PHP
 vanilla / WordPress seulement). Sinon l'initialisation n'est pas

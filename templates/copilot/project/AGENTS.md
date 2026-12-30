@@ -52,7 +52,12 @@ TODO commande build
   `views/pages/admin/<page>/`, `views/pages/errors/`,
   `views/layout/site/`, `views/layout/admin/` ; pas de `partials/`.
   Assets sources dans `assets/`, compilés vers `public/` (Vite ou
-  Webpack, choix à l'initialisation). Migrations SQL dans
+  Webpack, choix à l'initialisation). SCSS source obligatoire dans
+  `assets/scss/main.scss`, compilé vers `public/css/` (`build:css`
+  exécuté), jamais de CSS écrit à la main dans `public/` ; compilé =
+  artefact en `.gitignore` par défaut (committé avec en-tête généré
+  seulement si hébergement sans build, décision tracée) ; exception
+  petit projet statique décidé à l'initialisation. Migrations SQL dans
   `database/migrations/`, hors `src/`. Configuration dans `config/`
   (routage lisible), `.env` + `dotenv` côté Node, fichier de
   démarrage = démarrage seul. Code aéré, commentaire court en tête

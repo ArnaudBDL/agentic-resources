@@ -98,7 +98,17 @@ Jamais d'abstraction créée « au cas où » au nom d'un principe.
 ## Bonnes pratiques SCSS
 
 SCSS est le défaut maison (convention d'organisation des vues) ;
-voici comment on l'écrit :
+voici comment on l'écrit. **SCSS source obligatoire** : les styles s'écrivent en SCSS dans
+`assets/scss/` (point d'entrée `assets/scss/main.scss`), compilés
+vers `public/css/` par le compilateur retenu (Vite/Webpack/sass,
+script `build:css`). **Jamais de CSS écrit à la main dans
+`public/`** — ni `public/style.css`, ni `public/css/*.css`
+manuscrit : le CSS compilé est un **artefact**, pas une source.
+Convention tranchée : artefact en `.gitignore` par défaut (build en
+CI/déploiement) ; commité seulement si l'hébergement n'a pas d'étape
+de build, alors avec en-tête « généré, ne pas éditer » et décision
+tracée dans le profil du projet. Exception unique : petit projet
+statique sans SCSS, décidé à l'initialisation et tracé.
 
 - **Jetons d'abord** : couleurs, espacements, rayons, tailles
   de texte, breakpoints, tailles/trait d'icônes, z-index vivent

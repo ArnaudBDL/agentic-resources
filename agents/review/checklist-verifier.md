@@ -109,6 +109,15 @@ Convention : `conventions/general/seo-geo.md`.
   le manifeste front, lockfile généré, build SCSS `assets/` →
   répertoire servi qui passe, icône de contrôle rendue (ou repli
   local `assets/icons/` vérifié, PHP vanilla / WordPress seulement).
+- **SCSS source** (bloquant, projets avec styles) :
+  `assets/scss/main.scss` présent, script `build:css` fonctionnel
+  **et exécuté** (le CSS de `public/css/` est régénéré, pas
+  seulement présent), **aucun fichier CSS manuscrit dans
+  `public/`** (ni `public/style.css` ni `public/css/*.css` édité à
+  la main : artefact en `.gitignore` par défaut, ou commité avec
+  en-tête « généré, ne pas éditer » si hébergement sans build,
+  décision tracée). Exception seulement : petit projet statique
+  sans SCSS décidé à l'initialisation et tracé au profil.
 - **CI présente** : workflow CI/CD GitHub Actions du projet en place
   et vert, ou écart explicite signalé.
 - **`docker/` présent et rempli (bloquant)** : `docker/` absent ou
@@ -207,7 +216,9 @@ sinon, le dire.
 ## Sévérité
 
 - **Bloquant** : empêche la livraison ou la mise en production selon
-  l'environnement visé — icônes non installées, secret commité,
+  l'environnement visé — icônes non installées, SCSS source absent
+  ou CSS manuscrit dans `public/` ou `build:css` non exécuté,
+  secret commité,
   message technique public, CI absente sans écart tracé, `docker/`
   absent ou vide, base non démarrée sans blocage documenté, pixel
   avant consentement, JSON-LD
