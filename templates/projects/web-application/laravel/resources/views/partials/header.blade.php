@@ -1,1 +1,2 @@
-<header class="site-header"><a href="{{ route('home') }}">&lt;nom-application&gt;</a></header>
+{{-- TODO: supprimer le fichier — header/footer vivent dans
+     resources/views/layout/site/ (pas de partials/). --}}

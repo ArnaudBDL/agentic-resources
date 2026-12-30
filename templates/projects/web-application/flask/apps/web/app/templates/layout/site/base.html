@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}<nom-application>{% endblock %}</title>
+  {# Assets sources dans assets/, compilés/copiés vers app/static/
+     par Vite ou Webpack (choix à l'initialisation). #}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+{# has-bottom-nav réserve la place de la barre basse mobile ;
+   retirer la classe si le choix est offcanvas seul. #}
+<body class="has-bottom-nav">
+  {# Habillage du site : header/footer appartiennent au layout.
+     Navigation mobile : offcanvas par défaut, barre basse
+     selon l'application (choix à l'initialisation). #}
+  {% include "layout/site/header.html" %}
+  {% include "layout/site/offcanvas-menu.html" %}
+  <main>{% block content %}{% endblock %}</main>
+  {% include "layout/site/bottom-nav.html" %}
+  <script src="{{ url_for('static', filename='js/mobile-nav.js') }}" defer></script>
+</body>
+</html>

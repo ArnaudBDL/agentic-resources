@@ -6,8 +6,10 @@ resources:
     description: >
       Architecture template for a Symfony web application with Docker
       infrastructure in the same repository: application code, container
-      definitions and per-environment Compose files. Not a ready-to-run
-      project.
+      definitions and per-environment Compose files, mobile
+      navigation (offcanvas menu by default, bottom navigation bar
+      depending on the application, both may coexist). Not a
+      ready-to-run project.
     path: templates/projects/web-application/symfony/README.md
     tags:
       - template
@@ -217,8 +219,10 @@ resources:
     name: WordPress Web Application
     description: >
       WordPress project template: versioned layout, per-environment
-      configuration examples with placeholders, WP-CLI basics and startup
-      checklist. Not a ready-to-run project.
+      configuration examples with placeholders, WP-CLI basics, startup
+      checklist and theme mobile navigation (offcanvas menu by
+      default, bottom navigation bar depending on the application,
+      both may coexist). Not a ready-to-run project.
     path: templates/projects/web-application/wordpress/README.md
     tags:
       - template
@@ -673,7 +677,9 @@ resources:
     description: >
       Starter for a Symfony REST API with thin controllers, a single error
       format, homogeneous pagination and the imposed User entity (unique email
-      login, anti-phishing memo, optional gender). Draft, untested, versions
+      login, anti-phishing memo, optional gender), mobile navigation
+      (offcanvas menu by default, bottom navigation bar depending on
+      the application, both may coexist). Draft, untested, versions
       are placeholders chosen at the framing interview.
     path: templates/projects/rest-api/symfony/README.md
     tags:
@@ -992,7 +998,9 @@ resources:
     description: >
       Starter template for a application web django project: imposed project
       root and architecture, version placeholders chosen at framing interview,
-      minimal skeleton with smoke test. Draft, untested.
+      minimal skeleton with smoke test, mobile navigation (offcanvas
+      menu by default, bottom navigation bar depending on the
+      application, both may coexist). Draft, untested.
     path: templates/projects/web-application/django/README.md
     tags:
       - starter
@@ -1018,7 +1026,9 @@ resources:
     description: >
       Starter template for a application web flask project: imposed project
       root and architecture, version placeholders chosen at framing interview,
-      minimal skeleton with smoke test. Draft, untested.
+      minimal skeleton with smoke test, mobile navigation (offcanvas
+      menu by default, bottom navigation bar depending on the
+      application, both may coexist). Draft, untested.
     path: templates/projects/web-application/flask/README.md
     tags:
       - starter

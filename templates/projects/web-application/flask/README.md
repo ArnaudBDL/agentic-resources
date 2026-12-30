@@ -32,7 +32,8 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 
 ## Layouts et composants partagés
-- Layouts (coquille) : header, top bar, sidebar, footer, breadcrumb, drawer, loader — dans layout/site/ et layout/admin/, jamais dans une feature. Admin par défaut : évaluer et demander à l'initialisation si elle est nécessaire.
+- Layouts : header, top bar, sidebar, footer, breadcrumb, menu mobile offcanvas, barre de navigation basse, drawer, loader — dans layout/site/ et layout/admin/, jamais dans une feature. Admin par défaut : évaluer et demander à l'initialisation si elle est nécessaire.
+- Navigation mobile : responsive obligatoire, site et admin ; menu offcanvas par défaut (apps/web/app/templates/layout/site/offcanvas-menu.html, idem layout/admin/ : tiroir latéral, Échap et clic extérieur ferment, focus piégé puis rendu au bouton, apps/web/assets/scripts/mobile-nav.js compilé/copié vers app/static/js/) et, selon l'application, barre de navigation basse (bottom-nav.html, actions principales au pouce, safe-area, contenu réservé via has-bottom-nav, styles dans apps/web/assets/scss/main.scss). Choix à l'initialisation ou selon le type d'application ; les deux peuvent coexister (barre = principal, offcanvas = reste) ; retirer la barre basse si offcanvas seul. Base : app/templates/layout/site/base.html.
 - Composants partagés : modal, toast, alerte, accordéon, carousel — dans shared/, réutilisés tels quels par toutes les features.
 - Une feature ne redéfinit ni un layout ni un composant partagé ; elle compose.
 - Chaque composant a une responsabilité, un fichier principal, ses styles SCSS associés.
@@ -68,6 +69,7 @@ flask --app app run --debug
 - Persistance : ORM ou requêtes directes, migrations
 - Authentification : session, bibliothèque retenue
 - Gabarits serveur ou API + front séparé
+- Navigation mobile : offcanvas seul (défaut), barre basse seule, ou les deux, selon le type d'application ?
 - Déploiement : serveur WSGI et reverse-proxy
 - Versions exactes de la stack et de l'outillage.
 - Environnements (local, test, production) et mode de déploiement, avec feu vert humain avant publication.

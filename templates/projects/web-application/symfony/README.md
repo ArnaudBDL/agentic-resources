@@ -15,8 +15,10 @@ reste inchangée, aucune nouvelle entrée pour cette réécriture.
 ```text
 README.md (ce fichier, réécrit aligné)
 src/Controller/HomeController.php
-templates/layout/site/base.html.twig
-assets/styles/app.scss
+templates/layouts/base.html.twig
+templates/layout/site/{header,offcanvas-menu,bottom-nav}.html.twig
+templates/layout/admin/offcanvas-menu.html.twig
+assets/styles/app.scss  assets/scripts/mobile-nav.js
 ```
 
 ## Architecture imposée
@@ -34,6 +36,15 @@ assets/styles/app.scss
   `templates/pages/errors/`. Pas de `partials/`. Admin par défaut :
   évaluer et demander à l'initialisation si elle est nécessaire.
   Une responsabilité par fichier.
+- **Navigation mobile** : responsive obligatoire, site et admin ;
+  menu **offcanvas par défaut** (`templates/layout/site/offcanvas-menu.html.twig`, idem admin : tiroir
+  latéral, Échap et clic extérieur ferment, focus piégé puis rendu
+  au bouton, `assets/scripts/mobile-nav.js` compilé/copié vers `public/js/`) et, selon l'application,
+  **barre de navigation basse** (`bottom-nav.html.twig`, actions principales
+  au pouce, safe-area, contenu réservé via `has-bottom-nav`).
+  Choix à l'initialisation ou selon le type d'application ; les
+  deux peuvent coexister (barre = principal, offcanvas = reste) ;
+  retirer la barre basse si offcanvas seul.
 - Messages flash rendus en toast par le composant dédié.
 - Assets sources dans `assets/` (`scss/`, `images/`, `fonts/`,
   `video/`, `audio/`, `scripts/` si nécessaire), compilés/copiés
@@ -67,7 +78,8 @@ assets/styles/app.scss
   consignée à l'interview de cadrage.
 - Versions : choisies pendant l'interview, jamais figées ici. Remplacer
   chaque `<version>` par la version retenue, puis verrouiller (lockfile).
-- Layouts (header, top bar, sidebar, footer, breadcrumb, drawer, loader)
+- Layouts (header, top bar, sidebar, footer, breadcrumb, menu mobile
+  offcanvas, barre de navigation basse, drawer, loader)
   séparés des composants partagés (modal, toast, alerte, accordéon,
   carousel) quand l'application a une interface.
 - SCSS par défaut ; CSS simple seulement si l'interview le retient pour un
@@ -98,6 +110,8 @@ php bin/phpunit        # tests
 
 - Versions PHP / Symfony / base de données : `<version>` à remplacer.
 - Outil de build front et bibliothèque UI éventuelle.
+- Navigation mobile : offcanvas seul (défaut), barre basse seule,
+  ou les deux, selon le type d'application ?
 - Genre demandé ou non ; emplacement du mémo dans les e-mails.
 - Envoi d'e-mails, file d'attente et stockage de fichiers selon besoin.
 

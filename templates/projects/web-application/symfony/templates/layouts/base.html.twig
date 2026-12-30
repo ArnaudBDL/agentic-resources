@@ -4,12 +4,23 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}<nom-application>{% endblock %}</title>
-    {# Feuille compilée depuis assets/styles/app.scss #}
+    {# Assets compilés/copiés depuis assets/ vers public/ par Vite
+       ou Webpack (choix à l'initialisation) ; adapter les chemins
+       au bundler retenu. #}
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
-<body>
-    {% include 'layouts/header.html.twig' ignore missing %}
+{# has-bottom-nav réserve la place de la barre basse mobile ;
+   retirer la classe si le choix est offcanvas seul. #}
+<body class="has-bottom-nav">
+    {# Habillage du site : header/footer appartiennent au layout.
+       Navigation mobile : offcanvas par défaut, barre basse
+       selon l'application (choix à l'initialisation). #}
+    {% include 'layout/site/header.html.twig' %}
+    {% include 'layout/site/offcanvas-menu.html.twig' %}
     <main>{% block body %}{% endblock %}</main>
     {% include 'layouts/footer.html.twig' ignore missing %}
+    {% include 'layout/site/bottom-nav.html.twig' %}
     {% include 'components/toast.html.twig' ignore missing %}
+    <script src="{{ asset('js/mobile-nav.js') }}" defer></script>
 </body>
 </html>

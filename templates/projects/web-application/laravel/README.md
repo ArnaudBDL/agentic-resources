@@ -17,7 +17,9 @@ routes/web.php
 app/Models/User.php
 database/migrations/<date>_add_user_identity_fields.php
 resources/views/{layout/site,layout/admin,components/<composant>,pages/site/<page>,pages/admin/<page>,pages/errors}/
-resources/scss/app.scss
+resources/views/layout/site/{header,offcanvas-menu,bottom-nav,footer}.blade.php
+resources/views/layout/admin/offcanvas-menu.blade.php
+resources/scss/app.scss  resources/js/mobile-nav.js
 ```
 
 ## Architecture imposée
@@ -31,6 +33,15 @@ resources/scss/app.scss
   `pages/site/<page>/` (dont `homepage/`), `pages/admin/<page>/`,
   `pages/errors/`. Admin par défaut : évaluer et demander à
   l'initialisation si elle est nécessaire.
+- **Navigation mobile** : responsive obligatoire, site et admin ;
+  menu **offcanvas par défaut** (`layout/site/offcanvas-menu.blade.php`, idem admin : tiroir
+  latéral, Échap et clic extérieur ferment, focus piégé puis rendu
+  au bouton, `resources/js/mobile-nav.js` compilé par le bundler) et, selon l'application,
+  **barre de navigation basse** (`bottom-nav.blade.php`, actions principales
+  au pouce, safe-area, contenu réservé via `has-bottom-nav`).
+  Choix à l'initialisation ou selon le type d'application ; les
+  deux peuvent coexister (barre = principal, offcanvas = reste) ;
+  retirer la barre basse si offcanvas seul.
 - Messages flash de session rendus en toast par le composant dédié.
 - Assets sources dans `assets/` (`scss/`, `images/`, `fonts/`,
   `video/`, `audio/`, `scripts/` si nécessaire) compilés/copiés vers
@@ -61,7 +72,8 @@ resources/scss/app.scss
   consignée à l'interview de cadrage.
 - Versions : choisies pendant l'interview, jamais figées ici. Remplacer
   chaque `<version>` par la version retenue, puis verrouiller (lockfile).
-- Layouts (header, top bar, sidebar, footer, breadcrumb, drawer, loader)
+- Layouts (header, top bar, sidebar, footer, breadcrumb, menu mobile
+  offcanvas, barre de navigation basse, drawer, loader)
   séparés des composants partagés (modal, toast, alerte, accordéon,
   carousel) quand l'application a une interface.
 - SCSS par défaut ; CSS simple seulement si l'interview le retient pour un
@@ -92,6 +104,8 @@ php artisan test
 
 - Versions PHP / Laravel / base de données : `<version>` à remplacer.
 - Outil de build front (Vite ou autre) et bibliothèque UI éventuelle.
+- Navigation mobile : offcanvas seul (défaut), barre basse seule,
+  ou les deux, selon le type d'application ?
 - Genre demandé ou non ; emplacement du mémo dans les e-mails.
 - File d'attente, envoi d'e-mails et stockage de fichiers selon besoin.
 

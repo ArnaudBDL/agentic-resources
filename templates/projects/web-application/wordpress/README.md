@@ -20,6 +20,10 @@ de cadrage puis à épingler par les lockfiles.
 | `.wp-env.json` | racine | environnement local wp-env, versions `TODO` à épingler |
 | `phpcs.xml.dist` | racine | WordPress Coding Standards (WPCS) |
 | `.env.example` | racine, copié en `.env` par environnement (hors Git) | placeholders évidents uniquement |
+| `web/app/themes/mon-theme/parts/{header,offcanvas-menu,bottom-nav}.html` | même chemin dans le projet | navigation mobile du thème : offcanvas par défaut, barre basse selon l'application |
+| `web/app/themes/mon-theme/assets/scripts/mobile-nav.js` | même chemin | comportement offcanvas accessible (Échap, clic extérieur, focus piégé puis rendu) |
+| `web/app/themes/mon-theme/assets/scss/_mobile-nav.scss` | même chemin | styles navigation mobile, compilés vers `assets/css/` |
+| `web/app/themes/mon-theme/functions.php` | même chemin | amorce : mise en file du script et des styles de navigation mobile |
 
 À créer dans le projet (non fournis tels quels, ils dépendent du
 cadrage) : le thème maison, le plugin maison, `config/` Bedrock,
@@ -84,6 +88,23 @@ Le repli, ses contraintes et ce qui changerait avec un meilleur
 hébergement sont écrits dans `docs/decisions.md`. Sans Composer
 possible : versions épinglées dans `docs/plugins.md`, installation
 par WP-CLI — exception documentée, pas un défaut.
+
+## Navigation mobile
+
+Responsive obligatoire. Menu mobile **offcanvas par défaut**
+(partie de thème `parts/offcanvas-menu.html`, bouton d'ouverture
+dans `parts/header.html` : tiroir latéral, Échap et clic extérieur
+ferment, focus piégé puis rendu au bouton,
+`assets/scripts/mobile-nav.js` mis en file par `functions.php`) et,
+selon l'application, **barre de navigation basse**
+(`parts/bottom-nav.html` : actions principales au pouce, safe-area,
+contenu réservé via `has-bottom-nav` sur le body). Choix à
+l'initialisation ou selon le type d'application ; les deux peuvent
+coexister (barre = principal, offcanvas = reste) ; retirer la
+partie barre basse si offcanvas seul. Styles :
+`assets/scss/_mobile-nav.scss`, compilés vers `assets/css/`.
+Administration WordPress : navigation native du cœur, pas de barre
+basse ajoutée.
 
 ## Versions : contraintes larges, épinglage à l'interview
 
@@ -207,6 +228,9 @@ Site :
 Avant production :
 
 - [ ] PHPCS, PHPUnit/Brain Monkey, Playwright parcours critiques en CI
+- [ ] Navigation mobile tranchée à l'initialisation (offcanvas
+      seul par défaut, barre basse seule, ou les deux) et parties
+      de thème incluses en conséquence
 - [ ] Templates testés (mobile/tablette/desktop), clavier WCAG 2.2 AA,
       cas limites de contenu
 - [ ] Procédure de déploiement écrite, retour arrière possible,
