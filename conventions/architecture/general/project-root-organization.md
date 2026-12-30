@@ -24,11 +24,16 @@ par `project-workspace-layout.md`, à côté de ce fichier.
    uniformiser la racine ; l'adaptation se documente dans `.ai/`.
 3. **Pas de dossier vide de complaisance.** Un répertoire créé
    contient quelque chose d'utile dès sa création, sinon il
-   attendra le besoin. En particulier `docker/` est livré **rempli** :
-   base de données démarrable, un fichier compose complet par
-   environnement. Un `docker/` vide, ou tout dossier vide livré sans
-   explication, est un défaut de génération ; l'absence assumée est
-   un écart explicite signalé dans le plan et le README.
+   attendra le besoin. Exception : `docker/` est **obligatoire dès
+   la génération, jamais absent, jamais vide**, livré rempli :
+   compose fonctionnel pour la base de données et les services du
+   projet (et l'application si pertinent selon la stack), un
+   fichier compose complet par environnement, `.env.example`
+   aligné, commande de démarrage documentée dans le README,
+   vérification que la base démarre. Un `docker/` absent ou vide
+   est un défaut de génération bloquant ; seule exception, un brief
+   qui tranche explicitement contre Docker, décision tracée dans le
+   plan et le README.
 7. **Projet complet dès la génération.** Workflow CI/CD GitHub
    Actions présent, `docker/` rempli (ci-dessus), `.env.example`,
    fichier de routage lisible, instructions de démarrage vérifiées —

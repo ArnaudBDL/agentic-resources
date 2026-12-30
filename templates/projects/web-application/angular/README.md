@@ -96,6 +96,7 @@ src/
   valeurs réelles hors dépôt.
 - Docker : un fichier compose complet par environnement (dev, test, prod),
   pas de compose de base bricolé par surcharges successives.
+Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.example` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
 
 ## Commandes (à adapter après choix des versions)
 

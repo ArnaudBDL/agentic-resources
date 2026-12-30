@@ -52,8 +52,15 @@ défaut. La numérotation ne survit que dans le profil optionnel
   applications ne justifie un dossier supplémentaire (par exemple
   `packages/`) que s'il existe réellement : adaptation documentée
   dans `.ai/`, pas défaut.
-- **`docker/`** : définitions de conteneurs par rôle de service,
-  configurations d'environnements, sans code métier ni secret.
+- **`docker/`** : **obligatoire dès la génération, jamais absent,
+  jamais vide.** Définitions de conteneurs par rôle de service,
+  compose fonctionnel pour la base de données et les services du
+  projet (et l'application si pertinent selon la stack), un fichier
+  compose complet par environnement, `.env.example` aligné,
+  commande de démarrage documentée dans le README, vérification
+  que la base démarre. Sans code métier ni secret. Pas de question
+  d'initialisation : défaut présent ; seul un brief qui tranche
+  explicitement contre Docker fait exception, décision tracée.
 - **`docs/`** : documentation humaine légère (aide-mémoire
   commandes, architecture, `docs/adr/`, runbooks) ; profil reprise
   numéroté seulement si le projet le demande.
@@ -69,7 +76,7 @@ défaut. La numérotation ne survit que dans le profil optionnel
 ## Conditionnalité
 
 Ne générer que le nécessaire, et documenter chaque adaptation
-dans `.ai/` : projet sans conteneur → pas de `docker/` vide ;
+dans `.ai/` : `docker/` obligatoire et rempli (exception seulement si le brief tranche explicitement contre Docker, décision tracée) ;
 bibliothèque ou CLI → `app/` contient l'unique artefact, ou la
 structure native de l'écosystème s'y substitue, adaptation
 écrite ; reprise d'un projet existant → on consolide l'existant,

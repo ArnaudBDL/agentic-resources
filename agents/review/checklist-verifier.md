@@ -111,8 +111,15 @@ Convention : `conventions/general/seo-geo.md`.
   local `assets/icons/` vérifié, PHP vanilla / WordPress seulement).
 - **CI présente** : workflow CI/CD GitHub Actions du projet en place
   et vert, ou écart explicite signalé.
-- **`docker/` rempli** : base de données démarrable, compose par
-  environnement, pas de dossier vide livré sans explication.
+- **`docker/` présent et rempli (bloquant)** : `docker/` absent ou
+  vide = bloquant, sans exception autre qu'un brief ayant tranché
+  explicitement contre Docker (décision tracée). Compose
+  fonctionnel pour la base de données et les services du projet
+  (application si pertinent selon la stack), compose par
+  environnement, `.env.example` aligné sur les variables du
+  compose, commande de démarrage documentée dans le README, et
+  vérification que la base démarre (démarrage effectif, ou blocage
+  d'environnement documenté avec la commande exacte).
 - **Fixtures et seeds** si base de données : catalogue et données
   métier en BDD (pas en dur dans le code), commande de chargement
   documentée et fonctionnelle, comptes fictifs de dev prévus,
@@ -202,7 +209,8 @@ sinon, le dire.
 - **Bloquant** : empêche la livraison ou la mise en production selon
   l'environnement visé — icônes non installées, secret commité,
   message technique public, CI absente sans écart tracé, `docker/`
-  vide sans explication, pixel avant consentement, JSON-LD
+  absent ou vide, base non démarrée sans blocage documenté, pixel
+  avant consentement, JSON-LD
   mensonger, sitemap absent sur un site public, paiement réel
   possible en démo. Avant production, tout bloquant ouvert = verdict
   négatif.

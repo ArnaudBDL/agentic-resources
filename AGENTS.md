@@ -142,8 +142,14 @@ N'annoncer une famille que si elle contient au moins une ressource.
   (admin), `bob@doe.com` (user), `jane@doe.com` (contributrice),
   mot de passe de dev documenté, jamais en production.
 - Projet généré complet : CI/CD GitHub Actions présent, `docker/`
-  rempli (base de données démarrable, compose par environnement),
-  `.env.example`, routage lisible — ou écart explicite signalé.
+  **obligatoire dès la génération, jamais absent ni vide** (compose
+  fonctionnel base de données et services, application si pertinent
+  selon la stack, `.env.example` aligné, commande de démarrage
+  documentée dans le README, vérification que la base démarre ; pas
+  de question d'initialisation, défaut présent, exception seulement
+  si le brief tranche explicitement contre Docker, décision
+  tracée), `.env.example`, routage lisible — ou écart explicite
+  signalé pour les autres éléments.
   Jamais de message d'infrastructure au visiteur, même en démo.
 
 ## Validation

@@ -202,9 +202,7 @@ revalider l'ensemble :
     Détail : `conventions/architecture/general/project-workspace-layout.md`.
 
 Projet généré complet : workflow CI/CD GitHub Actions présent,
-`docker/` rempli avec base de données démarrable (compose par
-environnement), `.env.example`, fichier de routage lisible — ou écart
-explicite signalé pour chaque élément absent. Pas de dossier vide
+`docker/` **obligatoire, jamais absent ni vide** : compose fonctionnel base de données et services (application si pertinent), `.env.example` aligné, commande de démarrage dans le README, vérification que la base démarre ; pas de question, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée). `.env.example`, fichier de routage lisible — ou écart explicite signalé pour chaque autre élément absent. Pas de dossier vide
 livré sans explication. **Vérification bloquante** : icônes
 installées (manifeste front, lockfile, build SCSS, icône de
 contrôle rendue ; repli local `assets/icons/` PHP vanilla /

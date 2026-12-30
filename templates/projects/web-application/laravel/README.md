@@ -49,7 +49,7 @@ resources/scss/app.scss  resources/js/mobile-nav.js
   documenté si l'outillage du framework impose `resources/`.
 - Migrations dans `database/migrations/` (hors `src/`/`app/`),
   nommage du framework ; projet généré complet : CI/CD GitHub
-  Actions présent, `docker/` rempli ou écart explicite signalé ;
+  Actions présent, `docker/` obligatoire et rempli, jamais absent ni vide ;
   jamais de message d'infrastructure au visiteur, même en démo.
 - User : `email` unique = login, mot de passe haché par le framework,
   `anti_phishing_memo` nullable (terme connu du seul utilisateur,
@@ -90,6 +90,7 @@ resources/scss/app.scss  resources/js/mobile-nav.js
   valeurs réelles hors dépôt.
 - Docker : un fichier compose complet par environnement (dev, test, prod),
   pas de compose de base bricolé par surcharges successives.
+Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.example` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
 
 - **Icônes** : question à l'initialisation si le brief est muet,
   **Tabler Icons en principale par défaut** (Remix Icon, Lucide,

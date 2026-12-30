@@ -206,9 +206,7 @@ commande de chargement documentée ; comptes fictifs de dev
 `john@doe.com` (admin), `bob@doe.com` (user), `jane@doe.com`
 (contributrice), mot de passe de dev documenté, jamais en
 production. Projet généré complet : workflow CI/CD GitHub Actions présent,
-`docker/` rempli avec base de données démarrable (compose par
-environnement), `.env.example`, fichier de routage lisible — ou écart
-explicite signalé pour chaque élément absent. Pas de dossier vide
+`docker/` **obligatoire, jamais absent ni vide** : compose fonctionnel base de données et services (application si pertinent), `.env.example` aligné, commande de démarrage dans le README, vérification que la base démarre ; pas de question, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée). `.env.example`, fichier de routage lisible — ou écart explicite signalé pour chaque autre élément absent. Pas de dossier vide
 livré sans explication. **Vérification bloquante avant de
 terminer** : icônes installées — librairie présente dans le
 manifeste front, lockfile généré, build SCSS `assets/` →
