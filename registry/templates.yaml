@@ -525,7 +525,7 @@ resources:
     name: Express REST API
     description: >
       Node/Express REST API starter: layered tree, exported app versus
-      listening server, error and validation middlewares, .env.example
+      listening server, error and validation middlewares, .env.dist
       without values and npm scripts; dependency versions are chosen
       at the initialization interview.
     path: templates/projects/rest-api/expressjs/README.md
@@ -561,7 +561,7 @@ resources:
       provided front package.json (front compiler, Tabler Icons
       installed dependency, local assets/icons/ fallback only if
       the build is refused), empty
-      .env.example, PSR-4 composer.json with a PHP version placeholder, and a
+      .env.dist, PSR-4 composer.json with a PHP version placeholder, and a
       commands cheatsheet.
       SEO/GEO declined for this stack: reusable head component
       (unique title/description, canonical, OpenGraph/Twitter

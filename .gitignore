@@ -11,9 +11,9 @@ Thumbs.db
 # Local environment files
 .env
 .env.*
-!.env.example
+!.env.dist
 !.env.sample
 !.env.template
-!.env.*.example
+!.env.*.dist
 !.env.*.sample
 !.env.*.template

@@ -71,7 +71,7 @@ risque assumé (§14).
 
 - Aucun secret en dur dans le code, la documentation ou les gabarits :
   variables d'environnement ou gestionnaire de secrets, placeholders
-  évidents dans les exemples (`.env.example`).
+  évidents dans les exemples (`.env.dist`).
 - Configuration par environnement séparée : développement, test et
   production ne partagent ni secrets, ni bases, ni comptes ; le local
   ne doit jamais pouvoir pointer sur la production par erreur.

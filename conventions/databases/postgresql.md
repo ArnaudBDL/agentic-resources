@@ -78,7 +78,7 @@ est choisie à l'interview de cadrage, jamais figée ici.
   propriétaire du schéma (migrations), rôle applicatif (DML seul sur ses
   tables), rôle lecture seule pour l'analyse ou le support si besoin.
 - Mots de passe et chaînes de connexion hors dépôt : variables
-  d'environnement, `.env.example` avec clés vides seulement.
+  d'environnement, `.env.dist` avec clés vides seulement.
 - Connexions chiffrées (`sslmode` adapté à l'environnement) dès que la
   base n'est pas sur le même réseau privé que l'application.
 - Pool de connexions dimensionné à l'interview (côté application ou

@@ -148,7 +148,7 @@ du serveur et des scripts gérés par le gestionnaire de paquets.
 
 - `config/` : configuration de l'application et du routage
   (`config/routes…`, lisible pour vérifier toute la navigation).
-  Valeurs sensibles par `.env` + `dotenv` ; `.env.example` clés vides.
+  Valeurs sensibles par `.env` + `dotenv` ; `.env.dist` clés vides.
 - `database/migrations/` (et `database/seeds/`, `database/fixtures/`
   si besoin) à la racine du projet : migrations SQL **hors de
   `src/`** et hors `.database/` (`.database/` racine = données de

@@ -34,14 +34,14 @@ multi-applications justifié au cadrage.
    projet (et l'application si pertinent selon la stack), structure
    `containers/<rôle>/<technologie>/` + `environments/compose.yml`
    et surcouches par environnement (convention `docker`, devops),
-   `.env.example` (ou `.env.dist`) racine aligné, commande de
+   `.env.dist` racine aligné (nom imposé), commande de
    démarrage documentée dans le README,
    vérification que la base démarre. Un `docker/` absent ou vide
    est un défaut de génération bloquant ; seule exception, un brief
    qui tranche explicitement contre Docker, décision tracée dans le
    plan et le README.
 7. **Projet complet dès la génération.** Workflow CI/CD GitHub
-   Actions présent, `docker/` rempli (ci-dessus), `.env.example`,
+   Actions présent, `docker/` rempli (ci-dessus), `.env.dist`,
    fichier de routage lisible, instructions de démarrage vérifiées —
    ou écart explicite signalé pour chaque élément absent.
 4. **`.ai/` n'est pas un emplacement de chargement.** Contexte,
@@ -52,7 +52,7 @@ multi-applications justifié au cadrage.
    projet reçoit une projection adaptée ; toute adaptation locale
    est documentée comme telle, avec sa provenance dans `.ai/`.
 6. **Aucun secret à la racine ni ailleurs dans le dépôt** :
-   variables d'environnement et `.env.example` à placeholders,
+   variables d'environnement et `.env.dist` (nom imposé) à clés vides,
    `.gitignore` de référence avant le premier commit.
 
 ## Structure de base imposée (complément)

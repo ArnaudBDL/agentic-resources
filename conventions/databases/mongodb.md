@@ -96,7 +96,7 @@ Règles pratiques :
   Utilisateur dédié par application, droits limités à sa base
   (`readWrite` sur la base du projet, rien d'autre).
 - Chaînes de connexion hors dépôt : variables d'environnement,
-  `.env.example` avec clés vides seulement. TLS dès que la base n'est pas
+  `.env.dist` avec clés vides seulement. TLS dès que la base n'est pas
   sur le réseau privé de l'application.
 - Requêtes paramétrées par le pilote ; jamais de construction de requête
   par concaténation d'entrée utilisateur (injection NoSQL : valider les

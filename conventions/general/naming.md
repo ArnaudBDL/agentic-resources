@@ -247,9 +247,10 @@ présente section ne fixe que les noms. Flux de référence : **GitFlow**
 - Les booléens se nomment comme des affirmations
   (`FEATURE_X_ENABLED`) et acceptent des valeurs explicites
   (`true`/`false`), jamais une présence/absence ambiguë.
-- Toute variable est documentée dans le fichier d'exemple du projet
-  (`.env.example` ou équivalent) avec un placeholder sûr, jamais une
-  vraie valeur ; les secrets suivent la policy d'hygiène des secrets.
+- Toute variable est documentée dans le gabarit d'environnement
+  du projet (`.env.dist`, nom imposé, aucun autre nom de gabarit)
+  à clés vides, jamais une vraie valeur ; les secrets suivent la
+  policy d'hygiène des secrets.
 - Les noms imposés par un hébergeur ou un outil sont conservés tels
   quels et documentés comme tels, sans alias maison dans le code.
 

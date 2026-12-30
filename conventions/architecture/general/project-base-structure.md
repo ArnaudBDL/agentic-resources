@@ -32,8 +32,8 @@ projet ; seul `app/` diffère d'un projet à l'autre selon la stack.
    vide ; structure `containers/<rôle>/<technologie>/`
    (`Dockerfile`, `config/`, `scripts/`), `environments/compose.yml`
    et surcouches `compose.<environnement>.yml`, `scripts/` communs ;
-   compose fonctionnel base de données et services, `.env.example`
-   (ou `.env.dist`) racine aligné, commande de démarrage documentée
+   compose fonctionnel base de données et services, `.env.dist`
+   racine aligné (nom imposé), commande de démarrage documentée
    et vérifiée. Détail : convention `docker` (devops). Exception
    seulement si le brief tranche explicitement contre Docker,
    décision tracée.

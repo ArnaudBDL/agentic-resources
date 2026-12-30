@@ -152,7 +152,7 @@ réglages par environnement. Le fichier de démarrage (`server.js`,
 front controller…) ne fait que démarrer : **aucun élément de
 configuration n'y vit**. Les valeurs sensibles viennent de
 l'environnement (`.env` + module `dotenv` côté Node, équivalent de la
-stack ailleurs) ; `.env.example` versionné, clés vides seulement.
+stack ailleurs) ; `.env.dist` versionné, clés vides seulement.
 
 Le **fichier de routage est lisible et vérifiable** : on doit pouvoir
 contrôler toute la navigation du projet en le lisant, sans ouvrir
@@ -259,7 +259,7 @@ Un projet généré est livré **complet ou avec ses écarts explicites** :
   vide livré sans explication ;
 - fixtures/seeds livrés et commande de chargement documentée
   (projet avec base de données) ;
-- `.env.example` présent (clés vides), fichier de routage lisible,
+- `.env.dist` présent (clés vides), fichier de routage lisible,
   instructions de démarrage vérifiées dans le README.
 
 Tout élément absent est un **écart explicite signalé** dans le plan et

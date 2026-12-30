@@ -114,7 +114,7 @@ abstraction générique.
 
 - Configuration par variables d'environnement, lue et validée une fois au
   démarrage dans `internal/config` ; échec rapide et message clair si une
-  variable requise manque. `.env.example` avec clés vides seulement.
+  variable requise manque. `.env.dist` avec clés vides seulement.
 - Binaire statique (`CGO_ENABLED=0` sauf besoin contraire documenté),
   image Docker minimale, utilisateur non-root, healthcheck HTTP ou
   commande dédiée.

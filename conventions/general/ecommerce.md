@@ -90,7 +90,7 @@ SOLID/DRY/SCSS, code aéré et commenté simplement.
   **webhooks** entrants vérifiés (signature, idempotence,
   rejeu sans double effet).
 - **Clés API fournisseur dans `.env`**, jamais commitées, clés vides
-  dans `.env.example` ; identifiants par environnement (test et
+  dans `.env.dist` ; identifiants par environnement (test et
   production séparés quand le fournisseur le permet).
 - **Dropshipping** = un **mode fournisseur**, pas une architecture à
   part : le fournisseur expédie directement au client, mais la

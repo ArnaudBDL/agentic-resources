@@ -29,8 +29,7 @@ Quand un projet se crée, sa racine contient :
 ├── AGENTS.md              # court : commandes, carte, règles, pointeurs
 ├── README.md              # humain : démarrer, contribuer
 ├── .gitignore             # référence, avant le premier commit
-├── .env.example           # modèle d'environnement racine, placeholders
-│                          # (.env.dist accepté comme nom équivalent tracé)
+├── .env.dist              # modèle d'environnement racine imposé, clés vides
 ├── .editorconfig
 └── .gitattributes
 ```
@@ -64,7 +63,7 @@ défaut. La numérotation ne survit que dans le profil optionnel
   `compose.<environnement>.yml`, `scripts/` communs (convention
   `docker`, devops) ; compose fonctionnel pour la base de données
   et les services du projet (et l'application si pertinent selon la
-  stack), `.env.example` (ou `.env.dist`) racine aligné, commande
+  stack), `.env.dist` racine aligné (nom imposé), commande
   de démarrage documentée dans le README, vérification que la base
   démarre. Sans code métier ni secret. Pas de question
   d'initialisation : défaut présent ; seul un brief qui tranche

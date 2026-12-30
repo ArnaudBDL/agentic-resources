@@ -91,7 +91,8 @@ docker/
 
 ## Environnement
 
-- `.env.dist` (ou `.env.example`) **à la racine**, versionné,
+- `.env.dist` **à la racine**, nom imposé du gabarit
+  d'environnement, versionné,
   placeholders et valeurs nulles seulement, variables préfixées par
   domaine (`APP_`, `PROXY_`, `SERVER_`, `DATABASE_`, `MAILER_`…).
 - `.env` racine ignoré par Git, créé depuis le modèle ; les

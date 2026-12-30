@@ -36,7 +36,7 @@ franchie bloque l'étape ; on ne « passe outre » que par dérogation
   sans avertissement bloquant quand le projet l'utilise.
 - Tests unitaires et d'intégration de la zone touchée verts.
 - Aucun secret dans le diff ; scan de secrets avant commit passé ;
-  `.env.example` à clés vides seulement.
+  `.env.dist` à clés vides seulement.
 - Messages de commit en Conventional Commits, issue liée.
 
 ## Porte 2 : fusion dans dev

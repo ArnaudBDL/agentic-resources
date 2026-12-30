@@ -37,9 +37,13 @@ Sont des secrets, sans s'y limiter :
 - Stocker chaque secret uniquement dans un emplacement prévu :
   variables d'environnement non versionnées, secrets de la plateforme
   CI/CD, coffre de secrets, ou fichier présent uniquement sur le serveur.
-- Versionner un fichier d'exemple sans valeur réelle pour chaque
-  configuration attendue (`.env.example`, `database-sample.php`…),
-  avec des valeurs fictives explicites (`change-me`, `example`).
+- Versionner le gabarit d'environnement `.env.dist` (nom imposé,
+  aucun gabarit sous un autre nom), sans valeur secrète : clés
+  vides, placeholders évidents non secrets seulement si la stack
+  l'exige. Le `.env` réel n'est jamais commité. Même règle pour
+  tout autre fichier d'exemple de configuration
+  (`database-sample.php`…), valeurs fictives explicites
+  (`change-me`, `example`) seulement.
 - Maintenir un `.gitignore` couvrant au minimum les fichiers
   d'environnement réels, les fichiers de secrets et les clés privées,
   dès l'initialisation du projet.

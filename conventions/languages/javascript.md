@@ -98,7 +98,7 @@ La version du runtime (navigateur cible ou Node.js `<version>`) est choisie
 - Point d'entrée unique par application (`main.js` / `index.js`) qui
   assemble et démarre ; le reste est importable et testable sans effet.
 - Configuration par variables d'environnement lues en un seul endroit,
-  validées au démarrage ; `.env.example` avec clés vides seulement.
+  validées au démarrage ; `.env.dist` avec clés vides seulement.
 
 ## SOLID et DRY
 

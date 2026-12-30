@@ -20,7 +20,7 @@ maturity: experimental
   `src/` (bootstrap / service dédié), explicitement, au démarrage.
 - De même `config/app.*`, `config/mail.*`, etc. déclarent ; les
   services de `src/` exécutent. Secrets par l'environnement
-  (`.env`, jamais commité), `.env.example` à clés vides.
+  (`.env`, jamais commité), `.env.dist` à clés vides.
 
 ## Routes uniquement dans `config/routes`
 

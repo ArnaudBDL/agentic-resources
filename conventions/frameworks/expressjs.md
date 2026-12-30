@@ -223,7 +223,7 @@ chaque service.
   **`dotenv`** : port,
   environnement, URL de base de données, secrets et expirations
   JWT, origine CORS…
-- `.env.example` versionné, **clés seulement, valeurs vides** ;
+- `.env.dist` versionné, **clés seulement, valeurs vides** ;
   le `.env` réel n'est jamais commité.
 - L'application échoue au démarrage, avec un message clair, si une
   variable obligatoire manque — pas de valeur par défaut silencieuse

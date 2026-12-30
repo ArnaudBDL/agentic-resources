@@ -163,7 +163,7 @@ This reverts commit 0123abc.
   chaîne de connexion avec identifiants) dans un fichier
   versionné. Les valeurs vivent dans l'environnement ou un
   gestionnaire de secrets ; le dépôt ne contient que des
-  exemples factices (`.env.example` sans valeurs réelles).
+  exemples factices (`.env.dist` sans valeurs réelles).
 - Avant commit : scan des secrets sur le diff indexé
   (outil de pre-commit épinglé du projet) en plus de la
   relecture manuelle du §5.

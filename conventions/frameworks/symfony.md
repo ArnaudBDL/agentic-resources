@@ -294,7 +294,7 @@ sans recherche, et de prévoir où ira le prochain ajout.
   versionnée), `.github/` (workflows CI/CD obligatoires,
   agents/skills Copilot copiés en local), `.ai/`, `app/` portant
   le projet Symfony (différent à chaque projet) ; `.env.dist`
-  (ou `.env.example`) racine comme modèle, `.env` applicatif
+  racine comme modèle imposé, `.env` applicatif
   généré ou local, jamais commité avec des valeurs réelles.
 - **`app/assets/`** pour tous les projets : `entries/` par zone
   (front-office / back-office), `controllers/` Stimulus si utilisé,

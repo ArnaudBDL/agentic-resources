@@ -32,7 +32,7 @@ ci-dessous s'appliquent et sont tracés dans le profil du projet :
 - **Mesure** : aucune par défaut tant qu'aucun compte n'est fourni ;
   l'emplacement et le consentement sont préparés, les identifiants
   arrivent par l'environnement (`.env`, clés vides dans
-  `.env.example`), jamais en dur dans le code.
+  `.env.dist`), jamais en dur dans le code.
 - **Publicité** : aucune par défaut ; si le projet vend ou capte des
   leads, poser la question Meta / TikTok / Google à
   l'initialisation plutôt que la découvrir après le lancement.
@@ -249,7 +249,7 @@ structuré sert les deux. Règles :
 - **Aucun identifiant ni clé en dur** : identifiants de mesure dans
   la configuration par environnement, clés d'API serveur (Conversions
   API, Events API) dans `.env`, jamais commitées, clés vides dans
-  `.env.example`.
+  `.env.dist`.
 
 ## Local et confiance
 

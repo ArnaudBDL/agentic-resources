@@ -95,7 +95,7 @@ autonome ; l'envoyer ne l'est pas.
 ### Secrets
 
 L'agent ne demande pas de secret en clair, ne le stocke pas,
-n'en affiche pas. `.env.example` ne contient que des clés vides.
+n'en affiche pas. `.env.dist` ne contient que des clés vides.
 Un secret découvert est signalé par son emplacement, avec
 recommandation de rotation, sans recopier sa valeur.
 

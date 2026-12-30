@@ -34,7 +34,7 @@ Statut : draft / experimental, non testée sur un projet réel.
    partagé sans accord explicite de toutes les personnes touchées.
 6. **Aucun secret dans l'historique** : un secret commité est
    un secret compromis — rotation d'abord, nettoyage ensuite,
-   selon `secrets-hygiene-policy` ; `.env.example` clés vides.
+   selon `secrets-hygiene-policy` ; `.env.dist` clés vides.
 7. **`.gitignore` de référence** intégré dès l'initialisation
    selon `gitignore-convention` ; un fichier généré ne se
    versionne pas sans raison écrite.

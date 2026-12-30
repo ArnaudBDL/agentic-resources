@@ -188,7 +188,7 @@ applicatif :
   obligatoires, se demandent — jamais décidés en silence.
 - **Envoi des e-mails de vérification** : serveur **SMTP
   configurable** par l'environnement, **aucune donnée d'accès dans le
-  projet** (`.env.example` clés vides), plus un **transport simulé**
+  projet** (`.env.dist` clés vides), plus un **transport simulé**
   pour les tests, qui vérifie les parcours sans envoyer de message
   réel. En mode démo/fictif, les comptes de démonstration sont
   signalés fictifs dans le README et les logs, et l'application est

@@ -64,7 +64,7 @@ web.
 projet/
 ├── composer.json / composer.lock   # cœur, plugins, thèmes épinglés
 ├── .env                            # hors Git, par environnement
-├── .env.example                    # placeholders évidents, versionné
+├── .env.dist                       # placeholders évidents, versionné
 ├── config/
 │   ├── application.php             # configuration commune
 │   └── environments/
@@ -104,7 +104,7 @@ projet/
 │   ├── mu-plugins/
 │   └── uploads/                    # hors Git
 ├── wp-config.php                   # hors Git, permissions restreintes
-├── .env.example                    # si .env est utilisable, sinon wp-config par env.
+├── .env.dist                       # si .env est utilisable, sinon wp-config par env.
 └── docs/
 ```
 
@@ -157,7 +157,7 @@ fichier de chaque catégorie), jamais des motifs fragiles du type
   sans passage en préproduction, sauf urgence documentée.
 - La configuration vient de l'**environnement** : `.env` par
   environnement (profil Bedrock) ou variables du serveur, jamais de
-  valeurs réelles dans le dépôt. `.env.example` versionné ne contient
+  valeurs réelles dans le dépôt. `.env.dist` versionné ne contient
   que des placeholders évidents. On ne multiplie plus les
   `wp-config-<env>.php.example` contenant des secrets en puissance :
   un seul mécanisme, des valeurs par environnement.
