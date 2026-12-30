@@ -1,92 +1,41 @@
 # Examples
 
-## Présentation
-
-Le répertoire `examples/` contient les implémentations de
+Le répertoire `examples/` contiendra les implémentations de
 référence qui illustrent, sur une stack donnée, l'application des
-conventions, skills et templates de ce référentiel.
-
-Un exemple montre un résultat concret et vérifiable : à quoi
-ressemble le code, la configuration ou la structure obtenus lorsque
-les règles et procédures associées sont correctement appliquées.
-Il sert de point de comparaison pour un agent qui produit un
-résultat similaire, et de support de validation pour les ressources
-qu'il illustre.
+conventions, skills et templates de ce référentiel : à quoi ressemble
+le résultat concret lorsque les règles associées sont correctement
+appliquées. Un exemple montre un résultat ; le point de départ à
+adapter vit dans `templates/`.
 
 ## État actuel
 
-Aucun exemple n'est encore rempli. Les répertoires de stacks
-ci-dessous constituent un plan à remplir, pas un périmètre
-abandonné : les exemples viennent après les conventions, skills et
-templates qu'ils illustrent, et seront rédigés au fil des besoins,
-lorsqu'une stack sera mise en œuvre ou transposée depuis une stack
-déjà couverte.
-
-En attendant, un agent ne doit pas présenter un répertoire vide
-comme une implémentation de référence : il s'appuie sur la
-convention, le skill ou le template correspondant et signale
-l'absence d'exemple.
+Aucune ressource pour l'instant : c'est un plan à remplir, pas un
+contenu disponible. Le catalogue
+[registry/examples.yaml](../registry/examples.yaml) existe mais déclare
+`resources: []` et n'est pas annoncé dans
+[registry/index.yaml](../registry/index.yaml), conformément à la
+règle : n'annoncer une famille que si elle contient au moins une
+ressource. Un agent ne doit pas présenter un répertoire vide de
+cette famille comme une ressource existante.
 
 ## Organisation
 
-Les exemples sont classés par technologie, un répertoire par stack
-ou par outil :
+Plan à remplir : un répertoire par stack, 36 stacks prévues —
+`angular/`, `apache/`, `capacitor/`, `django/`, `docker/`,
+`electron/`, `expressjs/`, `fastapi/`, `flutter/`, `github-actions/`,
+`gitlab-ci/`, `go/`, `ionic/`, `java/`, `javascript/`, `jenkins/`,
+`laravel/`, `mongodb/`, `nestjs/`, `nextjs/`, `nginx/`, `nodejs/`,
+`php/`, `postgresql/`, `python/`, `react/`, `spring-boot/`,
+`sqlite/`, `svelte/`, `sveltekit/`, `symfony/`, `tauri/`,
+`typescript/`, `vite/`, `webpack/`, `wordpress/`.
 
-```text
-examples/
-├── README.md
-├── angular/
-├── apache/
-├── capacitor/
-├── django/
-├── docker/
-├── electron/
-├── expressjs/
-├── fastapi/
-├── flutter/
-├── github-actions/
-├── gitlab-ci/
-├── go/
-├── ionic/
-├── java/
-├── javascript/
-├── jenkins/
-├── laravel/
-├── mongodb/
-├── nestjs/
-├── nextjs/
-├── nginx/
-├── nodejs/
-├── php/
-├── postgresql/
-├── python/
-├── react/
-├── spring-boot/
-├── sqlite/
-├── svelte/
-├── sveltekit/
-├── symfony/
-├── tauri/
-├── typescript/
-├── vite/
-├── webpack/
-└── wordpress/
-```
+Les exemples viennent après les conventions, skills et templates
+qu'ils illustrent, et seront rédigés au fil des besoins, lorsqu'une
+stack sera mise en œuvre ou transposée depuis une stack déjà
+couverte. En attendant, un agent s'appuie sur la convention, le
+skill ou le template correspondant et signale l'absence d'exemple.
 
-### Plan des stacks
-
-| Groupe | Stacks annoncées |
-|---|---|
-| Frontend, mobile et desktop | `angular/`, `capacitor/`, `electron/`, `flutter/`, `ionic/`, `javascript/`, `nextjs/`, `react/`, `svelte/`, `sveltekit/`, `tauri/`, `typescript/`, `vite/`, `webpack/` |
-| Backend | `django/`, `expressjs/`, `fastapi/`, `go/`, `java/`, `laravel/`, `nestjs/`, `nodejs/`, `php/`, `python/`, `spring-boot/`, `symfony/`, `wordpress/` |
-| Données et infrastructure | `apache/`, `docker/`, `github-actions/`, `gitlab-ci/`, `jenkins/`, `mongodb/`, `nginx/`, `postgresql/`, `sqlite/` |
-
-Chaque répertoire accueillera un ou plusieurs exemples de sa stack.
-Un exemple qui combine plusieurs technologies se range dans le
-répertoire de sa technologie principale et cite les autres
-ressources mobilisées.
-
-## Contenu attendu d'un exemple
+## Format d'une ressource
 
 Chaque exemple devra contenir :
 
@@ -99,38 +48,26 @@ Chaque exemple devra contenir :
    rôle de chacun.
 5. **Code et configuration** : les fichiers nécessaires à la
    démonstration, limités au périmètre illustré.
-6. **Vérification** : comment lancer, tester ou contrôler
-   l'exemple, et le résultat attendu.
+6. **Vérification** : comment lancer, tester ou contrôler l'exemple,
+   et le résultat attendu.
 7. **Limites** : ce que l'exemple ne démontre pas, les
    simplifications assumées et ce qui resterait à faire pour un
    usage réel.
 
-Un exemple doit rester générique : aucun nom, aucune donnée et
-aucun secret propre à un projet réel. Les valeurs d'exemple sont
-fictives et signalées comme telles lorsque l'ambiguïté est
-possible.
+Un exemple doit rester générique : aucun nom, aucune donnée et aucun
+secret propre à un projet réel. Les valeurs d'exemple sont fictives
+et signalées comme telles lorsque l'ambiguïté est possible.
 
-Un exemple ne remplace pas la ressource qu'il illustre : en cas de
-divergence entre l'exemple et la convention, le skill ou le
-template cité, c'est la ressource citée qui fait foi, et l'écart
-doit être signalé.
+## Renvois
 
-## Relations avec les autres ressources
-
-- `conventions/` : définit les règles que l'exemple applique.
-- `skills/` : décrit la procédure dont l'exemple montre le
-  résultat.
-- `templates/` : fournit la structure de départ que l'exemple peut
-  instancier et compléter.
-- `agents/` et `workflows/` : utilisent les exemples comme
-  références de résultat attendu.
-- `evaluations/` : peut s'appuyer sur les exemples pour vérifier
-  la conformité des résultats produits.
-- `registry/examples.yaml` : référence les exemples disponibles
-  pour la découverte.
+- Par où commencer pour créer un projet : [BOOTSTRAP.md](../BOOTSTRAP.md).
+- Règles de contribution à cette bibliothèque : [AGENTS.md](../AGENTS.md).
+- Catalogue de la famille : [registry/examples.yaml](../registry/examples.yaml).
 
 ## Principe fondamental
 
 Un exemple rend une règle ou une procédure tangible : il montre le
 résultat attendu, dans une stack précise, sans se substituer à la
-convention, au skill ou au template qu'il illustre.
+convention, au skill ou au template qu'il illustre. En cas de
+divergence, c'est la ressource citée qui fait foi, et l'écart doit
+être signalé.

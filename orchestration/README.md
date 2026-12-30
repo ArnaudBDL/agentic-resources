@@ -1,113 +1,53 @@
 # Orchestration
 
-## Présentation
+Le répertoire `orchestration/` contiendra les stratégies et
+mécanismes permettant de coordonner plusieurs agents IA :
+répartition des responsabilités, délégation des tâches, échanges
+entre agents. Frontière : les workflows définissent les étapes du
+travail, les agents réalisent les missions ; l'orchestration définit
+comment les agents collaborent entre eux.
 
-Le répertoire `orchestration/` contient les stratégies
-et mécanismes permettant de coordonner plusieurs agents IA.
+## État actuel
 
-L'orchestration organise la répartition des responsabilités,
-la délégation des tâches et les échanges entre agents.
-
-Elle permet de construire des systèmes agentiques
-capables de collaborer sur des objectifs complexes.
+Aucune ressource pour l'instant : c'est un plan à remplir, pas un
+contenu disponible. Le catalogue
+[registry/orchestration.yaml](../registry/orchestration.yaml) existe mais déclare
+`resources: []` et n'est pas annoncé dans
+[registry/index.yaml](../registry/index.yaml), conformément à la
+règle : n'annoncer une famille que si elle contient au moins une
+ressource. Un agent ne doit pas présenter un répertoire vide de
+cette famille comme une ressource existante.
 
 ## Organisation
 
-```text
-orchestration/
-├── README.md
-├── communication/
-├── coordination/
-├── delegation/
-└── strategies/
-```
+Plan à remplir :
 
-### Domaines
+- `strategies/` — stratégies de coordination entre agents.
+- `coordination/` — mécanismes de synchronisation et de suivi.
+- `delegation/` — règles de délégation et de reprise de tâche.
+- `communication/` — formats et canaux d'échange entre agents.
 
-| Répertoire | Responsabilité |
-|---|---|
-| `communication/` | Échanges d'informations entre agents |
-| `coordination/` | Synchronisation et gestion des dépendances |
-| `delegation/` | Attribution et transfert des tâches |
-| `strategies/` | Modèles d'organisation multi-agents |
+## Format d'une ressource
 
-## Stratégies d'orchestration
+Chaque mécanisme d'orchestration précisera :
 
-Les stratégies peuvent notamment inclure :
+1. **Objet** : le problème de coordination résolu.
+2. **Rôles mobilisés** : agents ou types d'agents concernés et leurs
+   responsabilités respectives.
+3. **Déclenchement et déroulement** : quand le mécanisme s'applique
+   et comment les échanges s'enchaînent.
+4. **Gestion des erreurs** : échec d'un agent, tâche orpheline,
+   reprise ou escalade vers un humain.
+5. **Résultat attendu** : livrables et critères de fin.
 
-- Exécution séquentielle.
-- Exécution parallèle.
-- Supervision centralisée.
-- Délégation hiérarchique.
-- Collaboration entre agents spécialisés.
+## Renvois
 
-Le choix dépend de la complexité,
-des dépendances et des risques de la mission.
-
-## Coordination
-
-Les mécanismes de coordination doivent permettre :
-
-- D'identifier les agents disponibles.
-- De répartir les responsabilités.
-- De gérer les dépendances.
-- D'éviter les modifications concurrentes incompatibles.
-- De suivre l'avancement des opérations.
-- De détecter les blocages.
-
-## Délégation
-
-Une délégation doit préciser :
-
-1. L'objectif.
-2. L'agent responsable.
-3. Le contexte nécessaire.
-4. Les contraintes applicables.
-5. Les résultats attendus.
-6. Les conditions de validation.
-
-L'agent délégué doit conserver une autonomie
-adaptée à sa mission.
-
-## Communication
-
-Les échanges doivent être structurés
-et contenir uniquement les informations nécessaires.
-
-Ils doivent permettre de transmettre :
-
-- Le contexte.
-- Les décisions.
-- Les résultats.
-- Les anomalies.
-- Les dépendances.
-- Les demandes d'arbitrage.
-
-## Relations avec les autres ressources
-
-- `agents/` : définit les responsabilités disponibles.
-- `workflows/` : définit les processus à exécuter.
-- `skills/` : fournit les compétences.
-- `memory/` : conserve le contexte partagé.
-- `schemas/` : structure les échanges.
-- `policies/` : encadre les décisions et permissions.
-
-## Gestion des erreurs
-
-L'orchestration doit prévoir :
-
-- La détection des échecs.
-- La reprise des opérations lorsque possible.
-- La réaffectation des tâches si nécessaire.
-- La gestion des dépendances bloquées.
-- Le signalement des problèmes persistants.
+- Par où commencer pour créer un projet : [BOOTSTRAP.md](../BOOTSTRAP.md).
+- Règles de contribution à cette bibliothèque : [AGENTS.md](../AGENTS.md).
+- Catalogue de la famille : [registry/orchestration.yaml](../registry/orchestration.yaml).
 
 ## Principe fondamental
 
-L'orchestration définit comment les agents collaborent.
-
-Les workflows définissent les étapes du travail.
-
-Les agents réalisent les missions qui leur sont confiées.
-
-Ces responsabilités doivent rester distinctes.
+L'orchestration définit comment les agents collaborent, les
+workflows définissent les étapes du travail, les agents réalisent
+les missions : ces responsabilités doivent rester distinctes.

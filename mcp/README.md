@@ -1,95 +1,53 @@
 # Model Context Protocol
 
-## Présentation
+Le répertoire `mcp/` contiendra les ressources liées au Model
+Context Protocol (MCP), le protocole permettant aux applications IA
+d'accéder à des outils, ressources et fonctionnalités exposés par des
+serveurs compatibles. Il regroupe les configurations et définitions
+propres à MCP ; les intégrations non-MCP vivent dans
+`integrations/`, les outils eux-mêmes dans `tools/`.
 
-Le répertoire `mcp/` contient les ressources liées
-au Model Context Protocol (MCP).
+## État actuel
 
-MCP est un protocole permettant aux applications IA
-d'accéder à des outils, ressources et fonctionnalités
-exposés par des serveurs compatibles.
-
-Ce répertoire regroupe les implémentations et configurations
-nécessaires à l'utilisation de MCP.
+Aucune ressource pour l'instant : c'est un plan à remplir, pas un
+contenu disponible. Le catalogue
+[registry/mcp.yaml](../registry/mcp.yaml) existe mais déclare
+`resources: []` et n'est pas annoncé dans
+[registry/index.yaml](../registry/index.yaml), conformément à la
+règle : n'annoncer une famille que si elle contient au moins une
+ressource. Un agent ne doit pas présenter un répertoire vide de
+cette famille comme une ressource existante.
 
 ## Organisation
 
-```text
-mcp/
-├── README.md
-├── clients/
-├── configurations/
-└── servers/
-```
+Plan à remplir :
 
-### Domaines
+- `servers/` — définitions de serveurs MCP utilisables.
+- `clients/` — configurations côté client.
+- `configurations/` — configurations partagées et exemples de
+  branchement, sans secret.
 
-| Répertoire | Responsabilité |
-|---|---|
-| `clients/` | Implémentations et adaptateurs clients MCP |
-| `configurations/` | Paramètres et déclarations de connexions MCP |
-| `servers/` | Implémentations de serveurs MCP |
+## Format d'une ressource
 
-## Serveurs MCP
+Chaque ressource MCP précisera :
 
-Les serveurs MCP peuvent exposer :
+1. **Objet** : serveur, client ou configuration, et le besoin couvert.
+2. **Capacités exposées** : outils, ressources et fonctionnalités
+   accessibles via le protocole.
+3. **Configuration** : paramètres nécessaires et où les secrets se
+   configurent (jamais leur valeur).
+4. **Permissions** : périmètre d'accès accordé et limites.
+5. **Compatibilité** : versions du protocole et des clients visées.
+6. **Validation** : comment vérifier que le branchement fonctionne.
 
-- Des outils exécutables.
-- Des ressources consultables.
-- Des prompts réutilisables.
+## Renvois
 
-Chaque serveur doit documenter :
-
-1. Ses fonctionnalités.
-2. Les transports compatibles.
-3. Les méthodes d'authentification.
-4. Les permissions nécessaires.
-5. Les paramètres de configuration.
-6. Les dépendances.
-7. Les procédures de démarrage et de validation.
-
-## Clients MCP
-
-Les clients MCP permettent à un environnement compatible
-de communiquer avec les serveurs.
-
-Ils doivent gérer :
-
-- L'établissement des connexions.
-- La découverte des capacités.
-- L'invocation des opérations disponibles.
-- Les erreurs de communication.
-- Les restrictions d'accès.
-
-## Configurations
-
-Les configurations doivent être réutilisables
-et ne doivent contenir aucun secret réel.
-
-Les informations sensibles doivent être fournies
-par un mécanisme sécurisé propre à l'environnement.
-
-## Relations avec les autres ressources
-
-- `tools/` : contient les opérations techniques réutilisables.
-- `integrations/` : définit les connexions aux services externes.
-- `agents/` : utilise les capacités exposées.
-- `skills/` : documente les procédures d'utilisation.
-- `policies/` : définit les permissions et restrictions.
-- `registry/` : référence les ressources MCP disponibles.
-
-## Compatibilité
-
-Les implémentations doivent respecter les spécifications MCP
-correspondant aux versions prises en charge.
-
-Ne pas supposer que tous les clients MCP prennent en charge
-les mêmes fonctionnalités.
+- Par où commencer pour créer un projet : [BOOTSTRAP.md](../BOOTSTRAP.md).
+- Règles de contribution à cette bibliothèque : [AGENTS.md](../AGENTS.md).
+- Catalogue de la famille : [registry/mcp.yaml](../registry/mcp.yaml).
 
 ## Principe fondamental
 
-MCP constitue une couche d'interopérabilité
-entre les applications IA et les capacités externes.
-
-Il ne remplace ni les agents, ni les skills,
-ni les workflows.
+MCP constitue une couche d'interopérabilité entre les applications
+IA et les capacités externes ; il ne remplace ni les agents, ni les
+skills, ni les workflows.

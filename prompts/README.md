@@ -1,38 +1,35 @@
 # Prompts
 
-## Présentation
+Le répertoire `prompts/` contiendra les instructions et modèles de
+prompts réutilisables par les agents IA : formuler des demandes,
+structurer des interactions, guider des opérations spécifiques.
+Frontière : un prompt est une instruction réutilisable, pas un rôle
+(`agents/`), pas un savoir-faire complet (`skills/`), pas un
+processus (`workflows/`) ; les gabarits aux formats natifs des
+assistants vivent dans `templates/`.
 
-Le répertoire `prompts/` contient les instructions
-et modèles de prompts réutilisables par les agents IA.
+## État actuel
 
-Les prompts permettent de formuler des demandes,
-de structurer des interactions et de guider
-certaines opérations spécifiques.
-
-Ils doivent rester indépendants des projets
-lorsque cela est possible.
+Aucune ressource pour l'instant : c'est un plan à remplir, pas un
+contenu disponible. Le catalogue
+[registry/prompts.yaml](../registry/prompts.yaml) existe mais déclare
+`resources: []` et n'est pas annoncé dans
+[registry/index.yaml](../registry/index.yaml), conformément à la
+règle : n'annoncer une famille que si elle contient au moins une
+ressource. Un agent ne doit pas présenter un répertoire vide de
+cette famille comme une ressource existante.
 
 ## Organisation
 
-```text
-prompts/
-├── README.md
-├── system/
-├── tasks/
-└── templates/
-```
+Plan à remplir :
 
-### Domaines
+- `system/` — prompts système.
+- `tasks/` — prompts de tâches précises.
+- `templates/` — modèles de prompts à variables.
 
-| Répertoire | Responsabilité |
-|---|---|
-| `system/` | Instructions générales destinées aux environnements compatibles |
-| `tasks/` | Prompts spécialisés pour des tâches précises |
-| `templates/` | Modèles de prompts paramétrables |
+## Format d'une ressource
 
-## Définition d'un prompt
-
-Chaque prompt doit préciser :
+Chaque prompt précisera :
 
 1. Son objectif.
 2. Son contexte d'utilisation.
@@ -42,71 +39,14 @@ Chaque prompt doit préciser :
 6. Le format de réponse attendu.
 7. Les contraintes applicables.
 
-## Prompts système
+## Renvois
 
-Les prompts système définissent des instructions générales
-pour les environnements qui permettent leur configuration.
-
-Ils peuvent notamment préciser :
-
-- Le comportement attendu.
-- Les principes de communication.
-- Les exigences de fiabilité.
-- Les règles de sélection des ressources.
-
-Leur niveau de priorité dépend de l'environnement
-dans lequel ils sont effectivement chargés.
-
-## Prompts de tâches
-
-Les prompts de tâches servent à formuler
-des opérations réutilisables.
-
-Exemples :
-
-- Analyser un projet existant.
-- Examiner une modification.
-- Identifier des anomalies.
-- Préparer une documentation.
-
-Ils ne doivent pas remplacer les procédures détaillées
-des skills ou des workflows.
-
-## Templates de prompts
-
-Les templates permettent de construire des instructions
-à partir de paramètres.
-
-Les variables doivent être :
-
-- Explicitement identifiées.
-- Documentées.
-- Validées avant utilisation.
-- Remplacées par des données adaptées au contexte.
-
-## Relations avec les autres ressources
-
-- `agents/` : utilise les prompts selon ses responsabilités.
-- `skills/` : définit les procédures techniques.
-- `workflows/` : organise les étapes.
-- `templates/` : fournit les modèles de livrables.
-- `schemas/` : valide les formats structurés.
-- `policies/` : encadre les instructions autorisées.
-
-## Validation
-
-Avant utilisation :
-
-1. Vérifier la clarté des instructions.
-2. Vérifier les variables nécessaires.
-3. Vérifier les contradictions éventuelles.
-4. Contrôler le format de sortie.
-5. Vérifier le respect des policies.
+- Par où commencer pour créer un projet : [BOOTSTRAP.md](../BOOTSTRAP.md).
+- Règles de contribution à cette bibliothèque : [AGENTS.md](../AGENTS.md).
+- Catalogue de la famille : [registry/prompts.yaml](../registry/prompts.yaml).
 
 ## Principe fondamental
 
-Un prompt constitue une instruction réutilisable.
-
-Il ne remplace ni la responsabilité d'un agent,
-ni les compétences d'un skill,
-ni l'organisation d'un workflow.
+Un prompt constitue une instruction réutilisable ; il ne remplace
+ni la responsabilité d'un agent, ni les compétences d'un skill, ni
+l'organisation d'un workflow.
