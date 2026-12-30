@@ -52,3 +52,16 @@ multi-applications justifié au cadrage.
 6. **Aucun secret à la racine ni ailleurs dans le dépôt** :
    variables d'environnement et `.env.example` à placeholders,
    `.gitignore` de référence avant le premier commit.
+
+## Structure de base imposée (complément)
+
+La racine de référence est celle de
+`project-base-structure.md` (même dossier) : `docs/`, `docker/`,
+`.database/` (builds de base de données à la racine, au niveau de
+`app/`, `.github/`, `.ai/` ; jamais buildée dans le fichier de
+démarrage ni dans `app/`), `.github/` (workflows CI/CD obligatoires
+dès la génération, agents et skills Copilot copiés en local),
+`.ai/`, et `app/` différent à chaque projet avec `app/assets/`
+pour tous les projets à interface. Aucune bannière ni message de
+démonstration ou d'infrastructure dans l'interface, même en démo,
+sur aucune page.

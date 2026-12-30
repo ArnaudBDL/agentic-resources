@@ -329,3 +329,36 @@ statiques restent dans le répertoire public de l'application.
 Préserver l'extension déjà utilisée dans un projet existant. Ne pas imposer
 `.ejs` ou `.html` sans tenir compte des conventions du projet et de la
 configuration du moteur de rendu.
+
+## Structure imposée, rendu, vues (complément bloquant)
+
+- Racine : `docs/`, `docker/`, `.database/` (builds base de
+  données à la racine ; **jamais buildée dans `server.js` ni dans
+  `app/`**), `.github/` (workflows CI/CD obligatoires dès la
+  génération, agents/skills Copilot copiés en local), `.ai/`,
+  `app/` avec `app/assets/` (scss en partials découpés tokens /
+  base / layouts / composants / pages, jamais un seul
+  `styles.scss`).
+- **Rendu** : question d'initialisation SSR seul / **SSR + API
+  (défaut si API demandée ; le front SSR ne consomme pas l'API)** /
+  SPA + API / API seule ; réponse au profil du projet.
+- **EJS ou HTML** : question d'initialisation déjà posée, réponse
+  respectée et vérifiée ; **défaut HTML** si brief muet et aucune
+  décision contraire tracée.
+- **Routes uniquement dans `config/routes`**, jamais `src/Routes`
+  ni équivalent. **`config/` déclaratif uniquement** : aucune
+  exécution, `config/database.*` déclare sans connecter ; connexion
+  et exécution dans `src/` (bootstrap/services).
+- **`src/` structuré** controllers/services/models obligatoire,
+  jamais plat. **Tests découpés par domaine**, miroir du code,
+  jamais un seul fichier.
+- **Vues** : header/footer/sidebar/topbar/offcanvas/bottom-nav
+  découpés dans `layout/site/` et `layout/admin/` ; pages
+  `pages/site/<page>/`, `pages/admin/<page>/`, `pages/errors/`,
+  nommage exact, jamais `views/layout/page.*` unique.
+- **Multilingue FR/EN imposé**, langue par défaut configurable,
+  textes externalisés, aucun texte en dur, sélecteur de langue,
+  `hreflang` aligné. Aucune bannière de démonstration ni message
+  d'infrastructure dans l'interface, même en démo. Maquette
+  fournie reprise (structure, mise en page, composants), écart
+  documenté et justifié.

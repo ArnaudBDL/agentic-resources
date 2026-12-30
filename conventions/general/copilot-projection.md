@@ -116,3 +116,14 @@ pré-équipé.
   citée par pointeurs depuis `AGENTS.md`).
 - Les décisions : `docs/adr/NNNN-titre.md` au format MADR.
 - Les secrets : jamais, dans aucun fichier projeté.
+
+## Copie locale obligatoire, vérification bloquante (complément)
+
+Les agents et skills Copilot retenus sont **copiés en local dans
+le projet généré**, aux emplacements natifs (`.github/agents/`,
+`.github/skills/` ou emplacements natifs de l'assistant visé),
+adaptés au projet, provenance tracée dans `.ai/`. Une simple
+référence à la bibliothèque, ou des agents/skills absents du
+projet généré, est un **défaut bloquant** à la vérification.
+Même exigence : `.github/workflows/` CI/CD présent dès la
+génération, jamais absent.

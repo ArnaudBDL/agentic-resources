@@ -329,3 +329,30 @@ stack à l'autre sous des noms différents. Changer de framework
 change les noms et les mécanismes, pas le découpage : point
 d'entrée, routage, contrôleurs, services, accès aux données,
 modèles, sécurité, configuration, vues.
+
+## Couches, configuration, routes, tests, base (complément bloquant)
+
+- **`src/` structuré obligatoire** : couches controllers /
+  services / models (ou équivalent stack : Controller / Service /
+  Entity+Repository…) présentes et utilisées ; jamais `src/` plat
+  ou vidé de ses couches, jamais la logique dans les routes, les
+  vues ou le fichier de démarrage (bootstrap seulement).
+- **`config/` déclaratif uniquement** : valeurs et déclarations,
+  aucune exécution, aucune connexion base de données, aucun effet
+  de bord à l'import. Exécution dans `src/` (bootstrap, services).
+- **Routes uniquement dans `config/routes`** (fichier ou dossier
+  découpé par surface), jamais `src/Routes` ni équivalent ; toute
+  la navigation vérifiable depuis cette déclaration. Framework à
+  attributs imposés : index de routes lisible maintenu/généré,
+  écart tracé.
+- **Tests découpés par domaine/fonctionnalité**, structure miroir
+  du code ; jamais tous les tests en un seul fichier.
+- **Builds de base de données à la racine `.database/`**, jamais
+  buildée dans le fichier de démarrage ni dans `app/` ; migrations,
+  fixtures, seeds hors `src/`.
+- **Rendu/API** : question d'initialisation SSR seul / SSR + API
+  (défaut si API demandée, front SSR ne consommant pas l'API) /
+  SPA + API / API seule, réponse au profil. Détail : convention
+  `rendering-and-api-architecture`.
+- **Multilingue FR/EN imposé**, langue par défaut configurable,
+  textes externalisés, aucun texte en dur dans les vues.

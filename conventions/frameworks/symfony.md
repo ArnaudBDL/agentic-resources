@@ -274,3 +274,29 @@ le schéma en base est écrit explicitement dans les entités, et
 chaque action de contrôleur se lit comme une procédure en étapes.
 La structure doit permettre de localiser un périmètre fonctionnel
 sans recherche, et de prévoir où ira le prochain ajout.
+
+## Structure de base, entités, assets (complément)
+
+- Racine imposée commune : `docs/`, `docker/`, `.database/`
+  (builds base de données), `.github/` (workflows CI/CD
+  obligatoires, agents/skills Copilot copiés en local), `.ai/`,
+  `app/` portant le projet Symfony (différent à chaque projet).
+- **`app/assets/`** pour tous les projets : `scss/` en partials
+  découpés (tokens, base, layouts, composants, pages), images,
+  fonts, video, audio, scripts ; compilé vers le répertoire servi,
+  aucun CSS manuscrit servi, jamais un `styles.scss` monolithique.
+- **Entités** : une classe par entité dans `src/Entity/`, mapping
+  Doctrine en attributs PHP 8, repository dédié dans
+  `src/Repository/` par entité requêtée, aucune requête dans les
+  contrôleurs ni les vues, logique métier dans `src/Service/`,
+  contrôleurs minces dans `src/Controller/`. Login User = e-mail
+  unique, mémo anti-phishing champ User chiffré au repos.
+  Migrations hors `src/` (dossier migrations du projet), builds
+  base dans `.database/` racine.
+- **Multilingue FR/EN** : traductions externalisées
+  (`translations/`), aucun texte en dur dans les gabarits Twig,
+  sélecteur de langue, `hreflang` aligné, langue par défaut
+  configurable.
+- Aucune bannière ni message de démonstration/infrastructure dans
+  l'interface, même en démo. Maquette fournie = contrainte
+  vérifiable, écart documenté.

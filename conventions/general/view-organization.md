@@ -346,3 +346,25 @@ script d'ouverture/fermeture ; WordPress : parties de block
 theme + script mis en file) et fronts à composants (Angular,
 React, Next.js, Nuxt/Vue, SvelteKit : composants de layout
 natifs autonomes, état et focus gérés par le framework).
+
+## Découpage imposé, nommage exact (complément bloquant)
+
+- Layouts découpés en fichiers séparés — **header, footer, sidebar,
+  topbar, offcanvas, bottom-nav** (ceux retenus au cadrage) — dans
+  **`layout/site/`** et **`layout/admin/`**. Jamais un
+  `views/layout/page.*` unique, jamais un layout monolithique.
+- Pages : **`pages/site/<page>/`**, **`pages/admin/<page>/`**,
+  **`pages/errors/`** — exactement ces noms, aucun écart de
+  nommage (`pages/error/`, `pages/homepage/` à la racine des
+  pages, `components/component-a/`… sont des défauts bloquants).
+- **Aucune bannière ni message de démonstration ou
+  d'infrastructure** dans les vues, même en démo, sur aucune page.
+- **Aucun texte en dur** : textes externalisés FR/EN, sélecteur de
+  langue dans le layout, `hreflang` aligné (convention
+  multilingue).
+- **Maquette fournie** : structure, mise en page et composants
+  repris, écart documenté et justifié, jamais ressemblance de
+  loin (convention fidélité graphique).
+- **EJS ou HTML** (vues serveur Node) : question d'initialisation,
+  réponse respectée et vérifiée au profil ; **défaut HTML** si le
+  brief est muet et qu'aucune décision contraire n'est tracée.

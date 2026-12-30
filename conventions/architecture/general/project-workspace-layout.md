@@ -94,3 +94,18 @@ on ne déplace pas pour uniformiser.
 - **Projet existant** : recadrage si pas fait, consolidation,
   relecture des sources si besoin, complétion depuis le profil
   machine sans réinterview complète.
+
+## Racine de base et emplacements imposés (complément)
+
+Racine : `docs/`, `docker/` (rempli), `.database/` (builds base de
+données, au niveau de `app/`, `.github/`, `.ai/`), `.github/`
+(`workflows/` CI/CD obligatoire dès la génération ; `agents/` et
+`skills/` Copilot copiés en local), `.ai/`, `app/` (mono par
+défaut, différent à chaque projet ; `apps/<nom>/` en multi
+justifié). Dans `app/` : `app/assets/` pour tous les projets
+(scss en partials découpés, images, fonts, video, audio, scripts),
+`config/` déclaratif uniquement avec routes dans `config/routes`
+uniquement, `src/` structuré controllers/services/models ou
+équivalent, tests découpés par domaine en miroir du code. Détail :
+`project-base-structure.md`, conventions SCSS, configuration
+déclarative, multilingue, rendu/API.

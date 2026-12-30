@@ -95,3 +95,15 @@ Le déclencheur fait partie du contrat de déploiement :
   dans la documentation du projet, pas seulement dans les workflows.
 - Chaque nouveau workflow est ajouté à cette documentation
   dans le même commit.
+
+## Présence obligatoire dès la génération (complément bloquant)
+
+`.github/workflows/` CI/CD est **obligatoire dès la génération du
+projet, jamais absent** : au minimum intégration continue
+(installation, lint, tests découpés par domaine, build assets
+SCSS) sur les branches du GitFlow maison, et déploiement ou
+publication selon le cadrage. Un projet généré sans workflow est
+un défaut bloquant à la vérification, sans exception autre qu'une
+décision contraire explicite tracée au profil. Les agents et
+skills Copilot copiés en local (`.github/agents/`,
+`.github/skills/`) font partie de la même exigence de complétude.
