@@ -143,3 +143,56 @@ dire précisément le blocage.
   confirmer » plutôt qu'une invention.
 - Statuts honnêtes : préparé ≠ publié, codé ≠ terminé, stub
   déclaré comme stub.
+
+## Corrections bloquantes — structure et complétude (retour de test)
+
+Chacun de ces points est **bloquant à la checklist verifier** :
+présent et conforme, ou écart documenté et justifié tracé au
+profil ; sinon l'initialisation n'est pas terminée.
+
+1. **Aucune bannière ni message de démonstration ou
+   d'infrastructure dans l'interface**, même en démo, sur aucune
+   page. Le caractère fictif se dit dans le README et les logs.
+2. **Maquette/référence graphique fournie = contrainte vérifiable
+   renforcée** : structure, mise en page, composants repris ;
+   écart documenté et justifié ; jamais ressemblance de loin.
+3. **Architecture de rendu demandée à l'initialisation** : SSR
+   seul, **SSR + API (défaut si API demandée ; le front SSR ne
+   consomme pas l'API)**, SPA + API, API seule. Réponse au profil.
+4. **`.github/workflows/` CI/CD obligatoire dès la génération**,
+   jamais absent.
+5. **SCSS en partials découpés** (tokens, base, layouts,
+   composants, pages), jamais un seul `styles.scss` monolithique.
+6. **Routes uniquement dans `config/routes`**, jamais
+   `src/Routes` ni équivalent.
+7. **`config/` déclaratif uniquement, aucune exécution** : pas de
+   connexion BDD, pas d'effet de bord ; exécution dans `src/`
+   (bootstrap/services).
+8. **`src/` structuré** controllers/services/models (ou équivalent
+   stack) obligatoires, jamais plat ni vidé de ses couches.
+9. **Agents et skills Copilot copiés en local** dans le projet
+   généré (`.github/agents/`, `.github/skills/` ou emplacements
+   natifs), vérification bloquante.
+10. **Tests découpés par domaine/fonctionnalité**, miroir du code,
+    jamais tous en un seul fichier.
+11. **Vues découpées** header/footer/sidebar/topbar/offcanvas/
+    bottom-nav dans `layout/site/` et `layout/admin/`, jamais
+    `views/layout/page.*` unique ; `pages/site/<page>/`,
+    `pages/admin/<page>/`, `pages/errors/` exactement, aucun
+    écart de nommage.
+12. **EJS ou HTML** : question d'initialisation, réponse respectée
+    et vérifiée ; **défaut HTML** si brief muet et aucune décision
+    contraire tracée.
+13. **Builds base de données à la racine `.database/`** (au niveau
+    de `app/`, `.github/`, `.ai/`), jamais buildée dans le fichier
+    de démarrage ni dans `app/`. Racine de base : `docs/`,
+    `docker/`, `.database/`, `.github/`, `.ai/`, `app/` différent
+    à chaque projet, `app/assets/` pour tous.
+14. **Multilingue FR/EN imposé** : langue par défaut configurable
+    (question si brief muet), textes externalisés, aucun texte en
+    dur dans les vues, sélecteur de langue, `hreflang`/SEO aligné.
+
+Conventions : `project-base-structure`,
+`rendering-and-api-architecture`, `multilingual-application`,
+`scss-architecture`, `declarative-config-and-routing`,
+`graphic-reference-fidelity`, organisation des vues.

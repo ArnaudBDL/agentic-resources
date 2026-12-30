@@ -61,7 +61,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Répertoires racine retenus ; référence : .ai, app, docker, docs (.git implicite)."
+          "description": "Repertoires racine retenus ; reference : .ai, .database, .github, app, docker, docs (.git implicite)."
         },
         "app": {
           "type": "array",
@@ -237,6 +237,58 @@
           "enum": [
             "bedrock",
             "classic-constrained-hosting"
+          ]
+        }
+      }
+    },
+    "rendering": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Architecture de rendu choisie a l'initialisation. ssr-api = defaut si API demandee, le front SSR ne consomme pas l'API.",
+      "properties": {
+        "architecture": {
+          "type": "string",
+          "enum": [
+            "ssr",
+            "ssr-api",
+            "spa-api",
+            "api-only"
+          ]
+        },
+        "view_engine": {
+          "type": "string",
+          "enum": [
+            "html",
+            "ejs",
+            "twig",
+            "blade",
+            "other"
+          ],
+          "description": "Vues serveur Node : question d'initialisation, defaut html si brief muet et aucune decision contraire tracee."
+        }
+      }
+    },
+    "i18n": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Application multilingue fr/en imposee, langue par defaut configurable, textes externalises.",
+      "properties": {
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "fr",
+              "en"
+            ]
+          },
+          "minItems": 2
+        },
+        "default_language": {
+          "type": "string",
+          "enum": [
+            "fr",
+            "en"
           ]
         }
       }

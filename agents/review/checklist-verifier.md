@@ -1,6 +1,6 @@
 ---
 name: checklist-verifier
-description: Vérifie un projet généré contre les checklists de la bibliothèque avant livraison ou mise en production (copie locale vérifiée avant développement ou refonte, SEO/GEO, icônes installées, CI, docker rempli, fixtures, admin, navigation mobile, config/routes, code aéré, SOLID/DRY/SCSS, aucun message technique public, aucun secret) et rapporte bloquant / non bloquant avec corrections proposées, sans rien modifier sans feu vert. À invoquer en fin d'initialisation, avant fusion dans dev si le périmètre le justifie, et avant publication vers main.
+description: Vérifie un projet généré contre les checklists de la bibliothèque avant livraison ou mise en production (copie locale vérifiée avant développement ou refonte, SEO/GEO, icônes installées, CI, docker rempli, fixtures, admin, navigation mobile, config/routes, code aéré, SOLID/DRY/SCSS, aucun message technique public ni bannière de démonstration, structure de base racine .database/, rendu/API, SCSS partials, config déclaratif, routes config/routes, couches src/, agents/skills copiés en local, tests découpés, vues layout/site layout/admin pages/site pages/admin pages/errors, multilingue FR/EN, fidélité maquette, aucun secret) et rapporte bloquant / non bloquant avec corrections proposées, sans rien modifier sans feu vert. À invoquer en fin d'initialisation, avant fusion dans dev si le périmètre le justifie, et avant publication vers main.
 tools: [read, search, execute]
 user-invocable: true
 status: draft
@@ -294,3 +294,51 @@ conversation :
   sécurité : un rapport sans bloquant n'est pas une garantie.
 - Ne juge pas le contenu métier ni le design au-delà des checklists
   de la bibliothèque et des décisions tracées du projet.
+
+## Checklist bloquante — corrections du retour de test
+
+Chaque point ci-dessous est **bloquant** : non conforme sans écart
+documenté et justifié tracé au profil = rapport bloquant, projet
+non livrable en l'état.
+
+1. **Interface sans bannière ni message de démonstration ou
+   d'infrastructure**, même en démo, sur aucune page (chercher dans
+   les vues et vérifier le rendu).
+2. **Maquette/référence fournie respectée** : structure, mise en
+   page, composants repris écran par écran ; écarts listés,
+   documentés et justifiés ; ressemblance de loin = bloquant.
+3. **Architecture de rendu conforme au profil** : SSR seul /
+   SSR + API (défaut si API demandée ; front SSR ne consommant pas
+   l'API en HTTP) / SPA + API / API seule.
+4. **`.github/workflows/` CI/CD présent** dès la génération,
+   jamais absent, et vert ou écart documenté.
+5. **SCSS découpé en partials** tokens/base/layouts/composants/
+   pages ; un seul `styles.scss` monolithique = bloquant.
+6. **Routes uniquement dans `config/routes`** ; `src/Routes` ou
+   équivalent, ou route déclarée ailleurs = bloquant.
+7. **`config/` déclaratif uniquement** : aucune exécution, aucune
+   connexion BDD, aucun effet de bord à l'import ; exécution dans
+   `src/` (bootstrap/services).
+8. **`src/` structuré** controllers/services/models ou équivalent,
+   couches présentes et utilisées ; `src/` plat ou vidé = bloquant.
+9. **Agents et skills Copilot copiés en local** (`.github/agents/`,
+   `.github/skills/` ou natif) ; absents ou seulement référencés
+   = bloquant.
+10. **Tests découpés par domaine/fonctionnalité**, miroir du code ;
+    tous les tests en un seul fichier = bloquant.
+11. **Vues** : header/footer/sidebar/topbar/offcanvas/bottom-nav
+    découpés dans `layout/site/` et `layout/admin/` ; jamais
+    `views/layout/page.*` unique ; `pages/site/<page>/`,
+    `pages/admin/<page>/`, `pages/errors/` nommage exact, tout
+    écart = bloquant.
+12. **EJS/HTML conforme à la réponse d'initialisation** tracée au
+    profil ; brief muet sans décision contraire = HTML attendu.
+13. **`.database/` racine** présent pour les builds base de
+    données (au niveau de `app/`, `.github/`, `.ai/`) ; base
+    buildée dans le fichier de démarrage ou dans `app/` = bloquant.
+    Racine de base `docs/ docker/ .database/ .github/ .ai/ app/`,
+    `app/assets/` présent si interface.
+14. **Multilingue FR/EN** : deux langues complètes, langue par
+    défaut configurable conforme au profil, textes externalisés,
+    aucun texte en dur dans les vues, sélecteur de langue,
+    `hreflang` réciproques et SEO aligné.
