@@ -19,7 +19,7 @@ TODO commande build
 - `docs/` — documentation humaine, ADR dans `docs/adr/`.
 - `.ai/` — dossier de travail de l'agent : contexte, cadrage,
   notes, arbitrages ouverts. Pas un emplacement de chargement.
-- `.database/` — migrations, fixtures et seeds (sources versionnées) et builds base de données (ignorés par Git), à la racine, jamais dans `app/` ni dans le fichier de démarrage.
+- `.database/` — données de la base (volume du service database, entièrement ignoré par Git), à la racine, jamais dans `app/` ni dans le fichier de démarrage ; aucune source versionnée dedans : migrations/fixtures/seeds à l'emplacement natif de la stack ou dans `database/` racine.
 - `.github/instructions/` — règles scopées par chemin (`applyTo`).
 - `.github/agents/` — agents du projet. `.github/workflows/` — CI/CD obligatoire dès la génération.
 - `.github/skills/` — procédures rejouables du projet.
@@ -69,7 +69,9 @@ TODO commande build
   artefact en `.gitignore` par défaut (committé avec en-tête généré
   seulement si hébergement sans build, décision tracée) ; exception
   petit projet statique décidé à l'initialisation. Migrations SQL
-  dans `.database/migrations/` à la racine, hors `app/src/`.
+  à l'emplacement natif de la stack (Symfony `app/migrations/`)
+  ou dans `database/migrations/` à la racine, hors `app/src/` et
+  hors `.database/` (données de la base, ignorées par Git).
   Configuration déclarative dans `app/config/` (aucune exécution,
   aucune connexion BDD), routes uniquement dans
   `app/config/routes`, `.env` + `dotenv` côté Node, fichier de
@@ -150,11 +152,18 @@ profil ; sinon l'initialisation n'est pas terminée.
 12. **EJS ou HTML** : question d'initialisation, réponse respectée
     et vérifiée ; **défaut HTML** si brief muet et aucune décision
     contraire tracée.
-13. **Builds base de données à la racine `.database/`** (au niveau
-    de `app/`, `.github/`, `.ai/`), jamais buildée dans le fichier
-    de démarrage ni dans `app/`. Racine de base : `docs/`,
-    `docker/`, `.database/`, `.github/`, `.ai/`, `app/` différent
-    à chaque projet, `app/assets/` pour tous.
+13. **Données de la base à la racine `.database/`** (au niveau de
+    `app/`, `.github/`, `.ai/`) : volume du service `database`,
+    entièrement ignoré par Git, **aucune source versionnée dedans**
+    (migrations/fixtures/seeds à l'emplacement natif de la stack —
+    Symfony `app/migrations/`, `src/DataFixtures/` — ou dans
+    `database/` racine hors framework), jamais buildée dans le
+    fichier de démarrage ni dans `app/`. Racine de base : `docs/`,
+    `docker/` (`containers/<rôle>/<technologie>/`,
+    `environments/compose.yml` + surcouches), `.database/`,
+    `.github/`, `.ai/`, `app/` différent à chaque projet,
+    `app/assets/` pour tous (`entries/` par zone, `scss/`,
+    `images/`, `fonts/`, `videos/`, `audios/`, `scripts/`).
 14. **Multilingue FR/EN imposé** : langue par défaut configurable
     (question si brief muet), textes externalisés, aucun texte en
     dur dans les vues, sélecteur de langue, `hreflang`/SEO aligné.

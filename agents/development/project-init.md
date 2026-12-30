@@ -81,7 +81,7 @@ revalider l'ensemble :
    et aucune décision contraire tracée ; projets Node rendus côté
    serveur) Jamais choisi en silence.
 4. **Bundler assets : Vite ou Webpack ?** Pour compiler/copier
-   `assets/` (scss, images, fonts, video, audio, scripts si
+   `assets/` (entries par zone, scss, images, fonts, videos, audios, scripts si
    nécessaire) vers `public/`.
 5. **Comptes : quels champs au formulaire de création de compte ?**
    Question obligatoire dès qu'il y a des comptes ; inscription
@@ -287,11 +287,18 @@ profil ; sinon l'initialisation n'est pas terminée.
 12. **EJS ou HTML** : question d'initialisation, réponse respectée
     et vérifiée ; **défaut HTML** si brief muet et aucune décision
     contraire tracée.
-13. **Builds base de données à la racine `.database/`** (au niveau
-    de `app/`, `.github/`, `.ai/`), jamais buildée dans le fichier
-    de démarrage ni dans `app/`. Racine de base : `docs/`,
-    `docker/`, `.database/`, `.github/`, `.ai/`, `app/` différent
-    à chaque projet, `app/assets/` pour tous.
+13. **Données de la base à la racine `.database/`** (au niveau de
+    `app/`, `.github/`, `.ai/`) : volume du service `database`,
+    entièrement ignoré par Git, **aucune source versionnée dedans**
+    (migrations/fixtures/seeds à l'emplacement natif de la stack —
+    Symfony `app/migrations/`, `src/DataFixtures/` — ou dans
+    `database/` racine hors framework), jamais buildée dans le
+    fichier de démarrage ni dans `app/`. Racine de base : `docs/`,
+    `docker/` (`containers/<rôle>/<technologie>/`,
+    `environments/compose.yml` + surcouches), `.database/`,
+    `.github/`, `.ai/`, `app/` différent à chaque projet,
+    `app/assets/` pour tous (`entries/` par zone, `scss/`,
+    `images/`, `fonts/`, `videos/`, `audios/`, `scripts/`).
 14. **Multilingue FR/EN imposé** : langue par défaut configurable
     (question si brief muet), textes externalisés, aucun texte en
     dur dans les vues, sélecteur de langue, `hreflang`/SEO aligné.

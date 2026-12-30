@@ -335,11 +335,16 @@ non livrable en l'état.
     écart = bloquant.
 12. **EJS/HTML conforme à la réponse d'initialisation** tracée au
     profil ; brief muet sans décision contraire = HTML attendu.
-13. **`.database/` racine** présent pour les builds base de
-    données (au niveau de `app/`, `.github/`, `.ai/`) ; base
-    buildée dans le fichier de démarrage ou dans `app/` = bloquant.
-    Racine de base `docs/ docker/ .database/ .github/ .ai/ app/`,
-    `app/assets/` présent si interface.
+13. **`.database/` racine** présent pour les données de la base
+    (volume ignoré par Git, au niveau de `app/`, `.github/`,
+    `.ai/`) ; source versionnée dedans (migration, fixture, seed),
+    base buildée dans le fichier de démarrage ou dans `app/` =
+    bloquant ; migrations/fixtures à l'emplacement natif de la
+    stack ou dans `database/` racine. Racine de base
+    `docs/ docker/ .database/ .github/ .ai/ app/`, `docker/` en
+    `containers/<rôle>/<technologie>/` + `environments/compose.yml`
+    et surcouches existantes, `app/assets/` présent si interface
+    (entries par zone, entrées référencées déclarées au bundler).
 14. **Multilingue FR/EN** : deux langues complètes, langue par
     défaut configurable conforme au profil, textes externalisés,
     aucun texte en dur dans les vues, sélecteur de langue,
