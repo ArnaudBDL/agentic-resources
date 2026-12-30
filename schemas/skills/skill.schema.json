@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/skills/skill.schema.json",
+  "title": "Skill resource frontmatter",
+  "description": "Frontmatter d'une ressource skill : name doit égaler le nom du dossier contenant SKILL.md. Draft, non testé contre un validateur du dépôt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "description",
+    "status",
+    "maturity"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Nom kebab-case, identique au nom du dossier du skill"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Quoi fait le skill et quand l'utiliser, français puis anglais si utile"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "stable",
+        "deprecated"
+      ]
+    },
+    "maturity": {
+      "type": "string",
+      "enum": [
+        "experimental",
+        "beta",
+        "stable"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "name": "exemple",
+      "description": "Exemple générique de skill de démonstration du schéma.",
+      "status": "draft",
+      "maturity": "experimental"
+    }
+  ]
+}

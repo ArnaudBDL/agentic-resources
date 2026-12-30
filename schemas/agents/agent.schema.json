@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/agents/agent.schema.json",
+  "title": "Agent resource frontmatter",
+  "description": "Frontmatter d'une ressource agent de la bibliothèque. Draft, non testé contre un validateur du dépôt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "description",
+    "tools",
+    "user-invocable",
+    "status",
+    "maturity"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Nom kebab-case, identique au fichier installé .github/agents/<nom>.agent.md"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Quoi et quand utiliser l'agent, français puis anglais si utile"
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "read",
+          "search",
+          "edit",
+          "terminal",
+          "web"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Outils restreints au strict nécessaire ; lecture seule = read/search"
+    },
+    "user-invocable": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "stable",
+        "deprecated"
+      ]
+    },
+    "maturity": {
+      "type": "string",
+      "enum": [
+        "experimental",
+        "beta",
+        "stable"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "name": "exemple-agent",
+      "description": "Exemple générique d'agent de démonstration du schéma.",
+      "tools": [
+        "read",
+        "search"
+      ],
+      "user-invocable": true,
+      "status": "draft",
+      "maturity": "experimental"
+    }
+  ]
+}

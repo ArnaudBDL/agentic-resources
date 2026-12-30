@@ -29,3 +29,43 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: docker-integration-template
+    name: 'Docker Integration'
+    description: >
+      Docker integration starting point: services under docker/, per-
+      environment overrides, pinned images, reverse proxy.
+    path: integrations/docker/README.md
+    tags:
+      - docker
+      - integration
+    technologies:
+      - docker
+    capabilities:
+      - docker-integration
+    dependencies:
+      - docker-project-layout-skill
+      - docker-compose-environments-skill
+      - nginx-reverse-proxy-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: postgresql-integration-template
+    name: 'PostgreSQL Integration'
+    description: >
+      PostgreSQL integration starting point: local service, environment-based
+      connection, migrations, roles and backup.
+    path: integrations/postgresql/README.md
+    tags:
+      - database
+      - integration
+    technologies:
+      - postgresql
+    capabilities:
+      - postgresql-integration
+    dependencies:
+      - postgresql-convention
+      - postgresql-skill
+    status: draft
+    maturity: experimental
+

@@ -101,3 +101,40 @@ resources:
       - registry-schema
     status: draft
     maturity: experimental
+  - id: agent-schema
+    name: 'Agent Schema'
+    description: >
+      JSON Schema for agent resource frontmatter: name, description,
+      restricted tools, invocability, status and maturity.
+    path: schemas/agents/agent.schema.json
+    tags:
+      - schema
+      - agents
+    technologies:
+      - json-schema
+    capabilities:
+      - agent-validation
+    dependencies:
+      - agent-template
+    status: draft
+    maturity: experimental
+
+
+  - id: skill-schema
+    name: 'Skill Schema'
+    description: >
+      JSON Schema for skill resource frontmatter, where name must equal the
+      skill folder name.
+    path: schemas/skills/skill.schema.json
+    tags:
+      - schema
+      - skills
+    technologies:
+      - json-schema
+    capabilities:
+      - skill-validation
+    dependencies:
+      - skill-template
+    status: draft
+    maturity: experimental
+

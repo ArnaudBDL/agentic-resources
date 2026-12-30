@@ -199,3 +199,136 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: test-writer-agent
+    name: 'Test Writer'
+    description: >
+      Writes and maintains unit, integration and end-to-end tests from
+      acceptance criteria, including mandatory regression tests for fixes.
+    path: agents/testing/test-writer.md
+    tags:
+      - testing
+      - quality
+    technologies: []
+    capabilities:
+      - test-writing
+      - regression-testing
+    dependencies:
+      - testing-strategy-workflow
+      - jest-skill
+      - playwright-skill
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: documenter-agent
+    name: 'Documenter'
+    description: >
+      Writes and maintains project documentation: README, command cheatsheet,
+      decisions and guides, verified against the real code and commands.
+    path: agents/documentation/documenter.md
+    tags:
+      - documentation
+    technologies: []
+    capabilities:
+      - documentation-writing
+      - documentation-audit
+    dependencies:
+      - documentation-convention
+      - project-documentation-skill
+      - commands-cheatsheet-template
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: devops-agent
+    name: 'DevOps'
+    description: >
+      Prepares Docker environments, CI and reversible deployment; explicit
+      human go-ahead is mandatory before any production action.
+    path: agents/devops/devops.md
+    tags:
+      - devops
+      - docker
+      - ci
+    technologies:
+      - docker
+      - github-actions
+    capabilities:
+      - environment-setup
+      - deployment-preparation
+    dependencies:
+      - docker-project-layout-skill
+      - docker-compose-environments-skill
+      - github-actions-convention
+      - ssh-deployment-skill
+      - secrets-hygiene-policy
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: database-designer-agent
+    name: 'Database Designer'
+    description: >
+      Designs the data schema from business concepts: entities, constraints,
+      indexes and reversible migrations, including the imposed User entity.
+    path: agents/database/database-designer.md
+    tags:
+      - database
+      - architecture
+    technologies:
+      - postgresql
+      - mongodb
+    capabilities:
+      - schema-design
+      - migration-design
+    dependencies:
+      - postgresql-convention
+      - mongodb-convention
+      - user-identity-convention
+      - anti-phishing-memo-convention
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: analyst-agent
+    name: 'Analyst'
+    description: >
+      Read-only analysis of a project or need: sourced findings, risks and
+      costed options; modifies nothing.
+    path: agents/analysis/analyst.md
+    tags:
+      - analysis
+    technologies: []
+    capabilities:
+      - project-analysis
+      - options-comparison
+    dependencies:
+      - requirements-analysis-skill
+      - architecture-design-skill
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: debugger-agent
+    name: 'Debugger'
+    description: >
+      Methodical bug diagnosis: reproduction, hypotheses, proven root cause,
+      minimal fix and regression test.
+    path: agents/debugging/debugger.md
+    tags:
+      - debugging
+    technologies: []
+    capabilities:
+      - bug-diagnosis
+      - root-cause-analysis
+    dependencies:
+      - bugfix-workflow
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+

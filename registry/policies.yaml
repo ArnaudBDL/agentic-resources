@@ -139,3 +139,24 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: git-policy
+    name: 'Git Policy'
+    description: >
+      Common Git policy for created projects: house GitFlow, Conventional
+      Commits and Comments, SemVer, human go-aheads; detail in the git
+      workflow convention.
+    path: policies/git/git-policy.md
+    tags:
+      - git
+      - policy
+    technologies:
+      - git
+    capabilities:
+      - git-governance
+    dependencies:
+      - git-workflow-convention
+      - secrets-hygiene-policy
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+

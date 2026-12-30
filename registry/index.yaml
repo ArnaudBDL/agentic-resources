@@ -15,3 +15,5 @@ registries:
   memory: memory.yaml
   tools: tools.yaml
   integrations: integrations.yaml
+  mcp: mcp.yaml
+  prompts: prompts.yaml

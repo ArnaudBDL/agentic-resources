@@ -683,3 +683,193 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: typescript-skill
+    name: 'TypeScript'
+    description: >
+      Applies strict, readable TypeScript: typed boundaries, validated
+      external data, no silent any.
+    path: skills/languages/typescript/SKILL.md
+    tags:
+      - language
+    technologies:
+      - typescript
+    capabilities:
+      - typescript-coding
+    dependencies:
+      - typescript-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: javascript-skill
+    name: 'JavaScript'
+    description: >
+      Writes modern, safe JavaScript for browser or Node: modules, explicit
+      errors, validated inputs.
+    path: skills/languages/javascript/SKILL.md
+    tags:
+      - language
+    technologies:
+      - javascript
+    capabilities:
+      - javascript-coding
+    dependencies:
+      - javascript-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: go-skill
+    name: 'Go'
+    description: >
+      Writes idiomatic Go: explicit errors, small interfaces, justified
+      concurrency, standard library first.
+    path: skills/languages/go/SKILL.md
+    tags:
+      - language
+    technologies:
+      - go
+    capabilities:
+      - go-coding
+    dependencies:
+      - go-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: jest-skill
+    name: 'Jest / Vitest'
+    description: >
+      Sets up and writes JavaScript/TypeScript unit tests with Jest or Vitest,
+      the runner being chosen in the project interview.
+    path: skills/testing/jest/SKILL.md
+    tags:
+      - testing
+    technologies:
+      - jest
+      - vitest
+    capabilities:
+      - unit-testing
+    dependencies:
+      - testing-strategy-workflow
+      - javascript-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: playwright-skill
+    name: 'Playwright'
+    description: >
+      Writes Playwright end-to-end tests for critical user journeys with
+      accessible selectors and failure traces.
+    path: skills/testing/playwright/SKILL.md
+    tags:
+      - testing
+      - e2e
+    technologies:
+      - playwright
+    capabilities:
+      - end-to-end-testing
+    dependencies:
+      - typescript-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: mongodb-skill
+    name: 'MongoDB'
+    description: >
+      Models and uses MongoDB around real read patterns: aggregates, schema
+      validation, indexes and migrations.
+    path: skills/databases/mongodb/SKILL.md
+    tags:
+      - database
+    technologies:
+      - mongodb
+    capabilities:
+      - mongodb-modelling
+      - mongodb-queries
+    dependencies:
+      - mongodb-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: composer-skill
+    name: 'Composer'
+    description: >
+      Manages PHP dependencies with Composer: versioned lockfile, deliberate
+      updates, security audit.
+    path: skills/tooling/composer/SKILL.md
+    tags:
+      - tooling
+      - php
+    technologies:
+      - composer
+      - php
+    capabilities:
+      - dependency-management
+    dependencies:
+      - php-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: npm-skill
+    name: 'npm'
+    description: >
+      Manages JavaScript dependencies with npm and a single versioned
+      lockfile, reproducible installs via npm ci.
+    path: skills/tooling/npm/SKILL.md
+    tags:
+      - tooling
+      - javascript
+    technologies:
+      - npm
+      - nodejs
+    capabilities:
+      - dependency-management
+    dependencies:
+      - javascript-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: mcp-skill
+    name: 'MCP Integration'
+    description: >
+      Integrates MCP servers safely: justified need, least-privilege scope,
+      pinned version, no versioned secret.
+    path: skills/integrations/mcp/SKILL.md
+    tags:
+      - integration
+      - mcp
+    technologies:
+      - mcp
+    capabilities:
+      - mcp-integration
+    dependencies:
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: electron-skill
+    name: 'Electron'
+    description: >
+      Builds a safe Electron desktop application: process isolation, explicit
+      validated IPC, controlled packaging and updates.
+    path: skills/desktop/electron/SKILL.md
+    tags:
+      - desktop
+    technologies:
+      - electron
+      - typescript
+    capabilities:
+      - desktop-application
+    dependencies:
+      - electron-desktop-template
+      - typescript-skill
+    status: draft
+    maturity: experimental
+

@@ -1,3 +1,22 @@
 version: "1.0"
 
-resources: []
+resources:
+
+  - id: task-prompts-template
+    name: 'Task Prompts'
+    description: >
+      Reusable task prompts for agents: feature request, bugfix request and
+      review request with acceptance criteria.
+    path: prompts/tasks/README.md
+    tags:
+      - prompts
+      - tasks
+    technologies: []
+    capabilities:
+      - task-framing
+    dependencies:
+      - github-tasks-skill
+      - task-tracking-convention
+    status: draft
+    maturity: experimental
+

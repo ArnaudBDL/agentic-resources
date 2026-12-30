@@ -817,3 +817,43 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: backend-code-templates-template
+    name: 'Backend Code Templates'
+    description: >
+      Layered backend code snippets (controller, service, repository,
+      validation, errors) to transpose to the chosen stack.
+    path: templates/code/backend/README.md
+    tags:
+      - backend
+      - snippets
+    technologies: []
+    capabilities:
+      - backend-scaffolding
+    dependencies:
+      - general-backend-structure-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: database-code-templates-template
+    name: 'Database Code Templates'
+    description: >
+      Database snippets: versioned migration, imposed User entity, query-
+      driven indexes, seed data and tested backup.
+    path: templates/code/database/README.md
+    tags:
+      - database
+      - snippets
+    technologies:
+      - postgresql
+      - mongodb
+    capabilities:
+      - database-scaffolding
+    dependencies:
+      - postgresql-convention
+      - mongodb-convention
+      - user-identity-convention
+      - migration-rollout-template
+    status: draft
+    maturity: experimental
+

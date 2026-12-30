@@ -257,3 +257,77 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: documentation-workflow
+    name: 'Documentation Workflow'
+    description: >
+      Project documentation workflow from inventory to verified human review,
+      keeping documentation light and current.
+    path: workflows/documentation/documentation.md
+    tags:
+      - documentation
+    technologies: []
+    capabilities:
+      - documentation-process
+    dependencies:
+      - documentation-convention
+      - documenter-agent
+      - project-documentation-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: debugging-workflow
+    name: 'Debugging Workflow'
+    description: >
+      Methodical debugging workflow from qualification to light post-mortem;
+      delivery follows the existing bugfix workflow.
+    path: workflows/debugging/debugging.md
+    tags:
+      - debugging
+    technologies: []
+    capabilities:
+      - debugging-process
+    dependencies:
+      - bugfix-workflow
+      - debugger-agent
+    status: draft
+    maturity: experimental
+
+
+  - id: architecture-decision-workflow
+    name: 'Architecture Decision Workflow'
+    description: >
+      Architecture decision workflow using MADR records, from question framing
+      to accepted, immutable ADR.
+    path: workflows/architecture/architecture-decision.md
+    tags:
+      - architecture
+      - adr
+    technologies: []
+    capabilities:
+      - decision-recording
+    dependencies:
+      - decision-recording-convention
+      - adr-template
+      - architecture-design-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: project-analysis-workflow
+    name: 'Project Analysis Workflow'
+    description: >
+      Strictly read-only project analysis workflow producing sourced findings,
+      risks and options for human arbitration.
+    path: workflows/analysis/project-analysis.md
+    tags:
+      - analysis
+    technologies: []
+    capabilities:
+      - analysis-process
+    dependencies:
+      - analyst-agent
+      - requirements-analysis-skill
+    status: draft
+    maturity: experimental
+
