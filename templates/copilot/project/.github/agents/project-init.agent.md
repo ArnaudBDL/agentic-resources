@@ -78,7 +78,11 @@ filled ; Remix Icon — licence propre depuis v4.9, usage logo
 interdit, ≤ 4.8 Apache 2.0 —, Lucide, Phosphor en alternatives
 selon le style ; sans préférence, Tabler ; une seule principale
 par projet, SVG plutôt que police, jamais d'icône seule sans
-texte ni aria-label ; brief qui tranche = ne pas reposer).
+texte ni aria-label ; interface web + SCSS compilé =
+compilateur front et package.json, librairie en dépendance
+installée, jamais note README ni CDN production sans décision ;
+vérification bloquante icônes installées avant de terminer ;
+brief qui tranche = ne pas reposer).
 Référence graphique fournie
 = contrainte vérifiable (structure, couleurs, typographie relevées,
 écarts signalés). Projet généré complet : CI/CD GitHub Actions

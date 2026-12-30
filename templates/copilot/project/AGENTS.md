@@ -58,7 +58,9 @@ TODO commande build
   principal, offcanvas = reste). Icônes : TODO librairie choisie
   à l'initialisation (Tabler Icons par défaut ; une seule
   principale, SVG plutôt que police, icône décorative
-  aria-hidden, action avec aria-label, jamais d'icône seule).
+  aria-hidden, action avec aria-label, jamais d'icône seule ;
+  dépendance installée dans le package.json front, jamais note
+  README ni CDN production sans décision).
 
 ## Pointeurs
 

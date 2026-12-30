@@ -262,7 +262,16 @@ resources:
       label, never an icon alone without text or aria-label), brand
       logos checked for rights and never used as the product logo;
       library asked at initialization when the brief is silent,
-      Tabler by default when there is no preference.
+      Tabler by default when there is no preference; web
+      interface plus compiled SCSS means a front compiler (Vite
+      or Webpack) and a package.json provided in the starter
+      with the icon library as an installed dependency, never a
+      README note or a production CDN without a recorded
+      decision (local assets/icons/ fallback only for PHP
+      vanilla and WordPress when the build is refused), and a
+      blocking initialization check that the icons are actually
+      installed (manifest, lockfile, SCSS build, rendered
+      control icon).
     path: conventions/general/icon-library.md
     tags:
       - frontend

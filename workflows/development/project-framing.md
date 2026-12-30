@@ -126,6 +126,11 @@ revalider l'ensemble :
    demander ; sans préférence, Tabler. Une seule bibliothèque
    principale par projet, SVG plutôt que police quand le build
    le permet, jamais d'icône seule sans texte ni `aria-label`.
+   Interface web + SCSS compilé = compilateur front (Vite ou
+   Webpack) et `package.json` : la librairie y est une
+   dépendance **installée**, jamais une note README ni un CDN
+   en production sans décision (repli local `assets/icons/`
+   seulement PHP vanilla / WordPress si build refusé).
    Réponse enregistrée dans le profil du projet. Brief complet
    qui tranche déjà : ne pas reposer, enchaîner. Détail :
    `conventions/general/icon-library.md`.
@@ -134,7 +139,11 @@ Projet généré complet : workflow CI/CD GitHub Actions présent,
 `docker/` rempli avec base de données démarrable (compose par
 environnement), `.env.example`, fichier de routage lisible — ou écart
 explicite signalé pour chaque élément absent. Pas de dossier vide
-livré sans explication.
+livré sans explication. **Vérification bloquante** : icônes
+installées (manifeste front, lockfile, build SCSS, icône de
+contrôle rendue ; repli local `assets/icons/` PHP vanilla /
+WordPress seulement) avant de déclarer l'initialisation
+terminée.
 
 Ces questions relèvent du temps 1 (qualifier/découvrir) ; un brief
 complet qui y répond les ferme sans interview, un brief muet les pose

@@ -84,7 +84,9 @@ si interface web — offcanvas par défaut, barre de navigation basse
 selon l'application, en plus ou à la place, coexistence possible,
 librairie d'icônes si interface — Tabler Icons en principale par
 défaut, Remix Icon / Lucide / Phosphor en alternatives selon le
-style, une seule principale par projet)
+style, une seule principale par projet, dépendance installée
+dans le manifeste front dès SCSS compilé, vérification bloquante
+icônes installées avant de terminer)
 se posent si le
 brief est muet — ce sont des questions courtes, pas l'interview
 complète.

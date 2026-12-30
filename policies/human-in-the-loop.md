@@ -85,7 +85,11 @@ navigation basse selon l'application, en plus ou à la place,
 coexistence possible), librairie d'icônes si interface (Tabler
 Icons en principale par défaut, Remix Icon / Lucide / Phosphor en
 alternatives selon le style ; sans préférence, Tabler ; une seule
-principale par projet).
+principale par projet ; interface web + SCSS compilé =
+compilateur front et `package.json`, librairie en dépendance
+installée — jamais note README ni CDN production sans décision —
+et vérification bloquante icônes installées avant de déclarer
+l'initialisation terminée).
 Si le brief est muet sur l'une d'elles, c'est une décision
 structurante non couverte : question courte regroupée, puis reprise
 sans revalider l'ensemble. Si le brief y répond, ne pas reposer.

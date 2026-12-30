@@ -115,6 +115,11 @@ revalider l'ensemble :
    demander ; sans préférence, Tabler. Une seule bibliothèque
    principale par projet, SVG plutôt que police quand le build
    le permet, jamais d'icône seule sans texte ni `aria-label`.
+   Interface web + SCSS compilé = compilateur front (Vite ou
+   Webpack) et `package.json` : la librairie y est une
+   dépendance **installée**, jamais une note README ni un CDN
+   en production sans décision (repli local `assets/icons/`
+   seulement PHP vanilla / WordPress si build refusé).
    Réponse enregistrée dans le profil du projet. Brief complet
    qui tranche déjà : ne pas reposer, enchaîner. Détail :
    `conventions/general/icon-library.md`.
@@ -128,7 +133,12 @@ production. Projet généré complet : workflow CI/CD GitHub Actions présent,
 `docker/` rempli avec base de données démarrable (compose par
 environnement), `.env.example`, fichier de routage lisible — ou écart
 explicite signalé pour chaque élément absent. Pas de dossier vide
-livré sans explication.
+livré sans explication. **Vérification bloquante avant de
+terminer** : icônes installées — librairie présente dans le
+manifeste front, lockfile généré, build SCSS `assets/` →
+répertoire servi qui passe, icône de contrôle rendue (ou repli
+local `assets/icons/` vérifié, PHP vanilla / WordPress
+seulement). Sinon l'initialisation n'est pas terminée.
 
 ## Rôles
 

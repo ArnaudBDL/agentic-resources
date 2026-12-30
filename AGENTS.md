@@ -93,8 +93,11 @@ N'annoncer une famille que si elle contient au moins une ressource.
   interface (Tabler Icons en principale par défaut ; Remix Icon,
   Lucide, Phosphor en alternatives selon le style ; une seule
   principale par projet, SVG plutôt que police, jamais d'icône
-  seule sans texte ni `aria-label`). Brief complet qui tranche :
-  ne pas reposer, enchaîner. Détail : `BOOTSTRAP.md` et
+  seule sans texte ni `aria-label` ; interface web + SCSS
+  compilé = compilateur front et `package.json`, librairie en
+  dépendance installée, jamais note README ni CDN production
+  sans décision). Brief complet qui tranche : ne pas reposer,
+  enchaîner. Détail : `BOOTSTRAP.md` et
   `conventions/general/icon-library.md`.
 - Fixtures et seeds obligatoires si base de données : catalogue et
   données métier en BDD, pas en dur dans le code, commande de
@@ -112,3 +115,6 @@ Avant de terminer : registry cohérent (identifiants uniques,
 dépendances existantes, schéma respecté), grep anti-noms de
 projets et anti-secrets sur les fichiers touchés, contradictions
 avec les ressources existantes signalées plutôt que masquées.
+Pour un projet généré : vérification bloquante icônes installées
+(manifeste front, lockfile, build SCSS, icône de contrôle
+rendue) avant de déclarer l'initialisation terminée.

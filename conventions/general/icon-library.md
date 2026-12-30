@@ -98,16 +98,59 @@ est une création propre au projet, pas une icône de librairie —
 y compris quand la licence de la librairie l'autoriserait
 (Remix Icon l'interdit expressément depuis sa v4.9).
 
+## Manifeste front : la règle
+
+Partout où il y a une **interface web** et du **SCSS compilé**,
+il y a un **compilateur front** (Vite ou Webpack, choix à
+l'initialisation) et donc un **`package.json`** fourni dans le
+starter. La librairie d'icônes y est une **dépendance installée**
+(placeholder `<version>`, version choisie à l'interview puis
+épinglée par le lockfile), jamais une simple note dans un README,
+jamais un CDN en production sans décision tracée.
+
+- **Symfony / Laravel avec interface web** : dépendance front
+  installée dans le `package.json` de l'application, consommée
+  depuis Twig / Blade (imports ciblés, seuls les SVG utilisés
+  sont compilés/copiés vers le servi). Pas de repli « README
+  seulement ».
+- **PHP vanilla / WordPress** : `package.json` en **voie
+  normale** (racine de l'application, respectivement racine du
+  thème). **Repli** seulement si le build est refusé
+  explicitement : ressource **téléchargée en local** dans
+  `assets/icons/` (du thème pour WordPress), version et licence
+  tracées dans le profil du projet, mise à jour manuelle assumée.
+- **Django / Flask** : même règle — templates serveur, et
+  manifeste front dès que du SCSS est compilé (`package.json` à
+  côté de `assets/`, sortie vers le répertoire `static/` servi).
+- **Sans interface** (API seule) ou **CSS simple** arbitré à
+  l'interview pour un petit statique : ni icônes ni manifeste
+  imposés ; la décision est tracée, le manifeste du starter est
+  retiré proprement.
+
+## Vérification d'initialisation (bloquant)
+
+Point **bloquant** de la checklist d'initialisation, avant de
+déclarer le projet généré : la librairie choisie est présente
+dans le manifeste front, **installée** (lockfile généré), le
+build SCSS passe (`assets/` → répertoire servi) et une icône de
+contrôle se rend dans l'interface. Icônes non installées =
+initialisation **non terminée**, pas une tâche remise à plus
+tard. Seule exception : le repli local PHP vanilla / WordPress
+ci-dessus, vérifié de la même façon (ressource présente dans
+`assets/icons/`, version tracée, icône rendue).
+
 ## Mise en œuvre
 
 - Gabarits hors framework : `templates/code/frontend/`
   (composant icône de référence, jetons `$icon-*` dans
   `styles/_variables.scss`, styles `components/icon.scss`).
-- Starters web (`templates/projects/`) : dépendance Tabler en
-  placeholder `<version>` dans le manifeste quand la stack en a
-  un, sinon placeholder documenté dans le README du starter
-  (manifeste front créé à l'initialisation) ; usage de base et
-  question d'interview rappelés dans chaque README.
+- Starters web (`templates/projects/`) : `package.json` front
+  **fourni** avec la dépendance Tabler en placeholder
+  `<version>` et les scripts de build SCSS (`assets/` →
+  répertoire servi) — PHP vanilla, Laravel, Symfony, Django,
+  Flask, WordPress (thème) comme les fronts à composants ;
+  usage de base et question d'interview rappelés dans chaque
+  README.
 - Changer de librairie en cours de projet = décision tracée
   (profil du projet), migration complète, pas de coexistence
   durable de deux principales.
