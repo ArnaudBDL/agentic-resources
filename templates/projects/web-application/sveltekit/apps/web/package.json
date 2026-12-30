@@ -1,0 +1,22 @@
+{
+  "name": "web",
+  "version": "<version>",
+  "private": true,
+  "engines": {
+    "node": "<version>"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "<commande-test>"
+  },
+  "dependencies": {
+    "@sveltejs/kit": "<version>",
+    "svelte": "<version>",
+    "vite": "<version>"
+  },
+  "devDependencies": {
+    "typescript": "<version>"
+  }
+}

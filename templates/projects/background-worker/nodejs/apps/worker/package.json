@@ -1,0 +1,17 @@
+{
+  "name": "worker",
+  "version": "<version>",
+  "private": true,
+  "engines": {
+    "node": "<version>"
+  },
+  "scripts": {
+    "start": "node dist/main.js",
+    "dev": "<commande-dev>",
+    "test": "<commande-test>"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "<version>"
+  }
+}

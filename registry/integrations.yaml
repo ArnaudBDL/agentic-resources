@@ -69,3 +69,26 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: mongodb-integration-template
+    name: 'Intégration MongoDB'
+    description: >
+      Template for integrating MongoDB into a created project: domain
+      collections, indexes from real queries, document validation, secrets
+      outside the repository.
+    path: integrations/mongodb/README.md
+    tags:
+      - mongodb
+      - database
+      - integration
+    technologies:
+      - mongodb
+    capabilities:
+      - document-database
+      - data-modeling
+    dependencies:
+      - mongodb-convention
+      - mongodb-skill
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental
+

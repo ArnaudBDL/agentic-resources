@@ -21,3 +21,26 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: mcp-servers-template
+    name: 'MCP : serveurs pour les projets créés'
+    description: >
+      Template and governance rules for declaring MCP servers in a created
+      project: real need, minimal tools, no versioned secrets, human-reviewed
+      data scope.
+    path: mcp/servers/README.md
+    tags:
+      - mcp
+      - servers
+      - configuration
+    technologies:
+      - mcp
+    capabilities:
+      - mcp-server-declaration
+      - tool-governance
+    dependencies:
+      - mcp-skill
+      - secrets-hygiene-policy
+      - agent-permissions-policy
+    status: draft
+    maturity: experimental
+

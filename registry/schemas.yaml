@@ -138,3 +138,21 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: workflow-schema
+    name: "Schéma d'un workflow"
+    description: >
+      JSON Schema describing a library workflow resource: ordered steps,
+      actors, human approval gates, verification and limits.
+    path: schemas/workflows/workflow.schema.json
+    tags:
+      - schema
+      - workflow
+      - json-schema
+    technologies:
+      - json-schema
+    capabilities:
+      - workflow-validation
+    dependencies: []
+    status: draft
+    maturity: experimental
+

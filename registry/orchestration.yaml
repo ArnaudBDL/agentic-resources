@@ -1,3 +1,52 @@
 version: "1.0"
 
-resources: []
+resources:
+
+  - id: agent-delegation-workflow
+    name: 'Orchestration : délégation entre agents'
+    description: >
+      Workflow for delegating a bounded task from one agent to another:
+      written scope, restricted tools, independent verification, human
+      approval gates.
+    path: orchestration/delegation/README.md
+    tags:
+      - orchestration
+      - delegation
+      - agents
+    technologies:
+      - git
+      - github
+    capabilities:
+      - task-delegation
+      - agent-orchestration
+    dependencies:
+      - human-in-the-loop-policy
+      - non-destructive-generation-policy
+      - agent-permissions-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: agent-coordination-workflow
+    name: 'Orchestration : coordination de plusieurs agents'
+    description: >
+      Workflow for coordinating several agents on one project: exclusive
+      scopes, explicit ordering, synchronization points, human arbitration.
+    path: orchestration/coordination/README.md
+    tags:
+      - orchestration
+      - coordination
+      - agents
+    technologies:
+      - git
+      - github
+    capabilities:
+      - multi-agent-coordination
+      - agent-orchestration
+    dependencies:
+      - human-in-the-loop-policy
+      - agent-delegation-workflow
+      - task-tracking-convention
+    status: draft
+    maturity: experimental
+

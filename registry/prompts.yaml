@@ -20,3 +20,23 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: prompt-template-template
+    name: 'Prompts : gabarits réutilisables'
+    description: >
+      Template for reusable prompt templates: verifiable goal, named inputs,
+      explicit constraints, bounded output format, built-in human
+      verification.
+    path: prompts/templates/README.md
+    tags:
+      - prompts
+      - templates
+    technologies: []
+    capabilities:
+      - prompt-authoring
+      - reusable-prompts
+    dependencies:
+      - human-in-the-loop-policy
+      - documentation-convention
+    status: draft
+    maturity: experimental
+

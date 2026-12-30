@@ -857,3 +857,560 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: nextjs-web-application-template
+    name: 'Application web Next.js'
+    description: >
+      Starter template for a application web next.js project: imposed project
+      root and architecture, version placeholders chosen at framing interview,
+      minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/web-application/nextjs/README.md
+    tags:
+      - starter
+      - project-template
+      - nextjs
+      - react
+      - typescript
+    technologies:
+      - nextjs
+      - react
+      - typescript
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - typescript-convention
+      - view-organization-convention
+      - project-root-organization-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: react-vite-web-application-template
+    name: 'Application web React + Vite'
+    description: >
+      Starter template for a application web react + vite project: imposed
+      project root and architecture, version placeholders chosen at framing
+      interview, minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/web-application/react-vite/README.md
+    tags:
+      - starter
+      - project-template
+      - react
+      - vite
+      - typescript
+    technologies:
+      - react
+      - vite
+      - typescript
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - typescript-convention
+      - view-organization-convention
+      - project-root-organization-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: nuxt-web-application-template
+    name: 'Application web Nuxt'
+    description: >
+      Starter template for a application web nuxt project: imposed project
+      root and architecture, version placeholders chosen at framing interview,
+      minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/web-application/nuxt/README.md
+    tags:
+      - starter
+      - project-template
+      - nuxt
+      - vue
+      - typescript
+    technologies:
+      - nuxt
+      - vue
+      - typescript
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - typescript-convention
+      - view-organization-convention
+      - project-root-organization-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: sveltekit-web-application-template
+    name: 'Application web SvelteKit'
+    description: >
+      Starter template for a application web sveltekit project: imposed
+      project root and architecture, version placeholders chosen at framing
+      interview, minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/web-application/sveltekit/README.md
+    tags:
+      - starter
+      - project-template
+      - sveltekit
+      - svelte
+      - typescript
+    technologies:
+      - sveltekit
+      - svelte
+      - typescript
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - typescript-convention
+      - view-organization-convention
+      - project-root-organization-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: django-web-application-template
+    name: 'Application web Django'
+    description: >
+      Starter template for a application web django project: imposed project
+      root and architecture, version placeholders chosen at framing interview,
+      minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/web-application/django/README.md
+    tags:
+      - starter
+      - project-template
+      - django
+      - python
+    technologies:
+      - django
+      - python
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - general-backend-structure-convention
+      - user-identity-convention
+      - project-root-organization-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: flask-web-application-template
+    name: 'Application web Flask'
+    description: >
+      Starter template for a application web flask project: imposed project
+      root and architecture, version placeholders chosen at framing interview,
+      minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/web-application/flask/README.md
+    tags:
+      - starter
+      - project-template
+      - flask
+      - python
+    technologies:
+      - flask
+      - python
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - general-backend-structure-convention
+      - user-identity-convention
+      - project-root-organization-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: laravel-rest-api-template
+    name: 'API REST Laravel'
+    description: >
+      Starter template for a api rest laravel project: imposed project root
+      and architecture, version placeholders chosen at framing interview,
+      minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/rest-api/laravel/README.md
+    tags:
+      - starter
+      - project-template
+      - laravel
+      - php
+    technologies:
+      - laravel
+      - php
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - rest-api-skill
+      - general-backend-structure-convention
+      - user-identity-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: fastapi-rest-api-template
+    name: 'API REST FastAPI'
+    description: >
+      Starter template for a api rest fastapi project: imposed project root
+      and architecture, version placeholders chosen at framing interview,
+      minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/rest-api/fastapi/README.md
+    tags:
+      - starter
+      - project-template
+      - fastapi
+      - python
+    technologies:
+      - fastapi
+      - python
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - rest-api-skill
+      - general-backend-structure-convention
+      - user-identity-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: flask-rest-api-template
+    name: 'API REST Flask'
+    description: >
+      Starter template for a api rest flask project: imposed project root and
+      architecture, version placeholders chosen at framing interview, minimal
+      skeleton with smoke test. Draft, untested.
+    path: templates/projects/rest-api/flask/README.md
+    tags:
+      - starter
+      - project-template
+      - flask
+      - python
+    technologies:
+      - flask
+      - python
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - rest-api-skill
+      - general-backend-structure-convention
+      - user-identity-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: django-rest-api-template
+    name: 'API REST Django REST Framework'
+    description: >
+      Starter template for a api rest django rest framework project: imposed
+      project root and architecture, version placeholders chosen at framing
+      interview, minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/rest-api/django-rest/README.md
+    tags:
+      - starter
+      - project-template
+      - django
+      - django-rest-framework
+      - python
+    technologies:
+      - django
+      - django-rest-framework
+      - python
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - rest-api-skill
+      - general-backend-structure-convention
+      - user-identity-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: nestjs-rest-api-template
+    name: 'API REST NestJS'
+    description: >
+      Starter template for a api rest nestjs project: imposed project root and
+      architecture, version placeholders chosen at framing interview, minimal
+      skeleton with smoke test. Draft, untested.
+    path: templates/projects/rest-api/nestjs/README.md
+    tags:
+      - starter
+      - project-template
+      - nestjs
+      - typescript
+      - nodejs
+    technologies:
+      - nestjs
+      - typescript
+      - nodejs
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - rest-api-skill
+      - typescript-convention
+      - general-backend-structure-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: angular-mobile-application-template
+    name: 'Application mobile Angular'
+    description: >
+      Starter template for a application mobile angular project: imposed
+      project root and architecture, version placeholders chosen at framing
+      interview, minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/mobile-application/angular/README.md
+    tags:
+      - starter
+      - project-template
+      - angular
+      - typescript
+      - capacitor
+    technologies:
+      - angular
+      - typescript
+      - capacitor
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - angular-convention
+      - angular-layouts-shared-components-skill
+      - view-organization-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: tauri-desktop-application-template
+    name: 'Application desktop Tauri'
+    description: >
+      Starter template for a application desktop tauri project: imposed
+      project root and architecture, version placeholders chosen at framing
+      interview, minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/desktop-application/tauri/README.md
+    tags:
+      - starter
+      - project-template
+      - tauri
+      - rust
+      - typescript
+    technologies:
+      - tauri
+      - rust
+      - typescript
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - tauri-skill
+      - typescript-convention
+      - view-organization-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: typescript-browser-extension-template
+    name: 'Extension navigateur TypeScript'
+    description: >
+      Starter template for a extension navigateur typescript project: imposed
+      project root and architecture, version placeholders chosen at framing
+      interview, minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/browser-extension/typescript/README.md
+    tags:
+      - starter
+      - project-template
+      - typescript
+      - web-extension
+    technologies:
+      - typescript
+      - web-extension
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - typescript-convention
+      - view-organization-convention
+      - application-security-baseline-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: nodejs-cli-template
+    name: 'Application CLI Node.js'
+    description: >
+      Starter template for a application cli node.js project: imposed project
+      root and architecture, version placeholders chosen at framing interview,
+      minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/cli-application/nodejs/README.md
+    tags:
+      - starter
+      - project-template
+      - nodejs
+      - typescript
+    technologies:
+      - nodejs
+      - typescript
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - typescript-convention
+      - general-backend-structure-convention
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: php-cli-template
+    name: 'Application CLI PHP'
+    description: >
+      Starter template for a application cli php project: imposed project root
+      and architecture, version placeholders chosen at framing interview,
+      minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/cli-application/php/README.md
+    tags:
+      - starter
+      - project-template
+      - php
+      - composer
+    technologies:
+      - php
+      - composer
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - php-convention
+      - general-backend-structure-convention
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: python-typer-cli-template
+    name: 'Application CLI Python (Typer)'
+    description: >
+      Starter template for a application cli python (typer) project: imposed
+      project root and architecture, version placeholders chosen at framing
+      interview, minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/cli-application/python-typer/README.md
+    tags:
+      - starter
+      - project-template
+      - python
+      - typer
+    technologies:
+      - python
+      - typer
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - general-backend-structure-convention
+      - documentation-convention
+      - naming-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: go-background-worker-template
+    name: "Worker d'arrière-plan Go"
+    description: >
+      Starter template for a worker d'arrière-plan go project: imposed project
+      root and architecture, version placeholders chosen at framing interview,
+      minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/background-worker/go/README.md
+    tags:
+      - starter
+      - project-template
+      - go
+    technologies:
+      - go
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - go-convention
+      - general-backend-structure-convention
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: nodejs-background-worker-template
+    name: "Worker d'arrière-plan Node.js"
+    description: >
+      Starter template for a worker d'arrière-plan node.js project: imposed
+      project root and architecture, version placeholders chosen at framing
+      interview, minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/background-worker/nodejs/README.md
+    tags:
+      - starter
+      - project-template
+      - nodejs
+      - typescript
+    technologies:
+      - nodejs
+      - typescript
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - typescript-convention
+      - general-backend-structure-convention
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: nodejs-library-template
+    name: 'Bibliothèque Node.js / TypeScript'
+    description: >
+      Starter template for a bibliothèque node.js / typescript project:
+      imposed project root and architecture, version placeholders chosen at
+      framing interview, minimal skeleton with smoke test. Draft, untested.
+    path: templates/projects/library/nodejs/README.md
+    tags:
+      - starter
+      - project-template
+      - nodejs
+      - typescript
+    technologies:
+      - nodejs
+      - typescript
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - typescript-convention
+      - versioning-convention
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: go-library-template
+    name: 'Bibliothèque Go'
+    description: >
+      Starter template for a bibliothèque go project: imposed project root and
+      architecture, version placeholders chosen at framing interview, minimal
+      skeleton with smoke test. Draft, untested.
+    path: templates/projects/library/go/README.md
+    tags:
+      - starter
+      - project-template
+      - go
+    technologies:
+      - go
+    capabilities:
+      - project-scaffolding
+      - imposed-architecture
+    dependencies:
+      - go-convention
+      - versioning-convention
+      - documentation-convention
+    status: draft
+    maturity: experimental
+

@@ -873,3 +873,74 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: websocket-skill
+    name: 'WebSocket : temps réel bidirectionnel'
+    description: >
+      Set up WebSocket real-time communication (channels, authentication,
+      reconnection) when a project needs bidirectional real-time updates.
+    path: skills/integrations/websocket/SKILL.md
+    tags:
+      - websocket
+      - realtime
+      - integration
+    technologies:
+      - websocket
+    capabilities:
+      - realtime-communication
+      - channel-authorization
+    dependencies:
+      - typescript-convention
+      - authentication-convention
+      - application-security-baseline-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: tauri-skill
+    name: 'Tauri : application desktop légère'
+    description: >
+      Build or evolve a Tauri desktop application (web front-end plus Rust
+      core, minimal native permissions) when a project targets the desktop.
+    path: skills/desktop/tauri/SKILL.md
+    tags:
+      - tauri
+      - desktop
+      - rust
+    technologies:
+      - tauri
+      - rust
+      - typescript
+    capabilities:
+      - desktop-application
+      - native-bridge
+    dependencies:
+      - typescript-convention
+      - view-organization-convention
+      - application-security-baseline-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: threejs-skill
+    name: 'Three.js : 3D dans le navigateur'
+    description: >
+      Integrate a Three.js scene (rendering, camera, model loading,
+      performance) when a web project needs interactive 3D.
+    path: skills/frontend/threejs/SKILL.md
+    tags:
+      - threejs
+      - 3d
+      - frontend
+    technologies:
+      - threejs
+      - webgl
+      - typescript
+    capabilities:
+      - 3d-scene
+      - performance-budget
+    dependencies:
+      - typescript-convention
+      - view-organization-convention
+    status: draft
+    maturity: experimental
+

@@ -1,3 +1,48 @@
 version: "1.0"
 
-resources: []
+resources:
+
+  - id: skill-evaluation-template
+    name: 'Évaluations : évaluer un skill'
+    description: >
+      Template and method to evaluate a library skill before promotion:
+      representative scenarios, criteria written upfront, kept evidence, human
+      verdict.
+    path: evaluations/skills/README.md
+    tags:
+      - evaluation
+      - skills
+      - quality
+    technologies: []
+    capabilities:
+      - skill-evaluation
+      - quality-gate
+    dependencies:
+      - resource-validation-policy
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: agent-evaluation-template
+    name: 'Évaluations : évaluer un agent'
+    description: >
+      Template and method to evaluate a library agent before promotion:
+      bounded representative tasks, guardrail compliance, report honesty,
+      human verdict.
+    path: evaluations/agents/README.md
+    tags:
+      - evaluation
+      - agents
+      - quality
+    technologies: []
+    capabilities:
+      - agent-evaluation
+      - quality-gate
+    dependencies:
+      - resource-validation-policy
+      - human-in-the-loop-policy
+      - agent-permissions-policy
+    status: draft
+    maturity: experimental
+

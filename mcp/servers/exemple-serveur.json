@@ -1,0 +1,17 @@
+{
+  "_comment": "Exemple de d\u00e9claration de serveur MCP \u2014 draft, adapter au projet. Aucun secret ici : variables d'environnement uniquement.",
+  "servers": {
+    "<nom-du-serveur>": {
+      "command": "<commande>",
+      "args": [
+        "<argument>"
+      ],
+      "env": {
+        "<CLE>": "${<CLE>}"
+      },
+      "tools": [
+        "<outil-autorise>"
+      ]
+    }
+  }
+}

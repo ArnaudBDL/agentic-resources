@@ -18,3 +18,5 @@ registries:
   mcp: mcp.yaml
   prompts: prompts.yaml
   examples: examples.yaml
+  orchestration: orchestration.yaml
+  evaluations: evaluations.yaml

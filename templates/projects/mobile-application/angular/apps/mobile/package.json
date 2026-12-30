@@ -1,0 +1,22 @@
+{
+  "name": "mobile",
+  "version": "<version>",
+  "private": true,
+  "engines": {
+    "node": "<version>"
+  },
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "sync": "<commande-sync-native>",
+    "test": "<commande-test>"
+  },
+  "dependencies": {
+    "@angular/core": "<version>",
+    "@angular/router": "<version>",
+    "@capacitor/core": "<version>"
+  },
+  "devDependencies": {
+    "typescript": "<version>"
+  }
+}

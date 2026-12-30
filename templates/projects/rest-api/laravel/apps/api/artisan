@@ -1,0 +1,5 @@
+#!/usr/bin/env php
+<?php
+// Point d'entrée console Laravel — squelette.
+// Le fichier complet est fourni par l'installation du framework
+// avec la version choisie à l'interview ; ne pas écrire d'implémentation maison ici.

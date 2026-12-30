@@ -1,0 +1,30 @@
+{
+  "id": "exemple-workflow",
+  "name": "Exemple générique",
+  "description": "Exemple minimal conforme au schéma ; à remplacer par un workflow réel.",
+  "status": "draft",
+  "maturity": "experimental",
+  "inputs": [
+    "<entrée nommée>"
+  ],
+  "steps": [
+    {
+      "name": "Préparer",
+      "action": "Rassembler les entrées et vérifier le périmètre.",
+      "actor": "agent",
+      "verification": "Entrées présentes et périmètre écrit."
+    },
+    {
+      "name": "Valider",
+      "action": "Relire la proposition et donner le feu vert.",
+      "actor": "human",
+      "humanApproval": true
+    }
+  ],
+  "outputs": [
+    "<résultat vérifiable>"
+  ],
+  "limits": [
+    "Exemple seulement, non éprouvé."
+  ]
+}

@@ -24,3 +24,69 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: testing-tools-template
+    name: 'Outils de test : cadre pour les projets créés'
+    description: >
+      Template for choosing and organizing testing tools in a created project:
+      lean test pyramid, single command, determinism, behavior-focused tests.
+    path: tools/testing/README.md
+    tags:
+      - testing
+      - tools
+      - quality
+    technologies: []
+    capabilities:
+      - test-strategy
+      - quality-gate
+    dependencies:
+      - quality-gates-policy
+      - github-actions-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: code-analysis-tools-template
+    name: "Outils d'analyse de code : cadre pour les projets créés"
+    description: >
+      Template for wiring formatter, linter and static analysis into a created
+      project: stack-idiomatic tools, justified exceptions, single commands.
+    path: tools/code-analysis/README.md
+    tags:
+      - code-analysis
+      - lint
+      - tools
+      - quality
+    technologies: []
+    capabilities:
+      - static-analysis
+      - code-quality
+    dependencies:
+      - formatting-convention
+      - naming-convention
+      - quality-gates-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: security-tools-template
+    name: 'Outils de sécurité : cadre pour les projets créés'
+    description: >
+      Template for security tooling in a created project: secret scanning,
+      dependency vulnerability tracking, security static analysis, risk-
+      proportionate checklist.
+    path: tools/security/README.md
+    tags:
+      - security
+      - tools
+      - quality
+    technologies: []
+    capabilities:
+      - secret-scanning
+      - dependency-security
+    dependencies:
+      - secrets-hygiene-policy
+      - application-security-baseline-policy
+      - pre-commit-secret-scan-skill
+    status: draft
+    maturity: experimental
+

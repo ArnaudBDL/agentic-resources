@@ -1,0 +1,16 @@
+{
+  "name": "bibliotheque",
+  "version": "<version>",
+  "private": true,
+  "engines": {
+    "node": "<version>"
+  },
+  "scripts": {
+    "build": "<commande-build>",
+    "test": "<commande-test>"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "<version>"
+  }
+}

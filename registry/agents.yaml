@@ -332,3 +332,52 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: maintainer-agent
+    name: "Agent maintainer : maintenance d'un projet créé"
+    description: >
+      Maintain an existing project created with the library: dependency
+      updates, small fixes, documentation upkeep, always with human approval
+      before push or release.
+    path: agents/maintenance/maintainer.md
+    tags:
+      - maintenance
+      - agent
+    technologies:
+      - git
+      - github
+    capabilities:
+      - dependency-updates
+      - project-upkeep
+    dependencies:
+      - human-in-the-loop-policy
+      - non-destructive-generation-policy
+      - versioning-convention
+      - git-workflow-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: observer-agent
+    name: 'Agent observer : observation et alertes'
+    description: >
+      Observe a running project and its repository (health, errors, dependency
+      and schedule signals) and report concise alerts without acting on
+      production.
+    path: agents/monitoring/observer.md
+    tags:
+      - monitoring
+      - agent
+      - alerts
+    technologies:
+      - git
+      - github
+    capabilities:
+      - health-observation
+      - alerting
+    dependencies:
+      - human-in-the-loop-policy
+      - secrets-hygiene-policy
+      - task-tracking-convention
+    status: draft
+    maturity: experimental
+

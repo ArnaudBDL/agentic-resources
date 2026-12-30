@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "<nom-de-l-extension>",
+  "version": "<version>",
+  "description": "<description-courte>",
+  "permissions": []
+}
