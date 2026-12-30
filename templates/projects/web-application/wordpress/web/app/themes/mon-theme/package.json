@@ -1,0 +1,16 @@
+{
+  "name": "mon-theme",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build:css": "sass assets/scss/_mobile-nav.scss assets/css/mobile-nav.css",
+    "watch:css": "sass --watch assets/scss/_mobile-nav.scss assets/css/mobile-nav.css",
+    "build": "npm run build:css"
+  },
+  "dependencies": {
+    "@tabler/icons": "<version>"
+  },
+  "devDependencies": {
+    "sass": "<version>"
+  }
+}

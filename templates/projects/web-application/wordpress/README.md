@@ -24,6 +24,7 @@ de cadrage puis à épingler par les lockfiles.
 | `web/app/themes/mon-theme/assets/scripts/mobile-nav.js` | même chemin | comportement offcanvas accessible (Échap, clic extérieur, focus piégé puis rendu) |
 | `web/app/themes/mon-theme/assets/scss/_mobile-nav.scss` | même chemin | styles navigation mobile, compilés vers `assets/css/` |
 | `web/app/themes/mon-theme/functions.php` | même chemin | amorce : mise en file du script et des styles de navigation mobile |
+| `web/app/themes/mon-theme/package.json` | même chemin | manifeste front du thème : compilateur (Vite/Webpack), sass, `@tabler/icons` en dépendance installée |
 
 À créer dans le projet (non fournis tels quels, ils dépendent du
 cadrage) : le thème maison, le plugin maison, `config/` Bedrock,
@@ -37,7 +38,7 @@ l'agent `wordpress-builder`), CI du projet.
 ```text
 projet/
 ├── composer.json / composer.lock   # épinglé après interview
-├── package.json / package-lock.json # build blocs/assets, si JS maison
+├── package.json / package-lock.json # build blocs, si JS maison (le manifeste front du thème vit dans le thème)
 ├── .env                            # hors Git, par environnement
 ├── .env.example                    # placeholders, versionné
 ├── .wp-env.json                    # local wp-env
@@ -117,11 +118,22 @@ quand le build le permet, imports ciblés, jetons SCSS
 `$icon-*`, outline inactif / filled actif, décorative
 `aria-hidden`, action avec `aria-label`, jamais d'icône seule
 sans texte ; logos de marques : droits vérifiés, jamais comme
-logo du produit. Déclinaison : placeholder
-`"@tabler/icons": "<version>"` dans le `package.json` du thème
-créé à l'initialisation, SVG utilisés dans
-`web/app/themes/mon-theme/assets/icons/`, inclus en inline dans
-les parties de thème. Conventions :
+logo du produit. Déclinaison : **voie normale** — interface web
++ SCSS compilé = compilateur front (Vite ou Webpack) et
+**`package.json` fourni** à la racine du thème
+(`web/app/themes/mon-theme/package.json`),
+`"@tabler/icons": "<version>"` en dépendance **installée**
+(`npm install` dans le thème, lockfile versionné), scripts
+`build:css` / `watch:css`
+(`assets/scss/_mobile-nav.scss` → `assets/css/mobile-nav.css`,
+base sass ; le compilateur retenu s'ajoute en devDependency et
+prend le relais des scripts) ; SVG consommés depuis la
+dépendance installée (imports ciblés), inclus en inline dans
+les parties de thème. Jamais de CDN en production sans décision
+tracée. **Repli** seulement si le build est refusé
+explicitement : ressource téléchargée en local dans
+`web/app/themes/mon-theme/assets/icons/`, version et licence
+tracées, mise à jour manuelle assumée. Conventions :
 `conventions/general/icon-library.md`, et SOLID/DRY/SCSS sans
 dogme : `conventions/general/code-principles.md`.
 
@@ -161,6 +173,7 @@ cp .env.example .env
 
 # 2. Dépendances (après épinglage des versions, voir ci-dessus)
 composer install
+(cd web/app/themes/mon-theme && npm install && npm run build:css)
 
 # 3. Environnement local
 npx @wordpress/env start
@@ -250,9 +263,13 @@ Avant production :
 - [ ] Navigation mobile tranchée à l'initialisation (offcanvas
       seul par défaut, barre basse seule, ou les deux) et parties
       de thème incluses en conséquence
-- [ ] Librairie d'icônes tranchée à l'initialisation (Tabler par
-      défaut), dépendance placeholder remplacée par la version
-      choisie, une seule bibliothèque principale
+- [ ] **Bloquant** : librairie d'icônes tranchée à
+      l'initialisation (Tabler par défaut) et **installée** —
+      présente dans le `package.json` du thème, lockfile généré,
+      build SCSS du thème qui passe, icône de contrôle rendue
+      (ou repli local `assets/icons/` vérifié si build refusé) ;
+      une seule bibliothèque principale, sinon initialisation
+      non terminée
 - [ ] Templates testés (mobile/tablette/desktop), clavier WCAG 2.2 AA,
       cas limites de contenu
 - [ ] Procédure de déploiement écrite, retour arrière possible,

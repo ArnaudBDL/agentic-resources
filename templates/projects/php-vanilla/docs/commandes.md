@@ -11,6 +11,7 @@
 cp .env.example .env        # puis remplir .env localement, jamais commité
 composer install            # autoload PSR-4 + dépendances
 composer dump-autoload      # après ajout d'une classe hors PSR-4
+npm install                 # manifeste front : sass, @tabler/icons, compilateur retenu
 ```
 
 ## Développement
@@ -19,9 +20,10 @@ composer dump-autoload      # après ajout d'une classe hors PSR-4
 # Serveur intégré PHP, document root = public/ uniquement
 php -S localhost:8000 -t public
 
-# Compilation SCSS (outil et version choisis à l'interview)
-sass assets/scss/main.scss public/css/main.css
-sass --watch assets/scss/main.scss public/css/main.css
+# Compilation SCSS : assets/ -> public/ (scripts du package.json fourni ;
+# le compilateur Vite/Webpack retenu à l'initialisation prend le relais)
+npm run build:css
+npm run watch:css
 ```
 
 Vérifier dans le navigateur : `/` (accueil), `/exemples/42`

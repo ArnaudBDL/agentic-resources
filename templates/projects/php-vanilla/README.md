@@ -28,6 +28,7 @@ Le contenu de ce dossier (hors ce README) **est le contenu de
       assets/scss/
       config/
       composer.json
+      package.json    manifeste front (compilateur, icônes)
       .env.example
   docker/
   docs/           <-- y copier docs/commandes.md du squelette
@@ -42,7 +43,7 @@ root du serveur (ou du conteneur) pointe sur `apps/web/public/`.
 |---|---|
 | `<version-php>` | Version PHP choisie à l'interview (ex. dans `composer.json`, `platform` / `require.php`) |
 | `<nom-du-projet>` | Nom Composer `vendor/projet`, namespace racine `App\` à adapter si besoin |
-| `<version-sass>` | Version de l'outil SCSS si compilation hors PHP |
+| `<version-sass>` / `<version>` (Tabler) | Versions du manifeste front `package.json` (sass, `@tabler/icons`, compilateur Vite/Webpack retenu) |
 | `<url-de-base>` | URL publique, sans slash final, dans `.env` (`APP_URL`) |
 
 Aucune version n'est figée dans ce template : les remplacer au
@@ -88,8 +89,13 @@ moment de la création, puis les verrouiller dans le projet créé
   nécessaire ; ne créer `pages/admin/` + `layout/admin/` que si oui.
 - `assets/` — sources (`scss/`, `images/`, `fonts/`, `video/`,
   `audio/`, `scripts/` si nécessaire), au même niveau que `public/`
-  et `src/`, compilées/copiées vers `public/` par Vite ou Webpack
-  (choix à l'initialisation).
+  et `src/`, compilées/copiées vers `public/` par le compilateur
+  front (Vite ou Webpack, choix à l'initialisation) : interface
+  web + SCSS compilé = **`package.json` fourni** dans le
+  squelette, scripts `build:css` / `watch:css`
+  (`assets/scss/main.scss` → `public/css/main.css`, base sass
+  fonctionnelle ; le compilateur retenu s'ajoute en
+  devDependency et prend le relais des scripts).
 - `database/fixtures/` et `database/seeds/` — fixtures/seeds
   obligatoires si base de données : catalogue et données métier en
   BDD, pas en dur dans le code, commande de chargement documentée ;
@@ -116,11 +122,16 @@ moment de la création, puis les verrouiller dans le projet créé
 - **Principes de code** : SOLID et DRY sans dogme (règle de
   trois, source unique de vérité), bonnes pratiques SCSS —
   `conventions/general/code-principles.md`.
-  Déclinaison : pas de manifeste front imposé — placeholder
-  `"@tabler/icons": "<version>"` dans le `package.json` front
-  créé à l'initialisation si Vite/Webpack est retenu, sinon SVG
-  sources dans `assets/icons/` inclus en inline par un composant
-  `views/components/icon/` ; `composer.json` inchangé.
+  Déclinaison : **voie normale** — `"@tabler/icons": "<version>"`
+  en dépendance du `package.json` **fourni** dans le squelette,
+  installée (`npm install`, lockfile versionné), SVG consommés
+  depuis la dépendance installée (imports ciblés, seuls les SVG
+  utilisés compilés/copiés vers `public/`), inclus en inline par
+  un composant `views/components/icon/` ; jamais de CDN en
+  production sans décision tracée. **Repli** seulement si le
+  build est refusé explicitement : ressource téléchargée en
+  local dans `assets/icons/`, version et licence tracées, mise
+  à jour manuelle assumée. `composer.json` inchangé.
 
 ## Règles non négociables
 
@@ -142,7 +153,13 @@ Voir `docs/commandes.md` (aide-mémoire à copier dans `docs/` du
 projet) : installation Composer, serveur de développement PHP,
 compilation SCSS, vérifications. En résumé : copier `.env.example`
 en `.env`, remplir les valeurs localement, `composer install`,
-servir `public/`.
+`npm install` puis `npm run build:css`, servir `public/`.
+
+**Vérification bloquante avant premier commit** : icônes
+installées — `@tabler/icons` (ou librairie retenue) présente
+dans `package.json`, lockfile généré, `npm run build:css` passe,
+icône de contrôle rendue (ou repli local `assets/icons/` vérifié
+si build refusé). Sinon l'initialisation n'est pas terminée.
 
 ## Décisions d'interview à enregistrer
 

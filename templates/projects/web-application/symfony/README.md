@@ -19,6 +19,7 @@ templates/layouts/base.html.twig
 templates/layout/site/{header,offcanvas-menu,bottom-nav}.html.twig
 templates/layout/admin/offcanvas-menu.html.twig
 assets/styles/app.scss  assets/scripts/mobile-nav.js
+package.json  (manifeste front : compilateur, @tabler/icons)
 ```
 
 ## Architecture imposée
@@ -109,16 +110,23 @@ assets/styles/app.scss  assets/scripts/mobile-nav.js
 - **Principes de code** : SOLID et DRY sans dogme (règle de
   trois, source unique de vérité), bonnes pratiques SCSS —
   `conventions/general/code-principles.md`.
-  Déclinaison : placeholder `"@tabler/icons": "<version>"` dans
-  le manifeste front retenu à l'initialisation (AssetMapper/
-  importmap ou npm selon le bundler choisi) ; SVG utilisés dans
-  `assets/icons/`, inclus en inline depuis
-  `templates/components/icon/`.
+  Déclinaison : interface web + SCSS compilé = compilateur
+  front (Vite ou Webpack) et **`package.json` fourni** à la
+  racine de l'application, `"@tabler/icons": "<version>"` en
+  dépendance **installée** (`npm install`, lockfile versionné),
+  scripts `build:css` / `watch:css`
+  (`assets/styles/app.scss` → `public/css/app.css`, base sass ;
+  le compilateur retenu s'ajoute en devDependency et prend le
+  relais des scripts) ; SVG consommés depuis la dépendance
+  installée (imports ciblés), inclus en inline depuis
+  `templates/components/icon/` (Twig). Jamais de note README
+  seule, jamais de CDN en production sans décision tracée.
 
 ## Commandes (à adapter après choix des versions)
 
 ```bash
 composer install
+npm install && npm run build:css   # manifeste front : sass, @tabler/icons
 php bin/console doctrine:migrations:migrate
 symfony serve          # ou stack Docker de l'environnement dev
 php bin/phpunit        # tests
@@ -127,7 +135,8 @@ php bin/phpunit        # tests
 ## Décisions à trancher à l'interview
 
 - Versions PHP / Symfony / base de données : `<version>` à remplacer.
-- Outil de build front et bibliothèque UI éventuelle.
+- Compilateur front (Vite ou Webpack) ajouté au `package.json`
+  fourni, version de la librairie d'icônes, bibliothèque UI éventuelle.
 - Navigation mobile : offcanvas seul (défaut), barre basse seule,
   ou les deux, selon le type d'application ?
 - Librairie d'icônes : Tabler Icons (défaut), Remix Icon, Lucide
@@ -137,7 +146,10 @@ php bin/phpunit        # tests
 
 ## Vérification avant premier commit
 
-- [ ] Tous les `<version>` remplacés, lockfile généré et commité.
+- [ ] Tous les `<version>` remplacés, lockfiles générés et commités.
+- [ ] **Bloquant** : icônes installées — librairie présente dans
+      `package.json`, `npm install` fait, build SCSS passe, icône
+      de contrôle rendue ; sinon initialisation non terminée.
 - [ ] `.env` réel hors dépôt, `.env.example` clés vides seulement.
 - [ ] Branche `dev` créée, `main` réservée à la publication.
 - [ ] Aide-mémoire commandes créé dans `docs/`.

@@ -12,7 +12,7 @@ contrôleurs fins et logique en services.
 ## Arborescence du squelette
 
 ```text
-composer.json  .env.example
+composer.json  package.json  .env.example
 routes/web.php
 app/Models/User.php
 database/migrations/<date>_add_user_identity_fields.php
@@ -103,15 +103,24 @@ resources/scss/app.scss  resources/js/mobile-nav.js
 - **Principes de code** : SOLID et DRY sans dogme (règle de
   trois, source unique de vérité), bonnes pratiques SCSS —
   `conventions/general/code-principles.md`.
-  Déclinaison : placeholder `"@tabler/icons": "<version>"` dans
-  le `package.json` front (Vite) créé à l'initialisation ; SVG
-  utilisés dans `resources/icons/`, composant Blade
-  `resources/views/components/icon.blade.php` en inline.
+  Déclinaison : interface web + SCSS compilé = compilateur
+  front (Vite ou Webpack) et **`package.json` fourni** à la
+  racine de l'application, `"@tabler/icons": "<version>"` en
+  dépendance **installée** (`npm install`, lockfile versionné),
+  scripts `build:css` / `watch:css`
+  (`resources/scss/app.scss` → `public/css/app.css`, base sass ;
+  le compilateur retenu s'ajoute en devDependency et prend le
+  relais des scripts) ; SVG consommés depuis la dépendance
+  installée (imports ciblés), composant Blade
+  `resources/views/components/icon.blade.php` en inline. Jamais
+  de note README seule, jamais de CDN en production sans
+  décision tracée.
 
 ## Commandes (à adapter après choix des versions)
 
 ```bash
 composer install
+npm install && npm run build:css   # manifeste front : sass, @tabler/icons
 php artisan migrate
 php artisan serve
 php artisan test
@@ -120,7 +129,8 @@ php artisan test
 ## Décisions à trancher à l'interview
 
 - Versions PHP / Laravel / base de données : `<version>` à remplacer.
-- Outil de build front (Vite ou autre) et bibliothèque UI éventuelle.
+- Compilateur front (Vite ou Webpack) ajouté au `package.json`
+  fourni, version de la librairie d'icônes, bibliothèque UI éventuelle.
 - Navigation mobile : offcanvas seul (défaut), barre basse seule,
   ou les deux, selon le type d'application ?
 - Librairie d'icônes : Tabler Icons (défaut), Remix Icon, Lucide
@@ -130,7 +140,10 @@ php artisan test
 
 ## Vérification avant premier commit
 
-- [ ] Tous les `<version>` remplacés, lockfile généré et commité.
+- [ ] Tous les `<version>` remplacés, lockfiles générés et commités.
+- [ ] **Bloquant** : icônes installées — librairie présente dans
+      `package.json`, `npm install` fait, build SCSS passe, icône
+      de contrôle rendue ; sinon initialisation non terminée.
 - [ ] `.env` réel hors dépôt, `.env.example` clés vides seulement.
 - [ ] Branche `dev` créée, `main` réservée à la publication.
 - [ ] Aide-mémoire commandes créé dans `docs/`.
