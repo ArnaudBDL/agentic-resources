@@ -31,9 +31,11 @@ multi-applications justifié au cadrage.
    attendra le besoin. Exception : `docker/` est **obligatoire dès
    la génération, jamais absent, jamais vide**, livré rempli :
    compose fonctionnel pour la base de données et les services du
-   projet (et l'application si pertinent selon la stack), un
-   fichier compose complet par environnement, `.env.example`
-   aligné, commande de démarrage documentée dans le README,
+   projet (et l'application si pertinent selon la stack), structure
+   `containers/<rôle>/<technologie>/` + `environments/compose.yml`
+   et surcouches par environnement (convention `docker`, devops),
+   `.env.example` (ou `.env.dist`) racine aligné, commande de
+   démarrage documentée dans le README,
    vérification que la base démarre. Un `docker/` absent ou vide
    est un défaut de génération bloquant ; seule exception, un brief
    qui tranche explicitement contre Docker, décision tracée dans le
@@ -57,9 +59,10 @@ multi-applications justifié au cadrage.
 
 La racine de référence est celle de
 `project-base-structure.md` (même dossier) : `docs/`, `docker/`,
-`.database/` (builds de base de données à la racine, au niveau de
-`app/`, `.github/`, `.ai/` ; jamais buildée dans le fichier de
-démarrage ni dans `app/`), `.github/` (workflows CI/CD obligatoires
+`.database/` (données de la base à la racine, volume ignoré par
+Git, au niveau de `app/`, `.github/`, `.ai/` ; aucune source
+versionnée dedans, jamais buildée dans le fichier de démarrage ni
+dans `app/`), `.github/` (workflows CI/CD obligatoires
 dès la génération, agents et skills Copilot copiés en local),
 `.ai/`, et `app/` différent à chaque projet avec `app/assets/`
 pour tous les projets à interface. Aucune bannière ni message de

@@ -1,6 +1,6 @@
 ---
 name: project-base-structure
-description: Structure de base racine imposée pour tous les projets : docs/, docker/, .database/ (migrations/fixtures/seeds versionnés, builds ignorés), .github/, .ai/, app/ différent à chaque projet, app/assets/ pour tous les projets avec interface.
+description: Structure de base racine imposée pour tous les projets : docs/, docker/ (containers/environments/scripts), .database/ (données de la base à la racine, ignorées par Git, jamais de source versionnée), .github/, .ai/, app/ différent à chaque projet, app/assets/ pour tous les projets avec interface.
 status: draft
 maturity: experimental
 ---
@@ -13,7 +13,7 @@ projet ; seul `app/` diffère d'un projet à l'autre selon la stack.
 ```text
 <projet>/
 ├── .ai/            contexte, cadrage, profil machine de l'agent
-├── .database/      builds et artefacts de base de données
+├── .database/      données de la base (volume), ignorées par Git
 ├── .github/        workflows CI/CD, agents et skills Copilot locaux
 ├── app/            code applicatif (différent à chaque projet)
 │   └── assets/     sources front, pour tous les projets
@@ -25,18 +25,31 @@ projet ; seul `app/` diffère d'un projet à l'autre selon la stack.
 
 1. **`docs/`** : documentation humaine (démarrage, commandes,
    décisions). Jamais de code, jamais de notes d'agent (`.ai/`).
+   Profil reprise numéroté : `docs/pages/NN_slug.md` (00 à 19,
+   `99_*` annexes et mémo commandes), index dans le README racine,
+   visuels dans `docs/assets/` (voir convention documentation).
 2. **`docker/`** : obligatoire dès la génération, jamais absent ni
-   vide ; compose fonctionnel base de données et services,
-   `.env.example` aligné, commande de démarrage documentée.
-   Exception seulement si le brief tranche explicitement contre
-   Docker, décision tracée.
-3. **`.database/`** : emplacement racine de la base de données, au
-   même niveau que `app/`, `.github/`, `.ai/` : `migrations/`,
-   `seeds/`, `fixtures/` (**sources versionnées**) et les
-   builds/artefacts (base construite, dumps de travail, **ignorés
-   par Git** sauf décision tracée contraire). La base n'est
-   **jamais buildée dans le fichier de démarrage** (`server.js` ou
-   équivalent) **ni dans `app/` ni dans `src/`**.
+   vide ; structure `containers/<rôle>/<technologie>/`
+   (`Dockerfile`, `config/`, `scripts/`), `environments/compose.yml`
+   et surcouches `compose.<environnement>.yml`, `scripts/` communs ;
+   compose fonctionnel base de données et services, `.env.example`
+   (ou `.env.dist`) racine aligné, commande de démarrage documentée
+   et vérifiée. Détail : convention `docker` (devops). Exception
+   seulement si le brief tranche explicitement contre Docker,
+   décision tracée.
+3. **`.database/`** : **données de la base de données à la racine**,
+   au même niveau que `app/`, `.github/`, `.ai/` : répertoire monté
+   en volume sur le répertoire de données du moteur par le service
+   `database` de `docker/`, builds et artefacts compris,
+   **entièrement ignoré par Git** (`.database/` dans le `.gitignore`
+   de référence). **Aucune source versionnée dedans** : ni migrations,
+   ni fixtures, ni seeds — ils vivent à l'emplacement natif de la
+   stack (Symfony : `app/migrations/`, `src/DataFixtures/` ;
+   Laravel : `database/`) ou, hors framework, dans
+   `database/{migrations,fixtures,seeds}/` à la racine du projet,
+   hors `src/`. La base n'est **jamais buildée dans le fichier de
+   démarrage** (`server.js` ou équivalent) **ni dans `app/` ni
+   dans `src/`**.
 4. **`.github/`** : `workflows/` CI/CD **obligatoire dès la
    génération, jamais absent** (voir convention GitHub Actions) ;
    `agents/` et `skills/` Copilot **copiés en local** dans le
@@ -48,11 +61,15 @@ projet ; seul `app/` diffère d'un projet à l'autre selon la stack.
    framework et backend), avec couches obligatoires
    controllers/services/models ou équivalent, jamais `src/` plat.
 6. **`app/assets/` pour tous les projets** avec interface :
+   `entries/` (points d'entrée du bundler, un par zone : site /
+   administration), `controllers/` si Stimulus (ou équivalent),
    `scss/` (architecture découpée, voir convention SCSS),
-   `images/`, `fonts/`, `video/`, `audio/`, `scripts/` lorsque
+   `images/`, `fonts/`, `videos/`, `audios/`, `scripts/` lorsque
    nécessaire. Sources compilées/copiées vers le répertoire servi
    (`public/` ou équivalent) par Vite ou Webpack ; aucun CSS
-   manuscrit dans le répertoire servi.
+   manuscrit dans le répertoire servi ; toute entrée référencée par
+   une vue ou un gabarit de base est déclarée au bundler, et tout
+   dossier copié par le bundler existe (vérifié, pas supposé).
 7. **Aucune bannière ni message de démonstration ou
    d'infrastructure dans l'interface**, même en démo, sur aucune
    page : pas de bandeau « démonstration locale », pas de message

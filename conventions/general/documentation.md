@@ -33,6 +33,7 @@ La racine de référence d'un projet créé est :
 ├── .ai/         travail de l'agent : contexte, cadrage, notes
 ├── app/        l'application (mono) — apps/<nom>/ si multi justifié
 ├── docker/      conteneurisation
+├── .database/   données de la base (volume), ignorées par Git
 ├── docs/        documentation du projet (cette convention)
 ├── README.md    point d'entrée humain
 ├── AGENTS.md    point d'entrée agent, court, commandes et pointeurs
@@ -188,6 +189,13 @@ projet à l'autre, absences tracées.
   il ne s'impose pas au quotidien.
 - Présentation, conditionnalité et correspondance avec arc42/Diátaxis :
   `templates/documentation/reprise/README.md`.
+- Instanciation de référence : `docs/pages/NN_slug.md` (00 à 19,
+  numéros stables d'un projet à l'autre), `99_appendix.md`,
+  `99_memo.md` (aide-mémoire commandes par thème : maker, entités,
+  formulaires, debug, assets, authentification, traductions…),
+  visuels dans `docs/assets/`, index des pages dans le README
+  racine. Les liens de navigation entre pages sont vérifiés comme
+  le reste : un lien vers un ancien nom de fichier est un bug.
 - Le cœur léger continue d'exister à côté : README racine,
   aide-mémoire commandes, ADR et CHANGELOG ne sont pas remplacés par
   le profil, ils sont référencés par lui.

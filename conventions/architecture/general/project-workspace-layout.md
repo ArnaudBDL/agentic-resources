@@ -18,6 +18,7 @@ Quand un projet se crée, sa racine contient :
 ├── app/                  # mono-application par défaut : le code de l'unique application
 │                         # (multi justifié : apps/<nom>/ à la place — apps/web/, apps/api/…)
 ├── docker/                # conteneurs et environnements
+├── .database/             # données de la base (volume), ignorées par Git
 ├── docs/                  # documentation humaine
 ├── .github/               # plateforme GitHub + projection Copilot
 │   ├── instructions/      #   règles scopées applyTo
@@ -28,6 +29,8 @@ Quand un projet se crée, sa racine contient :
 ├── AGENTS.md              # court : commandes, carte, règles, pointeurs
 ├── README.md              # humain : démarrer, contribuer
 ├── .gitignore             # référence, avant le premier commit
+├── .env.example           # modèle d'environnement racine, placeholders
+│                          # (.env.dist accepté comme nom équivalent tracé)
 ├── .editorconfig
 └── .gitattributes
 ```
@@ -56,14 +59,20 @@ défaut. La numérotation ne survit que dans le profil optionnel
   `packages/`) que s'il existe réellement : adaptation documentée
   dans `.ai/`, pas défaut.
 - **`docker/`** : **obligatoire dès la génération, jamais absent,
-  jamais vide.** Définitions de conteneurs par rôle de service,
-  compose fonctionnel pour la base de données et les services du
-  projet (et l'application si pertinent selon la stack), un fichier
-  compose complet par environnement, `.env.example` aligné,
-  commande de démarrage documentée dans le README, vérification
-  que la base démarre. Sans code métier ni secret. Pas de question
+  jamais vide.** `containers/<rôle>/<technologie>/` (`Dockerfile`,
+  `config/`, `scripts/`), `environments/compose.yml` + surcouches
+  `compose.<environnement>.yml`, `scripts/` communs (convention
+  `docker`, devops) ; compose fonctionnel pour la base de données
+  et les services du projet (et l'application si pertinent selon la
+  stack), `.env.example` (ou `.env.dist`) racine aligné, commande
+  de démarrage documentée dans le README, vérification que la base
+  démarre. Sans code métier ni secret. Pas de question
   d'initialisation : défaut présent ; seul un brief qui tranche
   explicitement contre Docker fait exception, décision tracée.
+- **`.database/`** : données de la base à la racine, volume du
+  service `database`, entièrement ignoré par Git ; aucune source
+  versionnée dedans (migrations/fixtures/seeds : emplacement natif
+  de la stack ou `database/` racine hors framework).
 - **`docs/`** : documentation humaine légère (aide-mémoire
   commandes, architecture, `docs/adr/`, runbooks) ; profil reprise
   numéroté seulement si le projet le demande.
@@ -96,13 +105,15 @@ on ne déplace pas pour uniformiser.
 
 ## Racine de base et emplacements imposés (complément)
 
-Racine : `docs/`, `docker/` (rempli), `.database/` (builds base de
-données, au niveau de `app/`, `.github/`, `.ai/`), `.github/`
+Racine : `docs/`, `docker/` (rempli), `.database/` (données de la
+base, volume ignoré par Git, au niveau de `app/`, `.github/`,
+`.ai/` ; migrations/fixtures/seeds hors `.database/`), `.github/`
 (`workflows/` CI/CD obligatoire dès la génération ; `agents/` et
 `skills/` Copilot copiés en local), `.ai/`, `app/` (mono par
 défaut, différent à chaque projet ; `apps/<nom>/` en multi
 justifié). Dans `app/` : `app/assets/` pour tous les projets
-(scss en partials découpés, images, fonts, video, audio, scripts),
+(entries par zone, controllers si Stimulus, scss en partials
+découpés, images, fonts, videos, audios, scripts),
 `config/` déclaratif uniquement avec routes dans `config/routes`
 uniquement, `src/` structuré controllers/services/models ou
 équivalent, tests découpés par domaine en miroir du code. Détail :

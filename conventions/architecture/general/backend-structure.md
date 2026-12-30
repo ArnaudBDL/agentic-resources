@@ -164,10 +164,14 @@ portent le même nom de domaine, à un endroit évident.
 
 ### Base de données hors `src/`
 
-Les migrations SQL vivent **hors de `src/`**, dans `database/` à la
-racine de l'application : `.database/migrations/`, et
-`.database/seeds/` si des données initiales sont nécessaires. Jamais
-de fichier de migration dans le code source applicatif. Nommage
+Les migrations SQL vivent **hors de `src/`** et **hors de
+`.database/`** (`.database/` racine = données de la base, volume
+ignoré par Git, aucune source versionnée) : à l'emplacement natif
+de la stack (Symfony : `app/migrations/` ; Laravel : `database/`)
+ou, hors framework, dans `database/migrations/` à la racine du
+projet, et `database/seeds/` si des données initiales sont
+nécessaires. Jamais de fichier de migration dans le code source
+applicatif. Nommage
 générique provisoire en attendant la syntaxe maison du mainteneur :
 un fichier par migration, préfixe d'ordre croissant et nom explicite
 (exemple générique : `0001_create_users.sql`) — **format provisoire,
@@ -200,9 +204,10 @@ Tout projet **avec base de données** livre, dès la génération :
 - une **commande documentée** pour charger les fixtures (README et
   aide-mémoire des commandes), vérifiée avant livraison.
 
-Emplacement : `.database/fixtures/` et `.database/seeds/` à la racine
-de l'application, hors `src/` (ou l'emplacement du framework,
-documenté : par exemple `DataFixtures/` en Symfony).
+Emplacement : emplacement natif de la stack (Symfony :
+`src/DataFixtures/` ; Laravel : `database/seeders/`) ou, hors
+framework, `database/fixtures/` et `database/seeds/` à la racine du
+projet, hors `src/` et hors `.database/` (données, ignorées par Git).
 
 ### Comptes fictifs de développement (défaut maison)
 
@@ -347,9 +352,11 @@ modèles, sécurité, configuration, vues.
   écart tracé.
 - **Tests découpés par domaine/fonctionnalité**, structure miroir
   du code ; jamais tous les tests en un seul fichier.
-- **Builds de base de données à la racine `.database/`**, jamais
-  buildée dans le fichier de démarrage ni dans `app/` ; migrations,
-  fixtures, seeds hors `src/`.
+- **Données de la base à la racine `.database/`** (volume ignoré
+  par Git, aucune source versionnée), jamais buildée dans le
+  fichier de démarrage ni dans `app/` ; migrations, fixtures,
+  seeds à l'emplacement natif de la stack ou dans `database/`
+  racine, hors `src/` et hors `.database/`.
 - **Rendu/API** : question d'initialisation SSR seul / SSR + API
   (défaut si API demandée, front SSR ne consommant pas l'API) /
   SPA + API / API seule, réponse au profil. Détail : convention

@@ -184,12 +184,15 @@ l'appui, sans documentation externe.
 
 ## Base de données, assets, messages publics
 
-- Migrations SQL **hors de `src/`** : `.database/migrations/` à la
-  racine de l'application (+ `.database/seeds/` si besoin), nommage
+- Migrations SQL **hors de `src/`** et hors `.database/`
+  (`.database/` racine = données de la base, volume ignoré par
+  Git) : `database/migrations/` à la racine du projet
+  (+ `database/seeds/`, `database/fixtures/` si besoin), nommage
   générique provisoire en attendant la syntaxe maison du mainteneur.
-- Assets sources dans `assets/` (`scss/`, `images/`, `fonts/`,
-  `video/`, `audio/`, `scripts/` si nécessaire), au même niveau que
-  `public/` et `src/`, compilés/copiés vers `public/` par Vite ou
-  Webpack (choix à l'initialisation).
+- Assets sources dans `app/assets/` (`entries/` par zone, `scss/`,
+  `images/`, `fonts/`, `videos/`, `audios/`, `scripts/` si
+  nécessaire), au même niveau que `public/` et `src/`,
+  compilés/copiés vers `public/` par Vite ou Webpack (choix à
+  l'initialisation).
 - Jamais de message d'infrastructure au visiteur, même en démo :
   message public neutre, détail technique dans les logs et le README.

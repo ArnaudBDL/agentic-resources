@@ -332,9 +332,11 @@ configuration du moteur de rendu.
 
 ## Structure imposée, rendu, vues (complément bloquant)
 
-- Racine : `docs/`, `docker/`, `.database/` (builds base de
-  données à la racine ; **jamais buildée dans `server.js` ni dans
-  `app/`**), `.github/` (workflows CI/CD obligatoires dès la
+- Racine : `docs/`, `docker/`, `.database/` (données de la base à
+  la racine, volume ignoré par Git, aucune source versionnée ;
+  migrations/fixtures/seeds dans `database/` racine ; **jamais
+  buildée dans `server.js` ni dans `app/`**), `.github/`
+  (workflows CI/CD obligatoires dès la
   génération, agents/skills Copilot copiés en local), `.ai/`,
   `app/` avec `app/assets/` (scss en partials découpés tokens /
   base / layouts / composants / pages, jamais un seul

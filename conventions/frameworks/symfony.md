@@ -84,6 +84,12 @@ Règles :
 
 - Mapping en attributs PHP 8 (`#[ORM\Entity]`, `#[ORM\Column]`, …),
   pas en annotations ni en XML/YAML, sauf contrainte du projet.
+  `repositoryClass` explicite sur `#[ORM\Entity]`.
+- Chaque colonne est entièrement explicite : nom (protégé entre
+  backticks si mot réservé), `type` (`Types::…`), `length` quand le
+  type en a une, `nullable` écrit même quand il vaut `false`.
+  Propriété typée, docblock `@var` quand il apporte le type métier,
+  getter typé, setter typé retournant `static` (chaînable).
 - Identifiant UUID (générateur Ramsey UUID) plutôt qu'un entier
   auto-incrémenté, lorsque le projet l'a adopté : l'identifiant est
   stable, non devinable et générable avant insertion.
@@ -96,10 +102,11 @@ Règles :
   (par exemple `columnDefinition` pour un `ENUM` MySQL), en cohérence
   avec l'énumération PHP correspondante dans `Enum/`.
 - La classe est découpée en sections commentées, dans un ordre
-  constant : identifiant, informations propres à l'entité, relations.
-  Exemple de marqueurs : `// ID`, `// PRODUCT INFO`,
+  constant : identifiants, informations propres à l'entité,
+  relations, puis séparateur et getters/setters dans les mêmes
+  sections. Exemple de marqueurs : `// ID's`, `// INFOS`,
   `// RELATIONSHIPS`. Le même découpage se retrouve d'une entité
-  à l'autre.
+  à l'autre : repères visuels pour l'œil humain.
 - Relations : déclarer explicitement le comportement de suppression
   et de cascade (`orphanRemoval`, `cascade`) plutôt que de le laisser
   implicite. Dans une application multi-tenant, chaque entité métier
@@ -185,10 +192,9 @@ du Maker Symfony : `index`, `new`, `show`, `edit`, `delete`.
 
 ```text
 templates/
-├── bases/
-│   ├── dashboard.html.twig
-│   ├── webapp.html.twig
-│   └── website.html.twig
+├── base/
+│   ├── front-office.html.twig
+│   └── back-office.html.twig
 ├── layout/
 │   └── webapp/
 │       ├── navbar.html.twig
@@ -215,8 +221,12 @@ templates/
 └── emails/
 ```
 
-- `bases/` : les squelettes de page (un par grande zone de
-  l'application : site public, application, tableau de bord).
+- `base/` : les squelettes de page, un par grande zone de
+  l'application, nommés comme les zones et comme les entrées
+  d'assets : `front-office` (site public), `back-office`
+  (administration/manager). Chaque base déclare `lang`, meta
+  SEO/OG de base et l'entrée d'assets de sa zone, déclarée au
+  bundler ; aucun style en ligne dans les pages.
 - `layout/` : les zones structurelles d'une base (barre de
   navigation, barre latérale, barre supérieure), regroupées
   par zone.
@@ -277,22 +287,33 @@ sans recherche, et de prévoir où ira le prochain ajout.
 
 ## Structure de base, entités, assets (complément)
 
-- Racine imposée commune : `docs/`, `docker/`, `.database/`
-  (builds base de données), `.github/` (workflows CI/CD
-  obligatoires, agents/skills Copilot copiés en local), `.ai/`,
-  `app/` portant le projet Symfony (différent à chaque projet).
-- **`app/assets/`** pour tous les projets : `scss/` en partials
-  découpés (tokens, base, layouts, composants, pages), images,
-  fonts, video, audio, scripts ; compilé vers le répertoire servi,
-  aucun CSS manuscrit servi, jamais un `styles.scss` monolithique.
+- Racine imposée commune : `docs/`, `docker/`
+  (`containers/<rôle>/<technologie>/`, `environments/compose.yml`
+  + surcouches, convention `docker` devops), `.database/`
+  (données de la base, volume ignoré par Git, aucune source
+  versionnée), `.github/` (workflows CI/CD obligatoires,
+  agents/skills Copilot copiés en local), `.ai/`, `app/` portant
+  le projet Symfony (différent à chaque projet) ; `.env.dist`
+  (ou `.env.example`) racine comme modèle, `.env` applicatif
+  généré ou local, jamais commité avec des valeurs réelles.
+- **`app/assets/`** pour tous les projets : `entries/` par zone
+  (front-office / back-office), `controllers/` Stimulus si utilisé,
+  `scss/` en partials découpés (tokens, base, layouts, composants,
+  ui, thèmes, pages, shames), `images/`, `fonts/`, `videos/`,
+  `audios/`, `scripts/` ; compilé/copié vers le répertoire servi
+  (`public/build/` avec Webpack Encore ou équivalent), aucun CSS
+  manuscrit servi, jamais un `styles.scss` monolithique, entrées
+  référencées = entrées déclarées au bundler.
 - **Entités** : une classe par entité dans `src/Entity/`, mapping
   Doctrine en attributs PHP 8, repository dédié dans
   `src/Repository/` par entité requêtée, aucune requête dans les
   contrôleurs ni les vues, logique métier dans `src/Service/`,
   contrôleurs minces dans `src/Controller/`. Login User = e-mail
   unique, mémo anti-phishing champ User chiffré au repos.
-  Migrations hors `src/` (dossier migrations du projet), builds
-  base dans `.database/` racine.
+  Migrations à l'emplacement natif `app/migrations/`, fixtures
+  dans `src/DataFixtures/`, données de la base dans `.database/`
+  racine (volume ignoré par Git) : jamais de migration ni de
+  fixture dans `.database/`.
 - **Multilingue FR/EN** : traductions externalisées
   (`translations/`), aucun texte en dur dans les gabarits Twig,
   sélecteur de langue, `hreflang` aligné, langue par défaut
