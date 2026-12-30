@@ -32,6 +32,27 @@ Les agents doivent :
 Une confirmation humaine ne permet pas de contourner une restriction
 de l'environnement ou une policy obligatoire.
 
+## Vérification des copies locales avant développement ou refonte
+
+Avant de commencer un développement, une génération ou une
+refonte, l'agent vérifie **automatiquement** — sans attendre
+qu'on le lui demande — l'état des copies locales qu'il va
+utiliser : le clone local du référentiel `agentic-resources` et
+le projet cible, quand ils existent. Pour chacune : branche
+courante et tête (commit), retard ou avance par rapport au
+distant, modifications locales non commitées, fichiers non
+suivis. Il synchronise ce qui peut l'être sans risque (récupérer
+le distant, mettre à jour une copie propre) ou signale l'écart
+avant d'écrire. **Jamais de travail sur une copie périmée en
+silence.** Si l'écart est bloquant — conflit, modifications
+locales incompatibles avec la tâche, divergence qui exige un
+choix humain — c'est un cas de blocage légitime : arrêt
+documenté (constat copie par copie) et question courte, avant
+toute écriture ; après la réponse, reprise sans revalider
+l'ensemble. Le résultat de la vérification se dit dans le compte
+rendu. Une copie périmée non signalée est un défaut bloquant à
+la checklist.
+
 ## Brief complet et demande d'exécution
 
 Quand l'utilisateur fournit un brief complet — objectif,
@@ -63,7 +84,12 @@ L'agent ne bloque et ne demande une validation que si :
 - l'action est sensible ou irréversible (production, suppression,
   publication, déploiement) ;
 - elle écraserait ou supprimerait de l'existant ;
-- elle exige un secret ou un paiement réel.
+- elle exige un secret ou un paiement réel ;
+- une copie locale à utiliser (clone `agentic-resources`, projet
+  cible) est périmée ou divergente de façon bloquante (conflit,
+  modifications locales incompatibles) — vérification automatique
+  avant développement ou refonte, jamais de travail en silence
+  sur une copie périmée (voir section ci-dessus).
 
 Dans ces cas : question courte et ciblée, puis reprise de
 l'exécution dès la réponse, sans revalider l'ensemble du plan. Un

@@ -24,6 +24,14 @@ TODO commande build
 
 ## Règles non négociables
 
+- Avant de développer, générer ou refondre : vérifier
+  automatiquement les copies locales utilisées (clone local
+  d'`agentic-resources` et ce projet) — branche et tête,
+  retard/avance sur le distant, modifications locales non
+  commitées, fichiers non suivis. Synchroniser sans risque ou
+  signaler l'écart avant d'écrire ; jamais de travail sur une
+  copie périmée en silence. Écart bloquant (conflit, modifications
+  locales incompatibles) : arrêt documenté et question.
 - Ne jamais écraser un fichier existant sans diff montré et
   validation ; rapporter créés / préservés / non générés.
 - Brief complet + demande de développer : présenter brièvement le

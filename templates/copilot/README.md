@@ -23,7 +23,13 @@ possible, ils ne se contredisent pas.
 2. Ouvrir le chat Copilot, vérifier que l'agent `project-init`
    apparaît dans le sélecteur d'agents (et/ou taper `/project-init`
    pour voir le skill).
-3. Le lancer avec un brief : il doit d'abord regarder le dossier
+3. Le lancer avec un brief : il doit d'abord vérifier
+   automatiquement les copies locales (clone de la bibliothèque et
+   projet cible : branche et tête, retard/avance sur le distant,
+   modifications locales non commitées, fichiers non suivis),
+   synchroniser sans risque ou signaler l'écart — jamais travailler
+   sur une copie périmée en silence ; écart bloquant = arrêt
+   documenté et question. Puis regarder le dossier
    (vierge ou existant), ne poser que les questions non tranchées
    par le brief et les défauts maison, présenter brièvement le
    plan, puis enchaîner dans la même exécution — installation des

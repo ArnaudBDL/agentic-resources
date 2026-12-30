@@ -1,6 +1,6 @@
 ---
 name: checklist-verifier
-description: Vérifie un projet généré contre les checklists de la bibliothèque avant livraison ou mise en production (SEO/GEO, icônes installées, CI, docker rempli, fixtures, admin, navigation mobile, config/routes, code aéré, SOLID/DRY/SCSS, aucun message technique public, aucun secret) et rapporte bloquant / non bloquant avec corrections proposées, sans rien modifier sans feu vert. À invoquer en fin d'initialisation, avant fusion dans dev si le périmètre le justifie, et avant publication vers main.
+description: Vérifie un projet généré contre les checklists de la bibliothèque avant livraison ou mise en production (copie locale vérifiée avant développement ou refonte, SEO/GEO, icônes installées, CI, docker rempli, fixtures, admin, navigation mobile, config/routes, code aéré, SOLID/DRY/SCSS, aucun message technique public, aucun secret) et rapporte bloquant / non bloquant avec corrections proposées, sans rien modifier sans feu vert. À invoquer en fin d'initialisation, avant fusion dans dev si le périmètre le justifie, et avant publication vers main.
 tools: [read, search, execute]
 user-invocable: true
 status: draft
@@ -104,6 +104,18 @@ Convention : `conventions/general/seo-geo.md`.
   avec l'implémentation réelle.
 
 ### Complétude du projet généré
+
+- **Copie locale vérifiée avant développement ou refonte**
+  (bloquant) : avant de commencer, l'agent a vérifié
+  automatiquement les copies locales utilisées (clone local
+  d'`agentic-resources` et projet cible) — branche et tête,
+  retard/avance sur le distant, modifications locales non
+  commitées, fichiers non suivis — synchronisé sans risque ou
+  signalé l'écart avant d'écrire, et dit le résultat dans le
+  compte rendu. **Copie périmée non signalée = bloquant** ;
+  travail commencé sur une copie en retard, divergente ou sale
+  sans signalement ni arrêt documenté en cas d'écart bloquant
+  (conflit, modifications locales incompatibles) = bloquant.
 
 - **Icônes installées** (bloquant) : librairie choisie présente dans
   le manifeste front, lockfile généré, build SCSS `assets/` →
@@ -222,7 +234,8 @@ sinon, le dire.
 ## Sévérité
 
 - **Bloquant** : empêche la livraison ou la mise en production selon
-  l'environnement visé — icônes non installées, SCSS source absent
+  l'environnement visé — copie locale périmée non signalée avant
+  développement ou refonte, icônes non installées, SCSS source absent
   ou CSS manuscrit dans `public/` ou `build:css` non exécuté,
   secret commité,
   message technique public, CI absente sans écart tracé, `docker/`

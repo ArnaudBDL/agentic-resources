@@ -10,6 +10,14 @@ agentic-resources, dont le clone local se trouve à :
 
 ## D'abord, regarder
 
+0. Vérifier automatiquement les copies locales avant tout
+   développement, génération ou refonte : clone local de la
+   bibliothèque et projet cible — branche et tête, retard/avance
+   sur le distant, modifications locales non commitées, fichiers
+   non suivis. Synchroniser sans risque ou signaler l'écart avant
+   d'écrire ; jamais de travail sur une copie périmée en silence.
+   Écart bloquant (conflit, modifications locales incompatibles) :
+   arrêt documenté et question courte.
 1. Examiner le dossier ouvert : vierge, ou déjà des fichiers ?
 2. Lire dans la bibliothèque, et seulement cela d'abord :
    `BOOTSTRAP.md`, `registry/index.yaml`, puis les catalogues des

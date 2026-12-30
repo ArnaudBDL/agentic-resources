@@ -18,6 +18,18 @@ au niveau utilisateur pour le déclencheur « nouveau projet »
 
 ### Découvrir
 
+**Vérification des copies locales (automatique, avant d'écrire)** :
+avant tout développement, génération ou refonte, vérifier l'état
+des copies locales utilisées — clone local d'`agentic-resources`
+et projet cible : branche et tête, retard/avance sur le distant,
+modifications locales non commitées, fichiers non suivis.
+Synchroniser ce qui peut l'être sans risque ou signaler l'écart
+avant d'écrire ; jamais de travail sur une copie périmée en
+silence. Écart bloquant (conflit, modifications locales
+incompatibles) : arrêt documenté et question courte. Résultat dit
+dans le compte rendu ; copie périmée non signalée = bloquant
+(checklist-verifier).
+
 Examiner le dossier ouvert : vierge ou existant ? Lire
 `BOOTSTRAP.md` et `registry/index.yaml` de la bibliothèque, puis
 seulement les catalogues utiles. Ne rien générer à ce stade.
