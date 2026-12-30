@@ -1,340 +1,309 @@
-# Project Framing Workflow
+---
+name: project-framing
+description: Cadrage allégé d'un projet en cinq temps — qualifier/découvrir, définir (PRD), concevoir (RFC, C4/arc42 allégé, ADR), valider, livrer par tranches. Checklist des 13 phases en annexe, readiness par tranche.
+statut: draft
+---
+
+# Workflow — Cadrage de projet (project framing)
+
+> Statut : draft / expérimental. À relire et arbitrer avant de passer
+> en ressource active.
 
 ## Objectif
 
-Coordonner le cadrage d'un projet, depuis une idée ou une demande floue
-jusqu'à un dossier prêt à passer en spécifications puis en exécution :
-problème compris, utilisateurs identifiés, valeur formulée, périmètre
-arbitré, risques nommés, décisions tracées.
+Passer d'une idée ou d'une demande floue à des tranches livrables,
+sans effet tunnel : comprendre le problème, définir le produit,
+concevoir juste assez, valider, puis livrer par tranches verticales
+spécifiées une à une. Le cadrage produit des décisions et des
+documents, pas du code — sauf prototype explicitement décidé pour
+tester une hypothèse.
 
-Ce workflow orchestre des capacités spécialisées. Il ne les remplace pas :
+Ce workflow orchestre des capacités spécialisées, il ne les remplace
+pas :
 
-- la compréhension du contexte existant relève de la convention
-  `project-discovery` ;
-- l'analyse et la clarification des besoins relèvent du skill
-  `requirements-analysis` ;
-- la conduite des entretiens relève du skill `framing-interview` ;
-- la revue transverse relève du skill `alignment-review` ;
-- la conception technique relève du skill `architecture-design` ;
-- les règles d'écriture et de gouvernance des specs relèvent de la
-  convention `specifications`.
+- l'entretien relève du skill `framing-interview` ;
+- la revue de cohérence relève du skill `alignment-review` ;
+- l'écriture des spécifications relève de la convention
+  `specifications` ;
+- les décisions structurantes sont des ADR au format MADR dans
+  `docs/adr/NNNN-titre.md`, immuables, remplacées par supersession —
+  pas de registre de décisions maison.
 
-Le cadrage produit des décisions et des documents, pas du code. Aucune
-implémentation ne démarre avant le gate de Definition of Ready (phase 12),
-sauf prototype explicitement décidé pour valider une hypothèse.
+## Cadre de spécification : le nôtre
 
-## Déclencheurs
+Ni OpenSpec ni Spec Kit ne sont imposés. La référence, ce sont nos
+propres spécifications techniques (convention `specifications`,
+gabarits de ce lot). On peut s'inspirer d'un cadre externe selon le
+projet — par exemple les delta specs en brownfield — sans en adopter
+l'outillage ni les cérémonies. Si un projet adopte un cadre externe,
+c'est une décision tracée en ADR, pas un défaut de la bibliothèque.
 
-- Nouvelle idée de produit, de service ou d'application à cadrer.
-- Demande client ou interne dont le périmètre n'est pas encore arbitré.
-- Projet existant dont le cadrage est absent ou périmé : utiliser alors
-  le workflow `project-reframing`, qui réutilise les phases ci-dessous
-  après audit de l'existant.
-- Pivot majeur : changement de cible, de modèle ou de périmètre.
+## Déclencheurs et point de départ
 
-## Entrées
+À l'ouverture d'un projet, l'agent regarde d'abord ce qui existe :
 
-Selon leur disponibilité :
+- **Projet vierge** : lancer l'interview (`framing-interview`), puis
+  dérouler les cinq temps ci-dessous. Le cadrage technique — stacks
+  **et leurs versions** — se décide pendant l'interview, jamais en
+  défaut silencieux de l'agent ni en valeur figée dans la
+  bibliothèque. Les versions retenues sont écrites dans le PRD/RFC,
+  justifiées en ADR si le choix est structurant, et matérialisées par
+  les lockfiles et fichiers de version du projet.
+- **Projet existant** : si le cadrage n'a pas été fait, le refaire
+  (workflow `project-reframing`) ; s'il existe, le consolider —
+  relire les sources, vérifier qu'elles décrivent encore le réel,
+  convertir chaque écart arbitré en proposition de changement
+  (delta) plutôt qu'en réécriture silencieuse.
+- **Pivot majeur** : changement de cible, de modèle ou de périmètre —
+  reprendre au temps 1, en gardant l'historique des décisions.
 
-- l'expression initiale du besoin, même informelle ;
-- le contexte du porteur : organisation, contraintes, échéances, budget ;
-- les documents, produits ou systèmes existants pertinents ;
-- les décisions déjà acceptées, qui ne sont pas rediscutées sans motif ;
-- les contraintes connues : réglementaires, techniques, calendaires.
+Si la demande est en réalité une simple tâche d'exécution, sortir du
+workflow et traiter la tâche directement.
 
-Une entrée absente n'est jamais inventée. Elle devient une question
-ouverte ou une hypothèse explicite, avec un responsable et une échéance
-de résolution.
+## Où vivent les documents
+
+Racine du projet : `.git/`, `.ai/`, `apps/`, `docker/`, `docs/`.
+
+- `.ai/` est le dossier de travail de l'agent : contexte, notes
+  d'interview, brouillons de cadrage (`.ai/cadrage/`). Ce que
+  l'assistant de code doit charger automatiquement vit aux endroits
+  natifs (par exemple `AGENTS.md` court à la racine, instructions
+  scopées par chemin, skills/agents aux formats natifs), pas dans
+  `.ai/`.
+- `docs/` porte les livrables validés : `docs/product/prd.md`,
+  `docs/architecture/` (arc42 allégé + C4), `docs/adr/`,
+  `docs/domain/` (glossaire, invariants, états),
+  `docs/specs/<feature>/spec.md` (une spec par feature/changement).
+- Les contrats machine-lisibles (OpenAPI, AsyncAPI, JSON Schema)
+  vivent près du code qui les implémente, dans l'app concernée, et
+  sont référencés depuis la spec de feature.
+- Le suivi des tâches se fait sur GitHub (Issues + Projects), pour
+  tous les projets, petits compris : pas de fichier de tâches local
+  concurrent.
+
+Génération non destructive : on ne crée que ce qui manque, on
+n'écrase jamais un fichier existant sans accord explicite ; toute
+génération est précédée d'un plan et d'un diff prévisualisé.
 
 ## Principes
 
-1. **Non-invention.** Tout fait non vérifié est marqué comme hypothèse.
-   Une proposition de l'agent n'est jamais présentée comme une exigence
-   acceptée.
-2. **Problème avant solution.** Aucune capacité n'est retenue sans le
+1. **Non-invention.** Un fait non vérifié est une hypothèse marquée
+   comme telle. Une proposition de l'agent n'est jamais présentée
+   comme une exigence acceptée. Une entrée absente devient une
+   question ouverte avec responsable et échéance.
+2. **Problème avant solution.** Aucune capacité retenue sans le
    problème qu'elle résout et l'utilisateur qu'elle sert.
-3. **Proportionnalité.** La profondeur du cadrage suit l'enjeu : un outil
+3. **Proportionnalité.** La profondeur suit l'enjeu : un outil
    interne simple ne reçoit pas le dossier d'une plateforme régulée.
-   Chaque phase peut être allégée, mais son allègement est décidé et
-   tracé, pas subi.
-4. **Décisions tracées.** Tout arbitrage structurant est enregistré selon
-   la convention `decision-recording` : contexte, options, décision,
-   conséquences.
-5. **Questions ouvertes visibles.** Le registre des questions ouvertes
-   est un livrable permanent, pas un brouillon qu'on oublie.
-6. **Validation humaine.** Les gates et arbitrages suivent la policy
-   `human-in-the-loop` : l'agent propose, le porteur tranche.
+   Alléger est permis ; l'allègement est décidé et tracé, pas subi.
+4. **Finance et gouvernance tôt.** Budget cadre, décideur et
+   critères d'arrêt se posent dès la définition, pas en fin de
+   dossier quand tout est déjà engagé.
+5. **Readiness par tranche.** On ne fige pas un dossier complet en
+   big-bang : chaque tranche/feature passe sa propre Definition of
+   Ready (ci-dessous) quand son tour vient.
+6. **Validation humaine.** L'agent propose, le porteur tranche. Les
+   arbitrages structurants deviennent des ADR.
 
-## Vue d'ensemble des phases
+## Les cinq temps
 
-| # | Phase | Question centrale | Sortie principale |
-|---|---|---|---|
-| 0 | Qualifier | De quel type de projet s'agit-il ? | Fiche de qualification |
-| 1 | Interview | Que sait-on, que manque-t-il ? | Compte rendu d'interview, questions ouvertes |
-| 2 | Problème et hypothèses | Quel problème, pour qui, prouvé comment ? | Énoncé du problème, registre d'hypothèses |
-| 3 | Utilisateurs | Qui sont les acteurs et leurs besoins réels ? | Cartographie des acteurs |
-| 4 | Valeur et modèle | Quelle valeur, quel modèle économique ? | Proposition de valeur, modèle |
-| 5 | Capacités cœur | Que doit faire le système, et ne pas faire ? | Liste des capacités, périmètre MVP |
-| 6 | Expérience | Comment l'utilisateur vit-il le parcours ? | Parcours cibles, principes UX |
-| 7 | Architecture | Comment le système est-il structuré ? | Architecture de principe, décisions |
-| 8 | Sécurité, privacy, legal | Quels risques et obligations ? | Exigences de sécurité et de conformité |
-| 9 | Delivery et opérations | Comment livre-t-on et exploite-t-on ? | Stratégie de livraison et d'exploitation |
-| 10 | Finance et gouvernance | Combien, qui décide, qui porte ? | Budget cadre, gouvernance |
-| 11 | Revue multi-rôles | Que voient les autres points de vue ? | Rapport de revue, verdict |
-| 12 | Definition of Ready | Peut-on exécuter sans deviner ? | Dossier prêt, ou écarts à fermer |
+### Temps 1 — Qualifier / Découvrir
 
-Les phases sont ordonnées mais itératives : une découverte en phase 8
-peut rouvrir la phase 5. Le retour arrière est normal ; il est tracé
+- **Question** : de quel projet s'agit-il, pour qui, avec quelles
+  contraintes dures, et que sait-on vraiment ?
+- **Actions** : qualifier (nature, horizon, risque, contraintes
+  date/budget/réglementation/existant imposé, profondeur de cadrage
+  proportionnée) ; conduire l'interview adaptative multi-points de
+  vue (`framing-interview`) ; relire les sources existantes avant de
+  questionner — on ne demande jamais ce qu'une source accessible dit
+  déjà.
+- **Sorties** : fiche de qualification (dans `.ai/cadrage/`), compte
+  rendu d'interview, registres ouverts (hypothèses, questions,
+  contradictions entre points de vue).
+- **Gate** : le porteur confirme nature, profondeur et rôles
+  d'interview activés. Aucune question bloquante sans responsable ni
+  échéance.
+
+### Temps 2 — Définir (PRD)
+
+- **Question** : quel problème, pour quels acteurs, quelle valeur,
+  quel périmètre — et combien, décidé par qui ?
+- **Actions** : rédiger le PRD léger (gabarit
+  `templates/documentation/product/prd-template.md`) : problème
+  observable sans mentionner la solution, acteurs (utilisateurs,
+  client payeur distinct le cas échéant, administrateurs), valeur et
+  alternatives dont « ne rien faire », capacités cœur / secondaires /
+  hors périmètre explicite, indicateurs de succès mesurables,
+  confirmé / non confirmé, questions ouvertes, registre de risques
+  unique (y compris risques externes), budget cadre, gouvernance,
+  critères d'arrêt/pivot.
+- **Sorties** : `docs/product/prd.md`, hypothèses critiques avec
+  moyen de validation et critère d'invalidation.
+- **Gate** : au moins un indicateur mesurable avant/après ; le hors
+  périmètre est écrit ; le financeur a vu budget cadre et critères
+  d'arrêt ; chaque capacité cœur trace vers un acteur et un élément
+  de valeur.
+
+### Temps 3 — Concevoir (RFC + C4/arc42 allégé + ADR)
+
+- **Question** : comment le système est-il structuré, et quels choix
+  sont irréversibles ?
+- **Actions** : pour chaque sujet de conception non trivial, une RFC
+  courte (gabarit `templates/documentation/architecture/rfc-template.md`) :
+  problème, options, proposition, conséquences. L'architecture
+  d'ensemble tient dans un arc42 allégé (sections 1, 3, 4, 5, 8, 9,
+  11, 12) avec diagrammes C4 contexte et conteneur en Mermaid
+  (gabarit `templates/documentation/architecture/architecture-template.md`).
+  Le domaine (glossaire, invariants, états) est fixé dans
+  `docs/domain/` (gabarit `templates/documentation/domain/domain-template.md`).
+  Sécurité, données sensibles et obligations sont cadrées ici, pas
+  après. Stacks et versions choisies à l'interview sont confirmées
+  ou révisées, et tracées.
+- **Sorties** : RFC acceptées, `docs/architecture/`, ADR MADR pour
+  chaque décision structurante, exigences de sécurité/conformité,
+  carte des dépendances externes avec alternatives ou plans de
+  sortie.
+- **Gate** : aucune dépendance critique sans alternative envisagée ;
+  les choix irréversibles sont nommés comme tels ; les données
+  sensibles et leur traitement sont cadrés ; les sujets juridiques
+  sont signalés sans que l'agent se substitue à un avis
+  professionnel.
+
+### Temps 4 — Valider
+
+- **Question** : le dossier raconte-t-il un seul et même projet, vu
+  de tous les angles ?
+- **Actions** : revue d'alignement (`alignment-review`) sur PRD,
+  RFC, architecture, domaine et ADR ; traitement des findings
+  (critique/haute/moyenne/basse) ; arbitrages du porteur tracés.
+- **Sorties** : rapport de revue avec verdict go / go avec réserves /
+  no-go, réserves assumées par écrit le cas échéant.
+- **Gate** : aucun finding critique ouvert sans arbitrage ; un
+  no-go assumé quand même est une décision tracée avec ses risques.
+
+### Temps 5 — Livrer par tranches
+
+- **Question** : quelle est la prochaine tranche verticale qui
+  délivre de la valeur et teste l'hypothèse la plus risquée ?
+- **Actions** : découper en tranches/features ordonnées par valeur
+  et par risque ; pour chaque tranche, écrire la spec de feature
+  (convention `specifications`, gabarit
+  `templates/documentation/specifications/feature-spec-template.md`),
+  puis le plan, puis les tâches en GitHub Issues/Projects ;
+  implémenter sur une branche par feature, mergée dans `dev` une
+  fois validée, `main` réservée à la publication (GitFlow maison) ;
+  déployer progressivement quand la tranche le demande (gabarit
+  `migration-rollout`).
+- **Sorties** : specs de feature acceptées, issues, incréments
+  livrés, PRD et architecture mis à jour au fil de l'eau — la
+  baseline, c'est git, pas une cérémonie.
+- **Gate** : la Definition of Ready de la tranche (ci-dessous),
+  tranche par tranche. Les tranches suivantes restent au niveau
+  PRD tant que leur tour n'est pas venu : spécifier trop tôt est un
+  anti-pattern, spécifier après le code aussi.
+
+Les temps sont ordonnés mais itératifs : une découverte au temps 3
+peut rouvrir le temps 2. Le retour arrière est normal ; il est tracé
 comme une révision, pas comme un échec.
 
-## Phases détaillées
+## Definition of Ready par tranche
 
-### Phase 0 — Qualifier
+Une tranche est prête à être construite quand :
 
-- **Entrées** : demande initiale, contexte du porteur.
-- **Actions** : déterminer la nature du projet (produit, outil interne,
-  refonte, extension, migration), son horizon, son niveau de risque,
-  ses contraintes dures (date, budget, réglementation, existant imposé),
-  et la profondeur de cadrage proportionnée.
-- **Sorties** : fiche de qualification (nature, enjeu, contraintes,
-  profondeur retenue, rôles d'interview à activer).
-- **Gate** : le porteur confirme la nature du projet et la profondeur.
-  Si le projet est en réalité une simple tâche d'exécution, sortir du
-  workflow et traiter la tâche directement.
+- [ ] elle trace vers une capacité du PRD, un acteur et un élément
+      de valeur ;
+- [ ] sa spec de feature est acceptée : exigences, critères
+      d'acceptation observables, cas d'erreur et refus couverts, pas
+      seulement le chemin nominal ;
+- [ ] les règles de domaine touchées existent dans `docs/domain/`
+      (états, invariants, permissions) ou sont ajoutées par la spec ;
+- [ ] les contrats touchés sont définis en format machine-lisible
+      (OpenAPI/AsyncAPI/JSON Schema) ou explicitement sans objet ;
+- [ ] les exigences non fonctionnelles pertinentes sont chiffrées
+      (performance, accessibilité, sécurité, conservation des
+      données) ;
+- [ ] les questions ouvertes bloquantes de la tranche sont fermées
+      ou converties en risques assumés par écrit ;
+- [ ] le déploiement (progressif ou non) et le retour arrière sont
+      décrits à proportion du risque ;
+- [ ] les tâches sont créées en GitHub Issues, estimables sans
+      deviner les règles.
 
-### Phase 1 — Interview de cadrage
+Un item non satisfait n'interdit pas toujours d'avancer : il est
+fermé, converti en risque assumé signé par le porteur, ou motive un
+report de la tranche. Ce qui est interdit, c'est de l'ignorer.
 
-- **Entrées** : fiche de qualification, documents existants relus selon
-  `project-discovery`.
-- **Actions** : conduire l'interview selon le skill `framing-interview`,
-  y compris l'interview multi-points de vue : noyau de rôles toujours
-  présent, rôles optionnels activés selon la qualification.
-- **Sorties** : compte rendu structuré par thème, registre des questions
-  ouvertes, liste des contradictions relevées entre points de vue.
-- **Gate** : aucune question bloquante sans responsable ni échéance ;
-  les contradictions sont soit arbitrées, soit explicitement reportées
-  à une phase nommée.
+## Registres permanents
 
-### Phase 2 — Problème et hypothèses
+Trois registres accompagnent le cadrage et survivent à la livraison :
 
-- **Entrées** : compte rendu d'interview.
-- **Actions** : formuler le problème en termes observables (qui souffre
-  de quoi, à quelle fréquence, avec quel coût), distinguer faits,
-  hypothèses et opinions, ouvrir le registre d'hypothèses avec pour
-  chacune un moyen de validation et un critère d'invalidation.
-- **Sorties** : énoncé du problème, registre d'hypothèses, plan de
-  validation des hypothèses critiques.
-- **Gate** : le problème est formulé sans mentionner la solution ;
-  chaque hypothèse critique a un test prévu ou est assumée comme risque.
-
-### Phase 3 — Utilisateurs et parties prenantes
-
-- **Entrées** : énoncé du problème.
-- **Actions** : cartographier utilisateurs finaux, clients (ceux qui
-  paient ou décident, distincts des utilisateurs), administrateurs,
-  parties prenantes indirectes ; décrire pour chaque acteur son besoin
-  réel, son contexte d'usage, ses contraintes (accessibilité, langue,
-  équipement, niveau de compétence).
-- **Sorties** : cartographie des acteurs, besoins par acteur, conflits
-  d'intérêts entre acteurs.
-- **Gate** : chaque capacité envisagée plus tard devra se rattacher à
-  un acteur de cette carte ; aucun acteur « tout le monde ».
-
-### Phase 4 — Valeur et modèle
-
-- **Entrées** : problème, acteurs.
-- **Actions** : formuler la proposition de valeur par acteur principal,
-  les alternatives actuelles (y compris ne rien faire), le modèle
-  économique ou, pour un outil interne, le gain attendu et son mode de
-  mesure ; identifier ce qui rend l'offre défendable ou simplement utile.
-- **Sorties** : proposition de valeur, modèle économique ou de gain,
-  indicateurs de succès mesurables.
-- **Gate** : au moins un indicateur de succès est mesurable avant/après ;
-  le modèle ne repose pas sur une hypothèse critique non validée sans
-  que ce soit dit.
-
-### Phase 5 — Capacités cœur et périmètre
-
-- **Entrées** : valeur, acteurs, hypothèses.
-- **Actions** : lister les capacités (ce que le système permet de faire,
-  sans détail d'écran ni de technique), les classer cœur / secondaire /
-  hors périmètre, définir le périmètre minimal viable qui délivre la
-  valeur, appliquer `requirements-analysis` pour clarifier chaque
-  capacité retenue et ses critères d'acceptation de principe.
-- **Sorties** : liste des capacités priorisées, périmètre MVP, hors
-  périmètre explicite, exigences et contraintes clarifiées.
-- **Gate** : le hors périmètre est écrit, pas seulement pensé ; chaque
-  capacité cœur trace vers un acteur et un élément de valeur.
-
-### Phase 6 — Expérience cible
-
-- **Entrées** : capacités, acteurs.
-- **Actions** : décrire les parcours principaux de bout en bout, les
-  moments critiques (premier usage, erreur, attente, abandon), les
-  principes d'expérience (ton, accessibilité, langues, canaux), les
-  états dégradés acceptables.
-- **Sorties** : parcours cibles, principes UX, exigences d'accessibilité
-  et d'internationalisation le cas échéant.
-- **Gate** : chaque capacité cœur apparaît dans au moins un parcours ;
-  les parcours d'erreur et d'abandon existent, pas seulement le chemin
-  nominal.
-
-### Phase 7 — Architecture de principe
-
-- **Entrées** : capacités, parcours, contraintes.
-- **Actions** : mobiliser `architecture-design` pour les composants,
-  frontières, flux de données et intégrations ; identifier les
-  dépendances externes et fournisseurs critiques ; enregistrer les
-  décisions structurantes selon `decision-recording`.
-- **Sorties** : architecture de principe, carte des dépendances,
-  décisions d'architecture, risques techniques.
-- **Gate** : aucune dépendance critique sans alternative ou plan de
-  sortie envisagé ; les choix irréversibles sont identifiés comme tels.
-
-### Phase 8 — Sécurité, privacy et legal
-
-- **Entrées** : architecture, acteurs, données manipulées.
-- **Actions** : inventorier les données (nature, sensibilité, durée de
-  conservation), les obligations applicables, les menaces principales,
-  les exigences d'authentification et d'autorisation, la propriété
-  intellectuelle des contenus et du code, les engagements contractuels
-  envers les utilisateurs.
-- **Sorties** : exigences de sécurité et de conformité, registre des
-  données, points juridiques à faire valider par un professionnel.
-- **Gate** : les données sensibles sont nommées et leur traitement est
-  cadré ; l'agent signale les sujets juridiques sans se substituer à
-  un avis professionnel.
-
-### Phase 9 — Delivery et opérations
-
-- **Entrées** : architecture, périmètre.
-- **Actions** : définir comment le système sera livré (environnements,
-  déploiement, mises à jour), exploité (supervision, sauvegardes,
-  incidents), supporté (canaux, délais, documentation utilisateur) et
-  fait évoluer ; prévoir la publication sur les canaux de distribution
-  concernés et leurs délais de validation externes.
-- **Sorties** : stratégie de livraison, exigences d'exploitation et de
-  support, contraintes de calendrier externe.
-- **Gate** : l'exploitation a un responsable nommé ; les délais externes
-  incompressibles sont dans le calendrier, pas découverts plus tard.
-
-### Phase 10 — Finance et gouvernance
-
-- **Entrées** : périmètre, architecture, delivery.
-- **Actions** : estimer les coûts de construction et de fonctionnement
-  (ordres de grandeur assumés comme tels), identifier qui finance, qui
-  décide, qui valide, qui porte le risque ; définir les jalons de
-  décision et les critères d'arrêt ou de pivot (phase « conditions
-  d'arrêt » ci-dessous).
-- **Sorties** : budget cadre, gouvernance (rôles de décision), jalons,
-  critères d'arrêt/pivot.
-- **Gate** : le financeur a vu le budget cadre et les critères d'arrêt ;
-  aucune décision structurante sans décideur nommé.
-
-### Phase 11 — Revue multi-rôles et alignement
-
-- **Entrées** : l'ensemble du dossier de cadrage.
-- **Actions** : appliquer le skill `alignment-review` : cohérence
-  inter-documents et revue depuis les points de vue retenus en phase 0,
-  avec sévérités et verdict.
-- **Sorties** : rapport de revue (findings classés), verdict go /
-  go avec réserves / no-go, actions de correction.
-- **Gate** : aucun finding critique ouvert sans arbitrage du porteur ;
-  les réserves acceptées sont tracées comme risques assumés.
-
-### Phase 12 — Definition of Ready
-
-- **Entrées** : dossier corrigé après revue.
-- **Actions** : vérifier la checklist de readiness ci-dessous, figer la
-  baseline du dossier, passer le relais à la spécification
-  (convention `specifications`) puis à la planification
-  (`project-lifecycle`).
-- **Sorties** : dossier de cadrage en baseline, liste des écarts
-  éventuels avec plan de fermeture, ou décision explicite de ne pas
-  poursuivre.
-
-## Definition of Done d'un document de cadrage
-
-Un document de phase est terminé lorsque :
-
-- son objectif et son périmètre sont énoncés en tête ;
-- faits, hypothèses et décisions y sont distingués ;
-- les questions ouvertes qu'il soulève sont au registre, avec
-  responsable et échéance ;
-- il ne contredit aucun document déjà validé, ou la contradiction est
-  signalée et arbitrée ;
-- le porteur l'a relu ou a explicitement délégué la relecture ;
-- il est daté et versionné, et ses changements ultérieurs passeront par
-  le contrôle de changement de la convention `specifications`.
-
-## Definition of Ready du dossier
-
-Le dossier est prêt pour l'exécution lorsque :
-
-- [ ] le problème et les acteurs sont formulés et validés ;
-- [ ] la valeur et au moins un indicateur de succès sont mesurables ;
-- [ ] le périmètre MVP et le hors périmètre sont écrits ;
-- [ ] les capacités cœur sont clarifiées avec critères d'acceptation
-      de principe (`requirements-analysis`) ;
-- [ ] l'architecture de principe et ses décisions sont enregistrées ;
-- [ ] données sensibles, obligations et exigences de sécurité sont
-      cadrées ;
-- [ ] livraison, exploitation et support ont des responsables ;
-- [ ] budget cadre, gouvernance et critères d'arrêt sont validés par
-      le financeur ;
-- [ ] la revue multi-rôles a rendu un verdict go, ou go avec réserves
-      assumées par écrit ;
-- [ ] aucune question ouverte bloquante ne subsiste sans responsable
-      ni échéance ;
-- [ ] les hypothèses critiques sont validées ou assumées comme risques.
-
-Un item non satisfait n'interdit pas toujours d'avancer : il doit être
-soit fermé, soit converti en risque assumé signé par le porteur, soit
-motiver un no-go. Ce qui est interdit, c'est de l'ignorer.
+1. **Hypothèses** : énoncé, criticité, moyen de validation, statut
+   (à valider / validée / invalidée / assumée). Section du PRD.
+2. **Questions ouvertes** : question, temps concerné, responsable,
+   échéance, caractère bloquant ou non. Section du PRD, reprise
+   dans les specs de feature concernées.
+3. **Risques** : registre unique dans le PRD, repris en section 11
+   de l'architecture pour les risques techniques. Pas de registre
+   séparé des risques externes.
+4. **Décisions** : ADR MADR dans `docs/adr/`, index tenu à jour.
 
 ## Conditions d'arrêt et de pivot
 
-Définies en phase 10, revues à chaque gate. Signaux typiques :
+Posées au temps 2, revues à chaque gate. Signaux typiques :
 
 - **Arrêt** : hypothèse critique invalidée sans alternative ; coût
   prévisionnel supérieur à la valeur plausible ; obligation légale
   incompatible avec le modèle ; financeur ou porteur défaillant ;
   dépendance critique disparue sans remplaçant.
 - **Pivot** : problème réel mais cible différente ; valeur confirmée
-  sur un sous-périmètre seulement ; canal de distribution fermé mais
-  autre canal viable ; capacité cœur faisable à condition de changer
-  de modèle.
+  sur un sous-périmètre seulement ; canal fermé mais autre canal
+  viable.
 - **Accélération** : validation plus forte qu'attendu, fenêtre de
-  marché ou réglementaire qui se referme, partenaire prêt à s'engager.
+  marché ou réglementaire qui se referme.
 
 Un arrêt décidé proprement est un résultat du cadrage, pas un échec :
-le dossier, les hypothèses testées et les décisions restent capitalisés.
-
-## Registres permanents
-
-Trois registres accompagnent tout le workflow et survivent au cadrage :
-
-1. **Hypothèses** : énoncé, criticité, moyen de validation, statut
-   (à valider / validée / invalidée / assumée).
-2. **Questions ouvertes** : question, phase concernée, responsable,
-   échéance, caractère bloquant ou non.
-3. **Décisions** : selon `decision-recording` et le schéma de décision
-   du dépôt (`decision-schema`).
+le dossier, les hypothèses testées et les décisions restent
+capitalisés.
 
 ## Erreurs et blocages
 
-- Une phase bloquée par une information manquante ne bloque que les
-  phases qui en dépendent ; les travaux indépendants continuent.
+- Un temps bloqué par une information manquante ne bloque que ce qui
+  en dépend ; les tranches indépendantes continuent.
 - Un désaccord entre points de vue n'est pas tranché par l'agent :
-  il est formulé, chiffré si possible, et soumis au porteur
-  (`human-in-the-loop`).
+  formulé, chiffré si possible, soumis au porteur.
 - Si le porteur veut sauter le cadrage et exécuter directement,
-  l'agent signale les risques, trace la décision et bascule sur
-  `project-lifecycle` sans prétendre que le cadrage a eu lieu.
+  l'agent signale les risques, trace la décision, et ne prétend pas
+  que le cadrage a eu lieu.
+- Génération de fichiers : plan d'abord, diff prévisualisé,
+  application ensuite, jamais d'écrasement silencieux.
 
-## Conditions de réussite
+## Annexe — Checklist des 13 phases, mappée sur les cinq temps
 
-Le workflow est terminé lorsque le dossier passe la Definition of
-Ready, ou lorsqu'une décision d'arrêt/pivot est prise et tracée.
-Dans les deux cas : questions ouvertes à jour, décisions enregistrées,
-prochaine étape nommée avec son responsable.
+L'ancien découpage en 13 phases reste disponible comme checklist de
+couverture : chaque phase doit être traitée, allégée par décision
+tracée, ou déclarée sans objet — mais elle ne dicte plus l'ordre du
+travail ni des gates en cascade.
+
+| # | Phase | Temps | Où ça vit |
+|---|---|---|---|
+| 0 | Qualifier | 1 | Fiche de qualification (`.ai/cadrage/`) |
+| 1 | Interview | 1 | Compte rendu, questions ouvertes |
+| 2 | Problème et hypothèses | 2 | PRD § problème, registre d'hypothèses |
+| 3 | Utilisateurs | 2 | PRD § acteurs |
+| 4 | Valeur et modèle | 2 | PRD § valeur, indicateurs |
+| 5 | Capacités cœur | 2 | PRD § périmètre, hors périmètre |
+| 6 | Expérience | 2–3 | PRD § parcours ; principes UX en architecture §8 |
+| 7 | Architecture | 3 | RFC, arc42 allégé + C4, ADR |
+| 8 | Sécurité, privacy, legal | 3 | Architecture §8, ADR, sujets à valider |
+| 9 | Delivery et opérations | 3, 5 | Architecture §8 ; déploiement par tranche |
+| 10 | Finance et gouvernance | 2 (remontée tôt) | PRD § budget, gouvernance, arrêt/pivot |
+| 11 | Revue multi-rôles | 4 | Rapport `alignment-review` |
+| 12 | Definition of Ready | 4–5 | Verdict de revue + DoR par tranche |
+
+## Résultat attendu
+
+- Un PRD léger validé, une architecture allégée lisible, des ADR
+  traçables, un domaine nommé une fois pour toutes.
+- Des tranches ordonnées, chacune spécifiée juste à temps et prête
+  selon sa DoR, suivies sur GitHub.
+- Ou une décision d'arrêt/pivot tracée, dossier capitalisé.

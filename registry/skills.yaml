@@ -292,7 +292,6 @@ resources:
       - multi-role-review
     dependencies:
       - specifications-convention
-      - alignment-review-template
       - human-in-the-loop-policy
     status: draft
     maturity: experimental

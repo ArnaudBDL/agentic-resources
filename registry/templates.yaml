@@ -46,74 +46,6 @@ resources:
       - gitignore-convention
     status: draft
     maturity: experimental
-  - id: domain-rules-template
-    name: Domain Rules Template
-    description: >
-      Template for domain rules specifications, with canonical format,
-      generic example, quality criteria, anti-patterns and Definition of
-      Ready.
-    path: templates/documentation/specifications/domain-rules.md
-    tags:
-      - template
-      - specifications
-    technologies: []
-    capabilities:
-      - project-template
-    dependencies:
-      - specifications-convention
-    status: draft
-    maturity: experimental
-  - id: operational-workflows-template
-    name: Operational Workflows Template
-    description: >
-      Template for operational workflows specifications, with canonical
-      format, generic example, quality criteria, anti-patterns and
-      Definition of Ready.
-    path: templates/documentation/specifications/operational-workflows.md
-    tags:
-      - template
-      - specifications
-    technologies: []
-    capabilities:
-      - project-template
-    dependencies:
-      - specifications-convention
-    status: draft
-    maturity: experimental
-  - id: api-contracts-template
-    name: API Contracts Template
-    description: >
-      Template for api contracts specifications, with canonical format,
-      generic example, quality criteria, anti-patterns and Definition of
-      Ready.
-    path: templates/documentation/specifications/api-contracts.md
-    tags:
-      - template
-      - specifications
-    technologies: []
-    capabilities:
-      - project-template
-    dependencies:
-      - specifications-convention
-    status: draft
-    maturity: experimental
-  - id: acceptance-criteria-template
-    name: Acceptance Criteria Template
-    description: >
-      Template for acceptance criteria specifications, with canonical
-      format, generic example, quality criteria, anti-patterns and
-      Definition of Ready.
-    path: templates/documentation/specifications/acceptance-criteria.md
-    tags:
-      - template
-      - specifications
-    technologies: []
-    capabilities:
-      - project-template
-    dependencies:
-      - specifications-convention
-    status: draft
-    maturity: experimental
   - id: migration-rollout-template
     name: Migration and Rollout Template
     description: >
@@ -121,91 +53,6 @@ resources:
       format, generic example, quality criteria, anti-patterns and
       Definition of Ready.
     path: templates/documentation/specifications/migration-rollout.md
-    tags:
-      - template
-      - specifications
-    technologies: []
-    capabilities:
-      - project-template
-    dependencies:
-      - specifications-convention
-    status: draft
-    maturity: experimental
-  - id: client-architecture-template
-    name: Client Architecture Template
-    description: >
-      Template for client architecture specifications, with canonical
-      format, generic example, quality criteria, anti-patterns and
-      Definition of Ready.
-    path: templates/documentation/specifications/client-architecture.md
-    tags:
-      - template
-      - specifications
-    technologies: []
-    capabilities:
-      - project-template
-    dependencies:
-      - specifications-convention
-    status: draft
-    maturity: experimental
-  - id: external-risk-register-template
-    name: External Risk Register Template
-    description: >
-      Template for external risk register specifications, with canonical
-      format, generic example, quality criteria, anti-patterns and
-      Definition of Ready.
-    path: templates/documentation/specifications/external-risk-register.md
-    tags:
-      - template
-      - specifications
-    technologies: []
-    capabilities:
-      - project-template
-    dependencies:
-      - specifications-convention
-    status: draft
-    maturity: experimental
-  - id: cross-system-publication-contract-template
-    name: Cross-System Publication Contract Template
-    description: >
-      Template for cross-system publication contract specifications, with
-      canonical format, generic example, quality criteria, anti-patterns and
-      Definition of Ready.
-    path: templates/documentation/specifications/cross-system-publication-contract.md
-    tags:
-      - template
-      - specifications
-    technologies: []
-    capabilities:
-      - project-template
-    dependencies:
-      - specifications-convention
-    status: draft
-    maturity: experimental
-  - id: alignment-review-template
-    name: Alignment Review Template
-    description: >
-      Template for alignment review specifications, with canonical format,
-      generic example, quality criteria, anti-patterns and Definition of
-      Ready.
-    path: templates/documentation/specifications/alignment-review.md
-    tags:
-      - template
-      - specifications
-    technologies: []
-    capabilities:
-      - project-template
-    dependencies:
-      - specifications-convention
-    status: draft
-    maturity: experimental
-  - id: spec-baseline-governance-template
-    name: Spec Baseline Governance Template
-    description: >
-      Template for spec baseline governance specifications, with canonical
-      format, generic example, quality criteria, anti-patterns and
-      Definition of Ready.
-    path: templates/documentation/specifications/spec-baseline-governance.md
     tags:
       - template
       - specifications
@@ -331,22 +178,6 @@ resources:
       - decision-schema
     status: draft
     maturity: experimental
-  - id: spec-template
-    name: Spec Template
-    description: >
-      Specification template with status, numbered requirements, observable
-      acceptance criteria, out of scope and open questions.
-    path: templates/documentation/specifications/spec-template.md
-    tags:
-      - template
-      - specifications
-    technologies: []
-    capabilities:
-      - project-template
-    dependencies:
-      - specifications-convention
-    status: draft
-    maturity: experimental
   - id: project-documentation-template
     name: Project Documentation Templates
     description: >
@@ -442,5 +273,94 @@ resources:
       - git-workflow-convention
       - task-tracking-convention
       - versioning-convention
+    status: draft
+    maturity: experimental
+  - id: prd-template
+    name: PRD Template
+    description: >
+      Lightweight product requirements template: problem, users, scope,
+      metrics, confirmed and unconfirmed, open questions and single risk
+      register.
+    path: templates/documentation/product/prd-template.md
+    tags:
+      - template
+      - product
+      - prd
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - project-framing-workflow
+    status: draft
+    maturity: experimental
+  - id: rfc-template
+    name: RFC Template
+    description: >
+      Design RFC template: context, proposal, alternatives, impacts, rollout
+      and open questions, feeding MADR decisions.
+    path: templates/documentation/architecture/rfc-template.md
+    tags:
+      - template
+      - architecture
+      - rfc
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - project-framing-workflow
+      - decision-recording-convention
+    status: draft
+    maturity: experimental
+  - id: architecture-template
+    name: Architecture Template
+    description: >
+      Lightweight arc42 architecture template with C4 context and container
+      diagrams in Mermaid.
+    path: templates/documentation/architecture/architecture-template.md
+    tags:
+      - template
+      - architecture
+      - arc42
+      - c4
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - project-framing-workflow
+    status: draft
+    maturity: experimental
+  - id: domain-template
+    name: Domain Template
+    description: >
+      Domain template for docs/domain: glossary, invariants, states and
+      permissions.
+    path: templates/documentation/domain/domain-template.md
+    tags:
+      - template
+      - domain
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental
+  - id: feature-spec-template
+    name: Feature Spec Template
+    description: >
+      Specification per feature or change: requirements, observable
+      acceptance criteria, non-functional requirements, machine-readable
+      contracts, progressive rollout, out of scope and open questions. Own
+      house specifications, no imposed external framework.
+    path: templates/documentation/specifications/feature-spec-template.md
+    tags:
+      - template
+      - specifications
+      - feature
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
     status: draft
     maturity: experimental
