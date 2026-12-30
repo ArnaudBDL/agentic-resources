@@ -32,8 +32,12 @@ agentic-resources, dont le clone local se trouve à :
 3. Versions : celles du brief, ou choisies parmi les versions
    supportées, annoncées dans le plan et épinglées ; question
    seulement si le choix est structurant. Jamais en silence.
-4. Racine du projet créé : `.git`, `.ai`, `apps`, `docker`,
-   `docs` — plus les fichiers natifs (AGENTS.md court,
+4. Racine du projet créé : `.git`, `.ai`, `app` en
+   mono-application (par défaut, code directement dans `app/` ;
+   en mono, jamais `apps/` ni niveau `web/` inutile) ou
+   `apps/<nom>/` par application en multi-applications justifié
+   au cadrage (`apps/web/`, `apps/api/`, `apps/mobile/`…),
+   `docker`, `docs` — plus les fichiers natifs (AGENTS.md court,
    `.github/instructions/`, `.github/agents/`, `.github/skills/`).
    `.ai/` = dossier de travail de l'agent (contexte, cadrage,
    notes). Ce que Copilot charge vit aux endroits natifs.

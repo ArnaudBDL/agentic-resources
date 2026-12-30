@@ -118,6 +118,12 @@ Convention : `conventions/general/seo-geo.md`.
   en-tête « généré, ne pas éditer » si hébergement sans build,
   décision tracée). Exception seulement : petit projet statique
   sans SCSS décidé à l'initialisation et tracé au profil.
+- **Racine mono / multi** (bloquant) : mono-application =
+  `app/` au singulier, code directement dedans, jamais `apps/` ni
+  niveau `web/` inutile ; multi-applications justifié au cadrage =
+  `apps/<nom>/` par application (`apps/web/`, `apps/api/`,
+  `apps/mobile/`…). Un `apps/` en mono, ou un multi sans
+  justification tracée, est bloquant.
 - **CI présente** : workflow CI/CD GitHub Actions du projet en place
   et vert, ou écart explicite signalé.
 - **`docker/` présent et rempli (bloquant)** : `docker/` absent ou

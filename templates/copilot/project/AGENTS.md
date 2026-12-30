@@ -14,7 +14,7 @@ TODO commande build
 
 ## Carte des dossiers
 
-- `app/` — TODO l'application (mono-application par défaut, code directement dans `app/` ; `app/<nom>/` par application seulement si multi justifié au cadrage).
+- `app/` — TODO l'application (mono-application par défaut, code directement dans `app/`) ; en multi-applications justifié au cadrage : `apps/<nom>/` par application (`apps/web/`, `apps/api/`, `apps/mobile/`…). En mono, jamais `apps/` ni niveau `web/` inutile.
 - `docker/` — obligatoire, jamais absent ni vide : compose fonctionnel base de données et services (application si pertinent), `.env.example` aligné, commande de démarrage documentée dans le README, base vérifiée démarrée.
 - `docs/` — documentation humaine, ADR dans `docs/adr/`.
 - `.ai/` — dossier de travail de l'agent : contexte, cadrage,

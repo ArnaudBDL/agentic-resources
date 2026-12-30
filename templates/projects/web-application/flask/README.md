@@ -15,7 +15,7 @@ Petite application web Python rendue côté serveur, assemblée à la main : blu
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-app/     applications du projet (ou packages/ pour une bibliothèque)
+app/     l'application, mono (apps/<nom>/ si multi justifié ; ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés, obligatoire et rempli (compose fonctionnel base de données et services, jamais absent ni vide)
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```

@@ -15,7 +15,7 @@ Application monopage React servie en statique, quand aucun rendu serveur n'est r
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-app/     applications du projet (ou packages/ pour une bibliothèque)
+app/     l'application, mono (apps/<nom>/ si multi justifié ; ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, obligatoire dès la génération, jamais absent ni vide
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```

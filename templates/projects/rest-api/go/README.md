@@ -38,8 +38,8 @@ internal/httpapi/{router.go,response.go,catalogue.go}
 
 ## Règles communes imposées
 
-- Racine du projet créé : `.git/`, `.ai/`, `app/`, `docker/`, `docs/`.
-  Ce starter se place dans `app/` sauf décision contraire
+- Racine du projet créé : `.git/`, `.ai/`, `app/` en mono-application (par défaut) ou `apps/<nom>/` en multi justifié, `docker/`, `docs/`.
+  Ce starter se place dans `app/` (mono) ou `apps/<nom>/` (multi justifié) sauf décision contraire
   consignée à l'interview de cadrage.
 - Versions : choisies pendant l'interview, jamais figées ici. Remplacer
   chaque `<version>` par la version retenue, puis verrouiller (lockfile).

@@ -93,7 +93,7 @@ dans le manifeste front dès SCSS compilé, vérification bloquante
 icônes installées avant de terminer), SEO/GEO si pages publiques
 (base par défaut, robots IA recherche vs entraînement en décision
 client explicite, publicité Meta/TikTok/Google, mesure GA4,
-consentement UE avant tout pixel), mono-application ou multi-applications ? (mono par défaut, code dans `app/` direct, jamais `apps/` ; multi seulement justifié au cadrage, `app/<nom>/`), projet e-commerce ? (si oui :
+consentement UE avant tout pixel), mono-application ou multi-applications ? (mono par défaut, code dans `app/` direct, jamais `apps/` en mono ; multi seulement justifié au cadrage, `apps/<nom>/` : `apps/web/`, `apps/api/`, `apps/mobile/`…), projet e-commerce ? (si oui :
 stock propre ou dropshipping, fournisseurs/API, paiement
 (prestataires retenus, plusieurs en parallèle, choix
 utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et

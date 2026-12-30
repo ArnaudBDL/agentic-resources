@@ -193,10 +193,11 @@ revalider l'ensemble :
     **mono-application** : le code vit directement dans `app/` à la
     racine (`app/src`, `app/public`, `app/config`, `app/database`,
     `app/assets` selon la stack), avec `.ai/`, `docker/`, `docs/` à
-    la racine — jamais `apps/`, jamais un niveau `web/` inutile.
-    Multi-applications seulement si le cadrage le justifie (front et
-    API séparés, application mobile, workers distincts) : alors
-    `app/<nom>/` pour chacune. Si le brief est muet et qu'un doute
+    la racine — en mono, jamais `apps/`, jamais un niveau `web/`
+    inutile. Multi-applications seulement si le cadrage le justifie
+    (front et API séparés, application mobile, workers distincts) :
+    alors `apps/<nom>/` pour chacune (`apps/web/`, `apps/api/`,
+    `apps/mobile/`…). Si le brief est muet et qu'un doute
     réel existe, demander ; sans justification, mono-application
     sans question. Réponse tracée dans le profil du projet.
     Détail : `conventions/architecture/general/project-workspace-layout.md`.
@@ -215,7 +216,7 @@ en questions courtes regroupées, puis l'exécution enchaîne.
 
 ## Où vivent les documents
 
-Racine du projet : `.git/`, `.ai/`, `app/` (mono-application par défaut, code directement dans `app/` ; `app/<nom>/` seulement si multi justifié), `docker/`, `docs/`.
+Racine du projet : `.git/`, `.ai/`, `app/` en mono-application (par défaut, code directement dans `app/`) ou `apps/<nom>/` en multi-applications justifié au cadrage, `docker/`, `docs/`.
 
 - `.ai/` est le dossier de travail de l'agent : contexte, notes
   d'interview, brouillons de cadrage (`.ai/cadrage/`). Ce que

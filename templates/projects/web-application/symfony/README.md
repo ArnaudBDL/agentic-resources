@@ -24,8 +24,10 @@ package.json  (manifeste front : compilateur, @tabler/icons)
 
 ## Architecture imposée
 
-- Racine du projet créé imposée : `.git/`, `.ai/`, `app/`, `docker/`,
-  `docs/` ; l'application Symfony vit dans `app/`.
+- Racine du projet créé imposée : `.git/`, `.ai/`, `app/` en
+  mono-application (par défaut) ou `apps/<nom>/` en multi justifié,
+  `docker/`, `docs/` ; l'application Symfony vit dans `app/` (mono)
+  ou `apps/<nom>/` (multi).
 - Contrôleurs fins : valider l'entrée, appeler un service, rendre un
   template. Aucune règle métier, aucune requête Doctrine dedans.
 - Templates Twig, découpage imposé : `templates/layout/site/` et
@@ -75,8 +77,8 @@ Docker obligatoire dès la génération : `docker/` à la racine, jamais absent 
 
 ## Règles communes imposées
 
-- Racine du projet créé : `.git/`, `.ai/`, `app/`, `docker/`, `docs/`.
-  Ce starter se place dans `app/` sauf décision contraire
+- Racine du projet créé : `.git/`, `.ai/`, `app/` en mono-application (par défaut) ou `apps/<nom>/` en multi justifié, `docker/`, `docs/`.
+  Ce starter se place dans `app/` (mono) ou `apps/<nom>/` (multi justifié) sauf décision contraire
   consignée à l'interview de cadrage.
 - Versions : choisies pendant l'interview, jamais figées ici. Remplacer
   chaque `<version>` par la version retenue, puis verrouiller (lockfile).

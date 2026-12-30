@@ -1,6 +1,6 @@
 ---
 name: project-root-organization
-description: Responsabilités des répertoires à la racine d'un projet — app (mono-application par défaut), docker, docs, .ai, .github.
+description: Responsabilités des répertoires à la racine d'un projet — app/ en mono-application (par défaut) ou apps/<nom>/ en multi justifié, docker, docs, .ai, .github.
 status: draft
 maturity: experimental
 ---
@@ -9,14 +9,18 @@ maturity: experimental
 
 Cette convention dit **qui porte quoi** à la racine ; la structure
 de référence (`.git`, `.ai`, `app`, `docker`, `docs`) est définie
-par `project-workspace-layout.md`, à côté de ce fichier.
+par `project-workspace-layout.md`, à côté de ce fichier :
+`app/` au singulier en mono-application, `apps/<nom>/` en
+multi-applications justifié au cadrage.
 
 ## Règles
 
 1. **Une responsabilité par répertoire.** Code applicatif dans
-   `app/` (mono-application par défaut ; `app/<nom>/` par
-   application seulement si le multi est justifié au cadrage —
-   jamais `apps/`, jamais de niveau `web/` inutile), conteneurs
+   `app/` en mono-application (par défaut, code directement
+   dedans ; en mono, jamais `apps/`, jamais de niveau `web/`
+   inutile) ou `apps/<nom>/` par application en
+   multi-applications justifié au cadrage (`apps/web/`,
+   `apps/api/`, `apps/mobile/`…), conteneurs
    dans `docker/`, documentation
    humaine dans `docs/`, travail de l'agent dans `.ai/`,
    plateforme et projection Copilot dans `.github/`.

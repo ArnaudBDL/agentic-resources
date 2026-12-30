@@ -19,7 +19,7 @@ est hors sujet ; le suivi reste dans GitHub.
 ```text
 .git/    historique et configuration Git
 .ai/     notes de travail de l'agent
-app/    applications du projet
+app/    l'application, mono (apps/<nom>/ si multi justifié)
 docker/  services et environnements
 docs/    documentation, aide-mémoire de commandes
 ```

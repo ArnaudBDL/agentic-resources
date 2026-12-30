@@ -1,6 +1,6 @@
 ---
 name: project-workspace-layout
-description: Racine de référence d'un projet créé — .git, .ai, app (mono-application par défaut, app/<nom>/ si multi justifié), docker, docs — et projection native Copilot.
+description: Racine de référence d'un projet créé — .git, .ai, app/ en mono-application (par défaut) ou apps/<nom>/ en multi-applications justifié au cadrage, docker, docs — et projection native Copilot.
 status: draft
 maturity: experimental
 ---
@@ -15,7 +15,8 @@ Quand un projet se crée, sa racine contient :
 <projet>/
 ├── .git/                  # dépôt Git
 ├── .ai/                   # dossier de travail de l'agent
-├── app/                  # l'application (mono par défaut ; app/<nom>/ si multi justifié)
+├── app/                  # mono-application par défaut : le code de l'unique application
+│                         # (multi justifié : apps/<nom>/ à la place — apps/web/, apps/api/…)
 ├── docker/                # conteneurs et environnements
 ├── docs/                  # documentation humaine
 ├── .github/               # plateforme GitHub + projection Copilot
@@ -37,14 +38,17 @@ défaut. La numérotation ne survit que dans le profil optionnel
 
 ## Responsabilités
 
-- **`app/`** (au singulier, jamais `apps/`) : **mono-application
-  par défaut** — le code vit directement dans `app/` à la racine
+- **`app/` en mono, `apps/` en multi** : **mono-application par
+  défaut** — `app/` au singulier, le code vit directement dedans
   (`app/src`, `app/public`, `app/config`, `app/database`,
   `app/assets` selon la stack), sans niveau intermédiaire type
-  `web/`. **Multi-applications seulement si le cadrage le
-  justifie** (front et API séparés, application mobile, workers
-  distincts) : alors `app/<nom>/` pour chacune (`app/api/`,
-  `app/mobile/`, `app/worker/`…), chacune avec son manifeste, ses
+  `web/` : en mono, jamais `apps/`, jamais `apps/web/`, jamais un
+  niveau `web/` inutile. **Multi-applications seulement si le
+  cadrage le justifie** (front et API séparés, application mobile,
+  workers distincts) : alors `apps/<nom>/` pour chacune
+  (`apps/web/`, `apps/api/`, `apps/mobile/`, `apps/worker/`… —
+  en multi, `web/` est le nom d'une application, pas un niveau
+  inutile), chacune avec son manifeste, ses
   commandes, et si besoin son `AGENTS.md` imbriqué. Question à
   l'initialisation si le brief est muet et qu'un doute réel existe ;
   sans justification, mono-application sans question. On ne crée
@@ -77,7 +81,7 @@ défaut. La numérotation ne survit que dans le profil optionnel
 
 Ne générer que le nécessaire, et documenter chaque adaptation
 dans `.ai/` : `docker/` obligatoire et rempli (exception seulement si le brief tranche explicitement contre Docker, décision tracée) ;
-bibliothèque ou CLI → `app/` contient l'unique artefact, ou la
+bibliothèque ou CLI → `app/` (mono) contient l'unique artefact, ou la
 structure native de l'écosystème s'y substitue, adaptation
 écrite ; reprise d'un projet existant → on consolide l'existant,
 on ne déplace pas pour uniformiser.

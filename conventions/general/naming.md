@@ -51,7 +51,7 @@ projet à l'autre :
 <projet>/
 ├── .git/        versionnement
 ├── .ai/         travail de l'agent : contexte, cadrage, notes
-├── app/        applications du projet
+├── app/        l'application (mono) — apps/<nom>/ si multi justifié
 ├── docker/      conteneurisation
 ├── docs/        documentation du projet
 ├── README.md    point d'entrée humain
@@ -67,9 +67,12 @@ projet à l'autre :
 - Les fichiers racine imposés par les outils (`.gitignore`,
   `.editorconfig`, `.gitattributes`, `composer.json`, `package.json`…)
   gardent leur nom exact, à la racine.
-- En multi-applications justifié, chaque application va dans `app/<slug>/` (mono-application par défaut : code directement dans `app/`), pas à la
+- En multi-applications justifié, chaque application va dans
+  `apps/<slug>/` (`apps/web/`, `apps/api/`, `apps/mobile/`…) ;
+  mono-application par défaut : code directement dans `app/` au
+  singulier, jamais `apps/` en mono. Pas d'application à la
   racine ; un service d'infrastructure va dans `docker/`, pas dans
-  `app/`.
+  `app/` ni `apps/`.
 
 ## Dossiers et fichiers
 

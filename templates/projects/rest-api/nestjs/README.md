@@ -15,7 +15,7 @@ API REST TypeScript structurée en modules par domaine, avec validation des DTO 
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-app/     applications du projet (ou packages/ pour une bibliothèque)
+app/     l'application, mono (apps/<nom>/ si multi justifié ; ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```

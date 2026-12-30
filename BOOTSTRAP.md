@@ -35,7 +35,8 @@ multi-points de vue, plan présenté brièvement, puis génération non
 destructive et développement dans la même exécution (voir
 « Règle d'exécution »). Racine créée : `.git`, `.ai`, `app`
 (mono-application par défaut : code directement dans `app/` ;
-`app/<nom>/` seulement si multi-applications justifié au cadrage),
+`apps/<nom>/` par application seulement si multi-applications
+justifié au cadrage),
 `docker`, `docs`, plus `AGENTS.md` court, `.github/` (instructions
 scopées, agents, skills, workflows), `.vscode/`, `.gitignore` de
 référence avant le premier commit.
@@ -192,10 +193,11 @@ revalider l'ensemble :
     **mono-application** : le code vit directement dans `app/` à la
     racine (`app/src`, `app/public`, `app/config`, `app/database`,
     `app/assets` selon la stack), avec `.ai/`, `docker/`, `docs/` à
-    la racine — jamais `apps/`, jamais un niveau `web/` inutile.
-    Multi-applications seulement si le cadrage le justifie (front et
-    API séparés, application mobile, workers distincts) : alors
-    `app/<nom>/` pour chacune. Si le brief est muet et qu'un doute
+    la racine — en mono, jamais `apps/`, jamais un niveau `web/`
+    inutile. Multi-applications seulement si le cadrage le justifie
+    (front et API séparés, application mobile, workers distincts) :
+    alors `apps/<nom>/` pour chacune (`apps/web/`, `apps/api/`,
+    `apps/mobile/`…). Si le brief est muet et qu'un doute
     réel existe, demander ; sans justification, mono-application
     sans question. Réponse tracée dans le profil du projet.
     Détail : `conventions/architecture/general/project-workspace-layout.md`.

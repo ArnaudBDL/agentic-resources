@@ -572,10 +572,12 @@ resources:
   - id: project-workspace-layout-convention
     name: Project Workspace Layout
     description: >
-      Reference root layout for created projects (.git/.ai/app/docker/
-      docs): single-application by default with code directly in app/,
-      app/<name>/ per application only when multi-application is
-      justified at framing; never apps/ or an intermediate web/ level.
+      Reference root layout for created projects (.git/.ai/docker/
+      docs, plus app/ or apps/): single-application by default with
+      code directly in app/ (never apps/ or an intermediate web/
+      level in single-application mode); apps/<name>/ per
+      application (apps/web/, apps/api/, apps/mobile/) only when
+      multi-application is justified at framing.
     path: conventions/architecture/general/project-workspace-layout.md
     tags:
       - architecture
