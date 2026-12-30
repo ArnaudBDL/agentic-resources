@@ -74,7 +74,10 @@ resources:
     description: >
       Initializes and builds a blank project from a brief (adaptive
       interview limited to points not settled by the brief or library
-      defaults, brief plan presentation then execution chained in the
+      defaults, mandatory initialization questions when the brief is
+      silent: admin, stakeholder interview start, EJS or HTML, Vite or
+      Webpack, account form fields, public/admin API with OpenAPI;
+      brief plan presentation then execution chained in the
       same run without separate plan validation) or reframes and
       consolidates an existing one; never overwrites without explicit
       validation.

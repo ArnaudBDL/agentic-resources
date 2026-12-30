@@ -16,6 +16,7 @@ jamais l'écraser en silence.
 | `SECURITY.md` | `SECURITY.md` (racine) ou `.github/SECURITY.md` | politique de signalement de vulnérabilités |
 | `CONTRIBUTING.md` | `CONTRIBUTING.md` (racine) ou `.github/CONTRIBUTING.md` | guide de contribution (GitFlow, commits, PR) |
 | `CHANGELOG.md` | `CHANGELOG.md` (racine) | changelog Keep a Changelog |
+| `ci.yml` | `.github/workflows/ci.yml` | intégration continue, présente dès la génération |
 
 Ce `README.md` reste dans la bibliothèque : il ne s'installe
 pas dans le projet.
@@ -30,6 +31,9 @@ pas dans le projet.
   (installation, lancement, tests, lint).
 - `CHANGELOG.md` : organisation et dépôt dans les liens de
   comparaison, première version réelle.
+- `ci.yml` : commandes réelles de la stack (installation, lint,
+  tests) à la place des TODO ; un projet généré est livré avec ce
+  workflow présent, ou l'écart est explicite et signalé.
 - Formulaires d'issue : labels existants dans le dépôt
   (`type: feat`, `type: fix`, …) ; créer les labels manquants.
 - Optionnel : `.github/ISSUE_TEMPLATE/config.yml` avec

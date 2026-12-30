@@ -259,8 +259,9 @@ resources:
     name: GitHub Templates
     description: >
       GitHub project templates: pull request template, issue forms,
-      CODEOWNERS, SECURITY, CONTRIBUTING and Keep a Changelog CHANGELOG,
-      with install destinations.
+      CODEOWNERS, SECURITY, CONTRIBUTING, Keep a Changelog CHANGELOG and
+      a CI workflow present from project generation, with install
+      destinations.
     path: templates/github/README.md
     tags:
       - template
@@ -515,7 +516,9 @@ resources:
       content of apps/web/ under the imposed project root
       (.git/.ai/apps/docker/docs), with a single front controller, named
       routes with typed parameters and 404/405 handling, example controller,
-      layouts and shared components (alert, toast), SCSS by default, empty
+      imposed view split (layout/site/, layout/admin/,
+      components/<component>/, pages/site/<page>/, pages/admin/<page>/,
+      pages/errors/), assets/ sources, SCSS by default, empty
       .env.example, PSR-4 composer.json with a PHP version placeholder, and a
       commands cheatsheet.
     path: templates/projects/php-vanilla/README.md
@@ -689,8 +692,12 @@ resources:
   - id: express-ejs-template
     name: 'Express EJS Template'
     description: >
-      Starter for a server-rendered Express and EJS web application with
-      layouts, header and footer partials, flash messages rendered as toasts,
+      Starter for a server-rendered Express web application (EJS or HTML
+      asked at initialization) with the imposed view split
+      (components/<component>/, pages/site/<page>/, pages/admin/<page>/,
+      pages/errors/, layout/site/, layout/admin/, no partials/), config/
+      with readable routing, .env + dotenv, database/migrations/ outside
+      src/, assets/ sources compiled to public/, flash messages as toasts,
       sessions and an explicit blocking CSRF TODO before production. Draft,
       untested, versions are placeholders.
     path: templates/projects/web-application/express-ejs/README.md

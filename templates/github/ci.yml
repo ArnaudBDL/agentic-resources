@@ -1,0 +1,32 @@
+# Intégration continue — présent dès la génération du projet.
+# À adapter à la stack retenue à l'initialisation : remplacer les
+# TODO par les commandes réelles (installation, lint, tests).
+# Aucun secret en clair : secrets GitHub, permissions minimales.
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      # Récupération du code
+      - uses: actions/checkout@v4
+
+      # Installation des dépendances (TODO : commande de la stack)
+      - name: Install
+        run: echo "TODO commande d'installation"
+
+      # Analyse statique (TODO : lint de la stack, mode check)
+      - name: Lint
+        run: echo "TODO commande lint"
+
+      # Tests (TODO : suite de tests du projet)
+      - name: Test
+        run: echo "TODO commande de tests"

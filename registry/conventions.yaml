@@ -86,7 +86,8 @@ resources:
     description: >
       How GitHub Actions workflows are organized, triggered and secured,
       so each environment has a clear trigger and no deployment starts by
-      accident.
+      accident; CI/CD workflow present from project generation, or the
+      gap explicitly flagged.
     path: conventions/devops/github-actions.md
     tags:
       - devops
@@ -231,7 +232,7 @@ resources:
   - id: view-organization-convention
     name: View Organization
     description: >
-      Transversal layout versus shared-component organization for any project type: layouts (main container, header, top bar, sidebar, footer, breadcrumb, mobile menu, drawer, global loader) as separate autonomous components, shared HTML components (modal over the layout, toast, alert bar, accordion, carousel), SCSS by default.
+      Transversal layout versus shared-component organization for any project type, server-rendered views, Angular and other fronts alike: imposed split components/<component>/, pages/site/<page>/ (homepage included), pages/admin/<page>/, pages/errors/, layout/site/ and layout/admin/ (layouts/ plural in component fronts), admin assumed by default and asked at initialization, no partials/, assets/ sources compiled to public/ by Vite or Webpack, SCSS by default, provided graphic reference as a verifiable constraint.
     path: conventions/general/view-organization.md
     tags:
       - frontend
@@ -346,7 +347,10 @@ resources:
     description: >
       Authentication and authorization conventions; house rule: a user
       entity login is the unique email address, whatever the stack. Includes
-      RBAC, sessions, OAuth2/OIDC/JWT and the mandatory anti-phishing memo.
+      RBAC, sessions, OAuth2/OIDC/JWT, the mandatory anti-phishing memo,
+      account-creation form fields asked at initialization, configurable
+      SMTP with simulated test transport, demo mode flagged without any
+      public infrastructure message.
     path: conventions/identity/authentication.md
     tags:
       - identity
@@ -381,7 +385,8 @@ resources:
     name: Formatting
     description: >
       Cross-cutting formatting rules: encoding, line endings, indentation
-      and per-stack exceptions, with the reference editorconfig.
+      and per-stack exceptions, with the reference editorconfig; airy code
+      with a short comment heading each logical block, no paraphrase.
     path: conventions/general/formatting.md
     tags:
       - formatting
