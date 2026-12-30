@@ -161,7 +161,10 @@ Sa valeur peut être initialement vide.
 Le champ est visible dans l'espace profil, avec une barre
 d'alerte sympathique tant qu'il n'est pas renseigné.
 L'inscription reste légère : e-mail et mot de passe par défaut,
-autres champs seulement si l'application en a besoin.
+autres champs seulement si l'application en a besoin. Quels champs
+le formulaire de création de compte demande (et lesquels sont
+obligatoires) est une **question obligatoire à l'initialisation**
+dès qu'il y a des comptes : jamais tranchée en silence.
 
 ### 5.4 Confidentialité
 

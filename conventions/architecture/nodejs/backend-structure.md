@@ -19,7 +19,13 @@ sur leur traduction Node.js (répertoires, mécanismes).
 
 ```text
 project-root/
-├── server.js
+├── server.js          démarrage seul, aucune configuration
+├── config/            config de l'app, config/routes… (routage lisible)
+├── database/
+│   ├── migrations/    migrations SQL, hors src/
+│   └── seeds/         données initiales, si besoin
+├── assets/            sources : scss/, images/, fonts/, video/,
+│                      audio/, scripts/ si nécessaire
 ├── src/
 │   ├── app.js
 │   ├── routes/
@@ -33,11 +39,11 @@ project-root/
 │   ├── events/
 │   │   ├── listeners/
 │   │   └── subscribers/
-│   ├── commands/
-│   ├── config/
-│   └── database/
-├── views/
-└── public/
+│   └── commands/
+├── views/             components/<composant>/, pages/site/<page>/,
+│                      pages/admin/<page>/, pages/errors/,
+│                      layout/site/, layout/admin/
+└── public/            servi/compilé uniquement (assets compilés)
 ```
 
 Cette structure est illustrative. Ne créer que les répertoires nécessaires
@@ -47,11 +53,11 @@ aux responsabilités réellement présentes dans le projet.
 
 ### `server.js`
 
-Point d'entrée d'exécution situé à la racine du projet. Il charge la
-configuration d'exécution, prépare les dépendances requises et démarre
-le serveur HTTP.
-
-Il ne contient pas la logique métier des fonctionnalités.
+Point d'entrée d'exécution situé à la racine du projet. Il ne fait
+que **démarrer** : charger la configuration depuis `config/` (valeurs
+sensibles via `.env` et le module `dotenv`), préparer les dépendances
+requises, démarrer le serveur HTTP. **Aucun élément de configuration
+ne vit dans `server.js`**, et aucune logique métier non plus.
 
 ### `src/app.js`
 
@@ -138,11 +144,18 @@ Ne pas introduire un système d'événements sans besoin réel dans le projet.
 Peut contenir les commandes CLI propres au projet, distinctes du démarrage
 du serveur et des scripts gérés par le gestionnaire de paquets.
 
-### `config/` et `database/`
+### `config/`, `database/` et `assets/` (racine de l'application)
 
-Peuvent regrouper respectivement la configuration applicative et les éléments
-liés à la persistance : connexion, schémas, migrations ou données initiales.
-Respecter les choix et l'organisation déjà établis par le projet.
+- `config/` : configuration de l'application et du routage
+  (`config/routes…`, lisible pour vérifier toute la navigation).
+  Valeurs sensibles par `.env` + `dotenv` ; `.env.example` clés vides.
+- `database/migrations/` (et `database/seeds/` si besoin) :
+  migrations SQL **hors de `src/`**, nommage générique provisoire en
+  attendant la syntaxe maison du mainteneur.
+- `assets/` : sources (`scss/`, `images/`, `fonts/`, `video/`,
+  `audio/`, `scripts/` si nécessaire), au même niveau que `public/`
+  et `src/`, compilées/copiées vers `public/` par Vite ou Webpack
+  (choix à l'initialisation).
 
 ## Adaptation au framework
 

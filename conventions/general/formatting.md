@@ -120,6 +120,20 @@ Règles :
   `linguist-generated`) ; on ne reformate jamais un fichier généré à
   la main.
 
+## Code aéré et commenté simplement
+
+Le formatage ne suffit pas : le code doit se parcourir à l'œil.
+
+- **Sections séparées** par des lignes vides : configuration,
+  traitement, rendu, gestion d'erreurs… un bloc logique par section.
+- **Un commentaire court en tête de chaque bloc logique**, qui titre
+  le bloc (« // Validation des entrées ») et sert de repère visuel.
+  Pas de paraphrase : ne jamais commenter ce que la ligne dit déjà.
+- Mêmes repères d'un fichier à l'autre du projet, y compris dans la
+  configuration et l'infrastructure commentées.
+- Un fichier qu'on ne peut pas survoler en lisant ses commentaires de
+  section est à redécouper, pas à commenter davantage.
+
 ## Échelle d'application
 
 Le formatage se garantit à trois niveaux, du plus proche au plus

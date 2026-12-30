@@ -16,6 +16,15 @@ prime et on adapte : la méthode d'adaptation est le skill
 `skills/infrastructure/github-actions/SKILL.md`, coordonnée par le
 workflow `workflows/devops/github-actions-initialization.md`.
 
+## Présent dès la génération
+
+Un projet généré depuis la bibliothèque est livré avec son workflow
+**CI/CD GitHub Actions présent** (au minimum l'intégration : install,
+lint, tests sur push/pull request), pas « à ajouter plus tard ». Son
+absence n'est acceptable que comme **écart explicite signalé** dans
+le plan et le README du projet, avec la raison. Gabarit de départ :
+`templates/github/ci.yml`.
+
 ## Organisation
 
 - Un workflow par environnement et par responsabilité, dans

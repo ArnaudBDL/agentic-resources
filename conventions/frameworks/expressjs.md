@@ -34,7 +34,12 @@ prennent la forme capitalisée :
 
 ```text
 project-root/
-├── server.js
+├── server.js          démarrage seul, aucune configuration
+├── config/            config de l'app, config/routes… (routage lisible)
+├── database/
+│   └── migrations/    migrations SQL, hors src/ (+ seeds/ si besoin)
+├── assets/            sources scss/, images/, fonts/, video/, audio/,
+│                      scripts/ si nécessaire → compilées vers public/
 ├── src/
 │   ├── app.js
 │   ├── Routes/
@@ -44,8 +49,10 @@ project-root/
 │   ├── Services/
 │   ├── Models/
 │   └── Utils/
-├── views/        (si rendu de vues)
-└── public/       (si ressources statiques)
+├── views/        (si rendu de vues : components/<composant>/,
+│                  pages/site/<page>/, pages/admin/<page>/,
+│                  pages/errors/, layout/site/, layout/admin/)
+└── public/       (servi/compilé uniquement)
 ```
 
 Dans un **projet existant**, préserver la casse et l'organisation
@@ -86,9 +93,12 @@ chaque service.
 - `src/app.js` configure et assemble l'application (middlewares,
   routes, 404, middleware d'erreur en dernier) et **exporte**
   l'application sans ouvrir de port.
-- `server.js`, à la racine, charge la configuration, prépare les
-  dépendances (connexion base de données…) et démarre l'écoute HTTP
-  sur le port configuré. Aucune logique métier.
+- `server.js`, à la racine, ne fait que **démarrer** : il charge la
+  configuration depuis `config/` (valeurs sensibles via `.env` et le
+  module `dotenv`), prépare les dépendances et démarre l'écoute HTTP.
+  Aucun élément de configuration dans `server.js`, aucune logique
+  métier. Le routage se déclare dans `config/routes…`, lisible pour
+  vérifier toute la navigation.
 - Les tests d'intégration HTTP importent l'app exportée et la
   frappent sans démarrer le serveur réel.
 
@@ -206,7 +216,11 @@ chaque service.
 
 ## Configuration
 
-- Toute configuration passe par variables d'environnement : port,
+- La configuration vit dans **`config/`** (config de l'app,
+  `config/routes…`) ; `server.js` ne fait que démarrer.
+- Toute valeur sensible ou propre à l'environnement passe par
+  variables d'environnement, chargées depuis `.env` par le module
+  **`dotenv`** : port,
   environnement, URL de base de données, secrets et expirations
   JWT, origine CORS…
 - `.env.example` versionné, **clés seulement, valeurs vides** ;
@@ -252,16 +266,34 @@ cadrage ; les noms de scripts, eux, sont stables.
   la réponse client reste générique.
 - Niveau de log par environnement, via configuration.
 
-## Vues EJS
+## Vues serveur (EJS ou HTML : question d'initialisation)
 
 Cette section ne concerne que les projets qui rendent des vues côté
-serveur avec EJS ; une API JSON pure l'ignore.
+serveur ; une API JSON pure l'ignore.
+
+**EJS ou HTML se demande à l'initialisation**, jamais choisi en
+silence : gabarits EJS (extension `.ejs`, ou `.html` interprété par
+EJS) ou pages HTML. La réponse est tracée dans le profil du projet.
 
 ### Répertoire des vues
 
-Pour les vues rendues par Express, utiliser `views/` comme répertoire
-conventionnel. Séparer ces fichiers des ressources statiques, conservées
-dans `public/`.
+Le découpage imposé de `conventions/general/view-organization.md`
+s'applique tel quel aux vues serveur Express :
+
+```text
+views/
+├── components/<composant>/   un répertoire par composant partagé
+├── pages/site/<page>/        dont pages/site/homepage/
+├── pages/admin/<page>/       si admin retenue à l'initialisation
+├── pages/errors/
+└── layout/site/  layout/admin/
+```
+
+Pas de `partials/` : header/footer appartiennent au layout, le reste
+partagé est un composant. Les assets sources vivent dans `assets/`
+(`scss/`, `images/`, `fonts/`, `video/`, `audio/`, `scripts/` si
+nécessaire), compilés/copiés vers `public/` par Vite ou Webpack
+(choix à l'initialisation) ; `public/` ne contient que du servi.
 
 Dans un projet existant, préserver le nom et l'organisation déjà établis.
 Si les vues se trouvent dans un autre répertoire, configurer explicitement

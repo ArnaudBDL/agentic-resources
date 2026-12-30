@@ -5,41 +5,59 @@
 Définir une organisation claire et évolutive des vues d'une application,
 indépendamment du framework, du moteur de rendu ou du langage utilisé.
 
-Les noms de répertoires proposés sont des conventions logiques. Un projet
-doit respecter les contraintes et conventions de son framework lorsqu'elles
-sont différentes.
+Cette règle layouts/composants est **transverse et indépendante du
+framework** : elle couvre explicitement les **vues rendues côté
+serveur** (EJS, Twig, Blade, gabarits PHP, Django, Flask…), **Angular**
+et les autres fronts (React, Vue, Svelte…). Seule la racine change
+selon la stack (`views/`, `templates/`, `src/app/`) ; le découpage
+site/admin, layout et composants, lui, ne change pas. Un framework qui
+impose un autre nom de racine le garde ; l'écart est documenté, jamais
+silencieux.
 
 ## Structure de référence
 
 ```text
-<view-root>/
-├── layouts/
-│   ├── public/
-│   └── admin/
-├── pages/
-│   ├── public/
-│   │   ├── homepage/
-│   │   ├── feature-a/
-│   │   └── feature-b/
-│   └── admin/
-│       ├── dashboard/
-│       ├── feature-a/
-│       └── feature-b/
+<view-root>/                  (views/ en rendu serveur)
 ├── components/
-├── errors/
-└── emails/
+│   ├── <composant>/          un répertoire par composant partagé
+│   └── …
+├── pages/
+│   ├── site/
+│   │   ├── homepage/         la page d'accueil vit ici
+│   │   └── <page>/           un répertoire par page publique
+│   ├── admin/
+│   │   └── <page>/           un répertoire par page d'administration
+│   └── errors/               pages d'erreur communes
+├── layout/
+│   ├── site/                 habillage de la partie publique
+│   └── admin/                habillage de l'administration
+└── emails/                   gabarits d'e-mails, si même moteur
 ```
 
-Les répertoires facultatifs ne sont créés que lorsqu'ils répondent à un besoin
-réel. La structure peut être simplifiée pour les petits projets.
+`site/` et `admin/` représentent des espaces de l'application, pas des
+pages individuelles. Les vues publiques et d'administration sont
+regroupées séparément afin que chacune puisse avoir ses propres pages
+et son propre layout. La page d'accueil est une page comme les autres :
+`pages/site/homepage/`, jamais à la racine des vues.
 
-`public/` et `admin/` représentent des espaces de l'application, pas des
-pages individuelles. Les vues publiques et d'administration sont regroupées
-séparément afin que chacune puisse avoir ses propres pages et layouts.
+**Admin par défaut.** On part du principe qu'un projet a besoin d'une
+administration : l'agent évalue le projet et **demande à
+l'initialisation si une admin est nécessaire** (question obligatoire
+si le brief est muet). Si oui, `pages/admin/` et `layout/admin/`
+existent dès la génération ; si non, la décision est tracée et les
+répertoires admin ne sont pas créés vides « au cas où ».
+
+**Singulier/pluriel harmonisé.** En vues serveur, le répertoire
+d'habillage s'écrit `layout/` au singulier (`layout/site/`,
+`layout/admin/`). Dans un front à composants où la convention déjà
+établie est `layouts/` au pluriel (Angular), on garde `layouts/` :
+même responsabilité, même découpage interne, seul le nom du
+répertoire suit la stack. Ne jamais mélanger les deux formes dans un
+même projet.
 
 ## Responsabilités
 
-### `layouts/`
+### `layout/` (vues serveur) — `layouts/` (front à composants)
 
 Contient les structures générales partagées par plusieurs pages, par exemple
 le cadre du site, de l'administration ou d'un espace de compte.
@@ -49,30 +67,35 @@ seulement un framework donné ; on parle de **layouts**, pas de
 
 Un layout définit la structure commune et le point d'insertion du contenu
 de la page. Les layouts peuvent être séparés par espace, par exemple
-`layouts/public/` et `layouts/admin/`. Il ne doit pas contenir la logique
+`layout/site/` et `layout/admin/` (vues serveur). Il ne doit pas contenir la logique
 métier des pages.
 
 Chaque responsabilité du layout est un composant autonome séparé,
-visible dans `layouts/` : conteneur principal, header, top bar,
+visible dans le répertoire de layout : conteneur principal, header, top bar,
 sidebar, footer, breadcrumb, menu mobile, drawer, loader global.
 Jamais tout le layout dans un seul fichier.
 
 ### `pages/`
 
-Contient les vues correspondant aux pages accessibles dans l'application.
-Les pages sont d'abord séparées par espace d'accès, puis regroupées par
-domaine fonctionnel lorsque leur nombre ou leur complexité le justifie.
-
-Les vues d'une page ou d'un domaine restent ensemble. Une organisation par
-action — liste, détail, création, modification — peut être utilisée lorsque
-cela améliore la compréhension.
+Contient les vues correspondant aux pages accessibles dans
+l'application, **un répertoire par page** : `pages/site/<page>/` pour
+la partie publique (dont `pages/site/homepage/`), `pages/admin/<page>/`
+pour l'administration, `pages/errors/` pour les erreurs communes.
+Les vues d'une page (gabarit, fragments propres, styles associés)
+restent ensemble dans son répertoire. Une organisation par action —
+liste, détail, création, modification — peut être utilisée à
+l'intérieur du répertoire de la page ou du domaine lorsque cela
+améliore la compréhension.
 
 ### `components/`
 
 Contient les composants HTML réutilisables par plusieurs pages
-ou domaines : modal, toast, barre d'alerte, accordéon, carousel,
-cartes, formulaires partagés, messages d'état. Dans une
-architecture à `shared/`, ils vivent dans `shared/components/`.
+ou domaines, **un répertoire par composant** :
+`components/<composant>/` (modal, toast, barre d'alerte, accordéon,
+carousel, cartes, formulaires partagés, messages d'état). Le header
+et le footer ne sont pas des composants : ils appartiennent au
+layout. Dans une architecture à `shared/`, ils vivent dans
+`shared/components/<composant>/`.
 Le modal se pose **par-dessus** le layout : ce n'est pas une
 partie prenante du layout.
 
@@ -87,13 +110,16 @@ le justifie.
 Les fragments utilisés uniquement par une page ou une fonctionnalité restent
 à proximité de cette page, dans un sous-répertoire explicite si nécessaire.
 
-Ne pas créer simultanément `partials/` et `components/` sans définir une
-différence claire entre leurs responsabilités.
+Pas de répertoire `partials/` : un fragment partagé est soit un
+composant (`components/<composant>/`), soit une pièce du layout
+(`layout/site/`, `layout/admin/`). `partials/` ne réapparaît que si le
+framework l'impose, écart documenté.
 
-### `errors/`
+### `pages/errors/`
 
-Peut contenir les vues d'erreur communes à plusieurs parties de l'application,
-par exemple les pages introuvables ou les erreurs serveur.
+Contient les vues d'erreur communes à plusieurs parties de
+l'application, par exemple les pages introuvables ou les erreurs
+serveur. Elles vivent sous `pages/`, pas à la racine des vues.
 
 Une erreur propre à une fonctionnalité peut rester dans le domaine concerné.
 
@@ -125,11 +151,38 @@ faire l'objet d'une question pendant l'interview
 d'initialisation, et la réponse est enregistrée dans le profil
 du projet. Ne pas mélanger CSS et SCSS sans raison écrite.
 
-## Ressources statiques
+## Assets sources et ressources statiques
 
-Les fichiers statiques destinés à être servis directement, tels que les
-feuilles de style, scripts, polices et images, restent dans le répertoire
-statique prévu par l'application et non dans la hiérarchie des vues.
+Les **sources** vivent dans `assets/`, au même niveau que `public/`
+et `src/` à la racine de l'application :
+
+```text
+assets/
+├── scss/       sources SCSS (jamais dans public/)
+├── images/     images sources
+├── fonts/      polices sources
+├── video/      vidéos sources, si besoin
+├── audio/      audios sources, si besoin
+└── scripts/    scripts sources, si nécessaire
+```
+
+Elles sont compilées ou copiées vers `public/` (le répertoire servi)
+par **Vite ou Webpack — choix fait à l'initialisation**, pas en
+silence. `public/` ne contient que du servi/compilé : aucune source
+SCSS, aucune image source à retoucher n'y vit. Quand le framework
+impose son propre emplacement d'assets (par exemple `assets/styles/`
+ou `src/assets/`), on garde son mécanisme mais la même séparation
+sources/servi, et l'écart est documenté.
+
+## Référence graphique fournie
+
+Une maquette ou référence graphique fournie au brief est une
+**contrainte vérifiable**, pas une inspiration lointaine : relever
+avant de coder sa structure (blocs, navigation, hiérarchie), ses
+couleurs et sa typographie, les écrire dans le cadrage (tokens SCSS),
+puis comparer le rendu à la référence. Tout écart — volontaire ou
+subi — est signalé explicitement ; jamais de ressemblance de loin
+présentée comme un respect de la maquette.
 
 ## Règles d'adaptation
 

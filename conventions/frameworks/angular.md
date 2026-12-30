@@ -136,7 +136,13 @@ déclarée dans `configs/navigation.ts` ; il ne contient aucune
 logique métier et aucun écran de domaine. Règle transversale :
 toujours là, même place, toutes les pages = layout ;
 apparaît/disparaît ou réutilisé dans une page = composant
-partagé (`shared/`). Voir la convention d'organisation des vues.
+partagé (`shared/`). Voir la convention d'organisation des vues :
+cette répartition layouts/composants est transverse, elle couvre
+aussi les vues rendues côté serveur (`views/layout/site/`,
+`views/layout/admin/`, `views/pages/site/`, `views/pages/admin/`,
+`views/components/<composant>/`) et les autres fronts ; en Angular
+le répertoire garde le pluriel `layouts/`, en vues serveur le
+singulier `layout/`, même responsabilité.
 
 Les ressources statiques (styles globaux, images, polices) vivent
 dans `src/assets/`, hors des six répertoires de code. Styles :

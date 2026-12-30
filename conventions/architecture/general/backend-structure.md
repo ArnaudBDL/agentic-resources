@@ -146,9 +146,35 @@ métier.
 ### Configuration
 
 Paramètres de l'application et de ses environnements, séparés du
-code. La configuration décrit ce qui change d'un environnement à
-l'autre ; les secrets en sont exclus et fournis par
-l'environnement d'exécution.
+code, dans un répertoire **`config/`** à la racine de l'application :
+configuration de l'app, configuration du routage (`config/routes…`),
+réglages par environnement. Le fichier de démarrage (`server.js`,
+front controller…) ne fait que démarrer : **aucun élément de
+configuration n'y vit**. Les valeurs sensibles viennent de
+l'environnement (`.env` + module `dotenv` côté Node, équivalent de la
+stack ailleurs) ; `.env.example` versionné, clés vides seulement.
+
+Le **fichier de routage est lisible et vérifiable** : on doit pouvoir
+contrôler toute la navigation du projet en le lisant, sans ouvrir
+chaque contrôleur. Chaque fonctionnalité est **localisable** : même
+nom de domaine d'une couche à l'autre (routes, contrôleur, service,
+vues), de sorte qu'on sache immédiatement où une fonctionnalité est
+gérée — par exemple un panier : routes, contrôleur, service et vues
+portent le même nom de domaine, à un endroit évident.
+
+### Base de données hors `src/`
+
+Les migrations SQL vivent **hors de `src/`**, dans `database/` à la
+racine de l'application : `database/migrations/`, et
+`database/seeds/` si des données initiales sont nécessaires. Jamais
+de fichier de migration dans le code source applicatif. Nommage
+générique provisoire en attendant la syntaxe maison du mainteneur :
+un fichier par migration, préfixe d'ordre croissant et nom explicite
+(exemple générique : `0001_create_users.sql`) — **format provisoire,
+à remplacer par la syntaxe du mainteneur dès qu'elle est transmise**,
+sans l'inventer entre-temps. Quand le framework impose son
+emplacement (migrations du framework), on suit le framework et on
+documente l'écart.
 
 ### Vues et ressources statiques
 
@@ -158,6 +184,43 @@ squelettes de page communs. Les ressources statiques (styles,
 scripts, images) vivent à part des vues. L'organisation détaillée
 relève de `conventions/general/view-organization.md` et de la
 convention du framework.
+
+## Code aéré et commenté simplement
+
+Le code généré est **aéré et commenté simplement**, quelle que soit
+la stack : sections séparées par des lignes vides, un **commentaire
+court en tête de chaque bloc logique** qui dit ce que fait le bloc et
+donne un repère à l'œil humain. Pas de paraphrase ligne à ligne, pas
+de commentaire qui répète le code : le commentaire titre le bloc, le
+code dit le détail. Même discipline dans les fichiers de
+configuration et d'infrastructure commentés. Voir aussi
+`conventions/general/formatting.md`.
+
+## Messages publics
+
+**Jamais de message d'infrastructure au visiteur**, même en démo ou
+sur un site fictif : pas de « serveur SMTP non configuré », pas de
+détail de configuration, de chemin, de driver ou d'état interne dans
+une page publique. Le visiteur voit un message public neutre
+(« L'inscription est momentanément indisponible, réessayez plus
+tard. ») ; le détail technique va dans les **logs** et dans le
+**README** du projet, où l'exploitant le lira.
+
+## Projet généré complet
+
+Un projet généré est livré **complet ou avec ses écarts explicites** :
+
+- workflow **CI/CD GitHub Actions présent** dès la génération
+  (voir `conventions/devops/github-actions.md`) ;
+- `docker/` **rempli** : base de données démarrable, un fichier
+  compose complet par environnement — jamais un répertoire `docker/`
+  vide livré sans explication ;
+- `.env.example` présent (clés vides), fichier de routage lisible,
+  instructions de démarrage vérifiées dans le README.
+
+Tout élément absent est un **écart explicite signalé** dans le plan et
+le README (« pas de Docker parce que… », « CI à brancher quand… »),
+jamais un dossier vide ou un silence.
 
 ## Organisation par domaine
 

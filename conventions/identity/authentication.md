@@ -173,6 +173,25 @@ applicatif :
   courte (24 h par défaut), stocké sous forme hachée côté
   serveur, et invalidé dès son utilisation ou l'émission d'un
   nouveau.
+- **Champs du formulaire de création de compte : question
+  obligatoire à l'initialisation** dès qu'il y a des comptes.
+  L'inscription reste légère (e-mail + mot de passe par défaut ;
+  nom/prénom, date de naissance, genre, adresse, téléphone seulement
+  si l'application en a besoin), mais quels champs, lesquels
+  obligatoires, se demandent — jamais décidés en silence.
+- **Envoi des e-mails de vérification** : serveur **SMTP
+  configurable** par l'environnement, **aucune donnée d'accès dans le
+  projet** (`.env.example` clés vides), plus un **transport simulé**
+  pour les tests, qui vérifie les parcours sans envoyer de message
+  réel. En mode démo/fictif, les comptes de démonstration sont
+  signalés fictifs dans le README et les logs, et l'application est
+  dite impropre à une exposition réelle tant que la vérification
+  réelle n'est pas branchée.
+- **Jamais de message d'infrastructure au visiteur**, même en démo :
+  pas de « inscription indisponible, SMTP non configuré » en page
+  publique. Message public neutre (« L'inscription est
+  momentanément indisponible, réessayez plus tard. »), détail
+  technique dans les logs et le README.
 - La réponse à une inscription avec un e-mail déjà connu ne
   doit pas révéler l'existence du compte (voir section 6.3) :
   message générique côté écran, et si l'adresse est déjà

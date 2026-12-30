@@ -87,10 +87,16 @@ projet.
 
 ### Vues
 
-- `src/views/layout/` : le ou les squelettes de page.
-- `src/views/pages/` : une vue par page ou par action.
-- `src/views/components/` : les fragments réutilisables.
-- `src/views/errors/` : les pages d'erreur, dont la 404.
+- `views/layout/site/` et `views/layout/admin/` : les squelettes de
+  page de chaque espace (singulier `layout/` en vues serveur).
+- `views/pages/site/<page>/` (dont `pages/site/homepage/`) et
+  `views/pages/admin/<page>/` : un répertoire par page.
+- `views/components/<composant>/` : un répertoire par composant
+  partagé. Pas de `partials/`.
+- `views/pages/errors/` : les pages d'erreur, dont la 404.
+- Admin : par défaut on part du principe qu'il en faut une ;
+  l'agent évalue et demande à l'initialisation si elle est
+  nécessaire.
 - Une vue affiche ce que le contrôleur lui a préparé. L'organisation
   détaillée relève aussi de
   `conventions/general/view-organization.md`.
@@ -168,3 +174,15 @@ contrôleurs-fonctions, des vues séparées en pages et composants,
 et un `core/` qui reste petit. Le code doit pouvoir être relu
 entièrement par une seule personne, sections commentées à
 l'appui, sans documentation externe.
+
+## Base de données, assets, messages publics
+
+- Migrations SQL **hors de `src/`** : `database/migrations/` à la
+  racine de l'application (+ `database/seeds/` si besoin), nommage
+  générique provisoire en attendant la syntaxe maison du mainteneur.
+- Assets sources dans `assets/` (`scss/`, `images/`, `fonts/`,
+  `video/`, `audio/`, `scripts/` si nécessaire), au même niveau que
+  `public/` et `src/`, compilés/copiés vers `public/` par Vite ou
+  Webpack (choix à l'initialisation).
+- Jamais de message d'infrastructure au visiteur, même en démo :
+  message public neutre, détail technique dans les logs et le README.
