@@ -3,7 +3,7 @@
 Fixtures de développement/test, **obligatoires dès qu'il y a une
 base de données** : le catalogue et les données métier vivent en
 base, pas en dur dans le code. Seed de données initiales éventuel
-dans `database/seeds/`. Fixtures idempotentes (rejouables sans
+dans `.database/seeds/`. Fixtures idempotentes (rejouables sans
 doublon), séparées des migrations de schéma.
 
 Comptes fictifs de développement (défaut maison) :
