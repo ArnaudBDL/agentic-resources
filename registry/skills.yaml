@@ -336,3 +336,65 @@ resources:
       - human-in-the-loop-policy
     status: draft
     maturity: experimental
+  - id: wordpress-theme-development-skill
+    name: WordPress Theme Development
+    description: >
+      Creates and extends a WordPress theme, block theme first: theme.json,
+      templates, patterns, accessibility and responsive design.
+    path: skills/cms/wordpress/theme-development/SKILL.md
+    tags:
+      - wordpress
+      - theme
+      - frontend
+    technologies:
+      - wordpress
+      - php
+    capabilities:
+      - wordpress-theme-development
+    dependencies:
+      - wordpress-convention
+    status: draft
+    maturity: experimental
+  - id: wordpress-plugin-development-skill
+    name: WordPress Plugin Development
+    description: >
+      Creates a house WordPress plugin: hooks, settings, custom post types,
+      blocks, REST API and non-negotiable security checks.
+    path: skills/cms/wordpress/plugin-development/SKILL.md
+    tags:
+      - wordpress
+      - plugin
+      - backend
+    technologies:
+      - wordpress
+      - php
+    capabilities:
+      - wordpress-plugin-development
+    dependencies:
+      - wordpress-convention
+      - authentication-convention
+    status: draft
+    maturity: experimental
+  - id: wordpress-security-maintenance-skill
+    name: WordPress Security and Maintenance
+    description: >
+      Secures and maintains a WordPress site: updates, accounts with unique
+      email login, hardening, tested backups, monitoring and incident
+      response.
+    path: skills/cms/wordpress/security-maintenance/SKILL.md
+    tags:
+      - wordpress
+      - security
+      - maintenance
+    technologies:
+      - wordpress
+      - php
+    capabilities:
+      - wordpress-security-maintenance
+    dependencies:
+      - wordpress-convention
+      - authentication-convention
+      - anti-phishing-memo-template
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental

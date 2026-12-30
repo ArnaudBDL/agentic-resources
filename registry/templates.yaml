@@ -434,3 +434,25 @@ resources:
       - secrets-hygiene-policy
     status: draft
     maturity: experimental
+  - id: wordpress-web-application-template
+    name: WordPress Web Application
+    description: >
+      WordPress project template: versioned layout, per-environment
+      configuration examples with placeholders, WP-CLI basics and startup
+      checklist. Not a ready-to-run project.
+    path: templates/projects/web-application/wordpress/README.md
+    tags:
+      - template
+      - wordpress
+      - web-application
+    technologies:
+      - wordpress
+      - php
+      - mysql
+    capabilities:
+      - project-template
+    dependencies:
+      - wordpress-convention
+      - gitignore-template
+    status: draft
+    maturity: experimental

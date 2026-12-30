@@ -426,3 +426,27 @@ resources:
       - secrets-hygiene-policy
     status: draft
     maturity: experimental
+  - id: wordpress-convention
+    name: WordPress
+    description: >
+      WordPress project conventions: when to choose it, core never modified,
+      theme for presentation, house plugin for business logic, environments,
+      updates, deployment and backups.
+    path: conventions/frameworks/wordpress.md
+    tags:
+      - wordpress
+      - cms
+      - framework
+    technologies:
+      - wordpress
+      - php
+      - mysql
+    capabilities:
+      - wordpress-development
+    dependencies:
+      - php-convention
+      - gitignore-convention
+      - authentication-convention
+      - application-security-baseline-policy
+    status: draft
+    maturity: experimental

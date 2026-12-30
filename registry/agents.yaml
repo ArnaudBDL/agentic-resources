@@ -92,3 +92,26 @@ resources:
       - human-in-the-loop-policy
     status: draft
     maturity: experimental
+  - id: wordpress-builder-agent
+    name: WordPress Builder
+    description: >
+      Initializes and evolves a WordPress project following the WordPress
+      convention and skills, with human validation before production
+      changes.
+    path: agents/development/wordpress-builder.md
+    tags:
+      - wordpress
+      - initialization
+    technologies:
+      - wordpress
+      - php
+    capabilities:
+      - wordpress-project-building
+    dependencies:
+      - wordpress-convention
+      - wordpress-theme-development-skill
+      - wordpress-plugin-development-skill
+      - wordpress-security-maintenance-skill
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
