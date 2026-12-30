@@ -239,3 +239,11 @@ sans avoir vérifié les opérations effectuées.
 
 L'installation doit être réalisée directement
 par l'assistant IA à l'aide de ses outils disponibles.
+
+## .gitignore du projet cible
+
+Lors de l'installation, vérifier que le projet cible possède le
+`.gitignore` de référence (`templates/code/gitignore/.gitignore`)
+à sa racine, selon la convention
+`conventions/general/gitignore.md`. S'il est absent ou partiel,
+l'installer ou le compléter en préservant les règles locales.

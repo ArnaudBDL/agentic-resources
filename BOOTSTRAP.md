@@ -324,3 +324,11 @@ et des autorisations nécessaires sur le projet cible.
 
 Le dépôt `agentic-resources` reste la source de référence
 pour l'ensemble des ressources réutilisables.
+
+## .gitignore de référence
+
+Chaque projet intègre le `.gitignore` de référence de la
+bibliothèque (`templates/code/gitignore/.gitignore`) à sa
+racine, dès l'initialisation et avant le premier commit, selon
+la convention `conventions/general/gitignore.md`. L'installation
+des ressources agentiques vérifie sa présence.

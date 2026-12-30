@@ -279,3 +279,22 @@ resources:
       - view-organization-convention
     status: draft
     maturity: experimental
+
+  - id: gitignore-convention
+    name: .gitignore
+    description: >
+      Every project integrates the reference .gitignore at its root
+      from initialization, before the first commit, whatever the stack.
+    path: conventions/general/gitignore.md
+    tags:
+      - general
+      - git
+      - gitignore
+    technologies:
+      - git
+    capabilities:
+      - repository-hygiene
+    dependencies:
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental

@@ -311,3 +311,10 @@ Les décisions qui engagent le projet, les actions irréversibles
 et les choix que les informations disponibles ne tranchent pas
 suivent la policy `policies/human-in-the-loop.md` : signaler,
 proposer, attendre la validation explicite de l'humain.
+
+## .gitignore
+
+Tout projet initialisé reçoit le `.gitignore` de référence
+(`templates/code/gitignore/.gitignore`) à sa racine, avant le
+premier commit, selon la convention
+`conventions/general/gitignore.md`.

@@ -25,3 +25,24 @@ resources:
       - docker-project-layout-skill
     status: draft
     maturity: experimental
+
+  - id: gitignore-template
+    name: Universal .gitignore
+    description: >
+      Reference .gitignore to install at the root of every project,
+      whatever the stack, covering system files, editors, secrets,
+      logs, runtime, build output, dependencies, tests, Docker and
+      the languages of the library plan.
+    path: templates/code/gitignore/README.md
+    tags:
+      - template
+      - git
+      - gitignore
+    technologies:
+      - git
+    capabilities:
+      - project-template
+    dependencies:
+      - gitignore-convention
+    status: draft
+    maturity: experimental
