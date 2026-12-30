@@ -1,0 +1,20 @@
+version: "1.0"
+
+resources:
+  - id: secrets-hygiene-policy
+    name: Secrets Hygiene
+    description: >
+      Mandatory rules preventing real secrets from entering Git
+      repositories, documentation or tool output, and defining
+      rotation when exposure happens.
+    path: policies/security/secrets-hygiene.md
+    tags:
+      - security
+      - secrets
+      - git
+    technologies: []
+    capabilities:
+      - secret-protection
+    dependencies: []
+    status: draft
+    maturity: experimental

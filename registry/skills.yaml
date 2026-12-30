@@ -33,3 +33,73 @@ resources:
     dependencies: []
     status: draft
     maturity: experimental
+  - id: pre-commit-secret-scan-skill
+    name: Pre-Commit Secret Scan
+    description: >
+      Detects secrets in staged changes before commit, blocks the
+      commit on findings and reports exposure without values.
+    path: skills/tooling/git/pre-commit-secret-scan/SKILL.md
+    tags:
+      - git
+      - security
+      - secrets
+    technologies: []
+    capabilities:
+      - secret-scanning
+    dependencies:
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental
+
+  - id: ssh-deployment-skill
+    name: SSH Deployment
+    description: >
+      Deploys an identified version to a server over SSH with a clean
+      clone, atomic switch and rollback kept until validation.
+    path: skills/infrastructure/ssh-deployment/SKILL.md
+    tags:
+      - infrastructure
+      - deployment
+      - ssh
+    technologies: []
+    capabilities:
+      - deployment
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: nginx-reverse-proxy-skill
+    name: Nginx Reverse Proxy
+    description: >
+      Exposes Docker applications behind a shared nginx reverse proxy
+      with TLS certificates and staging basic-auth.
+    path: skills/infrastructure/nginx/reverse-proxy/SKILL.md
+    tags:
+      - infrastructure
+      - nginx
+      - reverse-proxy
+    technologies:
+      - nginx
+      - docker
+    capabilities:
+      - reverse-proxy
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: docker-project-layout-skill
+    name: Docker Project Layout
+    description: >
+      Structures a project's Docker infrastructure into containers and
+      per-environment Compose files with stable naming and entrypoints.
+    path: skills/infrastructure/docker/project-layout/SKILL.md
+    tags:
+      - infrastructure
+      - docker
+    technologies:
+      - docker
+    capabilities:
+      - docker-layout
+    dependencies: []
+    status: draft
+    maturity: experimental
