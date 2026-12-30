@@ -85,3 +85,18 @@ resources:
     dependencies: []
     status: draft
     maturity: experimental
+  - id: registry-schema
+    name: Registry Catalog
+    description: >
+      JSON Schema validating registry catalogs: required fields, typed
+      identifiers, status and maturity values.
+    path: schemas/registry/registry.schema.json
+    tags:
+      - registry
+      - validation
+    technologies: []
+    capabilities:
+      - registry-validation
+    dependencies: []
+    status: draft
+    maturity: experimental

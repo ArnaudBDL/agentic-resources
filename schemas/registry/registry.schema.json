@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentic-resources/schemas/registry/registry.schema.json",
+  "title": "Agentic Resources Registry Catalog",
+  "description": "Schéma de validation d'un catalogue du registre (registry/<famille>.yaml), déduit de registry/README.md. Un catalogue est un dictionnaire avec version et resources ; un catalogue sans ressource déclare resources: [], jamais un fichier vide. L'index principal registry/index.yaml a une forme différente (name, description, registries) et n'est pas couvert par ce schéma. Contrôles hors schéma, à la charge de l'outil de validation : unicité des id dans l'ensemble du registre, existence des chemins path, existence des identifiants référencés en dependencies, absence de dépendances circulaires.",
+  "$defs": {
+    "kebabCase": {
+      "description": "Identifiant en minuscules kebab-case, sans espaces ni caractères spéciaux.",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "resource": {
+      "additionalProperties": false,
+      "properties": {
+        "capabilities": {
+          "description": "Capacités proposées par la ressource, en kebab-case, décrivant une action ou une responsabilité réutilisable entre ressources. Plusieurs ressources peuvent proposer une même capacité. Champ facultatif.",
+          "examples": [
+            [
+              "project-initialization",
+              "dependency-configuration"
+            ]
+          ],
+          "items": {
+            "$ref": "#/$defs/kebabCase"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "dependencies": {
+          "description": "Identifiants des ressources nécessaires au fonctionnement de celle-ci. Chaque identifiant référencé doit exister dans le registre et les dépendances ne doivent pas former de références circulaires (contrôles hors schéma). Liste vide ou champ omis : aucune dépendance obligatoire. Les dépendances ne représentent pas nécessairement un ordre d'exécution. Champ facultatif.",
+          "items": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-(agent|skill|convention|policy|workflow|schema|template)$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "description": {
+          "description": "Description du rôle de la ressource et de son utilisation, précise et factuelle : elle sert à la découverte et à la sélection, sans promettre une fonctionnalité absente.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "description": "Identifiant unique dans l'ensemble du registre : nom de base en kebab-case suivi du suffixe de type (-agent, -skill, -convention, -policy, -workflow, -schema, -template). Le suffixe rend le type lisible dans les dépendances et garantit l'unicité entre familles. Pour les agents et les skills, le name du frontmatter de la ressource est cet identifiant sans le suffixe. Stable après publication.",
+          "examples": [
+            "angular-builder-agent",
+            "sqlite-migrations-skill",
+            "symfony-convention",
+            "human-in-the-loop-policy",
+            "project-resume-workflow",
+            "checkpoint-schema",
+            "symfony-web-application-template"
+          ],
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-(agent|skill|convention|policy|workflow|schema|template)$",
+          "type": "string"
+        },
+        "maturity": {
+          "description": "Niveau de validation, indépendant du statut. experimental : préliminaire, à utiliser avec prudence, pas de sélection automatique pour la production. validated : évaluée pour son usage déclaré. stable : éprouvée et recommandée pour un usage courant. Une maturité élevée ne rend pas une ressource deprecated utilisable, et active ne signifie pas stable.",
+          "enum": [
+            "experimental",
+            "validated",
+            "stable"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "Nom lisible de la ressource.",
+          "examples": [
+            "Project Initializer",
+            "Symfony CRUD"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "path": {
+          "description": "Chemin de la ressource relatif à la racine du dépôt, séparateur /, casse respectée, sans chemin absolu et sans ../. Pointe vers un fichier ou un répertoire existant selon la nature de la ressource (existence vérifiée hors schéma).",
+          "examples": [
+            "agents/development/project-initializer.md",
+            "skills/backend/symfony/crud/SKILL.md"
+          ],
+          "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[A-Za-z0-9._/-]+$",
+          "type": "string"
+        },
+        "status": {
+          "description": "Cycle de vie de la ressource, indépendant de la maturité et de la disponibilité dans l'environnement. draft : en cours de création ou de validation, ne doit pas être sélectionnée automatiquement pour un usage normal ou de production (si toutes les candidates sont draft, sélection possible mais jamais silencieuse, et production seulement avec validation humaine explicite). active : publiée comme utilisable. deprecated : obsolète, conservée pour compatibilité, à éviter quand une alternative compatible existe.",
+          "enum": [
+            "draft",
+            "active",
+            "deprecated"
+          ],
+          "type": "string"
+        },
+        "tags": {
+          "description": "Mots-clés facilitant la recherche. Champ facultatif : peut être omis ou déclaré en liste vide.",
+          "items": {
+            "$ref": "#/$defs/kebabCase"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "technologies": {
+          "description": "Technologies auxquelles la ressource s'applique, en identifiants normalisés et stables (nodejs, jamais node, node.js ou NodeJS ; exemples : php, javascript, typescript, go, expressjs, symfony, angular, mongodb, postgresql, sqlite, docker, electron, tauri). Liste vide ou champ omis : ressource générique, aucune technologie particulière requise. Champ facultatif.",
+          "items": {
+            "$ref": "#/$defs/kebabCase"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "path",
+        "status",
+        "maturity"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "resources": [],
+      "version": "1.0"
+    },
+    {
+      "resources": [
+        {
+          "capabilities": [
+            "crud"
+          ],
+          "dependencies": [
+            "symfony-convention",
+            "general-backend-structure-convention"
+          ],
+          "description": "Creates a complete CRUD domain in a Symfony application: entity, repository, form type, controller and templates, following the Symfony convention.",
+          "id": "symfony-crud-skill",
+          "maturity": "experimental",
+          "name": "Symfony CRUD",
+          "path": "skills/backend/symfony/crud/SKILL.md",
+          "status": "draft",
+          "tags": [
+            "backend",
+            "symfony",
+            "crud"
+          ],
+          "technologies": [
+            "symfony",
+            "php"
+          ]
+        }
+      ],
+      "version": "1.0"
+    }
+  ],
+  "properties": {
+    "resources": {
+      "description": "Ressources du catalogue. Liste vide autorisée : un catalogue qui ne référence encore aucune ressource conserve le même format avec resources: [].",
+      "items": {
+        "$ref": "#/$defs/resource"
+      },
+      "type": "array"
+    },
+    "version": {
+      "description": "Version du format du registre (par exemple \"1.0\"), pas la version des ressources référencées. Toute modification incompatible du format entraîne une évolution de cette version.",
+      "examples": [
+        "1.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "resources"
+  ],
+  "type": "object"
+}

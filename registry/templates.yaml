@@ -305,3 +305,97 @@ resources:
       - kanban-tasks-skill
     status: draft
     maturity: experimental
+  - id: agent-template
+    name: Agent Template
+    description: >
+      Template for a new agent resource: frontmatter, mission, autonomy
+      limits, procedure and quality criteria.
+    path: templates/agents/agent-template.md
+    tags:
+      - template
+      - agents
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies: []
+    status: draft
+    maturity: experimental
+  - id: skill-template
+    name: Skill Template
+    description: >
+      Template for a new skill resource, including the honesty rule for
+      generic, non-specialized technology skills.
+    path: templates/skills/skill-template.md
+    tags:
+      - template
+      - skills
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies: []
+    status: draft
+    maturity: experimental
+  - id: workflow-template
+    name: Workflow Template
+    description: >
+      Template for a new workflow resource: triggers, inputs, phases, gates
+      and outputs.
+    path: templates/workflows/workflow-template.md
+    tags:
+      - template
+      - workflows
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies: []
+    status: draft
+    maturity: experimental
+  - id: convention-template
+    name: Convention Template
+    description: >
+      Template for a new convention resource, including the honest stub
+      form.
+    path: templates/conventions/convention-template.md
+    tags:
+      - template
+      - conventions
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies: []
+    status: draft
+    maturity: experimental
+  - id: adr-template
+    name: ADR Template
+    description: >
+      Architecture decision record template, aligned with the decision
+      recording convention and schema.
+    path: templates/documentation/architecture/adr-template.md
+    tags:
+      - template
+      - decisions
+      - architecture
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - decision-recording-convention
+      - decision-schema
+    status: draft
+    maturity: experimental
+  - id: spec-template
+    name: Spec Template
+    description: >
+      Specification template with status, numbered requirements, observable
+      acceptance criteria, out of scope and open questions.
+    path: templates/documentation/specifications/spec-template.md
+    tags:
+      - template
+      - specifications
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental
