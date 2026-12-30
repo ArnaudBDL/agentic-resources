@@ -79,7 +79,10 @@ Questions d'initialisation obligatoires (détail dans
 `BOOTSTRAP.md`) : admin nécessaire ? (défaut oui présumé, évaluer et
 demander), interview des métiers à démarrer ou non, EJS ou HTML,
 Vite ou Webpack, champs du formulaire de création de compte si
-comptes, version API publique/admin avec documentation OpenAPI.
+comptes, version API publique/admin avec documentation OpenAPI,
+navigation mobile si interface web (offcanvas par défaut, barre de
+navigation basse selon l'application, en plus ou à la place,
+coexistence possible).
 Si le brief est muet sur l'une d'elles, c'est une décision
 structurante non couverte : question courte regroupée, puis reprise
 sans revalider l'ensemble. Si le brief y répond, ne pas reposer.

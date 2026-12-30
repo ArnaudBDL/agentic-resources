@@ -108,6 +108,16 @@ revalider l'ensemble :
    (OpenAPI) ; upload multipart si des fichiers sont envoyés.
 7. **Référence graphique fournie ?** La relever (structure, couleurs,
    typographie) comme contrainte vérifiable ; tout écart signalé.
+8. **Navigation mobile ?** (projets avec interface web) Menu
+   **offcanvas par défaut** ; selon l'application, **barre de
+   navigation basse** en plus ou à la place — les deux peuvent
+   coexister (barre = actions principales au pouce, offcanvas =
+   reste de la navigation). Si le brief est muet, demander :
+   offcanvas seul, barre basse seule, ou les deux ? Réponse
+   enregistrée dans le profil du projet ; administration :
+   offcanvas par défaut. Brief complet qui tranche déjà : ne pas
+   reposer, enchaîner. Détail : convention d'organisation des vues,
+   section « Navigation mobile et responsive ».
 
 Projet généré complet : workflow CI/CD GitHub Actions présent,
 `docker/` rempli avec base de données démarrable (compose par

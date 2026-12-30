@@ -26,7 +26,10 @@ resources:
       situations require human confirmation or arbitration, preserving
       human control without interrupting routine work; a complete brief
       with a request to build is execution authorization: brief plan,
-      then install, generate, develop and test in the same run.
+      then install, generate, develop and test in the same run;
+      mandatory initialization questions when the brief is silent,
+      including mobile navigation (offcanvas by default, bottom bar
+      depending on the application, both may coexist).
     path: policies/human-in-the-loop.md
     tags:
       - governance

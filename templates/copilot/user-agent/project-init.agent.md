@@ -68,7 +68,11 @@ l'imposer à chaque projet, brief complet = enchaîner) ; EJS ou HTML
 (SMTP configurable sans donnée d'accès dans le projet, transport
 simulé pour les tests, démo signalée sans message technique public) ;
 version API de la partie publique et de l'admin, avec documentation
-OpenAPI (upload multipart si fichiers). Référence graphique fournie
+OpenAPI (upload multipart si fichiers) ; navigation mobile si
+interface web (offcanvas par défaut ; barre de navigation basse
+selon l'application, en plus ou à la place ; les deux peuvent
+coexister, barre = principal, offcanvas = reste ; brief complet qui
+tranche = ne pas reposer, enchaîner). Référence graphique fournie
 = contrainte vérifiable (structure, couleurs, typographie relevées,
 écarts signalés). Projet généré complet : CI/CD GitHub Actions
 présent, `docker/` rempli (base de données démarrable, compose par

@@ -80,7 +80,11 @@ N'annoncer une famille que si elle contient au moins une ressource.
   Node), Vite ou Webpack pour `assets/` → `public/`, champs du
   formulaire de création de compte (si comptes), version API de la
   partie publique et de l'admin avec documentation OpenAPI (upload
-  multipart si fichiers). Détail : `BOOTSTRAP.md`.
+  multipart si fichiers), navigation mobile si interface web
+  (offcanvas par défaut ; barre de navigation basse selon
+  l'application, en plus ou à la place ; coexistence possible —
+  barre = principal, offcanvas = reste). Brief complet qui tranche :
+  ne pas reposer, enchaîner. Détail : `BOOTSTRAP.md`.
 - Fixtures et seeds obligatoires si base de données : catalogue et
   données métier en BDD, pas en dur dans le code, commande de
   chargement documentée ; comptes fictifs de dev `john@doe.com`

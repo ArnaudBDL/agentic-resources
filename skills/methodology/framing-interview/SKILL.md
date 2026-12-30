@@ -79,7 +79,10 @@ enchaîne (plan bref puis exécution) ; elle ne se lance que si elle
 est demandée ou si un point structurant reste ouvert. Dans tous les
 cas, les questions d'initialisation obligatoires du `BOOTSTRAP.md`
 (admin, EJS ou HTML, Vite ou Webpack, champs de création de compte,
-API publique/admin + OpenAPI, référence graphique) se posent si le
+API publique/admin + OpenAPI, référence graphique, navigation mobile
+si interface web — offcanvas par défaut, barre de navigation basse
+selon l'application, en plus ou à la place, coexistence possible)
+se posent si le
 brief est muet — ce sont des questions courtes, pas l'interview
 complète.
 

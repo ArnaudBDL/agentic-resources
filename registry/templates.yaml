@@ -240,7 +240,10 @@ resources:
     description: >
       Ready-to-copy Copilot templates: user-level project-init agent and
       skill, project AGENTS.md, scoped instructions, project agent and skill
-      examples, VS Code settings, with install and test steps.
+      examples, VS Code settings, with install and test steps; the
+      project-init copies carry the mandatory initialization
+      questions, including mobile navigation (offcanvas by default,
+      bottom bar depending on the application, both may coexist).
     path: templates/copilot/README.md
     tags:
       - template

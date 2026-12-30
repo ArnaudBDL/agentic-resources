@@ -259,7 +259,9 @@ resources:
     description: >
       Conducts a project framing interview, including multi-viewpoint
       questioning from core and optional roles, without inventing answers
-      and while tracking open questions.
+      and while tracking open questions; mandatory initialization
+      questions when the brief is silent, including mobile navigation
+      (offcanvas by default, bottom bar depending on the application).
     path: skills/methodology/framing-interview/SKILL.md
     tags:
       - methodology

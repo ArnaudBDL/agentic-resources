@@ -52,7 +52,10 @@ TODO commande build
   (routage lisible), `.env` + `dotenv` côté Node, fichier de
   démarrage = démarrage seul. Code aéré, commentaire court en tête
   de bloc logique. Jamais de message d'infrastructure au visiteur,
-  même en démo.
+  même en démo. Responsive obligatoire ; navigation mobile :
+  TODO choix d'initialisation (offcanvas par défaut, barre de
+  navigation basse selon l'application, ou les deux — barre =
+  principal, offcanvas = reste).
 
 ## Pointeurs
 
