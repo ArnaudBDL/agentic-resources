@@ -44,10 +44,21 @@ générer, car ce sont des décisions structurantes non couvertes par
 les défauts maison ; après la réponse, l'exécution enchaîne sans
 revalider l'ensemble :
 
-1. **Admin ?** Par défaut on part du principe qu'il faut une
-   administration : évaluer le projet et demander si une admin est
-   nécessaire. Si oui : `pages/admin/` + `layout/admin/` dès la
-   génération ; si non, décision tracée.
+1. **Admin ? Admin seule ou admin + manager ?** Par défaut on part
+   du principe qu'il faut une administration : évaluer le projet et
+   demander si une admin est nécessaire. Si oui, demander le(s)
+   niveau(x) : **un seul espace, deux niveaux de rôles** — manager
+   (métier du quotidien, limité : commandes/statuts, catalogue
+   courant, stocks, clients, rapports simples) et admin (CRUD
+   complets toutes entités, workflows/transitions,
+   rôles/permissions, fournisseurs/synchronisations, zones/frais,
+   promotions, paramètres, journaux d'audit, imports/exports),
+   menus filtrés par permission, contrôle serveur, jamais deux
+   applications séparées. Défaut : **les deux** dès des utilisateurs
+   métier non techniques ; **admin seule** pour un petit projet
+   mono-utilisateur. Si oui : `pages/admin/` + `layout/admin/` dès
+   la génération ; si non, décision tracée. Détail :
+   `conventions/general/admin-manager.md`.
 2. **Interview des métiers ?** Demander d'abord si l'interview
    multi-points de vue doit démarrer ; ne pas l'imposer à chaque
    projet. Brief complet : elle ne se lance que si elle est demandée

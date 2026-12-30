@@ -71,6 +71,7 @@ TODO commande build
   règlement), livraison, TVA/pays selon la convention e-commerce,
   clés API en `.env` jamais commitées.
 
+- Administration : TODO admin seule ou admin + manager (un seul espace, deux niveaux de rôles ; manager quotidien limité, admin complet ; menus filtrés par permission, contrôle serveur, jamais deux applications séparées).
 - Avant livraison ou mise en production : agent
   `checklist-verifier` (`.github/agents/checklist-verifier.agent.md`)
   contre les checklists de la bibliothèque, rapport bloquant /

@@ -35,7 +35,7 @@ package.json  (manifeste front : compilateur, @tabler/icons)
   accordéon, carousel), pages `templates/pages/site/<page>/` (dont
   `homepage/`), `templates/pages/admin/<page>/`,
   `templates/pages/errors/`. Pas de `partials/`. Admin par défaut :
-  évaluer et demander à l'initialisation si elle est nécessaire.
+  évaluer et demander à l'initialisation si elle est nécessaire. Admin et manager : un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; question à l'initialisation si le brief est muet, défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur (convention `conventions/general/admin-manager.md`).
   Une responsabilité par fichier.
 - **Navigation mobile** : responsive obligatoire, site et admin ;
   menu **offcanvas par défaut** (`templates/layout/site/offcanvas-menu.html.twig`, idem admin : tiroir

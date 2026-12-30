@@ -323,6 +323,18 @@ public. Parcours couverts :
 
 ## Admin e-commerce
 
+Un seul espace, deux niveaux de rôles (convention
+`conventions/general/admin-manager.md`) : **manager** = métier du
+quotidien limité (commandes et statuts, catalogue courant, stocks,
+clients, rapports simples) ; **admin** = CRUD complets,
+workflows/transitions, rôles/permissions,
+fournisseurs/synchronisations, zones/frais, promotions,
+paramètres, journaux d'audit, imports/exports. Menus filtrés par
+permission, contrôle serveur, jamais deux applications séparées.
+Défaut : les deux dès des utilisateurs métier non techniques ;
+admin seule pour un petit projet mono-utilisateur. Question à
+l'initialisation si le brief est muet.
+
 - **Produits et variantes** : création, prix, TVA, images, statuts,
   import/export quand le volume le justifie.
 - **Stocks** : niveaux par variante et entrepôt, ajustements
@@ -337,9 +349,10 @@ public. Parcours couverts :
   taux de conversion, retours et remboursements, produits en
   rupture ; chiffres issus des commandes réelles, pas d'estimations
   présentées comme des faits.
-- Admin protégée : comptes nominatifs, rôles (lecture seule,
-  gestion catalogue, gestion commandes, administrateur), actions
-  sensibles journalisées, `noindex` sur tout l'admin.
+- Admin protégée : comptes nominatifs, rôles manager/admin (rôles
+  fins éventuels : lecture seule, gestion catalogue, gestion
+  commandes), actions sensibles journalisées, `noindex` sur tout
+  l'espace, contrôle serveur sur chaque route et action.
 
 ## Recherche et filtres
 

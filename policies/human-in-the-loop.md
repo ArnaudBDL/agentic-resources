@@ -76,8 +76,7 @@ périmètre demandé, ou dit précisément ce qui bloque, ce qui a été
 fait, et ce qui reste.
 
 Questions d'initialisation obligatoires (détail dans
-`BOOTSTRAP.md`) : admin nécessaire ? (défaut oui présumé, évaluer et
-demander), interview des métiers à démarrer ou non, EJS ou HTML,
+`BOOTSTRAP.md`) : admin nécessaire ? admin seule ou admin + manager ? (défaut oui présumé, évaluer et demander ; un seul espace deux niveaux — manager quotidien limité, admin complet — les deux dès utilisateurs métier non techniques, admin seule mono-utilisateur), interview des métiers à démarrer ou non, EJS ou HTML,
 Vite ou Webpack, champs du formulaire de création de compte si
 comptes, version API publique/admin avec documentation OpenAPI,
 navigation mobile si interface web (offcanvas par défaut, barre de

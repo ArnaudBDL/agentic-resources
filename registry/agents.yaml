@@ -75,7 +75,7 @@ resources:
       Initializes and builds a blank project from a brief (adaptive
       interview limited to points not settled by the brief or library
       defaults, mandatory initialization questions when the brief is
-      silent: admin, stakeholder interview start, EJS or HTML, Vite or
+      silent: admin (admin only or admin plus manager, one space two role levels), stakeholder interview start, EJS or HTML, Vite or
       Webpack, account form fields, public/admin API with OpenAPI,
       mobile navigation (offcanvas by default, bottom navigation bar
       depending on the application, both may coexist), icon library
@@ -197,7 +197,7 @@ resources:
       before delivery or production release: SEO/GEO (unique title
       and description, share image, valid JSON-LD, sitemap, consent
       before any pixel), icons actually installed, CI present,
-      docker filled, fixtures and seeds, admin, mobile navigation,
+      docker filled, fixtures and seeds, admin/manager (one space, two role levels, server-side permission control), mobile navigation,
       config and readable routing, airy simply-commented code,
       SOLID/DRY/SCSS, no public technical message, no secret, plus
       the e-commerce extension (including multi-provider payment

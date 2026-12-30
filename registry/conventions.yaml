@@ -417,8 +417,47 @@ resources:
       - supplier-integration
     dependencies:
       - seo-geo-convention
+      - admin-manager-convention
       - user-identity-convention
       - anti-phishing-memo-convention
+      - authentication-convention
+    status: draft
+    maturity: experimental
+
+  - id: admin-manager-convention
+    name: Admin and Manager (one space, two role levels)
+    description: >
+      Transversal administration convention for any project with a
+      back office, whatever the stack: one single admin space with
+      two role levels, never two separate applications. Manager is
+      the limited day-to-day business space for non-technical users
+      (orders and statuses, current catalogue, stock, customers,
+      simple reports); admin is complete (full CRUD on every entity,
+      workflows and transitions, roles and permissions, suppliers
+      and synchronisations, delivery zones and fees, promotions,
+      settings, audit logs, imports and exports). Menus filtered by
+      permission and server-side access control on every route and
+      action, named accounts, sensitive actions logged, noindex on
+      the whole space. Initialization question when the brief is
+      silent: admin only or admin plus manager; both by default as
+      soon as non-technical business users exist, admin only for a
+      small single-user project. Declined in the e-commerce
+      convention and every web starter, checked by the
+      checklist-verifier agent.
+    path: conventions/general/admin-manager.md
+    tags:
+      - admin
+      - manager
+      - roles
+      - permissions
+      - back-office
+    technologies: []
+    capabilities:
+      - administration
+      - role-based-access
+    dependencies:
+      - view-organization-convention
+      - user-identity-convention
       - authentication-convention
     status: draft
     maturity: experimental

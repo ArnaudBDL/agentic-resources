@@ -78,7 +78,7 @@ complet + demande de développer : pas d'interview imposée, on
 enchaîne (plan bref puis exécution) ; elle ne se lance que si elle
 est demandée ou si un point structurant reste ouvert. Dans tous les
 cas, les questions d'initialisation obligatoires du `BOOTSTRAP.md`
-(admin, EJS ou HTML, Vite ou Webpack, champs de création de compte,
+(admin nécessaire ? admin seule ou admin + manager — un seul espace deux niveaux, les deux par défaut dès utilisateurs métier non techniques, admin seule mono-utilisateur —, EJS ou HTML, Vite ou Webpack, champs de création de compte,
 API publique/admin + OpenAPI, référence graphique, navigation mobile
 si interface web — offcanvas par défaut, barre de navigation basse
 selon l'application, en plus ou à la place, coexistence possible,

@@ -32,7 +32,7 @@ resources/scss/app.scss  resources/js/mobile-nav.js
   fourni, modal, alerte, accordéon, carousel),
   `pages/site/<page>/` (dont `homepage/`), `pages/admin/<page>/`,
   `pages/errors/`. Admin par défaut : évaluer et demander à
-  l'initialisation si elle est nécessaire.
+  l'initialisation si elle est nécessaire. Admin et manager : un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; question à l'initialisation si le brief est muet, défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur (convention `conventions/general/admin-manager.md`).
 - **Navigation mobile** : responsive obligatoire, site et admin ;
   menu **offcanvas par défaut** (`layout/site/offcanvas-menu.blade.php`, idem admin : tiroir
   latéral, Échap et clic extérieur ferment, focus piégé puis rendu

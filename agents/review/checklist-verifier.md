@@ -36,7 +36,7 @@ rapport aux conventions.
 - Le projet généré : arborescence, code, configuration, docs.
 - Le profil du projet (`.ai/stack.yml`, contexte, décisions tracées) :
   niveau SEO/GEO retenu, robots IA décidés, navigation mobile,
-  librairie d'icônes, admin oui/non, API oui/non. Un point écarté
+  librairie d'icônes, admin oui/non et admin seule ou admin + manager, API oui/non. Un point écarté
   par décision tracée n'est pas un défaut ; un point absent sans
   décision en est un.
 - Les conventions applicables de la bibliothèque (SEO/GEO, icônes,
@@ -111,8 +111,18 @@ Convention : `conventions/general/seo-geo.md`.
   métier en BDD (pas en dur dans le code), commande de chargement
   documentée et fonctionnelle, comptes fictifs de dev prévus,
   jamais en production.
-- **Admin** : présente si décidée (pages et layout admin séparés),
-  ou absence tracée comme décision.
+- **Admin / manager** : présente si décidée (pages et layout admin
+  séparés), ou absence tracée comme décision. Si admin + manager
+  retenus : **un seul espace**, deux niveaux de rôles — manager
+  limité au quotidien (commandes/statuts, catalogue courant,
+  stocks, clients, rapports simples), admin complet (CRUD toutes
+  entités, workflows/transitions, rôles/permissions,
+  fournisseurs/synchronisations, zones/frais, promotions,
+  paramètres, journaux d'audit, imports/exports) ; menus filtrés
+  par permission **et contrôle serveur** vérifié (URL admin directe
+  refusée à un compte manager), jamais deux applications séparées.
+  Une admin réduite à de la consultation, ou un manager qui voit
+  les paramètres/rôles/audit, est un constat bloquant.
 - **Navigation mobile** conforme au choix d'initialisation :
   offcanvas par défaut et/ou barre de navigation basse, responsive
   vérifié sur mobile et desktop, aucun contenu réservé au desktop.
