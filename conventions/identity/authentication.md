@@ -438,44 +438,45 @@ Règles :
   soumis à la règle « login = e-mail » d'une personne, mais
   leur identité reste unique et traçable.
 
-## 12. Mémo anti-phishing obligatoire
+### 11.5 Niveau d'assurance selon le projet
 
-Tout projet comportant des comptes utilisateurs fournit à ses
-utilisateurs un mémo anti-phishing : un texte court, en langage
-clair, qui explique comment reconnaître une tentative
-d'hameçonnage visant l'application et quoi faire.
+Déclarer un niveau cible OWASP ASVS selon le projet (L1 minimum
+dès qu'il y a des comptes, L2 dès données personnelles sensibles,
+L3 cas critiques ; un site statique sans compte n'a pas de niveau
+à déclarer). NIST SP 800-63B-4 et ASVS sont validés comme
+références, pas imposés en bloc partout. Tests d'autorisation au
+niveau objet (IDOR) et isolation multi-tenant quand applicable.
 
-- Le gabarit de référence est
-  `templates/documentation/technical/anti-phishing-memo.md`.
-  Chaque projet l'adapte (nom de l'application, domaine
-  officiel, canal de signalement) sans en retirer les rubriques
-  essentielles : signes d'un message frauduleux, ce que
-  l'application ne demandera jamais, conduite à tenir,
-  signalement.
-- Emplacements recommandés, à combiner selon le projet : page
-  d'aide ou centre de sécurité accessible sans connexion,
-  e-mail de bienvenue, lien discret depuis l'écran de
-  connexion, présentation à la première connexion.
-- Moments de rappel : inscription, première connexion, rappel
-  périodique léger, et systématiquement après un incident ou
-  une campagne d'hameçonnage ciblant les utilisateurs.
-- Le mémo est cohérent avec les pratiques réelles du projet :
-  si le mémo dit « nous ne vous demanderons jamais votre mot de
-  passe par e-mail », aucun e-mail légitime du projet ne doit
-  approcher cette demande. Toute évolution des e-mails
-  transactionnels est relue au regard du mémo.
-- Articulation avec la phrase anti-phishing personnalisée
-  (user.md §5) : la phrase est un élément de reconnaissance
-  dans les communications authentifiées ; le mémo est
-  l'explication destinée aux utilisateurs. Les deux se
-  complètent, aucun ne remplace la vérification du domaine ni
-  la MFA. Le mémo explique, le cas échéant, où la phrase
-  apparaît et ce que son absence signifie.
+## 11bis. Mots de passe et passkeys (NIST SP 800-63B-4)
 
-Les questions de périmètre encore ouvertes (ton, langues,
-adaptation par domaine métier, fréquence des rappels) sont
-listées dans le gabarit et tranchées par le responsable de
-chaque projet.
+- Longueur : 15 caractères minimum en facteur unique, 8 si MFA ;
+  pas de règles de composition arbitraires, pas d'expiration
+  périodique.
+- Blocklist des mots de passe compromis obligatoire
+  (vérification par préfixe de hachage), coller/autofill et
+  gestionnaires autorisés, Unicode NFC.
+- Hachage Argon2id aux paramètres OWASP ; piège bcrypt 72 octets
+  nommé si bcrypt est imposé par la stack.
+- **Passkeys = facteur primaire résistant au phishing**, pas un
+  second facteur (synchronisées ≈ AAL2, liées à l'appareil
+  ≈ AAL3) : cérémonie d'enregistrement, conditional UI
+  (`autocomplete="username webauthn"`), révocation, récupération.
+  C'est la vraie réponse anti-phishing, devant tout mémo.
+- Liens de vérification/reset : les scanners anti-spam
+  pré-cliquent ; page de confirmation intermédiaire ou code,
+  liaison au navigateur d'origine, magic links traités
+  explicitement, step-up pour les opérations sensibles.
+- Sessions : cookie `__Host-`, bornes idle/absolue selon
+  sensibilité, détection de credential stuffing.
+
+## 12. Mémo anti-phishing
+
+Tout projet comportant des comptes utilisateurs implémente le
+mémo anti-phishing : champ texte de l'entité User, renseigné
+dans l'espace profil une fois identifié, retranscrit dans chaque
+e-mail sortant (emplacement configurable par projet), mention
+explicite si vide, jamais un authentifiant. Conception complète :
+`conventions/identity/anti-phishing-memo.md`.
 
 ## 13. Transpositions par stack
 

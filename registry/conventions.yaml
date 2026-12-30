@@ -470,3 +470,24 @@ resources:
       - human-in-the-loop-policy
     status: draft
     maturity: experimental
+  - id: anti-phishing-memo-convention
+    name: Anti-Phishing Memo
+    description: >
+      User entity text field holding a term only the user knows, set in the
+      profile space after sign-in and transcribed into every outgoing email;
+      encrypted at rest, explicit mention when empty, never an
+      authenticator, placement configurable per project.
+    path: conventions/identity/anti-phishing-memo.md
+    tags:
+      - identity
+      - security
+      - anti-phishing
+      - email
+    technologies: []
+    capabilities:
+      - anti-phishing-memo
+    dependencies:
+      - user-identity-convention
+      - authentication-convention
+    status: draft
+    maturity: experimental

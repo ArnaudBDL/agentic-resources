@@ -392,7 +392,7 @@ resources:
     dependencies:
       - wordpress-convention
       - authentication-convention
-      - anti-phishing-memo-template
+      - anti-phishing-memo-convention
       - secrets-hygiene-policy
     status: draft
     maturity: experimental

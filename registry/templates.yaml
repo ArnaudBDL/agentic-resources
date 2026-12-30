@@ -236,24 +236,6 @@ resources:
       - non-destructive-generation-policy
     status: draft
     maturity: experimental
-  - id: anti-phishing-memo-template
-    name: Anti-Phishing Memo
-    description: >
-      Template for the anti-phishing memo given to every application user:
-      warning signs, what the application never asks, what to do and how to
-      report.
-    path: templates/documentation/technical/anti-phishing-memo.md
-    tags:
-      - template
-      - security
-      - anti-phishing
-    technologies: []
-    capabilities:
-      - project-template
-    dependencies:
-      - authentication-convention
-    status: draft
-    maturity: experimental
   - id: editorconfig-template
     name: Reference .editorconfig
     description: >

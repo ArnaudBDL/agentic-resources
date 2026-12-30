@@ -113,10 +113,14 @@ La modification de l'adresse email doit :
 
 Nom du champ :
 
-`anti_phishing_phrase`
+`anti_phishing_memo`
 
-Chaque compte utilisateur doit disposer d'un champ
-permettant de stocker une phrase anti-phishing personnalisée.
+Chaque compte utilisateur dispose d'un champ texte
+« mémo anti-phishing » : un terme que seul l'utilisateur
+connaît, renseigné dans son espace profil une fois identifié
+(pas à l'inscription, sauf cas particulier), retranscrit dans
+chaque e-mail sortant. Conception complète :
+`conventions/identity/anti-phishing-memo.md`.
 
 ### 5.1 Objectif
 
@@ -152,8 +156,10 @@ Le champ doit exister dès la création du compte.
 
 Sa valeur peut être initialement vide.
 
-La configuration de la phrase peut être proposée
-lors de l'activation du compte ou dans les paramètres utilisateur.
+Le champ est visible dans l'espace profil, avec une barre
+d'alerte sympathique tant qu'il n'est pas renseigné.
+L'inscription reste légère : e-mail et mot de passe par défaut,
+autres champs seulement si l'application en a besoin.
 
 ### 5.4 Confidentialité
 
@@ -170,12 +176,16 @@ Nom du champ :
 
 `gender`
 
-Le modèle utilisateur doit prévoir un champ représentant
-le genre déclaré par l'utilisateur.
+Selon l'application, le formulaire d'enregistrement / création
+de compte peut proposer un champ de genre, pour que la personne
+précise son genre. Il est **optionnel et selon l'application**,
+au même titre que nom, date de naissance, adresse ou téléphone :
+seulement si besoin, jamais pour alourdir l'inscription. Quand
+l'application le propose, le modèle prévoit le champ ci-dessous.
 
 ### 6.1 Règles
 
-- Le champ doit être présent dans le modèle.
+- Le champ est présent dans le modèle quand l'application propose la collecte ; sinon il n'est pas collecté.
 - Sa valeur doit être contrôlée.
 - L'utilisateur doit pouvoir modifier sa déclaration.
 - Aucune valeur ne doit être déduite du prénom, du nom
@@ -190,22 +200,24 @@ Proposition de référence :
 
 | Valeur | Signification |
 |---|---|
-| `male` | Homme |
 | `female` | Femme |
-| `non_binary` | Non binaire |
-| `self_described` | Autre description personnelle |
-| `prefer_not_to_say` | Préfère ne pas répondre |
+| `male` | Homme |
+| `non_binary` | Non-binaire |
+| `other` | Autre |
+| `prefer_not_to_say` | Je préfère ne pas répondre |
 
 Le champ peut être complété par :
 
 `gender_description`
 
 Ce champ permet de conserver une description libre
-lorsque `gender` vaut `self_described`.
+lorsque `gender` vaut `other`, si l'application propose une précision libre.
 
 ### 6.3 Caractère obligatoire
 
-La présence du champ dans le modèle est obligatoire.
+La collecte est optionnelle et selon l'application : ne pas se
+limiter au classique homme / femme / ne renseigne pas, proposer
+la liste de référence ci-dessus quand le champ est présent.
 
 La collecte d'une déclaration personnelle ne doit pas
 être imposée sans justification fonctionnelle ou légale.
@@ -284,7 +296,7 @@ Le modèle logique minimal comprend :
 |---|---|---|
 | `id` | Oui | Identifiant technique unique |
 | `email` | Oui | Identifiant de connexion unique |
-| `anti_phishing_phrase` | Oui | Valeur initialement vide autorisée |
+| `anti_phishing_memo` | Oui | Valeur initialement vide autorisée |
 | `gender` | Oui | Déclaration contrôlée |
 | `status` | Oui | Statut contrôlé |
 | `created_at` | Oui | Date de création |
@@ -326,12 +338,10 @@ les relations métier existantes.
 
 ## 11. Authentification et sécurité
 
-Les règles détaillées d'authentification relèveront de
-`conventions/identity/authentication.md`, qui est pour
-l'instant un fichier stub « à venir » : ce n'est pas encore
-une convention applicable, ne pas s'y référer comme à des
-règles en vigueur. En attendant, appliquer les règles
-ci-dessous et l'architecture de sécurité du projet.
+Les règles détaillées d'authentification vivent dans
+`conventions/identity/authentication.md` et, pour le mémo,
+`conventions/identity/anti-phishing-memo.md`. Le login est
+l'adresse e-mail unique, quelle que soit la stack.
 
 Le modèle utilisateur ne doit pas imposer directement
 une méthode particulière de stockage des credentials.

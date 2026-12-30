@@ -88,6 +88,6 @@ resources:
     dependencies:
       - secrets-hygiene-policy
       - authentication-convention
-      - anti-phishing-memo-template
+      - anti-phishing-memo-convention
     status: draft
     maturity: experimental
