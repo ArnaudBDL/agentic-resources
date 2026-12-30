@@ -1,0 +1,32 @@
+<!-- Composant partagé : accordéon.
+     Bouton + panneau lié par aria-controls ; état ouvert :
+     aria-expanded="true" et classe is-open sur l'élément,
+     branchés par la stack. -->
+<div class="c-accordion" data-accordion>
+  <div class="c-accordion__item is-open">
+    <h3 class="c-accordion__heading">
+      <button class="c-accordion__button" type="button"
+              aria-expanded="true" aria-controls="accordion-panel-1"
+              id="accordion-button-1" data-accordion-button>
+        Première question
+      </button>
+    </h3>
+    <div class="c-accordion__panel" id="accordion-panel-1"
+         role="region" aria-labelledby="accordion-button-1">
+      <p>Réponse générique à la première question.</p>
+    </div>
+  </div>
+  <div class="c-accordion__item">
+    <h3 class="c-accordion__heading">
+      <button class="c-accordion__button" type="button"
+              aria-expanded="false" aria-controls="accordion-panel-2"
+              id="accordion-button-2" data-accordion-button>
+        Deuxième question
+      </button>
+    </h3>
+    <div class="c-accordion__panel" id="accordion-panel-2"
+         role="region" aria-labelledby="accordion-button-2" hidden>
+      <p>Réponse générique à la deuxième question.</p>
+    </div>
+  </div>
+</div>

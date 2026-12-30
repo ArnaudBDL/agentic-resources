@@ -1,0 +1,43 @@
+@use '../styles/variables' as *;
+
+.layout-footer {
+  margin-top: auto;
+  padding: $space-xl $space-lg $space-lg;
+  background: $color-surface;
+  border-top: 1px solid $color-border;
+  color: $color-muted;
+
+  &__inner {
+    display: grid;
+    gap: $space-md;
+    max-width: $layout-max-width;
+    margin: 0 auto;
+  }
+
+  &__brand {
+    margin: 0;
+    color: $color-text;
+    font-weight: 700;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-md;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    color: $color-muted;
+    text-decoration: none;
+
+    &:hover, &:focus-visible { color: $color-text; }
+  }
+
+  &__legal {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+}

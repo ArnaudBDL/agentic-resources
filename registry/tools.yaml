@@ -1,3 +1,26 @@
 version: "1.0"
 
-resources: []
+resources:
+
+  - id: resource-validation-tools-template
+    name: 'Resource Validation Tools'
+    description: >
+      Manual procedure template to validate a library resource: registry
+      entry, internal links and grep control searches, without adding any
+      script.
+    path: tools/validation/README.md
+    tags:
+      - validation
+      - registry
+      - grep
+      - quality
+    technologies: []
+    capabilities:
+      - registry-validation
+      - link-checking
+      - control-searches
+    dependencies:
+      - resource-validation-policy
+    status: draft
+    maturity: experimental
+

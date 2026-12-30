@@ -1,0 +1,30 @@
+@use '../styles/variables' as *;
+
+.c-alert {
+  display: grid;
+  gap: $space-sm;
+  padding: $space-md;
+  border: 1px solid $color-border;
+  border-left: 0.25rem solid $color-info;
+  border-radius: $radius-md;
+  background: $color-surface;
+  color: $color-text;
+
+  &--success { border-left-color: $color-success; }
+  &--warning { border-left-color: $color-warning; }
+  &--danger { border-left-color: $color-danger; }
+  &--info { border-left-color: $color-info; }
+
+  &__title {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  &__message { margin: 0; }
+
+  &__action {
+    justify-self: start;
+    color: $color-accent;
+    font-weight: 600;
+  }
+}

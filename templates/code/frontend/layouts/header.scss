@@ -1,0 +1,62 @@
+@use '../styles/variables' as *;
+
+.layout-header {
+  display: flex;
+  align-items: center;
+  gap: $space-lg;
+  padding: $space-md $space-lg;
+  background: $color-bg;
+  border-bottom: 1px solid $color-border;
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-sm;
+    color: $color-text;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  &__logo {
+    width: 2rem;
+    height: 2rem;
+    border-radius: $radius-sm;
+    background: $color-accent;
+  }
+
+  &__list {
+    display: flex;
+    gap: $space-md;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    color: $color-muted;
+    text-decoration: none;
+
+    &:hover, &:focus-visible { color: $color-text; }
+    &.is-active { color: $color-accent; font-weight: 600; }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    margin-left: auto;
+  }
+
+  &__cta {
+    padding: $space-sm $space-md;
+    border-radius: $radius-sm;
+    background: $color-accent;
+    color: $color-on-accent;
+    text-decoration: none;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    flex-wrap: wrap;
+    &__nav { order: 3; width: 100%; }
+  }
+}

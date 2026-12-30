@@ -1,0 +1,10 @@
+// Point d'entrée SCSS — l'ordre suit layouts puis composants.
+@use 'variables';
+@use '../layouts/header';
+@use '../layouts/top-bar';
+@use '../layouts/sidebar';
+@use '../layouts/footer';
+@use '../components/toast';
+@use '../components/alert';
+@use '../components/modal';
+@use '../components/accordion';

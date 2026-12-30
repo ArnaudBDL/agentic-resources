@@ -1,0 +1,77 @@
+@use '../styles/variables' as *;
+
+.c-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: none;
+  place-items: center;
+  padding: $space-md;
+
+  &.is-open { display: grid; }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  &__dialog {
+    position: relative;
+    width: min(32rem, 100%);
+    border-radius: $radius-md;
+    background: $color-bg;
+    color: $color-text;
+    box-shadow: $shadow-overlay;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-md;
+    padding: $space-md $space-lg;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  &__close {
+    border: 0;
+    background: transparent;
+    color: $color-muted;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover, &:focus-visible { color: $color-text; }
+  }
+
+  &__body { padding: $space-lg; }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-md;
+    padding: $space-md $space-lg;
+    border-top: 1px solid $color-border;
+  }
+
+  &__button {
+    padding: $space-sm $space-md;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    background: $color-bg;
+    color: $color-text;
+    cursor: pointer;
+
+    &--primary {
+      border-color: $color-accent;
+      background: $color-accent;
+      color: $color-on-accent;
+    }
+  }
+}

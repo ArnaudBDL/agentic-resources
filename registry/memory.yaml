@@ -1,3 +1,27 @@
 version: "1.0"
 
-resources: []
+resources:
+
+  - id: contextual-memory-convention
+    name: 'Contextual Memory'
+    description: >
+      Defines what agents write, reread and purge in the .ai folder of a
+      created project, never including secrets.
+    path: memory/contextual/README.md
+    tags:
+      - memory
+      - context
+      - ai-folder
+      - handover
+    technologies: []
+    capabilities:
+      - context-writing
+      - session-resume
+      - memory-purge
+    dependencies:
+      - project-root-organization-convention
+      - agent-permissions-policy
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+

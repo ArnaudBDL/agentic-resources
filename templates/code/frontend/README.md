@@ -1,0 +1,105 @@
+# Gabarits de code frontend (hors framework)
+
+> Statut : draft / experimental — snippets non testés en conditions réelles.
+> Famille : `templates`. Ressource : `frontend-code-templates-template`.
+
+## Usage
+
+Snippets HTML + SCSS, sans framework, qui matérialisent la
+séparation imposée pour tout projet créé : les **layouts**
+organisent la page, les **composants partagés** sont réutilisés
+partout. Ils servent de point de départ à adapter dans la stack
+choisie à l'interview (versions `<version>`, jamais figées ici),
+ou tels quels pour un petit site statique si l'interview le décide.
+
+SCSS est le défaut ; la question d'un CSS simple ne se pose qu'à
+l'interview pour les petits statiques. Dans ce cas, compiler ou
+transcrire les snippets sans changer les noms de classes.
+
+## Contenu
+
+```text
+frontend/
+  README.md
+  styles/
+    _variables.scss   # jetons : couleurs, espacements, rayons
+    main.scss         # point d'entrée, importe layouts/composants
+  layouts/
+    header.html / header.scss
+    top-bar.html / top-bar.scss
+    sidebar.html / sidebar.scss
+    footer.html / footer.scss
+  components/
+    toast.html / toast.scss
+    alert.html / alert.scss
+    modal.html / modal.scss
+    accordion.html / accordion.scss
+```
+
+Breadcrumb, drawer, loader et carousel relèvent de la même
+séparation (layouts pour les trois premiers, composant partagé
+pour le carousel) mais ne sont pas fournis ici : les créer en
+suivant les mêmes conventions quand le projet en a besoin.
+
+## Conventions des snippets
+
+- Classes préfixées par le rôle : `layout-header`, `layout-top-bar`,
+  `layout-sidebar`, `layout-footer` pour les layouts ;
+  `c-toast`, `c-alert`, `c-modal`, `c-accordion` pour les
+  composants. Éléments en suffixe `__element`, variantes en
+  `--variante` (esprit BEM, sans dogme).
+- Un layout ne contient aucune logique métier : il accueille du
+  contenu et des composants, il ne décide rien.
+- Un composant est autonome : son HTML, son SCSS, ses variantes,
+  sans dépendre de la page qui l'accueille. Une responsabilité
+  par fichier.
+- Jetons partagés dans `_variables.scss` : aucune couleur ni
+  espacement en dur dans les snippets, tout passe par les variables.
+- Accessibilité de base intégrée : rôles ARIA quand ils apportent
+  quelque chose, libellés explicites, focus visible, boutons
+  réels plutôt que zones cliquables muettes.
+- Aucun JavaScript fourni : les comportements (ouvrir la modal,
+  fermer le toast, déplier l'accordéon) sont branchés par la
+  stack du projet ; les snippets marquent les crochets prévus
+  (`data-*`, classes d'état `is-open`, `is-visible`).
+
+## Intégration dans un projet créé
+
+1. Copier `styles/`, `layouts/`, `components/` dans
+   l'application frontend du projet (racine imposée : `.git`,
+   `.ai`, `apps`, `docker`, `docs`), à l'emplacement prévu par
+   l'architecture imposée de la stack.
+2. Adapter `_variables.scss` à l'identité visuelle arbitrée ;
+   ne pas modifier les snippets pour des choix de couleur.
+3. Transcrire le HTML dans le moteur de gabarits ou les
+   composants de la stack, en gardant classes et structure.
+4. Brancher les comportements sur les crochets `data-*` et les
+   classes d'état ; tester au clavier.
+5. Documenter toute variante ajoutée dans l'aide-mémoire ou la
+   doc légère du projet.
+
+## Décisions d'interview qui influencent ces gabarits
+
+- Stack et version (`<version>`) : transcription éventuelle en
+  composants du framework.
+- SCSS par défaut, ou CSS simple pour un petit statique.
+- Layouts réellement nécessaires (sidebar ou non, top bar ou
+  header seul) : retirer proprement ce qui ne sert pas plutôt
+  que le laisser mort.
+- Identité visuelle : jetons de `_variables.scss`.
+- Niveau d'accessibilité visé dans les exigences non
+  fonctionnelles du projet.
+
+## Commandes
+
+Aucune commande n'est imposée par ces gabarits : la compilation
+SCSS suit l'outillage de la stack choisie, et la commande exacte
+vit dans l'aide-mémoire des commandes du projet (`docs/`).
+
+## Limites
+
+- Snippets de départ, pas un système de design complet : pas de
+  grille, pas de typographie imposée, pas de JavaScript.
+- Non testés dans un navigateur dans le cadre de cette ressource
+  draft : vérifier rendu, responsive et clavier à l'intégration,
+  sur mobile comme sur desktop.

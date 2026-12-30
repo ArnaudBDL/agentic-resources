@@ -1,0 +1,46 @@
+@use '../styles/variables' as *;
+
+.layout-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: $layout-sidebar-width;
+  min-height: 100%;
+  padding: $space-lg $space-md;
+  background: $color-surface;
+  border-right: 1px solid $color-border;
+
+  &__list {
+    display: grid;
+    gap: $space-xs;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: block;
+    padding: $space-sm $space-md;
+    border-radius: $radius-sm;
+    color: $color-muted;
+    text-decoration: none;
+
+    &:hover, &:focus-visible {
+      background: $color-bg;
+      color: $color-text;
+    }
+
+    &.is-active {
+      background: $color-bg;
+      color: $color-accent;
+      font-weight: 600;
+    }
+  }
+
+  &__footer { margin-top: auto; }
+
+  @media (max-width: $breakpoint-mobile) {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid $color-border;
+  }
+}

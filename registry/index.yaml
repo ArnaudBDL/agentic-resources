@@ -12,3 +12,6 @@ registries:
   templates: templates.yaml
   schemas: schemas.yaml
   policies: policies.yaml
+  memory: memory.yaml
+  tools: tools.yaml
+  integrations: integrations.yaml

@@ -1,0 +1,42 @@
+@use '../styles/variables' as *;
+
+.c-accordion {
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg;
+
+  &__item + &__item { border-top: 1px solid $color-border; }
+
+  &__heading { margin: 0; }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: $space-md;
+    border: 0;
+    background: transparent;
+    color: $color-text;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+
+    &::after {
+      content: '+';
+      color: $color-muted;
+    }
+
+    &[aria-expanded='true']::after { content: '−'; }
+
+    &:hover, &:focus-visible { background: $color-surface; }
+  }
+
+  &__panel {
+    padding: 0 $space-md $space-md;
+    color: $color-muted;
+
+    p { margin: 0; }
+  }
+}

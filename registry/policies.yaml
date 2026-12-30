@@ -91,3 +91,51 @@ resources:
       - anti-phishing-memo-convention
     status: draft
     maturity: experimental
+  - id: quality-gates-policy
+    name: 'Quality Gates'
+    description: >
+      Sets the minimum conditions to merge into dev and publish to main, with
+      written, time-boxed derogations only.
+    path: policies/quality/quality-gates.md
+    tags:
+      - quality
+      - gates
+      - gitflow
+      - release
+    technologies:
+      - github
+    capabilities:
+      - merge-gating
+      - release-gating
+      - derogation-tracking
+    dependencies:
+      - testing-strategy-workflow
+      - code-review-process-workflow
+      - versioning-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: agent-permissions-policy
+    name: 'Agent Permissions'
+    description: >
+      Tables what an agent may do autonomously, what needs human approval and
+      what is forbidden in a created project.
+    path: policies/permissions/agent-permissions.md
+    tags:
+      - permissions
+      - autonomy
+      - human-in-the-loop
+      - safety
+    technologies: []
+    capabilities:
+      - permission-table
+      - approval-gating
+      - action-tracing
+    dependencies:
+      - human-in-the-loop-policy
+      - non-destructive-generation-policy
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental
+

@@ -1,3 +1,31 @@
 version: "1.0"
 
-resources: []
+resources:
+
+  - id: github-integration-template
+    name: 'GitHub Integration'
+    description: >
+      Configuration template for a created project on GitHub: issues,
+      projects, main and dev branch protection, Actions CI and labels.
+    path: integrations/github/README.md
+    tags:
+      - github
+      - issues
+      - branch-protection
+      - actions
+      - labels
+    technologies:
+      - github
+      - github-actions
+    capabilities:
+      - repository-setup
+      - branch-protection
+      - ci-configuration
+    dependencies:
+      - task-tracking-convention
+      - git-workflow-convention
+      - github-actions-convention
+      - agent-permissions-policy
+    status: draft
+    maturity: experimental
+

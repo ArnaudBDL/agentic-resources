@@ -209,3 +209,51 @@ resources:
       - human-in-the-loop-policy
     status: draft
     maturity: experimental
+  - id: testing-strategy-workflow
+    name: 'Testing Strategy'
+    description: >
+      Defines test levels, tooling choices and thresholds for a created
+      project, from unit tests to end-to-end checks.
+    path: workflows/testing/testing-strategy.md
+    tags:
+      - testing
+      - quality
+      - strategy
+    technologies: []
+    capabilities:
+      - test-planning
+      - quality-thresholds
+      - regression-testing
+    dependencies:
+      - feature-delivery-workflow
+      - bugfix-workflow
+    status: draft
+    maturity: experimental
+
+
+  - id: code-review-process-workflow
+    name: 'Code Review Process'
+    description: >
+      Organizes the pull request review process toward dev in the house
+      GitFlow, delegating the review itself to the existing code review
+      workflow.
+    path: workflows/review/code-review-process.md
+    tags:
+      - review
+      - pull-request
+      - process
+      - gitflow
+    technologies:
+      - github
+    capabilities:
+      - review-organization
+      - merge-process
+      - escalation
+    dependencies:
+      - code-review-workflow
+      - reviewer-agent
+      - security-reviewer-agent
+      - git-workflow-convention
+    status: draft
+    maturity: experimental
+

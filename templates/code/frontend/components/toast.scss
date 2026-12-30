@@ -1,0 +1,47 @@
+@use '../styles/variables' as *;
+
+.c-toast {
+  position: fixed;
+  right: $space-lg;
+  bottom: $space-lg;
+  z-index: 60;
+  display: flex;
+  align-items: flex-start;
+  gap: $space-md;
+  max-width: 24rem;
+  padding: $space-md;
+  border: 1px solid $color-border;
+  border-left: 0.25rem solid $color-info;
+  border-radius: $radius-md;
+  background: $color-bg;
+  color: $color-text;
+  box-shadow: $shadow-overlay;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY($space-sm);
+  transition: opacity 160ms ease, transform 160ms ease;
+
+  &.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  &--success { border-left-color: $color-success; }
+  &--warning { border-left-color: $color-warning; }
+  &--danger { border-left-color: $color-danger; }
+  &--info { border-left-color: $color-info; }
+
+  &__message { margin: 0; }
+
+  &__close {
+    border: 0;
+    background: transparent;
+    color: $color-muted;
+    font-size: 1.125rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover, &:focus-visible { color: $color-text; }
+  }
+}

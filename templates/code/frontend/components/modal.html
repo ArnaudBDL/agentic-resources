@@ -1,0 +1,22 @@
+<!-- Composant partagé : fenêtre modale.
+     État ouvert : classe is-open sur le conteneur, branchée par
+     la stack (focus piégé, Échap, retour du focus au déclencheur). -->
+<div class="c-modal" data-modal hidden>
+  <div class="c-modal__backdrop" data-modal-close></div>
+  <div class="c-modal__dialog" role="dialog" aria-modal="true"
+       aria-labelledby="modal-title">
+    <div class="c-modal__header">
+      <h2 class="c-modal__title" id="modal-title">Confirmer l'action</h2>
+      <button class="c-modal__close" type="button"
+              data-modal-close aria-label="Fermer">×</button>
+    </div>
+    <div class="c-modal__body">
+      <p>Cette action est-elle bien celle que vous voulez effectuer ?</p>
+    </div>
+    <div class="c-modal__footer">
+      <button class="c-modal__button" type="button" data-modal-close>Annuler</button>
+      <button class="c-modal__button c-modal__button--primary"
+              type="button" data-modal-confirm>Confirmer</button>
+    </div>
+  </div>
+</div>

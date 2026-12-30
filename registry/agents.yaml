@@ -97,3 +97,105 @@ resources:
       - human-in-the-loop-policy
     status: draft
     maturity: experimental
+  - id: planner-agent
+    name: 'Planner'
+    description: >
+      Turns a validated project framing into ordered, estimable GitHub issues
+      grouped by milestone, without writing code.
+    path: agents/planning/planner.md
+    tags:
+      - planning
+      - github
+      - issues
+      - framing
+    technologies:
+      - github
+    capabilities:
+      - backlog-breakdown
+      - issue-writing
+      - milestone-planning
+    dependencies:
+      - framing-interview-skill
+      - requirements-analysis-skill
+      - task-tracking-convention
+      - requirements-templates-template
+    status: draft
+    maturity: experimental
+
+
+  - id: architect-agent
+    name: 'Architect'
+    description: >
+      Designs and evolves a created project architecture, records decisions as
+      MADR ADRs and enforces the layouts versus shared components separation.
+    path: agents/architecture/architect.md
+    tags:
+      - architecture
+      - adr
+      - madr
+      - layouts
+      - components
+    technologies: []
+    capabilities:
+      - architecture-design
+      - decision-recording
+      - architecture-review
+    dependencies:
+      - decision-recording-convention
+      - view-organization-convention
+      - architecture-design-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: reviewer-agent
+    name: 'Reviewer'
+    description: >
+      Reviews a pull request before merge into dev using Conventional
+      Comments, checking conventions, tests and acceptance criteria.
+    path: agents/review/reviewer.md
+    tags:
+      - review
+      - pull-request
+      - conventional-comments
+      - quality
+    technologies:
+      - github
+    capabilities:
+      - code-review
+      - convention-checking
+      - acceptance-verification
+    dependencies:
+      - code-review-workflow
+      - git-workflow-convention
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+
+
+  - id: security-reviewer-agent
+    name: 'Security Reviewer'
+    description: >
+      Reviews code and configuration for security at the ASVS level chosen
+      during framing, hunts secrets and checks the User entity and anti-
+      phishing memo.
+    path: agents/security/security-reviewer.md
+    tags:
+      - security
+      - asvs
+      - secrets
+      - authentication
+      - anti-phishing
+    technologies: []
+    capabilities:
+      - security-review
+      - secret-detection
+      - identity-checking
+    dependencies:
+      - application-security-baseline-policy
+      - secrets-hygiene-policy
+      - user-identity-convention
+      - anti-phishing-memo-convention
+    status: draft
+    maturity: experimental
+

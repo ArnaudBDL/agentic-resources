@@ -578,3 +578,52 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: requirements-templates-template
+    name: 'Requirements Templates'
+    description: >
+      Documentation templates for user stories, acceptance criteria and non-
+      functional requirements of a created project.
+    path: templates/documentation/requirements/README.md
+    tags:
+      - requirements
+      - user-stories
+      - acceptance-criteria
+      - documentation
+    technologies: []
+    capabilities:
+      - requirements-writing
+      - acceptance-definition
+      - nfr-definition
+    dependencies:
+      - specifications-convention
+      - framing-interview-skill
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: frontend-code-templates-template
+    name: 'Frontend Code Templates'
+    description: >
+      Framework-free HTML and SCSS snippets for layouts (header, top bar,
+      sidebar, footer) and shared components (toast, alert, modal, accordion).
+    path: templates/code/frontend/README.md
+    tags:
+      - frontend
+      - html
+      - scss
+      - layouts
+      - components
+    technologies:
+      - html
+      - scss
+    capabilities:
+      - layout-snippets
+      - component-snippets
+      - design-tokens
+    dependencies:
+      - view-organization-convention
+      - formatting-convention
+    status: draft
+    maturity: experimental
+
