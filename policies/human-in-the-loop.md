@@ -93,7 +93,9 @@ l'initialisation terminée)., SEO/GEO si pages publiques
 (niveau base par défaut ; robots IA recherche vs entraînement,
 décision client explicite ; publicité Meta/TikTok/Google, mesure
 GA4, consentement UE avant tout pixel ; sans préférence, base sans
-mesure ni publicité ; détail `conventions/general/seo-geo.md`).
+mesure ni publicité ; détail `conventions/general/seo-geo.md`)., projet e-commerce ? (si oui : stock
+propre ou dropshipping, fournisseurs/API, paiement, livraison,
+TVA/pays ; détail `conventions/general/ecommerce.md`).
 Si le brief est muet sur l'une d'elles, c'est une décision
 structurante non couverte : question courte regroupée, puis reprise
 sans revalider l'ensemble. Si le brief y répond, ne pas reposer.

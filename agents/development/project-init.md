@@ -113,6 +113,26 @@ revalider l'ensemble :
     projet. Brief complet qui tranche déjà : ne pas reposer,
     enchaîner. Détail : `conventions/general/seo-geo.md`.
 
+11. **Projet e-commerce ?** Si le brief est muet, demander. Si oui,
+    questions de cadrage e-commerce avant de générer : **stock
+    propre ou dropshipping** (ou mixte, produit par produit),
+    **fournisseurs et API fournisseur** (import catalogue,
+    synchronisation stock/prix, envoi de commandes, suivi de colis,
+    webhooks ; clés API en `.env`, jamais commitées), **prestataire
+    de paiement** (3D Secure, jamais de carte stockée),
+    **livraison** (zones, transporteurs, frais, retours et
+    rétractation UE), **TVA et pays de vente**. Le socle
+    e-commerce s'applique alors en entier : catalogue/variantes/
+    prix TTC/promotions, stocks et réservations, panier, checkout,
+    commandes et statuts, facturation et avoirs, comptes clients et
+    adresses, e-mails transactionnels avec mémo anti-phishing,
+    admin e-commerce, recherche et filtres, avis réels, SEO produit
+    et catalogues Meta/TikTok/Google Merchant si publicité,
+    conformité CGV/RGPD, sécurité et fraude de base, métriques.
+    Réponses tracées dans le profil du projet. Brief complet qui
+    tranche déjà : ne pas reposer, enchaîner. Détail :
+    `conventions/general/ecommerce.md`.
+
 Fixtures et seeds obligatoires dès qu'il y a une base de données :
 catalogue et données métier en BDD, pas en dur dans le code,
 commande de chargement documentée ; comptes fictifs de dev

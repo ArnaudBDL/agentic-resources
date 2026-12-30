@@ -87,7 +87,10 @@ brief qui tranche = ne pas reposer).; SEO/GEO si pages publiques
 OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du
 client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE
 avant tout pixel, refus mémorisé ; sans préférence, base sans
-mesure ni publicité)
+mesure ni publicité); projet e-commerce ? (si oui :
+stock propre ou dropshipping, fournisseurs/API fournisseur,
+prestataire de paiement, livraison zones/transporteurs/frais,
+TVA et pays de vente ; socle convention e-commerce)
 Référence graphique fournie
 = contrainte vérifiable (structure, couleurs, typographie relevées,
 écarts signalés). Projet généré complet : CI/CD GitHub Actions

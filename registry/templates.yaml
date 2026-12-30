@@ -16,6 +16,10 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      E-commerce declined when the project is an e-commerce
+      (catalogue, stock, suppliers/dropshipping, checkout,
+      payment, orders, invoicing, delivery, transactional emails,
+      e-commerce admin) per the e-commerce convention.
     path: templates/projects/web-application/symfony/README.md
     tags:
       - template
@@ -33,6 +37,7 @@ resources:
       - docker-project-layout-skill
       - icon-library-convention
       - seo-geo-convention
+      - ecommerce-convention
     status: draft
     maturity: experimental
 
@@ -239,6 +244,10 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      E-commerce declined when the project is an e-commerce
+      (catalogue, stock, suppliers/dropshipping, checkout,
+      payment, orders, invoicing, delivery, transactional emails,
+      e-commerce admin) per the e-commerce convention.
     path: templates/projects/web-application/wordpress/README.md
     tags:
       - template
@@ -255,6 +264,7 @@ resources:
       - gitignore-template
       - icon-library-convention
       - seo-geo-convention
+      - ecommerce-convention
     status: draft
     maturity: experimental
   - id: copilot-projection-template
@@ -558,6 +568,10 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      E-commerce declined when the project is an e-commerce
+      (catalogue, stock, suppliers/dropshipping, checkout,
+      payment, orders, invoicing, delivery, transactional emails,
+      e-commerce admin) per the e-commerce convention.
     path: templates/projects/php-vanilla/README.md
     tags:
       - php
@@ -580,6 +594,7 @@ resources:
       - view-organization-convention
       - icon-library-convention
       - seo-geo-convention
+      - ecommerce-convention
     status: draft
     maturity: experimental
 
@@ -691,6 +706,10 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      E-commerce declined when the project is an e-commerce
+      (catalogue, stock, suppliers/dropshipping, checkout,
+      payment, orders, invoicing, delivery, transactional emails,
+      e-commerce admin) per the e-commerce convention.
     path: templates/projects/web-application/angular/README.md
     tags:
       - angular
@@ -710,6 +729,7 @@ resources:
       - angular-layouts-shared-components-skill
       - typescript-convention
       - seo-geo-convention
+      - ecommerce-convention
     status: draft
     maturity: experimental
 
@@ -764,6 +784,10 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      E-commerce declined when the project is an e-commerce
+      (catalogue, stock, suppliers/dropshipping, checkout,
+      payment, orders, invoicing, delivery, transactional emails,
+      e-commerce admin) per the e-commerce convention.
     path: templates/projects/web-application/express-ejs/README.md
     tags:
       - express
@@ -783,6 +807,7 @@ resources:
       - view-organization-convention
       - css-skill
       - seo-geo-convention
+      - ecommerce-convention
     status: draft
     maturity: experimental
 
@@ -876,6 +901,10 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      E-commerce declined when the project is an e-commerce
+      (catalogue, stock, suppliers/dropshipping, checkout,
+      payment, orders, invoicing, delivery, transactional emails,
+      e-commerce admin) per the e-commerce convention.
     path: templates/projects/web-application/laravel/README.md
     tags:
       - laravel
@@ -895,6 +924,7 @@ resources:
       - anti-phishing-memo-convention
       - icon-library-convention
       - seo-geo-convention
+      - ecommerce-convention
     status: draft
     maturity: experimental
 
@@ -951,6 +981,10 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      E-commerce declined when the project is an e-commerce
+      (catalogue, stock, suppliers/dropshipping, checkout,
+      payment, orders, invoicing, delivery, transactional emails,
+      e-commerce admin) per the e-commerce convention.
     path: templates/projects/web-application/nextjs/README.md
     tags:
       - starter
@@ -970,6 +1004,7 @@ resources:
       - view-organization-convention
       - project-root-organization-convention
       - seo-geo-convention
+      - ecommerce-convention
     status: draft
     maturity: experimental
 
@@ -987,6 +1022,10 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      E-commerce declined when the project is an e-commerce
+      (catalogue, stock, suppliers/dropshipping, checkout,
+      payment, orders, invoicing, delivery, transactional emails,
+      e-commerce admin) per the e-commerce convention.
     path: templates/projects/web-application/react-vite/README.md
     tags:
       - starter
@@ -1006,6 +1045,7 @@ resources:
       - view-organization-convention
       - project-root-organization-convention
       - seo-geo-convention
+      - ecommerce-convention
     status: draft
     maturity: experimental
 
@@ -1023,6 +1063,10 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      E-commerce declined when the project is an e-commerce
+      (catalogue, stock, suppliers/dropshipping, checkout,
+      payment, orders, invoicing, delivery, transactional emails,
+      e-commerce admin) per the e-commerce convention.
     path: templates/projects/web-application/nuxt/README.md
     tags:
       - starter
@@ -1042,6 +1086,7 @@ resources:
       - view-organization-convention
       - project-root-organization-convention
       - seo-geo-convention
+      - ecommerce-convention
     status: draft
     maturity: experimental
 
@@ -1059,6 +1104,10 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      E-commerce declined when the project is an e-commerce
+      (catalogue, stock, suppliers/dropshipping, checkout,
+      payment, orders, invoicing, delivery, transactional emails,
+      e-commerce admin) per the e-commerce convention.
     path: templates/projects/web-application/sveltekit/README.md
     tags:
       - starter
@@ -1078,6 +1127,7 @@ resources:
       - view-organization-convention
       - project-root-organization-convention
       - seo-geo-convention
+      - ecommerce-convention
     status: draft
     maturity: experimental
 
@@ -1095,6 +1145,10 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      E-commerce declined when the project is an e-commerce
+      (catalogue, stock, suppliers/dropshipping, checkout,
+      payment, orders, invoicing, delivery, transactional emails,
+      e-commerce admin) per the e-commerce convention.
     path: templates/projects/web-application/django/README.md
     tags:
       - starter
@@ -1113,6 +1167,7 @@ resources:
       - project-root-organization-convention
       - icon-library-convention
       - seo-geo-convention
+      - ecommerce-convention
     status: draft
     maturity: experimental
 
@@ -1130,6 +1185,10 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      E-commerce declined when the project is an e-commerce
+      (catalogue, stock, suppliers/dropshipping, checkout,
+      payment, orders, invoicing, delivery, transactional emails,
+      e-commerce admin) per the e-commerce convention.
     path: templates/projects/web-application/flask/README.md
     tags:
       - starter
@@ -1148,6 +1207,7 @@ resources:
       - project-root-organization-convention
       - icon-library-convention
       - seo-geo-convention
+      - ecommerce-convention
     status: draft
     maturity: experimental
 

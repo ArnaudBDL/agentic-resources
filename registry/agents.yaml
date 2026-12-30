@@ -83,7 +83,9 @@ resources:
       alternatives), SEO/GEO when public pages (base level by
       default, AI search versus training robots as an explicit
       client decision, Meta/TikTok/Google advertising, GA4
-      measurement, EU consent before any pixel);
+      measurement, EU consent before any pixel), e-commerce or not
+      (when yes: own stock or dropshipping, suppliers/API, payment,
+      delivery, VAT/countries);
       brief plan presentation then execution chained in the
       same run without separate plan validation) or reframes and
       consolidates an existing one; never overwrites without explicit

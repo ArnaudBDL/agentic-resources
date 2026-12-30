@@ -80,7 +80,9 @@ resources:
       depending on the application, both may coexist) and icon
       library (Tabler Icons main by default, alternatives by style)
       and SEO/GEO when public pages (base by default, AI search
-      versus training robots, advertising, GA4, EU consent).
+      versus training robots, advertising, GA4, EU consent) and
+      e-commerce or not (stock or dropshipping, suppliers/API,
+      payment, delivery, VAT/countries).
     path: workflows/development/project-framing.md
     tags:
       - project

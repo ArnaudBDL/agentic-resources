@@ -348,6 +348,63 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: ecommerce-convention
+    name: E-commerce
+    description: >
+      Complete e-commerce foundations for any stack, triggered by the
+      initialization question "is this an e-commerce project?" and,
+      when yes, e-commerce framing questions (own stock or
+      dropshipping, suppliers and supplier APIs, payment provider,
+      delivery zones/carriers/fees, VAT and countries of sale; a
+      complete brief chains without re-asking): product catalogue
+      with variants, prices in cents and VAT-inclusive display, VAT
+      rules, promotions and promo codes validated server-side; stock
+      and inventory (levels, checkout reservations, low-stock alerts,
+      honest out-of-stock, movement journal, multi-warehouse);
+      suppliers (records, costs, lead times, supplier API for
+      catalogue import, stock/price synchronisation, order sending,
+      parcel tracking and verified webhooks, API keys in .env never
+      committed) with dropshipping as a supplier mode; cart and
+      checkout (guest purchase, server-recalculated totals); payment
+      (provider chosen at framing, 3D Secure, never a stored card,
+      verified idempotent webhooks, refunds and disputes); orders
+      and explicit statuses with line snapshots; invoicing and
+      credit notes, electronic invoicing when applicable; delivery,
+      returns and EU withdrawal right; customer accounts and address
+      book (unique email login, anti-phishing memo); complete
+      transactional emails (order confirmation, shipping, delivery,
+      cancellation, refund, returns, account, cart abandonment only
+      with consent, anti-phishing memo in every email); e-commerce
+      admin (products, stock, orders, suppliers, promotions,
+      reports); search and filters; real customer reviews only;
+      product SEO and Meta/TikTok/Google Merchant catalogues;
+      compliance (terms of sale, VAT-inclusive prices, EU
+      withdrawal, GDPR, electronic invoicing); baseline security and
+      fraud prevention; metrics. Declined in every web starter and
+      checked by the checklist-verifier agent.
+    path: conventions/general/ecommerce.md
+    tags:
+      - ecommerce
+      - catalogue
+      - payment
+      - orders
+      - dropshipping
+      - suppliers
+    technologies: []
+    capabilities:
+      - ecommerce
+      - catalogue-management
+      - checkout
+      - payment-integration
+      - supplier-integration
+    dependencies:
+      - seo-geo-convention
+      - user-identity-convention
+      - anti-phishing-memo-convention
+      - authentication-convention
+    status: draft
+    maturity: experimental
+
   - id: code-principles-convention
     name: Code Principles (SOLID, DRY, SCSS)
     description: >

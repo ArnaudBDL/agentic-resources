@@ -64,7 +64,10 @@ TODO commande build
   retenu (base par défaut) ; robots IA recherche vs entraînement
   selon décision client tracée ; mesure/publicité TODO outils
   retenus, consentement UE avant tout pixel, identifiants par
-  l'environnement, jamais en dur.
+  l'environnement, jamais en dur. E-commerce : TODO oui/non ;
+  si oui, stock propre ou dropshipping, fournisseurs/API,
+  paiement, livraison, TVA/pays selon la convention e-commerce,
+  clés API en `.env` jamais commitées.
 
 - Avant livraison ou mise en production : agent
   `checklist-verifier` (`.github/agents/checklist-verifier.agent.md`)
