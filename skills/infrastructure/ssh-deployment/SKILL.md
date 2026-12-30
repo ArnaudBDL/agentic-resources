@@ -18,7 +18,7 @@ déploiement sans l'autorisation requise par les policies du projet.
 ## Ressources liées
 
 Ce skill suppose le modèle de référence maison
-`skills/infrastructure/docker/project-layout/SKILL.md`
+`skills/infrastructure/docker/docker-project-layout/SKILL.md`
 (un `compose.yml` complet par environnement, nommage
 `projet__environnement__service`). Les secrets de déploiement
 suivent `policies/security/secrets-hygiene.md`.

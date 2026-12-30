@@ -18,7 +18,7 @@ il ne le redéfinit pas.
 
 Le nommage des conteneurs et réseaux sur lequel s'appuie le proxy
 suit le modèle de référence maison
-`skills/infrastructure/docker/project-layout/SKILL.md`
+`skills/infrastructure/docker/docker-project-layout/SKILL.md`
 (`projet__environnement__service`). Les secrets (certificats,
 basic-auth) suivent `policies/security/secrets-hygiene.md`.
 

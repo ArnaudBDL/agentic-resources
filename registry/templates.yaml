@@ -772,7 +772,7 @@ resources:
       asked at initialization) with the imposed view split
       (components/<component>/, pages/site/<page>/, pages/admin/<page>/,
       pages/errors/, layout/site/, layout/admin/, no partials/), config/
-      with readable routing, .env + dotenv, database/migrations/ outside
+      with readable routing, .env + dotenv, .database/migrations/ at project root, outside
       src/, assets/ sources compiled to public/, mandatory responsive
       design with an offcanvas mobile menu by default (site and admin)
       and a bottom navigation bar depending on the application, flash
@@ -790,12 +790,12 @@ resources:
       e-commerce admin) per the e-commerce convention.
     path: templates/projects/web-application/express-ejs/README.md
     tags:
-      - express
+      - expressjs
       - ejs
       - starter
     technologies:
       - nodejs
-      - express
+      - expressjs
       - ejs
       - scss
     capabilities:

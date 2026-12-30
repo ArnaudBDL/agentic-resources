@@ -17,7 +17,7 @@ les technologies du projet et ne déclenche pas un déploiement sans autorisatio
 
 Le modèle de référence maison pour une application web
 multi-environnements déployée via SSH/nginx est celui de
-`skills/infrastructure/docker/project-layout/SKILL.md`
+`skills/infrastructure/docker/docker-project-layout/SKILL.md`
 (un `compose.yml` complet par environnement, nommage systématique
 `projet__environnement__service`) : c'est le modèle que suppose
 le déploiement SSH. Le présent skill générique porte les principes

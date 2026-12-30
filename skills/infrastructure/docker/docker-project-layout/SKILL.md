@@ -20,7 +20,7 @@ Ce layout est le modèle de référence maison pour les applications
 web multi-environnements déployées via SSH/nginx : un `compose.yml`
 complet par environnement et un nommage systématique
 `projet__environnement__service`. En cas de conflit avec le skill
-générique `skills/infrastructure/docker/SKILL.md` sur
+générique `skills/infrastructure/docker/docker-compose-environments/SKILL.md` sur
 l'arborescence ou le nommage, le présent skill fait foi ; le skill
 générique fait foi sur les principes Compose non couverts ici et
 couvre le cas simple ou partagé (fichier commun + overrides).

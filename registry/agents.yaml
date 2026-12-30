@@ -232,8 +232,6 @@ resources:
       - icon-library-convention
       - code-principles-convention
       - view-organization-convention
-      - code-review-process-workflow
-      - testing-strategy-workflow
       - human-in-the-loop-policy
     status: draft
     maturity: experimental

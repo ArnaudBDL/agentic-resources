@@ -11,7 +11,7 @@ de session.
 ## État actuel
 
 1 ressource au catalogue [registry/memory.yaml](../registry/memory.yaml),
-toutes en statut `draft` / maturité `experimental`, et la famille est
+en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente
 du catalogue n'est pas sélectionnable, et un emplacement encore vide

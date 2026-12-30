@@ -66,7 +66,7 @@
         "name": {
           "description": "Nom lisible de la ressource.",
           "examples": [
-            "Project Initializer",
+            "Project Init",
             "Symfony CRUD"
           ],
           "minLength": 1,
@@ -75,8 +75,8 @@
         "path": {
           "description": "Chemin de la ressource relatif à la racine du dépôt, séparateur /, casse respectée, sans chemin absolu et sans ../. Pointe vers un fichier ou un répertoire existant selon la nature de la ressource (existence vérifiée hors schéma).",
           "examples": [
-            "agents/development/project-initializer.md",
-            "skills/backend/symfony/crud/SKILL.md"
+            "agents/development/project-init.md",
+            "skills/backend/symfony/symfony-crud/SKILL.md"
           ],
           "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[A-Za-z0-9._/-]+$",
           "type": "string"
@@ -173,7 +173,7 @@
           "id": "symfony-crud-skill",
           "maturity": "experimental",
           "name": "Symfony CRUD",
-          "path": "skills/backend/symfony/crud/SKILL.md",
+          "path": "skills/backend/symfony/symfony-crud/SKILL.md",
           "status": "draft",
           "tags": [
             "backend",

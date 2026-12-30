@@ -22,7 +22,7 @@ Champs du frontmatter :
 
 | Champ | Rôle | Règle |
 |---|---|---|
-| `name` | Identifiant de l'agent, affiché dans le sélecteur | kebab-case, sans suffixe ; identifiant registry sans `-agent` (frontmatter `project-initializer`, registry `project-initializer-agent`) |
+| `name` | Identifiant de l'agent, affiché dans le sélecteur | kebab-case, sans suffixe ; identifiant registry sans `-agent` (frontmatter `project-init`, registry `project-init-agent`) |
 | `description` | Ce que l'agent fait et quand l'utiliser ; sert à la sélection | Une ou deux phrases, quoi + quand, mots-clés FR et EN ; ne promet rien que l'agent ne fait pas |
 | `tools` | Outils que l'agent peut utiliser | Liste explicite et minimale : ne donner que les outils de la mission. Un agent en lecture seule ne déclare pas d'outil d'écriture |
 | `model` | Modèle préféré, si la mission l'exige | Optionnel ; ne l'épingler que si le comportement en dépend, sinon laisser le choix à l'utilisateur |

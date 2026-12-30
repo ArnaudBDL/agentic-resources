@@ -20,7 +20,7 @@ Le contexte projet doit permettre de :
 Les informations détaillées doivent rester dans :
 
 - `docs/` pour les spécifications ;
-- `docs/decisions/` pour les décisions ;
+- `docs/adr/` pour les décisions ;
 - le système de suivi pour les tâches ;
 - un stockage sécurisé pour les secrets ;
 - `.ai/checkpoint.yaml` pour l'état d'exécution.
@@ -47,3 +47,9 @@ schemas/projects/context.schema.json
 - Les champs inconnus doivent être omis ou explicitement marqués comme incomplets.
 - Le contexte ne doit pas dupliquer les spécifications détaillées.
 
+
+Deux contrats : `project-profile.schema.json` décrit le profil
+technique du projet (`.ai/stack.yml` : stacks, versions épinglées,
+réponses aux questions d'initialisation) ; `context.schema.json`
+décrit le contexte de reprise (avancement, checkpoint, prochaines
+actions). Les décisions vivent dans `docs/adr/` (MADR).

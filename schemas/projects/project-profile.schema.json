@@ -282,13 +282,155 @@
               "en"
             ]
           },
-          "minItems": 2
+          "minItems": 2,
+          "uniqueItems": true
         },
         "default_language": {
           "type": "string",
           "enum": [
             "fr",
             "en"
+          ]
+        }
+      }
+    },
+    "initialization": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Reponses aux questions d'initialisation obligatoires (liste canonique BOOTSTRAP.md 1 a 14).",
+      "properties": {
+        "admin": {
+          "type": "string",
+          "enum": [
+            "none",
+            "admin-only",
+            "admin-manager"
+          ]
+        },
+        "framing_interview": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "declined",
+            "not-needed"
+          ]
+        },
+        "bundler": {
+          "type": "string",
+          "enum": [
+            "vite",
+            "webpack",
+            "none"
+          ]
+        },
+        "api": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "public": {
+              "type": "boolean"
+            },
+            "admin": {
+              "type": "boolean"
+            },
+            "documentation": {
+              "type": "string",
+              "enum": [
+                "openapi",
+                "none"
+              ]
+            }
+          }
+        },
+        "graphic_reference": {
+          "type": "boolean"
+        },
+        "mobile_navigation": {
+          "type": "string",
+          "enum": [
+            "offcanvas",
+            "bottom-bar",
+            "both",
+            "not-applicable"
+          ]
+        },
+        "icon_library": {
+          "type": "string",
+          "enum": [
+            "tabler",
+            "remix",
+            "lucide",
+            "phosphor",
+            "other",
+            "not-applicable"
+          ]
+        },
+        "seo_geo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "level": {
+              "type": "string",
+              "enum": [
+                "none",
+                "base",
+                "advanced",
+                "ecommerce"
+              ]
+            },
+            "ai_search_robots": {
+              "type": "string",
+              "enum": [
+                "allow",
+                "deny"
+              ]
+            },
+            "ai_training_robots": {
+              "type": "string",
+              "enum": [
+                "allow",
+                "deny"
+              ]
+            },
+            "analytics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "advertising": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "consent": {
+              "type": "boolean"
+            }
+          }
+        },
+        "ecommerce": {
+          "type": "boolean"
+        },
+        "layout_mode": {
+          "type": "string",
+          "enum": [
+            "mono",
+            "multi"
+          ]
+        },
+        "scss": {
+          "type": "string",
+          "enum": [
+            "required",
+            "small-static-exception"
+          ]
+        },
+        "docker": {
+          "type": "string",
+          "enum": [
+            "required",
+            "declined-in-brief"
           ]
         }
       }
