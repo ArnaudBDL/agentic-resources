@@ -185,6 +185,43 @@ scripts, images) vivent à part des vues. L'organisation détaillée
 relève de `conventions/general/view-organization.md` et de la
 convention du framework.
 
+## Fixtures et seeds obligatoires
+
+Tout projet **avec base de données** livre, dès la génération :
+
+- des **fixtures** (données de développement et de test) et, si
+  besoin, un **seed** de données initiales, séparés des migrations de
+  schéma et idempotents (rejouables sans doublon) ;
+- le **catalogue et les données métier vivent en base de données**,
+  pas en dur dans le code : une migration sans aucun `INSERT` ni
+  fixture qui peuple les tables livrées est un défaut — l'application
+  générée doit montrer ses données, pas un catalogue codé en dur
+  dans les sources ;
+- une **commande documentée** pour charger les fixtures (README et
+  aide-mémoire des commandes), vérifiée avant livraison.
+
+Emplacement : `database/fixtures/` et `database/seeds/` à la racine
+de l'application, hors `src/` (ou l'emplacement du framework,
+documenté : par exemple `DataFixtures/` en Symfony).
+
+### Comptes fictifs de développement (défaut maison)
+
+Quand le projet a des comptes, les fixtures créent trois profils
+fictifs de développement :
+
+| E-mail | Rôle |
+|---|---|
+| `john@doe.com` | admin |
+| `bob@doe.com` | user |
+| `jane@doe.com` | contributrice |
+
+Mot de passe de développement commun, documenté comme tel dans le
+README du projet : `dev-password`. **Comptes fictifs de
+développement uniquement : jamais en production**, jamais sur un
+environnement exposé, à supprimer ou désactiver avant toute mise en
+production — c'est signalé dans le README et dans la commande de
+chargement des fixtures.
+
 ## Code aéré et commenté simplement
 
 Le code généré est **aéré et commenté simplement**, quelle que soit
@@ -215,6 +252,8 @@ Un projet généré est livré **complet ou avec ses écarts explicites** :
 - `docker/` **rempli** : base de données démarrable, un fichier
   compose complet par environnement — jamais un répertoire `docker/`
   vide livré sans explication ;
+- fixtures/seeds livrés et commande de chargement documentée
+  (projet avec base de données) ;
 - `.env.example` présent (clés vides), fichier de routage lisible,
   instructions de démarrage vérifiées dans le README.
 

@@ -152,6 +152,13 @@ applicatif :
   disponible, et aligner la contrainte (index partiel le cas
   échéant) sur cette décision. Ne jamais laisser le comportement
   dépendre d'un défaut du framework.
+- **Comptes fictifs de développement (défaut maison)** : les
+  fixtures créent `john@doe.com` (admin), `bob@doe.com` (user) et
+  `jane@doe.com` (contributrice), mot de passe de développement
+  commun `dev-password`, documenté comme tel dans le README.
+  Développement uniquement, **jamais en production** ni sur un
+  environnement exposé ; suppression/désactivation avant mise en
+  production, signalée dans le README.
 - Les environnements de test et de démonstration utilisent des
   adresses fictives sur des domaines réservés
   (`@example.com`, `@example.invalid`), jamais de vraies

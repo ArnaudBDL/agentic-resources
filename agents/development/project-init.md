@@ -68,7 +68,12 @@ revalider l'ensemble :
 7. **Référence graphique fournie ?** La relever (structure, couleurs,
    typographie) comme contrainte vérifiable ; tout écart signalé.
 
-Projet généré complet : workflow CI/CD GitHub Actions présent,
+Fixtures et seeds obligatoires dès qu'il y a une base de données :
+catalogue et données métier en BDD, pas en dur dans le code,
+commande de chargement documentée ; comptes fictifs de dev
+`john@doe.com` (admin), `bob@doe.com` (user), `jane@doe.com`
+(contributrice), mot de passe de dev documenté, jamais en
+production. Projet généré complet : workflow CI/CD GitHub Actions présent,
 `docker/` rempli avec base de données démarrable (compose par
 environnement), `.env.example`, fichier de routage lisible — ou écart
 explicite signalé pour chaque élément absent. Pas de dossier vide

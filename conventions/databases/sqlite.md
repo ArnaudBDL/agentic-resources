@@ -878,3 +878,14 @@ Toute modification doit :
 
 Les projets existants peuvent conserver leurs conventions
 historiques jusqu'à une migration explicitement décidée.
+
+## Fixtures et seeds
+
+Obligatoires dès qu'il y a une base de données : fixtures de
+développement/test et seed de données initiales si besoin, séparés
+des migrations et idempotents ; catalogue et données métier en base,
+pas en dur dans le code ; commande de chargement documentée.
+Comptes fictifs de dev par défaut : `john@doe.com` (admin),
+`bob@doe.com` (user), `jane@doe.com` (contributrice), mot de passe
+de dev documenté dans le README, jamais en production. Détail :
+`conventions/architecture/general/backend-structure.md`.

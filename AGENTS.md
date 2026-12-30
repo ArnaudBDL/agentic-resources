@@ -81,6 +81,11 @@ N'annoncer une famille que si elle contient au moins une ressource.
   formulaire de création de compte (si comptes), version API de la
   partie publique et de l'admin avec documentation OpenAPI (upload
   multipart si fichiers). Détail : `BOOTSTRAP.md`.
+- Fixtures et seeds obligatoires si base de données : catalogue et
+  données métier en BDD, pas en dur dans le code, commande de
+  chargement documentée ; comptes fictifs de dev `john@doe.com`
+  (admin), `bob@doe.com` (user), `jane@doe.com` (contributrice),
+  mot de passe de dev documenté, jamais en production.
 - Projet généré complet : CI/CD GitHub Actions présent, `docker/`
   rempli (base de données démarrable, compose par environnement),
   `.env.example`, routage lisible — ou écart explicite signalé.

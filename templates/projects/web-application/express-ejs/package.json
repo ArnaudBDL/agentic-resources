@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
+    "fixtures:load": "node database/fixtures/load.js",
     "build:css": "sass assets/scss/main.scss public/css/main.css"
   },
   "dependencies": {

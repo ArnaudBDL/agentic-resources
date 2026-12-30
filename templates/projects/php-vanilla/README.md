@@ -79,6 +79,12 @@ moment de la création, puis les verrouiller dans le projet créé
   `audio/`, `scripts/` si nécessaire), au même niveau que `public/`
   et `src/`, compilées/copiées vers `public/` par Vite ou Webpack
   (choix à l'initialisation).
+- `database/fixtures/` et `database/seeds/` — fixtures/seeds
+  obligatoires si base de données : catalogue et données métier en
+  BDD, pas en dur dans le code, commande de chargement documentée ;
+  comptes fictifs de dev `john@doe.com` (admin), `bob@doe.com`
+  (user), `jane@doe.com` (contributrice), mot de passe de dev
+  documenté, jamais en production.
 - `database/migrations/` — migrations SQL hors de `src/`
   (`database/seeds/` si besoin), nommage générique provisoire en
   attendant la syntaxe maison du mainteneur.

@@ -53,6 +53,12 @@ public/                       (servi/compilé uniquement)
   (SMTP non configuré…) : message public neutre, détail dans les
   logs et ce README. E-mails : SMTP configurable sans donnée d'accès
   dans le projet, transport simulé pour les tests.
+- Fixtures/seeds obligatoires si base de données
+  (`database/fixtures/`, `database/seeds/`) : catalogue et données
+  métier en BDD, pas en dur dans le code ; commande documentée
+  `npm run fixtures:load` ; comptes fictifs de dev `john@doe.com`
+  (admin), `bob@doe.com` (user), `jane@doe.com` (contributrice),
+  mot de passe de dev `dev-password` documenté, jamais en production.
 - Projet généré complet : workflow CI/CD GitHub Actions présent,
   `docker/` rempli (base de données démarrable, compose par
   environnement), ou écart explicite signalé.
