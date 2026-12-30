@@ -403,8 +403,10 @@ resources:
   - id: angular-layouts-shared-components-skill
     name: Angular Layouts and Shared Components
     description: >
-      Generates the layouts/ shell responsibilities (header, top bar,
-      sidebar, footer, breadcrumb, mobile menu, drawer, global loader)
+      Generates the layouts/ responsibilities (header, top bar,
+      sidebar, footer, breadcrumb, offcanvas mobile menu by default,
+      bottom navigation bar depending on the application, drawer,
+      global loader)
       and the shared/components/ reference set (modal above the layout,
       toast, alert, accordion, carousel) as standalone Angular
       components styled in SCSS, with accessibility and tests.

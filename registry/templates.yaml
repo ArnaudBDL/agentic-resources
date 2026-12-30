@@ -886,7 +886,9 @@ resources:
     description: >
       Starter template for a application web next.js project: imposed project
       root and architecture, version placeholders chosen at framing interview,
-      minimal skeleton with smoke test. Draft, untested.
+      minimal skeleton with smoke test, mobile navigation (offcanvas
+      menu by default, bottom navigation bar depending on the
+      application, both may coexist). Draft, untested.
     path: templates/projects/web-application/nextjs/README.md
     tags:
       - starter
@@ -914,7 +916,9 @@ resources:
     description: >
       Starter template for a application web react + vite project: imposed
       project root and architecture, version placeholders chosen at framing
-      interview, minimal skeleton with smoke test. Draft, untested.
+      interview, minimal skeleton with smoke test, mobile navigation (offcanvas
+      menu by default, bottom navigation bar depending on the
+      application, both may coexist). Draft, untested.
     path: templates/projects/web-application/react-vite/README.md
     tags:
       - starter
@@ -942,7 +946,9 @@ resources:
     description: >
       Starter template for a application web nuxt project: imposed project
       root and architecture, version placeholders chosen at framing interview,
-      minimal skeleton with smoke test. Draft, untested.
+      minimal skeleton with smoke test, mobile navigation (offcanvas
+      menu by default, bottom navigation bar depending on the
+      application, both may coexist). Draft, untested.
     path: templates/projects/web-application/nuxt/README.md
     tags:
       - starter
@@ -970,7 +976,9 @@ resources:
     description: >
       Starter template for a application web sveltekit project: imposed
       project root and architecture, version placeholders chosen at framing
-      interview, minimal skeleton with smoke test. Draft, untested.
+      interview, minimal skeleton with smoke test, mobile navigation (offcanvas
+      menu by default, bottom navigation bar depending on the
+      application, both may coexist). Draft, untested.
     path: templates/projects/web-application/sveltekit/README.md
     tags:
       - starter

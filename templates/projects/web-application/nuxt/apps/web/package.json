@@ -17,6 +17,7 @@
     "vue-router": "<version>"
   },
   "devDependencies": {
+    "sass": "<version>",
     "typescript": "<version>"
   }
 }

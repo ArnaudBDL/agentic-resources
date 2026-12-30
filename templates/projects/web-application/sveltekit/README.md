@@ -32,7 +32,8 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 
 ## Layouts et composants partagés
-- Layouts (coquille) : header, top bar, sidebar, footer, breadcrumb, drawer, loader — dans le dossier shell/layouts, jamais dans une feature.
+- Layouts : header, top bar, sidebar, footer, breadcrumb, menu mobile offcanvas, barre de navigation basse, drawer, loader — pièces autonomes du layout, jamais dans une feature.
+- Navigation mobile : responsive obligatoire ; menu offcanvas par défaut (tiroir latéral, Échap et clic extérieur ferment, focus piégé puis rendu au bouton, défilement du fond bloqué) et, selon l'application, barre de navigation basse (actions principales au pouce, safe-area, contenu réservé via has-bottom-nav). Choix à l'initialisation ou selon le type d'application ; les deux peuvent coexister (barre = principal, offcanvas = reste) ; retirer la barre basse si offcanvas seul. Déclinaison : apps/web/src/lib/layouts/{Header,OffcanvasMenu,BottomNav}.svelte composés par src/routes/+layout.svelte, navigation déclarée une fois dans lib/layouts/navigation.ts, styles dans src/styles/main.scss ; syntaxe runes à adapter à la version choisie.
 - Composants partagés : modal, toast, alerte, accordéon, carousel — dans shared/, réutilisés tels quels par toutes les features.
 - Une feature ne redéfinit ni un layout ni un composant partagé ; elle compose.
 - Chaque composant a une responsabilité, un fichier principal, ses styles SCSS associés.
@@ -66,6 +67,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - La CI du projet créé (lint, tests, build) se décrit à l'interview ; aucun script n'est imposé ici.
 
 ## Décisions à trancher à l'interview
+- Navigation mobile : offcanvas seul (défaut), barre basse seule, ou les deux, selon le type d'application ?
 - Adaptateur de déploiement (Node, statique, plateforme)
 - Base de données et accès depuis lib/server/
 - Authentification : cookies de session, rôles

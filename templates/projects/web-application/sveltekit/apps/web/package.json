@@ -17,6 +17,7 @@
     "vite": "<version>"
   },
   "devDependencies": {
+    "sass": "<version>",
     "typescript": "<version>"
   }
 }

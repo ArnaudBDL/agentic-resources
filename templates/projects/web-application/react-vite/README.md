@@ -26,13 +26,14 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - apps/web/src/pages/ : écrans routés, un dossier par écran
 - apps/web/src/features/ : fonctionnalités autonomes par domaine métier
 - apps/web/src/shared/ : composants partagés, hooks et utilitaires transverses
-- apps/web/src/shell/ : coquille applicative (header, sidebar, footer)
+- apps/web/src/layouts/ : pièces de layout autonomes (header, sidebar, footer, offcanvas-menu, bottom-nav)
 - apps/web/src/styles/ : SCSS global, variables, mixins
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 
 ## Layouts et composants partagés
-- Layouts (coquille) : header, top bar, sidebar, footer, breadcrumb, drawer, loader — dans le dossier shell/layouts, jamais dans une feature.
+- Layouts : header, top bar, sidebar, footer, breadcrumb, menu mobile offcanvas, barre de navigation basse, drawer, loader — pièces autonomes du layout, jamais dans une feature.
+- Navigation mobile : responsive obligatoire ; menu offcanvas par défaut (tiroir latéral, Échap et clic extérieur ferment, focus piégé puis rendu au bouton, défilement du fond bloqué) et, selon l'application, barre de navigation basse (actions principales au pouce, safe-area, contenu réservé via has-bottom-nav). Choix à l'initialisation ou selon le type d'application ; les deux peuvent coexister (barre = principal, offcanvas = reste) ; retirer la barre basse si offcanvas seul. Déclinaison : apps/web/src/layouts/{Header,OffcanvasMenu,BottomNav}.tsx, navigation déclarée une fois dans layouts/navigation.ts, état dans App.tsx, styles dans src/styles/main.scss.
 - Composants partagés : modal, toast, alerte, accordéon, carousel — dans shared/, réutilisés tels quels par toutes les features.
 - Une feature ne redéfinit ni un layout ni un composant partagé ; elle compose.
 - Chaque composant a une responsabilité, un fichier principal, ses styles SCSS associés.
@@ -66,6 +67,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - La CI du projet créé (lint, tests, build) se décrit à l'interview ; aucun script n'est imposé ici.
 
 ## Décisions à trancher à l'interview
+- Navigation mobile : offcanvas seul (défaut), barre basse seule, ou les deux, selon le type d'application ?
 - API consommée : URL, authentification, gestion du cache
 - Routeur et stratégie de protection des écrans
 - État global : bibliothèque ou état local par feature

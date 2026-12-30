@@ -17,6 +17,7 @@
     "react-router-dom": "<version>"
   },
   "devDependencies": {
+    "sass": "<version>",
     "typescript": "<version>"
   }
 }

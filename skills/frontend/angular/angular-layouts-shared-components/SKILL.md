@@ -1,6 +1,6 @@
 ---
 name: angular-layouts-shared-components
-description: générer l'habillage permanent d'une application Angular (layouts découpés en composants autonomes) et ses composants partagés réutilisables (modal, toast, alert, accordion, carousel) avec contrats d'API typés, accessibilité et styles SCSS à tokens. utiliser pour créer ou compléter layouts/ et shared/components/ dans l'architecture en six répertoires, ou pour promouvoir un composant de feature vers shared/.
+description: générer l'habillage permanent d'une application Angular (layouts découpés en composants autonomes, navigation mobile offcanvas par défaut et barre basse selon l'application) et ses composants partagés réutilisables (modal, toast, alert, accordion, carousel) avec contrats d'API typés, accessibilité et styles SCSS à tokens. utiliser pour créer ou compléter layouts/ et shared/components/ dans l'architecture en six répertoires, ou pour promouvoir un composant de feature vers shared/.
 ---
 
 # Layouts et composants partagés Angular
@@ -16,7 +16,9 @@ Construire les deux couches transversales de l'interface :
 
 1. **`layouts/`** — l'habillage permanent, toujours là, même place,
    toutes les pages : conteneur principal, header, top bar, sidebar,
-   footer, breadcrumb, menu mobile, drawer, loader global. Chaque
+   footer, breadcrumb, menu mobile (offcanvas par défaut, barre
+   de navigation basse selon l'application), drawer, loader
+   global. Chaque
    responsabilité est un composant autonome séparé, visible dans
    `layouts/`.
 2. **`shared/components/`** — les composants réutilisables qui
@@ -27,7 +29,9 @@ Construire les deux couches transversales de l'interface :
 Ce skill applique, sans les recopier :
 
 - `conventions/general/view-organization.md` — règle de répartition
-  layout / composant partagé, SCSS par défaut ;
+  layout / composant partagé, SCSS par défaut, navigation mobile
+  et responsive (offcanvas par défaut, barre basse selon
+  l'application, coexistence possible) ;
 - `conventions/frameworks/angular.md` — architecture en six
   répertoires (`configs`, `core`, `features`, `pages`, `shared`,
   `layouts`), composants standalone, template/style externes,
@@ -91,7 +95,10 @@ src/layouts/
 ├── sidebar/              navigation latérale (affiche configs/navigation.ts)
 ├── footer/               liens et mentions de pied de page
 ├── breadcrumb/           fil d'Ariane (lit les données de route)
-├── mobile-menu/          menu mobile (déclencheur + panneau)
+├── offcanvas-menu/       menu mobile offcanvas, défaut mobile
+│                         (tiroir latéral + service d'état)
+├── bottom-nav/           barre de navigation basse mobile, selon
+│                         l'application (actions au pouce)
 ├── drawer/               panneau latéral coulissant générique
 └── global-loader/        indicateur de chargement global
 ```
@@ -111,15 +118,31 @@ Règles de composition :
   (`public-layout/`, `admin-layout/`…) réutilisant les mêmes
   pièces quand elles sont identiques ; une pièce propre à un
   espace peut vivre dans un sous-répertoire de cet espace.
-- La sidebar et le menu mobile affichent la navigation déclarée
-  dans `configs/navigation.ts` ; ils ne redéfinissent ni les
-  entrées ni les chemins. L'état « section active » vient du
-  routeur, pas d'un état local recopié.
+- La sidebar, l'offcanvas et la barre basse affichent la
+  navigation déclarée dans `configs/navigation.ts` ; ils ne
+  redéfinissent ni les entrées ni les chemins. L'état « section
+  active » vient du routeur (`RouterLinkActive`,
+  `aria-current="page"`), pas d'un état local recopié.
+- **Navigation mobile** : responsive obligatoire ; menu
+  **offcanvas par défaut** (`layouts/offcanvas-menu/`, état
+  partagé par un service du layout quand le header et la barre
+  basse doivent l'ouvrir) et, selon l'application, **barre de
+  navigation basse** (`layouts/bottom-nav/`, 3 à 5 actions
+  principales, icône et libellé, `safe-area-inset-bottom`,
+  hauteur réservée dans le conteneur). Choix à l'initialisation
+  ou selon le type d'application, enregistré au profil du
+  projet ; les deux peuvent coexister (barre = principal,
+  offcanvas = reste, entrée « Menu » de la barre ouvrant
+  l'offcanvas). À défaut de réponse : offcanvas seul, pas de
+  `bottom-nav/` créé « au cas où ». Gabarits de référence :
+  starter Angular (`layouts/offcanvas-menu/`,
+  `layouts/bottom-nav/`) et `templates/code/frontend/layouts/`.
 - Le breadcrumb lit le fil d'Ariane déclaré dans les données de
   route (`data`) ; il ne reconstruit pas le chemin à la main.
 - Le drawer est générique (ouvert/fermé, côté, contenu projeté) ;
-  ce qu'on met dedans appartient à l'appelant. Le menu mobile
-  peut s'appuyer dessus ou rester autonome selon le projet.
+  ce qu'on met dedans appartient à l'appelant. L'offcanvas de
+  navigation reste une pièce de layout autonome (destinations,
+  état actif), pas un drawer générique rempli au cas par cas.
 - Le loader global reflète un état transversal (service dans
   `core/services/` si le partage est réel) ; il n'est pas piloté
   page par page.
@@ -210,8 +233,19 @@ Règles de contrat, pour ces cinq composants et les suivants :
   dans le layout), lien d'évitement (« aller au contenu ») en
   premier élément focusable, breadcrumb en `nav` +
   `aria-label="Fil d'Ariane"` + `aria-current="page"` sur le
-  dernier élément, menu mobile/drawer avec `aria-expanded` sur le
-  déclencheur et fermeture à `Échap`.
+  dernier élément.
+- **Navigation mobile** : bouton d'ouverture réel avec
+  `aria-expanded`, `aria-controls` et libellé explicite, visible
+  seulement sous le breakpoint mobile ; panneau offcanvas en
+  `role="dialog"` `aria-modal="true"`, fermeture par bouton,
+  `Échap`, clic extérieur et navigation ; focus entrant dans le
+  panneau, piégé tant qu'il est ouvert, rendu au bouton à la
+  fermeture ; panneau fermé ni visible ni focusable ; fond
+  bloqué, refermeture au retour desktop, `prefers-reduced-motion`
+  respecté. Barre basse : `nav` étiquetée, icône et libellé,
+  zones tactiles d'au moins 44 × 44 px, état actif et
+  `aria-current="page"`, safe-area, empilement sous l'offcanvas
+  et les modales.
 - **Mouvement** : toute animation (ouverture modal/drawer,
   transition carousel, apparition toast) est neutralisée sous
   `@media (prefers-reduced-motion: reduce)`.
@@ -237,8 +271,9 @@ exception petit statique tranchée à l'interview).
   custom property avec repli sur le token
   (`var(--modal-radius, #{$radius-lg})`) pour permettre un
   ajustement local sans fork du composant.
-- **Échelle de z-index déclarée** : contenu < header/sidebar
-  fixes < drawer/menu mobile < backdrop+modal < toast < loader
+- **Échelle de z-index déclarée** : contenu < barre basse <
+  header/sidebar fixes < drawer/offcanvas < backdrop+modal <
+  toast < loader
   global (ordre à adapter, mais écrit une fois dans les tokens,
   jamais improvisé composant par composant).
 - Styles encapsulés par composant (`.scss` à côté du `.ts`),
@@ -246,7 +281,9 @@ exception petit statique tranchée à l'interview).
   (`.modal__panel`, `.toast--error`…), pas de styles globaux
   fuyant depuis un composant partagé.
 - Breakpoints partagés (mixin ou variables du projet) : le menu
-  mobile et la sidebar basculent au même seuil, déclaré une fois.
+  mobile, la barre basse et la sidebar basculent au même seuil,
+  déclaré une fois ; le seuil JavaScript de refermeture de
+  l'offcanvas reste aligné sur ce jeton.
 
 ### 6. Tests de composants
 
@@ -258,8 +295,12 @@ et le contrat, pas les détails internes :
 - émissions : clic fermeture → `closed`/`dismissed`, bascule
   d'accordéon → `toggled`, navigation carousel →
   `slideChanged` ;
-- clavier : `Échap` ferme le modal et le drawer, flèches sur
-  accordion et carousel, focus trap du modal (Tab boucle) ;
+- clavier : `Échap` ferme le modal, le drawer et l'offcanvas,
+  flèches sur accordion et carousel, focus trap du modal et de
+  l'offcanvas (Tab boucle, focus rendu au déclencheur) ;
+- navigation mobile : ouverture/fermeture de l'offcanvas (bouton,
+  Échap, clic extérieur, navigation, retour desktop), barre
+  basse affichée seulement sous le breakpoint, entrée active ;
 - accessibilité de base : rôles et attributs `aria-*` présents et
   cohérents avec l'état (`aria-expanded`, `aria-current`) ;
 - layouts : la navigation affichée correspond aux données de
@@ -298,7 +339,8 @@ consommateurs.
 - Navigation au clavier complète sur une page réelle : ordre de
   tabulation logique, focus visible, modal piégeant le focus,
   `Échap` partout où il doit fermer.
-- Rendu aux breakpoints du projet : sidebar/menu mobile,
+- Rendu aux breakpoints du projet : sidebar/offcanvas/barre
+  basse, aucun défilement horizontal sur mobile,
   breadcrumb long, modal sur petit écran.
 - Aucun import de `features/` depuis `layouts/` ou `shared/`,
   aucun appel HTTP direct, aucune valeur de style magique.
@@ -348,8 +390,9 @@ consommateurs.
 ## Résultat attendu
 
 - Un `src/layouts/` découpé en composants autonomes (conteneur,
-  header, top bar, sidebar, footer, breadcrumb, menu mobile,
-  drawer, loader global — seulement ceux dont le projet a besoin),
+  header, top bar, sidebar, footer, breadcrumb, offcanvas-menu,
+  bottom-nav selon l'application, drawer, loader global —
+  seulement ceux dont le projet a besoin),
   affichant la navigation déclarée dans `configs/`, sans logique
   métier.
 - Un `src/shared/components/` contenant les composants partagés

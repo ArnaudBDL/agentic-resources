@@ -297,7 +297,10 @@ alert, accordion, carousel de référence, à copier dans
 
 Navigation mobile : gabarits hors framework dans
 `templates/code/frontend/layouts/` (`offcanvas-menu`,
-`bottom-nav`), déclinés dans les starters web (Express-EJS et PHP
-vanilla : pièces de `views/layout/site/` + script d'ouverture/
-fermeture ; Angular : `layouts/offcanvas-menu/` et
-`layouts/bottom-nav/` autonomes).
+`bottom-nav`), déclinés dans tous les starters web de
+`templates/projects/` : vues serveur (Express-EJS, PHP vanilla,
+Laravel, Symfony, Django, Flask : pièces de layout site/admin +
+script d'ouverture/fermeture ; WordPress : parties de block
+theme + script mis en file) et fronts à composants (Angular,
+React, Next.js, Nuxt/Vue, SvelteKit : composants de layout
+natifs autonomes, état et focus gérés par le framework).
