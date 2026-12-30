@@ -1,0 +1,17 @@
+{
+  "name": "<nom-application>",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "build:css": "sass public/scss/main.scss public/css/main.css"
+  },
+  "dependencies": {
+    "express": "<version>",
+    "ejs": "<version>",
+    "express-session": "<version>"
+  },
+  "devDependencies": { "sass": "<version>" }
+}

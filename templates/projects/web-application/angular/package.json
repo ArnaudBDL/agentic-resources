@@ -1,0 +1,20 @@
+{
+  "name": "<nom-application>",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "ng test"
+  },
+  "dependencies": {
+    "@angular/common": "<version>",
+    "@angular/core": "<version>",
+    "@angular/router": "<version>",
+    "rxjs": "<version>"
+  },
+  "devDependencies": {
+    "@angular/cli": "<version>",
+    "typescript": "<version>"
+  }
+}

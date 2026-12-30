@@ -627,3 +627,193 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: angular-web-application-template
+    name: 'Angular Web Application Template'
+    description: >
+      Starter for an Angular web application with the imposed
+      configs/core/features/pages/shared/layouts architecture, autonomous
+      header, top bar, sidebar and footer layouts, a toast component, a
+      generic lazy-loaded catalogue feature and SCSS. Draft, untested,
+      versions are placeholders chosen at the framing interview.
+    path: templates/projects/web-application/angular/README.md
+    tags:
+      - angular
+      - frontend
+      - starter
+    technologies:
+      - angular
+      - typescript
+      - scss
+    capabilities:
+      - project-scaffolding
+      - lazy-loaded-features
+      - shared-components
+    dependencies:
+      - angular-convention
+      - angular-feature-skill
+      - angular-layouts-shared-components-skill
+      - typescript-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: symfony-rest-api-template
+    name: 'Symfony REST API Template'
+    description: >
+      Starter for a Symfony REST API with thin controllers, a single error
+      format, homogeneous pagination and the imposed User entity (unique email
+      login, anti-phishing memo, optional gender). Draft, untested, versions
+      are placeholders chosen at the framing interview.
+    path: templates/projects/rest-api/symfony/README.md
+    tags:
+      - symfony
+      - rest-api
+      - starter
+    technologies:
+      - php
+      - symfony
+    capabilities:
+      - project-scaffolding
+      - api-pagination
+      - api-error-format
+      - user-authentication
+    dependencies:
+      - symfony-convention
+      - symfony-crud-skill
+      - user-entity-symfony-node-convention
+      - rest-api-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: express-ejs-template
+    name: 'Express EJS Template'
+    description: >
+      Starter for a server-rendered Express and EJS web application with
+      layouts, header and footer partials, flash messages rendered as toasts,
+      sessions and an explicit blocking CSRF TODO before production. Draft,
+      untested, versions are placeholders.
+    path: templates/projects/web-application/express-ejs/README.md
+    tags:
+      - express
+      - ejs
+      - starter
+    technologies:
+      - nodejs
+      - express
+      - ejs
+      - scss
+    capabilities:
+      - project-scaffolding
+      - server-rendered-views
+      - flash-messages
+    dependencies:
+      - expressjs-convention
+      - view-organization-convention
+      - css-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: go-rest-api-template
+    name: 'Go REST API Template'
+    description: >
+      Starter for a Go REST API using the standard library first, with thin
+      handlers, a single error format, homogeneous pagination and environment-
+      based configuration. Draft, untested, versions are placeholders chosen
+      at the framing interview.
+    path: templates/projects/rest-api/go/README.md
+    tags:
+      - go
+      - rest-api
+      - starter
+    technologies:
+      - go
+    capabilities:
+      - project-scaffolding
+      - api-pagination
+      - api-error-format
+    dependencies:
+      - go-convention
+      - rest-api-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: go-cli-template
+    name: 'Go CLI Template'
+    description: >
+      Starter for a Go command-line application using the standard library
+      first, with explicit subcommands, documented exit codes and injectable
+      input/output for testing. Draft, untested, versions are placeholders
+      chosen at the framing interview.
+    path: templates/projects/cli-application/go/README.md
+    tags:
+      - go
+      - cli
+      - starter
+    technologies:
+      - go
+    capabilities:
+      - project-scaffolding
+      - cli-subcommands
+    dependencies:
+      - go-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: electron-desktop-template
+    name: 'Electron Desktop Template'
+    description: >
+      Hardened Electron desktop starter with context isolation, disabled node
+      integration, sandboxing, a whitelisted IPC bridge through the preload
+      script and an optional local server bound to 127.0.0.1 only. Draft,
+      untested, versions are placeholders.
+    path: templates/projects/desktop-application/electron/README.md
+    tags:
+      - electron
+      - desktop
+      - starter
+    technologies:
+      - electron
+      - typescript
+      - scss
+    capabilities:
+      - project-scaffolding
+      - ipc-whitelist
+      - local-server
+    dependencies:
+      - javascript-convention
+      - typescript-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: laravel-web-application-template
+    name: 'Laravel Web Application Template'
+    description: >
+      Starter for a Laravel web application with Blade layouts and shared
+      components, SCSS and the imposed User identity rules (unique email
+      login, anti-phishing memo, optional gender). Draft, untested, versions
+      are placeholders chosen at the framing interview.
+    path: templates/projects/web-application/laravel/README.md
+    tags:
+      - laravel
+      - frontend
+      - starter
+    technologies:
+      - php
+      - laravel
+      - scss
+    capabilities:
+      - project-scaffolding
+      - shared-components
+      - user-authentication
+    dependencies:
+      - php-convention
+      - user-identity-convention
+      - anti-phishing-memo-convention
+    status: draft
+    maturity: experimental
+

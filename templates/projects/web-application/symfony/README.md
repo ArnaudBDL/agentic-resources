@@ -1,114 +1,100 @@
-# Symfony Web Application with Docker
+# Template — Application web Symfony
 
-## Purpose
+> Statut : draft / experimental — starter non testé. À valider sur un
+> projet réel avant de le considérer comme fiable. Aucune version n'est
+> figée : tous les `<version>` se remplacent à l'interview de cadrage.
 
-Provide a reusable starting structure for a Symfony web application whose
-application code and Docker infrastructure live in the same repository.
+Starter d'application web Symfony rendu côté serveur (Twig) : layouts
+et composants partagés séparés, SCSS, entité User imposée, contrôleurs
+fins et logique en services. README réécrit aligné sur les règles
+communes ; l'entrée registry existante `symfony-web-application-template`
+reste inchangée, aucune nouvelle entrée pour cette réécriture.
 
-This resource is an architecture template, not a ready-to-run project. Add
-only the services and files required by the target application, then validate
-the resulting Dockerfiles and Compose configuration.
-
-> **Note d'arbitrage (français).** L'arborescence Docker de ce
-> template (fichier Compose commun + un fichier par environnement)
-> est une variante, pas le modèle de référence maison. Pour un
-> nouveau projet, suivre
-> `skills/infrastructure/docker/project-layout/SKILL.md`
-> (un `compose.yml` complet par environnement, nommage
-> `projet__environnement__service`) ; ce template sera aligné lors
-> d'une prochaine révision. Pour le code Symfony, voir la
-> convention `conventions/frameworks/symfony.md`.
-
-## Technologies
-
-- Symfony and PHP-FPM.
-- Docker Compose.
-- Nginx as an optional HTTP proxy.
-- A database and asset builder only when required by the application.
-
-## Suggested structure
+## Arborescence du squelette
 
 ```text
-project-root/
-├── app/
-│   └── # Symfony application
-├── docker/
-│   ├── containers/
-│   │   ├── server/php/
-│   │   │   ├── Dockerfile
-│   │   │   ├── config/
-│   │   │   └── scripts/
-│   │   ├── proxy/nginx/
-│   │   │   ├── Dockerfile
-│   │   │   └── config/
-│   │   ├── database/<engine>/   # Include only when the app needs a database
-│   │   └── builder/<runtime>/   # Include only when assets need a builder
-│   ├── environments/
-│   │   ├── compose.yml
-│   │   ├── compose.dev.yml
-│   │   ├── compose.staging.yml
-│   │   └── compose.production.yml
-│   └── scripts/
-└── docs/                         # Include when project documentation warrants it
+README.md (ce fichier, réécrit aligné)
+src/Controller/HomeController.php
+templates/layouts/base.html.twig
+assets/styles/app.scss
 ```
 
-The tree is illustrative. Framework-owned files remain inside the application
-directory, and optional infrastructure directories should not be created
-without a corresponding project need.
+## Architecture imposée
 
-## Component responsibilities
+- Racine du projet créé imposée : `.git/`, `.ai/`, `apps/`, `docker/`,
+  `docs/` ; l'application Symfony vit dans `apps/<nom-application>/`.
+- Contrôleurs fins : valider l'entrée, appeler un service, rendre un
+  template. Aucune règle métier, aucune requête Doctrine dedans.
+- Templates Twig : `templates/layouts/` (base, header, top bar, sidebar,
+  footer, breadcrumb, drawer, loader selon besoin) séparés des
+  composants partagés `templates/components/` (modal, toast, alerte,
+  accordéon, carousel). Une responsabilité par fichier.
+- Messages flash rendus en toast par le composant dédié.
+- SCSS par défaut dans `assets/styles/`, compilé par l'outil retenu à
+  l'interview ; CSS simple seulement pour un petit statique validé.
+- User : login = adresse e-mail unique, mot de passe haché par le
+  composant Security, mémo anti-phishing (champ User, terme connu du
+  seul utilisateur, retranscrit dans les e-mails de l'application,
+  emplacement début/fin configurable par projet, renseigné dans
+  l'espace profil, barre d'alerte tant qu'il est vide, inscription
+  légère), genre optionnel nullable parmi femme / homme / non-binaire /
+  autre / je préfère ne pas répondre selon l'application.
+- Routes nommées, formulaires Symfony avec protection CSRF du framework,
+  validation côté serveur systématique.
+- Docker : un fichier compose complet par environnement (dev, test,
+  prod) sous `docker/`, pas de surcharges empilées.
+- Versions choisies à l'interview : `<version>` partout, jamais figées
+  dans ce starter ; lockfiles commités après choix.
+- GitFlow maison : branche par feature, merge dans `dev`, `main` =
+  publication ; Conventional Commits/Comments, SemVer + changelog,
+  décisions MADR, ASVS/NIST selon le projet, suivi GitHub.
 
-### `app/`
+## Règles communes imposées
 
-Owns Symfony source code, framework configuration, dependency manifests and
-application entry points.
+- Racine du projet créé : `.git/`, `.ai/`, `apps/`, `docker/`, `docs/`.
+  Ce starter se place dans `apps/<nom-application>/` sauf décision contraire
+  consignée à l'interview de cadrage.
+- Versions : choisies pendant l'interview, jamais figées ici. Remplacer
+  chaque `<version>` par la version retenue, puis verrouiller (lockfile).
+- Layouts (header, top bar, sidebar, footer, breadcrumb, drawer, loader)
+  séparés des composants partagés (modal, toast, alerte, accordéon,
+  carousel) quand l'application a une interface.
+- SCSS par défaut ; CSS simple seulement si l'interview le retient pour un
+  petit site statique.
+- GitFlow maison : une branche par feature, merge dans `dev`, `main` =
+  publication. Conventional Commits et Conventional Comments, SemVer et
+  changelog, décisions en MADR, niveau ASVS/NIST selon le projet.
+- Suivi des tâches sur GitHub, visible dans l'éditeur. Documentation légère :
+  aide-mémoire des commandes dans `docs/`, pas de prose superflue.
+- Génération non destructive : ne jamais écraser un fichier existant sans
+  feu vert humain. Aucune publication, aucun déploiement, aucun push sans
+  feu vert humain explicite.
+- Aucun secret dans le dépôt : `.env.example` avec clés vides seulement,
+  valeurs réelles hors dépôt.
+- Docker : un fichier compose complet par environnement (dev, test, prod),
+  pas de compose de base bricolé par surcharges successives.
 
-### `docker/containers/`
+## Commandes (à adapter après choix des versions)
 
-Groups image definitions and container-specific configuration by runtime
-responsibility. Keep service-specific setup with the service it configures.
-Do not move application business logic into container scripts.
+```bash
+composer install
+php bin/console doctrine:migrations:migrate
+symfony serve          # ou stack Docker de l'environnement dev
+php bin/phpunit        # tests
+```
 
-### `docker/environments/`
+## Décisions à trancher à l'interview
 
-Keeps the shared Compose service definitions separate from environment
-overrides. The shared file describes common services; each override contains
-only the differences required by that environment.
+- Versions PHP / Symfony / base de données : `<version>` à remplacer.
+- Outil de build front et bibliothèque UI éventuelle.
+- Genre demandé ou non ; emplacement du mémo dans les e-mails.
+- Envoi d'e-mails, file d'attente et stockage de fichiers selon besoin.
 
-Use the exact same file order when validating and starting a Compose
-environment. Environment-specific variables and secrets must be supplied
-through the project's approved mechanism, not committed as real values.
+## Vérification avant premier commit
 
-### `docker/scripts/`
-
-Contains scripts shared by multiple containers or services. Keep
-service-specific scripts under that service's container directory instead.
-
-### `docs/`
-
-Contains project documentation when a dedicated directory makes it easier to
-find and maintain. Do not create an empty directory solely to match this
-template.
-
-## Adaptation and validation
-
-Before using this structure:
-
-1. Confirm that Symfony and PHP-FPM are the selected application runtime.
-2. Choose only the proxy, database and builder services the application needs.
-3. Define build contexts and file paths relative to the Compose files that use
-   them.
-4. Align the Compose `user`, Dockerfile `USER`, entrypoint operations and
-   mounted-file permissions. Prefer build-time setup for image configuration
-   that requires elevated privileges; do not run the application as `root` by
-   default.
-5. Ensure healthchecks target a command or endpoint that actually exists.
-6. Keep internal services on private networks unless external access is
-   required.
-7. Validate each combined environment with `docker compose config`; build and
-   start it only when authorized and when the required environment values are
-   available.
-
-This template does not prescribe database engines, ports, domains, external
-networks, secret storage, PHP extensions or deployment topology. Select those
-from the target project's requirements and existing conventions.
+- [ ] Tous les `<version>` remplacés, lockfile généré et commité.
+- [ ] `.env` réel hors dépôt, `.env.example` clés vides seulement.
+- [ ] Branche `dev` créée, `main` réservée à la publication.
+- [ ] Aide-mémoire commandes créé dans `docs/`.
+- [ ] Application démarre en local et page/endpoint de démonstration répond.
+- [ ] Aucun secret, aucun identifiant réel dans les fichiers générés.

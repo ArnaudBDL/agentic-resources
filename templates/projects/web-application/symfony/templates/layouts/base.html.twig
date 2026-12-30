@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}<nom-application>{% endblock %}</title>
+    {# Feuille compilée depuis assets/styles/app.scss #}
+</head>
+<body>
+    {% include 'layouts/header.html.twig' ignore missing %}
+    <main>{% block body %}{% endblock %}</main>
+    {% include 'layouts/footer.html.twig' ignore missing %}
+    {% include 'components/toast.html.twig' ignore missing %}
+</body>
+</html>

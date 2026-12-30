@@ -1,0 +1,11 @@
+{
+    "name": "<vendor>/<nom-application>",
+    "type": "project",
+    "require": {
+        "php": "<version>",
+        "symfony/framework-bundle": "<version>",
+        "symfony/security-bundle": "<version>",
+        "doctrine/orm": "<version>"
+    },
+    "autoload": { "psr-4": { "App\\": "src/" } }
+}
