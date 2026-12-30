@@ -131,7 +131,7 @@ resources:
       - feature-delivery
     dependencies:
       - specifications-convention
-      - kanban-tasks-skill
+      - github-tasks-skill
       - code-review-workflow
       - git-workflow-convention
     status: draft
@@ -149,7 +149,7 @@ resources:
     capabilities:
       - bugfix
     dependencies:
-      - kanban-tasks-skill
+      - github-tasks-skill
       - code-review-workflow
       - git-workflow-convention
     status: draft
@@ -168,7 +168,7 @@ resources:
     capabilities:
       - release
     dependencies:
-      - kanban-tasks-skill
+      - github-tasks-skill
       - human-in-the-loop-policy
     status: draft
     maturity: experimental
@@ -187,6 +187,25 @@ resources:
       - code-review
     dependencies:
       - secrets-hygiene-policy
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+  - id: project-coherence-review-workflow
+    name: Project Coherence Review
+    description: >
+      Reviews project coherence across documents, code and board: open
+      arbitrations stay open, invented facts are tracked, findings
+      classified critique, haute, moyenne, basse.
+    path: workflows/development/project-coherence-review.md
+    tags:
+      - development
+      - review
+      - coherence
+    technologies: []
+    capabilities:
+      - coherence-review
+    dependencies:
+      - specifications-convention
       - human-in-the-loop-policy
     status: draft
     maturity: experimental

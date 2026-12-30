@@ -491,3 +491,42 @@ resources:
       - authentication-convention
     status: draft
     maturity: experimental
+  - id: versioning-convention
+    name: Versioning
+    description: >
+      SemVer strict for libraries and APIs, written SemVer-internal or
+      CalVer choice for continuous SaaS, Keep a Changelog, annotated vX.Y.Z
+      tags and deprecation policy.
+    path: conventions/general/versioning.md
+    tags:
+      - versioning
+      - semver
+      - changelog
+      - release
+    technologies: []
+    capabilities:
+      - versioning
+    dependencies:
+      - git-workflow-convention
+    status: draft
+    maturity: experimental
+  - id: task-tracking-convention
+    name: Task Tracking
+    description: >
+      GitHub Issues and Projects everywhere, even small projects, visible in
+      VS Code: states, blocked flag, DoR and DoD, WIP limits, labels and
+      spec to issue to PR traceability. No local markdown board.
+    path: conventions/general/task-tracking.md
+    tags:
+      - tasks
+      - github
+      - issues
+      - projects
+    technologies:
+      - github
+    capabilities:
+      - task-tracking
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental

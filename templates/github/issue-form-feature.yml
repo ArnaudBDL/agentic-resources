@@ -1,0 +1,52 @@
+name: Feature
+description: Proposer ou décrire une fonctionnalité
+title: "[Feature] "
+labels: ["type: feat"]
+body:
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Problème ou besoin
+      description: Qui a ce besoin, dans quelle situation, et ce qui bloque aujourd'hui.
+    validations:
+      required: true
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Proposition
+      description: Le comportement souhaité, vu de l'utilisateur. La solution technique vient ensuite si elle est déjà arbitrée.
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      description: Observables et testables, un par ligne.
+      placeholder: |
+        - [ ] …
+        - [ ] …
+    validations:
+      required: true
+  - type: input
+    id: spec
+    attributes:
+      label: Spec ou décision liée
+      description: Lien vers le document et les exigences couvertes, ou « aucune » en l'assumant.
+  - type: textarea
+    id: hors-perimetre
+    attributes:
+      label: Hors périmètre
+      description: Ce que cette issue ne couvre explicitement pas.
+  - type: dropdown
+    id: priorite
+    attributes:
+      label: Priorité proposée
+      options:
+        - high
+        - medium
+        - low
+  - type: textarea
+    id: dependances
+    attributes:
+      label: Dépendances et arbitrages
+      description: Issues bloquantes, décisions encore ouvertes qui conditionnent le travail.

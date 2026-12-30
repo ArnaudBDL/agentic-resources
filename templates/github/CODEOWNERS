@@ -1,0 +1,17 @@
+# CODEOWNERS — propriétaires de code, revue exigée sur ces zones.
+# À installer dans .github/CODEOWNERS (ou à la racine).
+# Remplacer les @utilisateurs par les comptes ou équipes réels
+# du projet, et adapter les chemins à son arborescence.
+# La dernière règle qui correspond à un fichier gagne.
+# Activer « Require review from Code Owners » dans les
+# rulesets de main et dev pour que ce fichier s'applique.
+
+# Par défaut : le porteur du projet relit tout.
+# * @utilisateur
+
+# Zones sensibles — exemples à adapter :
+# /.github/ @utilisateur
+# /src/auth/ @utilisateur
+# /migrations/ @utilisateur
+# /infrastructure/ @utilisateur
+# /docs/adr/ @utilisateur

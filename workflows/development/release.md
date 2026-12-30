@@ -1,125 +1,138 @@
-# Release Workflow
+# Workflow Release
 
 ## Objectif
 
-Préparer une livraison — point de contrôle stable, version étiquetée
-ou état déployable — de façon vérifiable : périmètre connu, contrôles
-passés, risques dits, notes factuelles. Une release n'est pas un
-commit de plus ; c'est l'engagement que cet état précis peut être
-utilisé par d'autres.
+Publier une version depuis `main` de façon vérifiable :
+périmètre connu, numéro calculé, changelog relu, tag posé,
+artefacts produits, vérification après publication. Chaîne
+complète : Conventional Commits → bump SemVer (ou CalVer) →
+`CHANGELOG.md` Keep a Changelog → fusion `dev` → `main` →
+tag `vX.Y.Z` → GitHub Release.
 
-Ce workflow prépare la release. Le déploiement effectif, la
-publication et l'étiquetage suivent les permissions et validations du
-projet et la policy human-in-the-loop : ils ne sont jamais implicites.
+Conventions : `conventions/general/versioning.md`,
+`conventions/general/git-workflow.md`.
 
 ## Déclencheurs
 
-- Le projet atteint un jalon livrable (fin de sprint, version
-  annoncée, livraison client).
-- Demande de préparer une version, un tag ou des notes de version.
-- Point de contrôle avant une migration ou un changement risqué.
+- Jalon livrable atteint, version annoncée, livraison client.
+- Hotfix à publier depuis `main`.
+- Demande explicite de préparer une version.
 
 ## Entrées
 
-- L'identité du projet et sa stack déclarée.
-- Le périmètre visé : fonctionnalités, corrections et changements
-  inclus ; ce qui en est explicitement exclu.
-- L'état du board kanban et des spécifications concernées.
-- Les décisions acceptées et arbitrages ouverts affectant la version.
-- Les règles du projet sur le versionnement, les branches et la
-  publication, quand elles existent.
+- État de `dev` : issues fusionnées depuis le dernier tag.
+- `CHANGELOG.md`, section `Unreleased` alimentée au fil des PR.
+- Schéma de versionnement écrit du projet (SemVer strict,
+  SemVer interne ou CalVer).
+- Niveau d'exigence du projet (artefacts, signatures, SBOM).
+- Arbitrages ouverts affectant la version.
+
+## États d'une release
+
+Quatre états distincts, jamais confondus dans les comptes
+rendus :
+
+1. **Préparée** : périmètre figé, changelog rédigé, numéro
+   proposé. Rien n'est publié.
+2. **Validée** : le porteur a relu et approuvé le périmètre
+   et le numéro.
+3. **Publiée** : fusionnée dans `main`, taguée, GitHub
+   Release créée, déployée le cas échéant.
+4. **Vérifiée** : contrôles post-publication passés (§6).
+
+Dire « c'est publié » pour une release seulement préparée est
+une faute de compte rendu.
 
 ## Phases
 
-### Phase 1 — Figer le périmètre
+### 1. Figer le périmètre
 
-1. Lister ce que la version contient, à partir des tâches `DONE` et
-   des changements réels, pas des intentions.
-2. Lister ce qui en est exclu et où il part (sprint suivant, abandon
-   assumé).
-3. Vérifier qu'aucune tâche du périmètre n'est encore en `DOING` ou
-   `REVIEW` sans décision explicite de l'inclure ou de l'exclure.
-4. Vérifier qu'aucun arbitrage ouvert ne conditionne le contenu de la
-   version sans être tranché ou assumé comme risque.
+- Lister les issues et PR fusionnées dans `dev` depuis le
+  dernier tag ; décider ce qui entre, ce qui attend.
+- Vérifier qu'aucune issue `blocked` ou arbitrage ouvert ne
+  conditionne la version sans être dit.
+- Branche `release/<version>` seulement si une stabilisation
+  est nécessaire ; sinon, release directe depuis `dev`.
 
-**Gate de périmètre** : contenu inclus/exclu écrit, aucune tâche du
-périmètre dans un état indécis.
+### 2. Calculer le numéro et rédiger le changelog
 
-### Phase 2 — Vérifier l'état livrable
+- Bump déduit des Conventional Commits (règles dans
+  `versioning.md` §3) ; l'outil propose, l'humain valide.
+- Transformer `Unreleased` en section datée de la version,
+  relire chaque ligne côté consommateur : ruptures,
+  dépréciations et migrations explicites.
+- Vérifier la cohérence : chaque `feat`/`fix` visible a sa
+  ligne, chaque ligne correspond à un changement réel.
 
-1. Vérifier que la structure du projet correspond aux cibles
-   déclarées (stack, couches, environnements) et que les fichiers
-   générés sont à jour par rapport à leurs sources.
-2. Rechercher le code temporaire, les TODO détournés, les données
-   factices et les comportements simulés : aucun ne part en release
-   sans acceptation explicite et tracée.
-3. Vérifier la documentation : installation, usage et changements de
-   comportement sont à jour pour cette version.
-4. Exécuter les contrôles du projet : tests, analyse statique, build
-   de production. Consigner les résultats réels, y compris les
-   échecs connus et acceptés.
-5. Contrôler les fichiers sensibles : aucun secret, identifiant ou
-   donnée personnelle dans le contenu livré ni dans les notes ;
-   appliquer la policy secrets-hygiene et le contrôle avant commit.
+### 3. Vérifier l'état livrable
 
-**Gate de qualité** : contrôles exécutés et résultats consignés,
-aucun temporaire non assumé, aucun secret. Un contrôle non exécuté
-est dit non exécuté, jamais présenté comme passé.
+- CI verte sur le commit candidat : tests, lint, typecheck,
+  scan de secrets, audit de dépendances.
+- Migrations de données testées (aller, et retour ou
+  procédure de rollback écrite).
+- Documentation et aide à jour pour ce qui change.
+- Niveau de sécurité du projet respecté (ASVS/NIST selon le
+  projet, pas un bloc imposé) : vulnérabilités connues
+  traitées ou assumées par écrit avec échéance.
 
-### Phase 3 — Préparer les artefacts de version
+### 4. Valider
 
-1. Déterminer le numéro de version selon la convention du projet ;
-   à défaut, proposer un numéro et le faire valider.
-2. Rédiger les notes de version, factuelles : ajouts, corrections,
-   changements incompatibles, migrations requises, limites connues.
-   Aucune fonctionnalité annoncée qui n'est pas dans le périmètre
-   vérifié.
-3. Préparer le commit de release et le message de tag, en ajout
-   sélectif des fichiers concernés (jamais un ajout global aveugle).
-4. Préparer le plan de retour arrière quand la release est déployée :
-   version précédente identifiable, données concernées, conditions
-   de déclenchement.
+- Présenter au porteur : numéro, périmètre, changelog,
+  risques, plan de rollback. Attendre son feu vert explicite.
+- Un agent prépare et propose ; il ne publie pas de sa propre
+  initiative.
 
-### Phase 4 — Valider et publier
+### 5. Publier
 
-1. Présenter le résumé de release : périmètre, contrôles, risques,
-   notes, artefacts préparés.
-2. Obtenir la validation humaine requise par le projet avant tag,
-   publication ou déploiement.
-3. Après publication, vérifier l'état publié (tag présent, artefact
-   accessible, version affichée correcte) plutôt que de le supposer.
-4. Mettre à jour le board et la documentation de suivi : version
-   livrée, date, tâches reportées rattachées à leur nouveau sprint.
+- Fusionner `dev` (ou `release/<version>`) dans `main` par PR.
+- Tag annoté `vX.Y.Z` sur le commit de publication, poussé.
+- GitHub Release depuis le tag : notes = section changelog.
+- Artefacts selon le niveau du projet :
+  - base : aucun artefact ou binaire/paquet du projet ;
+  - renforcé : checksums (SHA-256) publiés avec les artefacts ;
+  - élevé : SBOM (SPDX ou CycloneDX), signatures, provenance
+    de build quand la chaîne le permet.
+- Reporter dans `dev` tout correctif fait sur la branche de
+  release ou en hotfix.
+- Déployer si le projet déploie depuis `main`, selon sa
+  procédure propre.
 
-**Gate de publication** : validation humaine obtenue, artefacts
-vérifiés après coup. Sans validation, le workflow s'arrête à
-« release préparée », et le dit.
+### 6. Vérifier
 
-## Règles
+- Le tag pointe sur le bon commit, la Release est visible,
+  les artefacts se téléchargent et leurs checksums
+  correspondent.
+- Smoke tests sur l'environnement publié : démarrage,
+  parcours critiques, version affichée = version publiée.
+- Issues de la version passées en `Released` / fermées,
+  milestone close.
 
-- Ne pas livrer avec une implémentation temporaire connue, sauf
-  acceptation explicite et tracée dans les notes.
-- Ne pas traiter un prototype comme du code de production.
-- Ne pas inclure de bruit généré sans valeur pour le projet.
-- Les notes de version restent factuelles : pas de promesse marketing,
-  pas de fonctionnalité « bientôt » présentée comme livrée.
-- Un risque connu non corrigé est écrit dans les notes ou le résumé,
-  pas découvert par les utilisateurs.
+## Rollback
+
+- Le plan est écrit **avant** la publication : redéployer la
+  version précédente, désactiver le feature flag, ou publier
+  un patch correctif — dans cet ordre de préférence selon la
+  gravité.
+- Données : une migration non réversible impose une sauvegarde
+  vérifiée avant publication et une procédure de restauration
+  testée, sinon la release attend.
+- Un tag publié ne bouge pas : le rollback publie une
+  nouvelle version ou redéploie l'ancienne, il ne réécrit pas
+  l'histoire.
+- Après un rollback : issue de suivi, cause consignée,
+  changelog corrigé par une entrée dans la version suivante.
 
 ## Erreurs et blocages
 
-- Contrôle en échec : la release est suspendue ou le périmètre est
-  réduit en connaissance de cause ; jamais un échec passé sous
-  silence.
-- Périmètre qui bouge pendant la préparation : refaire le gate de
-  périmètre, ne pas empiler des ajouts de dernière minute non
-  vérifiés.
+- CI rouge sur le candidat : pas de release, corriger sur
+  `dev` d'abord.
+- Changelog incohérent avec les commits : trancher avant de
+  taguer, jamais après.
+- Découverte d'un secret ou d'une vulnérabilité critique :
+  arrêter, traiter, revalider le périmètre.
 
 ## Sorties
 
-- Le périmètre de la version : inclus, exclu, reporté.
-- Les résultats des contrôles exécutés et ceux non exécutés.
-- Les notes de version et le numéro proposé ou validé.
-- Les risques et limites connus.
-- L'état de publication réel : préparée, validée, publiée, vérifiée —
-  sans confondre ces états.
+- Version publiée et vérifiée, ou release préparée en attente
+  de validation — état dit explicitement.
+- Tag, GitHub Release, changelog à jour, board à jour.

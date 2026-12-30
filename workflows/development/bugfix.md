@@ -1,129 +1,125 @@
-# Bugfix Workflow
+# Workflow Bugfix
 
 ## Objectif
 
-Diagnostiquer et corriger un défaut — comportement cassé,
-incohérent, manquant, mal généré ou non conforme au comportement
-attendu — en traitant la cause, avec le changement le plus petit qui
-restaure le comportement attendu, sans réécriture opportuniste.
+Diagnostiquer et corriger un défaut en traitant sa cause
+racine, avec le changement le plus petit qui restaure le
+comportement attendu, sans réécriture opportuniste.
 
-Un défaut suppose un comportement attendu connu. Si le comportement
-attendu n'est documenté nulle part, la première étape est de
-l'établir (spec, décision, arbitrage), pas de « corriger » vers une
-préférence inventée : ce qui ajoute du comportement relève du
-workflow `feature-delivery`.
+Un bug suppose un comportement attendu connu. S'il n'est
+documenté nulle part, la première étape est de l'établir
+(spec, décision, arbitrage) : ajouter du comportement relève
+de `feature-delivery.md`, pas d'un « fix » vers une
+préférence inventée.
+
+Conventions : `task-tracking.md`, `git-workflow.md`,
+`code-review.md`.
 
 ## Déclencheurs
 
-- Signalement d'un dysfonctionnement reproductible ou observé.
-- Écart constaté entre le comportement réel et la spécification.
-- Régression détectée par un test, une revue ou un utilisateur.
-- Fichier généré ou documentation non conforme à sa source.
+- Signalement d'un dysfonctionnement, écart constaté entre
+  réel et spécification, régression détectée par un test,
+  une revue ou un utilisateur.
 
-## Entrées
+## Triage par sévérité
 
-- Le symptôme exact : ce qui se passe, où, dans quelles conditions.
-- Le comportement attendu et sa source (spec, décision, convention).
-- Le contexte du projet : stack déclarée, conventions applicables,
-  arbitrages ouverts.
-- La tâche kanban de correction, si elle existe.
-- Les éléments de reproduction disponibles (étapes, données,
-  journaux) — sans secret ni donnée personnelle recopiés.
+À la création de l'issue (formulaire bug), sévérité proposée
+puis confirmée au triage :
+
+| Sévérité | Critère | Réaction |
+| --- | --- | --- |
+| `critical` | service inutilisable, perte ou corruption de données, faille de sécurité exploitable | immédiate, hotfix si en production |
+| `high` | fonction importante cassée sans contournement | avant tout nouveau développement |
+| `medium` | fonction dégradée, contournement existant | planifiée au prochain cycle |
+| `low` | gêne mineure, cosmétique | backlog, regroupée si possible |
+
+Label `severity: …` sur l'issue (voir `task-tracking.md` §7).
 
 ## Phases
 
-### Phase 1 — Qualifier
+### 1. Qualifier
 
-1. Reformuler le symptôme précisément : entrée, action, résultat
-   observé, résultat attendu.
-2. Confirmer le comportement attendu depuis la documentation ou la
-   spécification. S'il est ambigu ou absent, le faire arbitrer avant
-   de corriger.
-3. Vérifier qu'aucun arbitrage ouvert ne couvre déjà le sujet.
-4. Évaluer l'impact : qui est touché, à quelle fréquence, avec quelle
-   gravité (perte de données et sécurité d'abord).
-5. S'assurer que la correction est tracée au kanban ; créer la tâche
-   selon le skill `kanban-tasks` si elle manque.
+- Symptôme exact, comportement attendu et sa source,
+  environnement et version concernés (`vX.Y.Z` ou commit).
+- Chercher les doublons et les régressions connues ; lier
+  les issues liées.
 
-**Gate de qualification** : symptôme précis, comportement attendu
-sourcé, impact évalué. Sans comportement attendu confirmé, pas de
-correction : escalader en question ou en arbitrage.
+### 2. Reproduire
 
-### Phase 2 — Reproduire et localiser
+- Étapes de reproduction minimales et fiables, données
+  d'exemple génériques (jamais de données personnelles
+  réelles dans l'issue).
+- **Test qui échoue** : écrire le test de régression qui
+  démontre le bug avant de corriger. Non reproductible =
+  le dire, instrumenter (logs), et ne pas « corriger » au
+  hasard.
 
-1. Reproduire le défaut de façon déterministe si possible ; sinon,
-   documenter les conditions d'apparition et ce qui a été essayé.
-2. Localiser la plus petite zone responsable : remonter du symptôme
-   vers la cause par les preuves (code, journaux, historique), pas
-   par conjecture.
-3. Distinguer cause racine et symptômes secondaires : corriger la
-   cause, vérifier que les symptômes disparaissent avec elle.
-4. Ne pas deviner une structure de fichiers ou un comportement
-   d'outil : vérifier dans le projet réel.
+### 3. Localiser la cause racine
 
-### Phase 3 — Corriger
+- Remonter du symptôme à la cause : `git bisect` si
+  régression, lecture du code et des logs, hypothèses
+  vérifiées une à une.
+- Distinguer cause racine et symptômes voisins : corriger
+  la cause, lister les autres endroits touchés par le même
+  défaut.
 
-1. Déplacer la tâche de `BACKLOG` vers `DOING`.
-2. Appliquer la correction minimale qui restaure le comportement
-   attendu, en préservant la structure existante — sauf si le défaut
-   vient de la structure elle-même, ce qui se démontre et s'arbitre
-   comme un changement d'architecture, pas comme un bugfix.
-3. Ne pas introduire d'amélioration sans rapport, de refactorisation
-   opportuniste ou de changement de périmètre dans la même
-   correction. Les idées découvertes au passage deviennent des
-   tâches distinctes.
-4. Ajouter ou ajuster le test qui verrouille le comportement corrigé
-   quand le projet a une suite de tests : le test doit échouer avant
-   la correction et passer après.
-5. Vérifier les zones voisines : même motif de code ailleurs,
-   fichiers générés affectés, documentation décrivant l'ancien
-   comportement.
+### 4. Corriger
 
-### Phase 4 — Valider et clore
+- Branche `fix/<issue>-<slug>` depuis `dev` — ou
+  `hotfix/<issue>-<slug>` depuis `main` si le bug est en
+  production et critique/haut.
+- Changement minimal et focalisé ; le refactor opportuniste
+  devient une issue séparée.
+- Le test de régression passe, la suite complète reste
+  verte ; vérifier les cas limites voisins du correctif.
 
-1. Rejouer la reproduction initiale : le symptôme a disparu.
-2. Vérifier l'absence de régression sur les comportements voisins
-   (suite de tests concernée, vérifications manuelles consignées).
-3. Mettre à jour la documentation si elle décrivait le comportement
-   fautif ou si la correction change un usage.
-4. Déplacer la tâche de `DOING` vers `REVIEW`, appliquer le workflow
-   `code-review`, puis `DONE` après validation.
-5. Commiter de façon focalisée : ajout sélectif des fichiers de la
-   correction, contrôle secrets avant commit, message nommant le
-   défaut corrigé et sa cause.
+### 5. Revoir et fusionner
 
-**Gate de clôture** : reproduction rejouée avec succès, régressions
-vérifiées, revue passée. Une correction non reproduite avant/après
-est annoncée comme telle, avec son niveau de confiance réel.
+- PR vers `dev` (ou `main` pour un hotfix), revue selon
+  `code-review.md`, checklist réduite au périmètre pour un
+  hotfix urgent mais jamais supprimée.
+- Ligne de changelog `Fixed` (et `Security` si pertinent).
+- Hotfix : après fusion dans `main` et publication patch,
+  **reporter dans `dev`** immédiatement.
+- Issue fermée avec la cause racine et la version qui
+  corrige, une fois les critères vérifiés.
 
-## Règles
+## Revert d'abord
 
-- Corriger la cause, pas seulement le symptôme visible.
-- Changement minimal et compréhensible : un relecteur doit voir
-  pourquoi chaque ligne modifiée est nécessaire.
-- Préserver les décisions validées ; une correction qui invalide une
-  décision acceptée exige un arbitrage, pas un contournement.
-- Ne pas masquer un défaut par un comportement simulé ou un message
-  d'erreur silencieux.
-- Si la cause est hors du périmètre accessible (dépendance externe,
-  accès manquant), le dire, tracer le blocage au kanban (`PAUSED`
-  avec raison) et proposer le contournement éventuel comme tel.
+Si un changement récent casse la production et que le
+correctif n'est pas évident et rapide : **revert d'abord**,
+diagnostiquer ensuite. Restaurer un état connu vaut mieux
+qu'un correctif précipité sur un système cassé.
+
+- `revert: <type>(<scope>): <description>` avec
+  `This reverts commit <sha>.`
+- Le revert passe par une PR comme le reste, en voie rapide
+  si l'urgence l'exige, et l'issue du bug reste ouverte
+  jusqu'au vrai correctif.
+
+## Postmortem
+
+Pour tout bug `critical`, et `high` si récurrent :
+
+- Chronologie factuelle : introduction, détection,
+  mitigation, correction.
+- Cause racine et facteurs contributifs (test manquant,
+  revue trop rapide, alerte absente…).
+- Actions de prévention en issues GitHub assignées, avec
+  échéance : test ajouté, garde-fou, alerte, documentation.
+- Sans blâme individuel : on corrige le système qui a laissé
+  passer le bug.
 
 ## Erreurs et blocages
 
-- Défaut non reproductible : consigner les tentatives, les conditions
-  connues et l'instrumentation ajoutée éventuelle ; ne pas déclarer
-  le défaut corrigé sans preuve.
-- Cause plus large que prévu : requalifier en tâche d'architecture ou
-  de migration arbitrée, plutôt qu'élargir le bugfix en silence.
+- Comportement attendu introuvable : arbitrage avant code.
+- Correction impossible sans rupture : le dire, proposer
+  `BREAKING-CHANGE:` et migration, faire valider.
+- Bug dans une dépendance : contournement documenté, issue
+  amont liée, suivi de la correction amont.
 
 ## Sorties
 
-- La zone fautive identifiée et la cause racine énoncée.
-- La correction, limitée aux fichiers nécessaires, listés
-  explicitement.
-- La preuve de correction : reproduction avant/après, tests ajoutés
-  ou rejoués.
-- Les limites restantes éventuelles, dites franchement.
-- La tâche kanban à jour et un commit focalisé, ou la liste exacte
-  des fichiers à commiter.
+- Correctif fusionné (et publié si hotfix), test de
+  régression en place, cause racine consignée dans l'issue.
+- Postmortem et actions de prévention si sévérité l'exige.

@@ -2,272 +2,247 @@
 
 ## 1. Objectif et périmètre
 
-Ce document définit les conventions Git communes à tous les
-projets qui adoptent les conventions du dépôt
-`agentic-resources`, indépendamment de la stack : commits
-focalisés, format des messages, branches, ajout sélectif,
-contrôle des secrets avant commit, revue avant fusion.
+Convention Git commune à tous les projets qui adoptent cette
+bibliothèque, indépendamment de la stack : modèle de branches
+GitFlow, messages de commit au format Conventional Commits
+intégral, ajout sélectif, contrôle des secrets, revue et
+protection des branches.
 
-Il s'articule avec :
-
-- `conventions/general/gitignore.md` : le `.gitignore` de
-  référence, installé à la racine dès l'initialisation, avant
-  le premier commit.
-- `policies/security/secrets-hygiene.md` : l'interdiction des
-  secrets dans le dépôt et la conduite à tenir en cas
-  d'exposition. La présente convention en est l'application
-  quotidienne côté Git.
-- Le skill de scan de secrets avant commit
-  (`pre-commit-secret-scan`) : le contrôle outillé qui complète
-  le contrôle manuel décrit ici.
-- `conventions/devops/github-actions.md` : l'intégration et la
-  livraison continues déclenchées par les branches et les
-  fusions décrites ici.
-- `conventions/general/naming.md` §7 : les noms de branches.
+Ressources liées : `conventions/general/versioning.md` (SemVer,
+changelog, tags), `conventions/general/task-tracking.md`
+(issues), `workflows/development/code-review.md`,
+`workflows/development/feature-delivery.md`,
+`workflows/development/bugfix.md`,
+`workflows/development/release.md`, gabarits
+`templates/github/`.
 
 ## 2. Principes
 
-- **L'historique est une documentation.** Chaque commit doit
-  pouvoir être relu, compris et, si nécessaire, annulé seul,
-  des mois plus tard, par quelqu'un qui n'était pas là.
-- **Petit et focalisé.** Un commit = un changement cohérent et
-  complet. Un historique de petits commits se relit, se fusionne
-  et se corrige ; un commit fourre-tout ne se relit pas.
-- **Rien n'entre dans le dépôt sans avoir été regardé.** Ce qui
-  est commité est relu avant commit, pas découvert après
-  fusion. C'est la règle qui protège des secrets, des fichiers
-  parasites et des changements involontaires.
-- **La branche principale reste saine.** `main` contient en
-  permanence un état qui se construit et passe les contrôles du
-  projet ; on n'y expérimente pas.
+- L'historique est une documentation : chaque commit est
+  focalisé, autonome et explique le pourquoi.
+- Une branche par feature ; la validation se fait avant
+  l'intégration, pas après.
+- `main` ne sert qu'à la publication : ce qui y entre est
+  livrable et étiqueté.
+- Aucun secret dans le dépôt, jamais, même temporairement.
+- Génération non destructive : un agent ne réécrit pas
+  l'historique partagé et ne force aucun push sans demande
+  explicite du porteur.
 
-## 3. Commits focalisés
+## 3. Modèle de branches (GitFlow)
 
-- Un commit traite un seul sujet : une fonctionnalité, une
-  correction, un reformatage, une mise à jour de dépendances.
-  Mélanger reformatage et changement fonctionnel, ou deux
-  corrections sans rapport, est interdit : découper en commits
-  successifs, y compris au sein d'une même branche.
-- Un commit est complet : le projet se construit et ses tests
-  passent à chaque commit, autant que possible. Ne pas commiter
-  un état intermédiaire cassé « pour sauvegarder » sur une
-  branche partagée ; utiliser une branche personnelle ou un
-  commit local non poussé, réorganisé avant partage.
-- Les fichiers générés ne sont commités que si le projet a
-  décidé de les versionner (fichiers de verrouillage des
-  dépendances, par exemple) ; les artefacts de construction,
-  journaux et fichiers temporaires relèvent du `.gitignore`.
-- Un renommage ou un déplacement est un commit à lui seul, sans
-  modification de contenu mélangée, pour que Git suive
-  l'historique du fichier.
-- La taille est un signal : un diff qu'on ne peut pas relire
-  attentivement en une fois doit être découpé, ou sa taille
-  justifiée dans le message (import initial, régénération
-  outillée, migration mécanique).
-
-## 4. Ajout sélectif : jamais d'ajout aveugle
-
-**Interdit : ajouter tout l'arbre de travail sans le regarder**
-(`git add .`, `git add -A` en réflexe, ou l'équivalent « tout
-cocher » d'une interface graphique). C'est le geste qui fait
-entrer dans l'historique les secrets, les fichiers de
-configuration locale, les exports de données et les brouillons,
-où ils restent même après suppression ultérieure.
-
-À la place, avant chaque commit :
-
-1. `git status` : lister ce qui a changé, y compris les
-   fichiers non suivis. Tout fichier inattendu est une question
-   à trancher (à commiter, à ignorer via `.gitignore`, ou à
-   supprimer), pas un passager clandestin.
-2. Ajouter sélectivement, par fichier ou par hunk
-   (`git add <chemins>`, `git add -p`) : uniquement ce qui
-   appartient au sujet du commit.
-3. `git diff --cached` : relire exactement ce qui va être
-   commité. C'est cette relecture, et elle seule, qui vaut
-   contrôle.
-4. Vérifier l'absence de secret dans le diff mis en scène
-   (section 5), puis commiter.
-
-Les seuls ajouts massifs admis sont ceux dont le contenu est
-connu et relu en entier : commit initial d'un projet généré,
-régénération outillée dont le diff a été examiné. Même alors,
-`git status` et le contrôle des secrets précèdent le commit.
-
-Si un fichier sensible est découvert dans l'arbre de travail,
-la correction durable est de l'ajouter au `.gitignore` (voir
-`conventions/general/gitignore.md`), pas de compter sur
-l'attention de chacun à chaque commit.
-
-## 5. Contrôle des secrets avant commit
-
-- Aucun secret réel n'entre dans un commit : mot de passe, clé
-  d'API, jeton, clé privée, chaîne de connexion complète,
-  donnée personnelle réelle. La règle complète et la conduite
-  en cas d'exposition sont dans
-  `policies/security/secrets-hygiene.md`.
-- Le contrôle est double : relecture du diff mis en scène
-  (section 4) et scan outillé avant commit (skill
-  `pre-commit-secret-scan`, hook local et/ou contrôle en
-  intégration continue). L'outil complète la relecture, il ne
-  la remplace pas : il ne voit pas un fichier métier qui n'aurait
-  pas dû partir.
-- Les exemples et gabarits utilisent des placeholders évidents
-  (`<votre-cle>`, `example.com`), jamais une vraie valeur
-  « temporairement ».
-- Un secret découvert après commit est considéré comme exposé,
-  même si le commit n'a pas été poussé et même s'il est retiré
-  ensuite : rotation du secret d'abord, nettoyage de
-  l'historique ensuite, selon la policy secrets-hygiene. Ne
-  jamais se contenter d'un commit de suppression.
-
-## 6. Format des messages de commit
-
-Format de référence, inspiré des Conventional Commits :
-
-```text
-<type>(<portée>): <résumé à l'impératif, sans point final>
-
-<corps optionnel : pourquoi ce changement, contexte,
-conséquences, ce qui n'a pas été fait>
-
-<pied optionnel : références, ruptures, co-auteurs>
-```
-
-Types :
-
-| Type | Usage |
-|---|---|
-| `feat` | Nouvelle fonctionnalité visible |
-| `fix` | Correction d'un défaut |
-| `docs` | Documentation seule |
-| `refactor` | Restructuration sans changement de comportement |
-| `test` | Ajout ou correction de tests seuls |
-| `chore` | Maintenance : dépendances, outillage, configuration |
-| `ci` | Intégration / livraison continues |
-| `perf` | Amélioration de performance |
-| `style` | Formatage seul, sans changement de comportement |
+| Branche | Rôle | Part de | Fusionne dans |
+| --- | --- | --- | --- |
+| `main` | publication uniquement, état livré | — | — |
+| `dev` | intégration des features validées | `main` | `main` (release) |
+| `feat/<slug>` | une feature | `dev` | `dev` |
+| `fix/<slug>` | correction non urgente | `dev` | `dev` |
+| `hotfix/<slug>` | correction urgente en production | `main` | `main` **et** `dev` |
+| `release/<version>` | stabilisation d'une version (optionnel) | `dev` | `main` **et** `dev` |
+| `docs/<slug>`, `refactor/<slug>`, `chore/<slug>`, `test/<slug>`, `ci/<slug>`, `build/<slug>`, `perf/<slug>`, `style/<slug>` | travaux sans feature | `dev` | `dev` |
 
 Règles :
 
-- Le résumé tient sur une ligne (environ 72 caractères), à
-  l'impératif ou à l'infinitif selon l'usage du projet, dans la
-  langue choisie pour le projet et tenue dans tout
-  l'historique. Il dit ce que le commit fait, pas comment.
-- La portée est optionnelle et désigne le domaine touché
-  (`feat(auth): …`, `fix(facturation): …`), avec le vocabulaire
-  du projet (voir naming).
-- Le corps explique le pourquoi dès que ce n'est pas évident :
-  contrainte, arbitrage, effet de bord assumé. Un commit qui
-  corrige un défaut nomme le défaut ou sa référence.
-- Une rupture de compatibilité est signalée explicitement
-  (`feat!:` ou pied `BREAKING CHANGE: …`) avec la migration
-  attendue.
-- Interdits comme messages : `wip`, `fix`, `update`, `divers`,
-  `ça marche`, le nom d'un fichier seul, un message qui décrit
-  plusieurs sujets (signe qu'il fallait découper).
-- Les commits générés par un outil (fusion, régénération)
-  gardent le message de l'outil, complété si nécessaire.
+- Le préfixe de branche reprend le type Conventional Commits
+  du changement principal (`feat/`, `fix/`, …), pas `feature/`.
+- `<slug>` en kebab-case court, éventuellement préfixé du
+  numéro d'issue : `feat/123-export-csv`.
+- Une branche = une issue = une pull request. Durée cible :
+  quelques jours au maximum ; au-delà, découper l'issue ou
+  livrer derrière un feature flag (voir `feature-delivery`).
+- Une feature validée (revue approuvée, CI verte) est fusionnée
+  dans `dev`. `dev` n'est fusionnée dans `main` qu'au moment
+  d'une publication, via le workflow `release`.
+- Un hotfix part de `main`, retourne dans `main` (nouvelle
+  version patch) et est reporté dans `dev` sans attendre,
+  sinon la correction disparaît à la release suivante.
+- Après fusion, la branche est supprimée (locale et distante).
+- Pas de commit direct sur `main` ni sur `dev`, y compris
+  pour un correctif d'une ligne : branche + PR, même courte.
 
-## 7. Branches
+## 4. Conventional Commits (spécification intégrale)
 
-- `main` est la branche principale, protégée : pas de commit
-  direct dessus dès que le projet est partagé ou livré ; tout
-  passe par une branche de travail et une revue (section 8).
-  Un projet personnel ou un prototype peut assouplir cette
-  règle, en le sachant.
-- Une branche de travail par sujet, nommée selon
-  `conventions/general/naming.md` §7
-  (`feature/…`, `fix/…`, `chore/…`, `docs/…`), créée depuis
-  `main` à jour.
-- Une branche vit le temps du sujet : courte et fusionnée dès
-  que possible. Une branche qui dure diverge, accumule les
-  conflits et devient impossible à relire ; si le sujet est
-  gros, le découper en branches successives fusionnables.
-- Tenir sa branche à jour par fusion de `main` ou par rebase,
-  selon l'usage du projet, avant de demander la revue ; ne pas
-  réécrire l'historique d'une branche déjà partagée ou en cours
-  de revue sans prévenir les personnes concernées.
-- Après fusion, supprimer la branche de travail, locale et
-  distante. Les branches qui subsistent doivent avoir une
-  raison identifiable.
-- Les branches d'agent ou personnelles utilisent un préfixe
-  dédié convenu et ne sont fusionnées qu'après relecture
-  humaine.
+La spécification Conventional Commits 1.0.0 est adoptée telle
+quelle, sans variante maison, pour que l'outillage (bump
+SemVer, changelog, lint de messages) fonctionne sans
+adaptation.
 
-## 8. Revue avant fusion
+Format :
 
-- Toute fusion dans `main` passe par une demande de fusion
-  (pull request / merge request) relue par au moins une autre
-  personne que l'auteur, dès que le projet compte plus d'un
-  contributeur. Le relecteur relit le diff, pas seulement la
-  description.
-- La description de la demande dit : ce qui change, pourquoi,
-  comment cela a été vérifié (tests, captures, procédure), et
-  ce qui reste hors périmètre. Une demande sans moyen de
-  vérification décrit est renvoyée.
-- Les contrôles automatiques du projet (tests, formatage,
-  scan de secrets, construction) sont verts avant fusion ;
-  un contrôle rouge ne se contourne pas en silence : il se
-  corrige, ou l'exception est justifiée dans la demande et
-  acceptée par le relecteur. L'organisation de ces contrôles
-  relève de `conventions/devops/github-actions.md`.
-- La taille d'une demande suit la même discipline que les
-  commits : relisible en une fois. Au-delà, découper en demandes
-  successives, chacune fusionnable.
-- Mode de fusion selon l'usage du projet (fusion classique,
-  squash, rebase), choisi une fois et tenu : si le squash est
-  retenu, les commits de la branche peuvent être plus libres,
-  mais le message du commit squashé suit la section 6 et la
-  discipline d'ajout sélectif et de contrôle des secrets
-  s'applique de toute façon, dès le premier commit.
-- Personne ne fusionne sa propre demande sans relecture lorsque
-  le projet a d'autres contributeurs ; en solo, une relecture
-  différée de son propre diff avant fusion reste la règle, et
-  les contrôles automatiques font office de second regard.
+```text
+<type>[scope optionnel][!]: <description>
+
+[corps optionnel]
+
+[pieds optionnels]
+```
+
+Types admis :
+
+| Type | Usage | Effet SemVer |
+| --- | --- | --- |
+| `feat` | nouvelle fonctionnalité | mineur |
+| `fix` | correction de bug | patch |
+| `docs` | documentation seule | — |
+| `style` | formatage, sans changement de comportement | — |
+| `refactor` | restructuration sans changement de comportement | — |
+| `perf` | amélioration de performance | patch |
+| `test` | ajout ou correction de tests | — |
+| `build` | système de build, dépendances de build | — |
+| `ci` | configuration d'intégration continue | — |
+| `chore` | maintenance diverse | — |
+| `revert` | annulation d'un commit précédent | selon le commit annulé |
+
+Règles :
+
+- Description à l'impératif, en minuscule initiale, sans point
+  final, 72 caractères au maximum. Langue : celle choisie par
+  le projet, constante dans tout l'historique.
+- Scope optionnel entre parenthèses, nom du module touché :
+  `feat(auth): …`, `fix(api): …`.
+- Changement cassant : `!` avant les deux-points **et/ou**
+  pied `BREAKING-CHANGE: <description de la rupture et de la
+  migration>`. Les deux formes sont reconnues par la
+  spécification ; le pied est obligatoire dès que la rupture
+  demande une action du consommateur.
+- Pieds au format `Clé: valeur` (ou `Clé #valeur` pour les
+  références). Références d'issues : `Closes #123`,
+  `Fixes #123`, `Refs #123`. `Closes`/`Fixes` ferment l'issue
+  à la fusion dans la branche par défaut du dépôt ; vérifier
+  ce comportement quand la PR vise `dev` (voir §8).
+- Co-auteurs et trailers standards admis :
+  `Co-authored-by: Nom <email>`.
+- `revert` : `revert: feat(auth): …` avec un pied
+  `This reverts commit <sha>.`
+- Un commit = un changement logique. Ne pas mélanger
+  refactor et feature, ni formatage massif et logique.
+
+Exemples :
+
+```text
+feat(export): ajouter l'export CSV des factures
+
+L'export respecte les filtres actifs de la liste.
+Closes #123
+```
+
+```text
+fix(api)!: renommer le champ total en total_ttc
+
+BREAKING-CHANGE: les clients doivent lire total_ttc ;
+total n'est plus émis depuis cette version.
+Refs #124
+```
+
+```text
+build(deps): mettre à jour le compilateur vers la 5.4
+ci: lancer les tests d'intégration sur les PR vers dev
+revert: feat(export): ajouter l'export CSV des factures
+
+This reverts commit 0123abc.
+```
+
+## 5. Ajout sélectif : jamais `git add .`
+
+- Interdits : `git add .`, `git add -A`, `git add --all`,
+  `git commit -a`. Ils embarquent fichiers générés, artefacts
+  locaux et secrets sans relecture.
+- Ajouter fichier par fichier, ou par hunk (`git add -p`)
+  quand un fichier contient plusieurs changements logiques.
+- Avant chaque commit : `git status`, puis relire le diff
+  indexé (`git diff --cached`). Ce qui n'est pas relu n'est
+  pas commité.
+- Un fichier non suivi inattendu se traite explicitement :
+  l'ajouter en connaissance de cause, l'ignorer via
+  `.gitignore`, ou le supprimer — jamais l'embarquer par
+  défaut.
+
+## 6. Contrôle des secrets avant commit
+
+- Aucun secret (clé d'API, mot de passe, jeton, clé privée,
+  chaîne de connexion avec identifiants) dans un fichier
+  versionné. Les valeurs vivent dans l'environnement ou un
+  gestionnaire de secrets ; le dépôt ne contient que des
+  exemples factices (`.env.example` sans valeurs réelles).
+- Avant commit : scan des secrets sur le diff indexé
+  (outil de pre-commit épinglé du projet) en plus de la
+  relecture manuelle du §5.
+- Côté plateforme : secret scanning et push protection
+  activés sur le dépôt quand l'offre le permet.
+- Secret commité = secret compromis : le révoquer et le
+  régénérer d'abord, nettoyer l'historique ensuite, prévenir
+  le porteur. Ne jamais se contenter d'un commit de
+  suppression.
+
+## 7. Protection des branches et rulesets
+
+À configurer sur `main` et `dev` dès la création du dépôt
+(rulesets GitHub ou protection de branche équivalente) :
+
+- pull request obligatoire, pas de push direct ;
+- checks CI requis et verts avant fusion ;
+- au moins une approbation quand il y a un second relecteur ;
+  en solo, l'auto-revue documentée remplace l'approbation
+  (voir `code-review`), mais la PR reste obligatoire ;
+- conversations de revue résolues avant fusion ;
+- branche à jour avec sa cible avant fusion si le projet
+  l'exige (sinon, rebase de la branche de travail) ;
+- force-push et suppression interdits sur `main` et `dev` ;
+- `CODEOWNERS` pour exiger la revue des propriétaires des
+  zones sensibles (authentification, migrations, CI,
+  infrastructure) ; gabarit dans `templates/github/`.
+
+## 8. Pull requests et fusion
+
+- PR de la branche de travail vers `dev` (ou vers `main`
+  pour un hotfix / une release), avec le gabarit
+  `templates/github/pull-request-template.md`.
+- Titre de PR au format Conventional Commits : il devient le
+  message du commit de fusion en squash.
+- Fusion en **squash** par défaut vers `dev` : un commit par
+  feature dans l'historique d'intégration, message propre,
+  pieds conservés (`Closes #123`, `BREAKING-CHANGE:`).
+  Vérifier que le squash ne perd pas le pied de rupture.
+- Fusion `dev` → `main` lors d'une release : commit de merge
+  ou squash selon le choix écrit du projet, constant.
+- Fermeture d'issue : `Closes #123` ne ferme l'issue qu'à la
+  fusion dans la branche par défaut. Si la branche par défaut
+  est `main`, l'issue reste ouverte jusqu'à la release ;
+  le board Projects reflète cet état (voir `task-tracking`)
+  plutôt que de fermer à la main prématurément. Le choix de
+  la branche par défaut est écrit dans le README du projet.
+- Rebase de la branche de travail sur `dev` pour la mettre à
+  jour ; jamais de rebase de `dev` ou `main`.
 
 ## 9. Historique et corrections
 
-- Corriger un commit non partagé : amend ou rebase interactif,
-  librement.
-- Corriger un commit partagé ou fusionné : nouveau commit de
-  correction, ou `git revert` pour annuler proprement. On ne
-  réécrit pas l'historique publié, sauf incident (secret exposé)
-  traité selon la policy secrets-hygiene, en coordination avec
-  toutes les personnes ayant le dépôt.
-- Les étiquettes (tags) marquent les versions livrées, nommées
-  selon le versionnement du projet (`v1.2.0` par exemple) ;
-  une étiquette publiée ne se déplace pas.
+- Pas de réécriture d'historique partagé (`amend` sur un
+  commit poussé, rebase interactif publié, force-push) sans
+  demande explicite du porteur et coordination des personnes
+  concernées.
+- Corriger un commit publié par un nouveau commit (`fix:` ou
+  `revert:`), pas en le réécrivant.
+- Formatage massif isolé dans un commit `style:` dédié,
+  référencé dans `.git-blame-ignore-revs` si le projet
+  l'utilise.
 
 ## 10. Application par les agents IA
 
-Lorsqu'un agent travaille dans un dépôt Git :
-
-1. Lire l'état avant d'agir : branche courante, `git status`,
-   changements non commités d'autrui. Ne jamais écraser ni
-   commiter le travail en cours d'une autre personne sans
-   instruction explicite.
-2. Ajouter sélectivement et relire `git diff --cached` avant
-   chaque commit ; ne jamais utiliser l'ajout aveugle de tout
-   l'arbre de travail.
-3. Contrôler l'absence de secret dans ce qui est mis en scène.
-4. Découper en commits focalisés, messages au format de la
-   section 6.
-5. Ne pousser, fusionner ou réécrire un historique que dans le
-   périmètre explicitement autorisé pour la tâche ; à défaut,
-   préparer les commits localement et signaler ce qui reste à
-   pousser ou à relire.
-6. Signaler tout fichier inattendu, tout secret suspect et
-   toute contradiction avec ces règles plutôt que de les
-   traiter en silence.
+- Un agent crée une branche par issue, ajoute les fichiers
+  sélectivement, relit son diff, scanne les secrets, ouvre
+  une PR vers `dev` et s'arrête là : la fusion et la
+  publication appartiennent au porteur, sauf délégation
+  explicite.
+- Un agent ne fusionne pas sa propre PR, ne pousse pas sur
+  `main`/`dev`, ne force rien, ne supprime pas de branche
+  non fusionnée.
+- Travail non terminé : PR en brouillon (draft), état dit
+  honnêtement dans la description.
 
 ## 11. Validation
 
-Avant de pousser ou de demander une fusion :
-
-- `git status` propre ou expliqué, aucun fichier inattendu.
-- Chaque commit focalisé, message conforme, diff relu.
-- Aucun secret dans l'historique poussé, scan effectué.
-- Contrôles automatiques verts, ou exception justifiée.
-- Branche à jour vis-à-vis de `main`, demande de fusion
-  décrivant le changement et sa vérification.
+- Messages de commit validés par un lint (hook ou CI) quand
+  le projet en installe un ; sinon relecture en PR.
+- Écart à cette convention : le signaler en revue
+  (Conventional Comments, voir `code-review`), corriger
+  avant fusion plutôt qu'après.
