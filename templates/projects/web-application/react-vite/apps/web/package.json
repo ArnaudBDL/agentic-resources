@@ -14,7 +14,8 @@
   "dependencies": {
     "react": "<version>",
     "react-dom": "<version>",
-    "react-router-dom": "<version>"
+    "react-router-dom": "<version>",
+    "@tabler/icons-react": "<version>"
   },
   "devDependencies": {
     "sass": "<version>",

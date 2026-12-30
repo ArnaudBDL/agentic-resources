@@ -14,7 +14,8 @@
   "dependencies": {
     "@sveltejs/kit": "<version>",
     "svelte": "<version>",
-    "vite": "<version>"
+    "vite": "<version>",
+    "@tabler/icons-svelte": "<version>"
   },
   "devDependencies": {
     "sass": "<version>",

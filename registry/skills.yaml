@@ -931,6 +931,7 @@ resources:
     description: >
       Integrate a Three.js scene (rendering, camera, model loading,
       performance) when a web project needs interactive 3D.
+      Icons: Tabler main by default, one library, SVG, accessible labels; SOLID/DRY/SCSS.
     path: skills/frontend/threejs/SKILL.md
     tags:
       - threejs

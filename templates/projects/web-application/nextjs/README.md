@@ -34,6 +34,8 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ## Layouts et composants partagés
 - Layouts : header, top bar, sidebar, footer, breadcrumb, menu mobile offcanvas, barre de navigation basse, drawer, loader — pièces autonomes du layout, jamais dans une feature.
 - Navigation mobile : responsive obligatoire ; menu offcanvas par défaut (tiroir latéral, Échap et clic extérieur ferment, focus piégé puis rendu au bouton, défilement du fond bloqué) et, selon l'application, barre de navigation basse (actions principales au pouce, safe-area, contenu réservé via has-bottom-nav). Choix à l'initialisation ou selon le type d'application ; les deux peuvent coexister (barre = principal, offcanvas = reste) ; retirer la barre basse si offcanvas seul. Déclinaison : apps/web/src/layouts/{Header,OffcanvasMenu,BottomNav,AppShell}.tsx (composants clients), navigation déclarée une fois dans layouts/navigation.ts, page courante via usePathname, styles dans src/styles/main.scss importés par app/layout.tsx.
+- Icônes : question à l'initialisation si le brief est muet, Tabler Icons en principale par défaut (Remix Icon — licence propre depuis v4.9, usage logo interdit, ≤ 4.8 Apache 2.0 —, Lucide, Phosphor en alternatives selon le style) ; une seule bibliothèque principale, SVG plutôt que police, tree-shaking par imports ciblés par icône dans les composants clients comme serveur, décorative `aria-hidden`, libellé sur le contrôle, jetons SCSS $icon-*, outline inactif / filled actif, jamais d'icône seule sans texte ni aria-label (convention librairie d'icônes). Déclinaison : dépendance `@tabler/icons-react` en placeholder "<version>" dans package.json.
+- Principes de code : SOLID et DRY sans dogme (règle de trois, source unique de vérité), bonnes pratiques SCSS (convention principes de code).
 - Composants partagés : modal, toast, alerte, accordéon, carousel — dans shared/, réutilisés tels quels par toutes les features.
 - Une feature ne redéfinit ni un layout ni un composant partagé ; elle compose.
 - Chaque composant a une responsabilité, un fichier principal, ses styles SCSS associés.
@@ -68,6 +70,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 
 ## Décisions à trancher à l'interview
 - Navigation mobile : offcanvas seul (défaut), barre basse seule, ou les deux, selon le type d'application ?
+- Librairie d'icônes : Tabler Icons (défaut), Remix Icon, Lucide ou Phosphor selon le style ? Une seule principale par projet.
 - Rendu : serveur, statique ou mixte, route par route
 - Base de données et ORM éventuel, ou API externe consommée
 - Authentification : fournisseur, sessions, rôles

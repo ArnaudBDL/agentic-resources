@@ -1443,6 +1443,11 @@ resources:
       Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
       Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
       Icon component (decorative/action/active, Tabler Icons by default, $icon-* tokens); SOLID/DRY/SCSS best practices.
+      Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
+      Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
+      Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
+      Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
+      Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
     path: templates/projects/library/go/README.md
     tags:
       - starter

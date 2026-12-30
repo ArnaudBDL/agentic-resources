@@ -48,6 +48,21 @@ src/
   selon le type d'application ; les deux peuvent coexister (barre
   = principal, offcanvas = reste) ; retirer `bottom-nav` si
   offcanvas seul. Syntaxe signaux à adapter à la version choisie.
+- **Icônes** : question à l'initialisation si le brief est muet,
+  **Tabler Icons en principale par défaut** (Remix Icon — licence
+  propre depuis v4.9, usage logo interdit, ≤ 4.8 Apache 2.0 —,
+  Lucide, Phosphor en alternatives selon le style). Une seule
+  bibliothèque principale, SVG plutôt que police, imports ciblés,
+  jetons SCSS `$icon-*`, outline inactif / filled actif,
+  décorative `aria-hidden`, action avec `aria-label`, jamais
+  d'icône seule sans texte. Déclinaison : dépendance
+  `@tabler/icons` en placeholder `<version>` dans `package.json`,
+  composant autonome `shared/components/icon/` chargeant le SVG
+  ciblé en inline. Convention :
+  `conventions/general/icon-library.md`.
+- **Principes de code** : SOLID et DRY sans dogme (règle de
+  trois, source unique de vérité), bonnes pratiques SCSS —
+  `conventions/general/code-principles.md`.
 - SCSS par composant, variables partagées dans `src/styles/`.
 - Toast : service `shared/components/toast/toast.service.ts`, file de
   messages, types succès/erreur/info, fermeture automatique configurable.
@@ -100,6 +115,8 @@ npm test           # tests unitaires (runner choisi à l'interview)
 - Langues de l'interface et outil i18n si multilingue.
 - Navigation mobile : offcanvas seul (défaut), barre basse seule,
   ou les deux, selon le type d'application.
+- Librairie d'icônes : Tabler Icons (défaut), Remix Icon, Lucide
+  ou Phosphor selon le style ? Une seule principale par projet.
 
 ## Vérification avant premier commit
 

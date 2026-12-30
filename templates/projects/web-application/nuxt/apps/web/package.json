@@ -14,7 +14,8 @@
   "dependencies": {
     "nuxt": "<version>",
     "vue": "<version>",
-    "vue-router": "<version>"
+    "vue-router": "<version>",
+    "@tabler/icons-vue": "<version>"
   },
   "devDependencies": {
     "sass": "<version>",

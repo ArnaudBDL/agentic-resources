@@ -11,7 +11,8 @@
     "@angular/common": "<version>",
     "@angular/core": "<version>",
     "@angular/router": "<version>",
-    "rxjs": "<version>"
+    "rxjs": "<version>",
+    "@tabler/icons": "<version>"
   },
   "devDependencies": {
     "@angular/cli": "<version>",

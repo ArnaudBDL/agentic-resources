@@ -284,6 +284,23 @@ exception petit statique tranchée à l'interview).
   mobile, la barre basse et la sidebar basculent au même seuil,
   déclaré une fois ; le seuil JavaScript de refermeture de
   l'offcanvas reste aligné sur ce jeton.
+- **Icônes** (convention librairie d'icônes) : une seule
+  bibliothèque principale, **Tabler Icons par défaut** (question
+  à l'initialisation si le brief est muet ; Remix Icon, Lucide,
+  Phosphor en alternatives selon le style), SVG inline par
+  imports ciblés plutôt que police d'icônes, composant autonome
+  `shared/components/icon/`, jetons `$icon-*` (taille, trait,
+  couleur héritée), outline inactif / filled actif, décorative
+  `aria-hidden="true"` + `focusable="false"`, action avec
+  `aria-label`, jamais d'icône seule sans texte — barre basse :
+  icône et libellé.
+- **SOLID, DRY, SCSS** (convention principes de code) :
+  composant à responsabilité unique, logique dans les services
+  injectés, entrées/sorties minimales, promotion vers `shared/`
+  au deuxième usage réel seulement ; SCSS : partials par
+  composant, imbrication limitée (élément/variante/état),
+  nommage par rôle, pas de valeur en dur répétée, ordre des
+  imports stable, pas de `!important`.
 
 ### 6. Tests de composants
 

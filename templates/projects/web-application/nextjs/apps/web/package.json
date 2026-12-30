@@ -15,7 +15,8 @@
   "dependencies": {
     "next": "<version>",
     "react": "<version>",
-    "react-dom": "<version>"
+    "react-dom": "<version>",
+    "@tabler/icons-react": "<version>"
   },
   "devDependencies": {
     "sass": "<version>",
