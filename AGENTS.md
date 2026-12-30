@@ -54,7 +54,7 @@ N'annoncer une famille que si elle contient au moins une ressource.
 - Racine d'un projet créé : `.git`, `.ai`, `app` (mono) ou
   `apps` (multi), `docker`, `docs`. Mono-application par défaut :
   `app/` au singulier, code directement dedans (`app/src`,
-  `app/public`, `app/config`, `app/database`, `app/assets` selon
+  `app/public`, `app/config`, `app/assets` selon
   la stack) — en mono, jamais `apps/` ni `apps/web/`, jamais un
   niveau `web/` inutile. Multi-applications seulement si le
   cadrage le justifie (front/API séparés, mobile, workers) :

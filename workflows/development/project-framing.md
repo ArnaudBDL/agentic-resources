@@ -204,7 +204,7 @@ revalider l'ensemble :
 
 12. **Mono-application ou multi-applications ?** Par défaut
     **mono-application** : le code vit directement dans `app/` à la
-    racine (`app/src`, `app/public`, `app/config`, `app/database`,
+    racine (`app/src`, `app/public`, `app/config`, `.database (racine)`,
     `app/assets` selon la stack), avec `.ai/`, `docker/`, `docs/` à
     la racine — en mono, jamais `apps/`, jamais un niveau `web/`
     inutile. Multi-applications seulement si le cadrage le justifie

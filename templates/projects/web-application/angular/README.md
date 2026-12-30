@@ -133,3 +133,38 @@ npm test           # tests unitaires (runner choisi à l'interview)
 - [ ] Aide-mémoire commandes créé dans `docs/`.
 - [ ] Application démarre en local et page/endpoint de démonstration répond.
 - [ ] Aucun secret, aucun identifiant réel dans les fichiers générés.
+
+## Structure de base et corrections bloquantes (projection)
+
+Ce starter se projette dans la racine imposée : `docs/`,
+`docker/` (rempli), `.database/` (builds base de données à la
+racine, au niveau de `app/`, `.github/`, `.ai/` ; jamais buildée
+dans le fichier de démarrage ni dans `app/` — le dossier
+`database/` du gabarit est la matière migrations/fixtures à
+projeter hors `src/`, ses artefacts construits vont en
+`.database/`), `.github/` (`workflows/` CI/CD obligatoire dès la
+génération, agents et skills Copilot copiés en local dans
+`.github/agents/` et `.github/skills/`), `.ai/`, `app/` (ce
+starter, différent à chaque projet) avec `app/assets/` (scss en
+partials découpés tokens/base/layouts/composants/pages, jamais un
+seul `styles.scss` monolithique ; images, fonts, video, audio,
+scripts).
+
+Bloquant à la checklist verifier : aucune bannière ni message de
+démonstration/infrastructure dans l'interface même en démo ;
+maquette fournie reprise (structure, mise en page, composants),
+écart documenté et justifié ; architecture de rendu demandée
+(SSR seul / SSR + API défaut si API demandée, front SSR ne
+consommant pas l'API / SPA + API / API seule) tracée au profil ;
+routes uniquement dans `config/routes`, jamais `src/Routes` ;
+`config/` déclaratif uniquement, aucune exécution ni connexion
+BDD, exécution dans `src/` ; `src/` structuré
+controllers/services/models ou équivalent, jamais plat ; tests
+découpés par domaine en miroir du code, jamais un seul fichier ;
+vues header/footer/sidebar/topbar/offcanvas/bottom-nav découpées
+dans `layout/site/` et `layout/admin/`, pages
+`pages/site/<page>/`, `pages/admin/<page>/`, `pages/errors/`
+nommage exact, jamais `views/layout/page.*` unique ; multilingue
+FR/EN imposé, langue par défaut configurable (question si brief
+muet), textes externalisés, aucun texte en dur, sélecteur de
+langue, `hreflang`/SEO aligné.
