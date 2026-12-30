@@ -1,0 +1,285 @@
+# Initialisation des ressources agentiques
+
+## Objectif
+
+Ce document définit le processus permettant d'initialiser
+l'environnement agentique d'un projet à partir du dépôt
+`ArnaudBDL/agentic-resources`.
+
+`agentic-resources` est une bibliothèque centralisée de ressources
+agentiques réutilisables.
+
+Il ne constitue ni une application ni un projet à initialiser.
+
+Les ressources sont sélectionnées selon les besoins du projet cible,
+puis installées dans les emplacements attendus par l'assistant IA utilisé.
+
+## Principes fondamentaux
+
+Le processus d'initialisation doit respecter les principes suivants :
+
+1. `agentic-resources` constitue la source de référence.
+2. Les ressources originales ne doivent jamais être modifiées.
+3. Chaque projet reçoit uniquement les ressources nécessaires.
+4. Les ressources installées peuvent être adaptées au contexte du projet.
+5. Les personnalisations locales doivent être préservées.
+6. L'installation est réalisée par l'assistant IA.
+7. Aucun programme d'installation spécifique n'est nécessaire.
+8. Le mécanisme doit rester indépendant de l'assistant IA utilisé.
+
+## Organisation des ressources
+
+Les ressources sont organisées par responsabilité :
+
+- `agents/` : agents spécialisés et réutilisables.
+- `skills/` : capacités et procédures réutilisables.
+- `conventions/` : règles et standards de développement.
+- `workflows/` : processus de travail.
+- `templates/` : modèles de projets et de fichiers.
+
+Le dépôt contient également :
+
+- `AGENTS.md` : instructions générales destinées aux agents IA.
+- `BOOTSTRAP.md` : documentation du processus d'initialisation.
+
+## Ressources d'initialisation
+
+### Agent d'initialisation
+
+Emplacement :
+
+`agents/development/project-initializer.md`
+
+Cet agent est responsable de :
+
+1. Analyser le projet cible.
+2. Identifier les technologies utilisées.
+3. Comprendre son architecture.
+4. Interroger le développeur lorsque nécessaire.
+5. Identifier les conventions applicables.
+6. Déterminer les ressources agentiques nécessaires.
+7. Préparer leur installation.
+
+L'agent doit privilégier l'analyse autonome du projet.
+
+Il ne doit poser des questions que lorsque les informations
+disponibles ne permettent pas de prendre une décision fiable.
+
+### Skill d'installation
+
+Emplacement :
+
+`skills/resource-installer/SKILL.md`
+
+Ce skill définit la procédure permettant à l'assistant IA de :
+
+1. Localiser les ressources sélectionnées.
+2. Lire leurs instructions et leurs dépendances.
+3. Identifier les emplacements d'installation.
+4. Copier les ressources dans le projet cible.
+5. Adapter les fichiers aux exigences de l'assistant utilisé.
+6. Vérifier la cohérence des ressources installées.
+7. Enregistrer les informations nécessaires à leur suivi.
+
+Le skill décrit une procédure à suivre.
+
+Il ne dépend d'aucun programme d'installation spécifique.
+
+## Processus d'initialisation
+
+### 1. Découverte du projet
+
+L'assistant IA examine le projet cible.
+
+Il doit notamment identifier :
+
+- Le type de projet.
+- Les langages de programmation.
+- Les frameworks et bibliothèques.
+- L'architecture existante.
+- Les outils de développement.
+- Les systèmes de stockage.
+- Les conventions déjà présentes.
+- Les mécanismes de test et de validation.
+
+Pour un nouveau projet, il détermine ces informations
+à partir des exigences exprimées par le développeur.
+
+### 2. Interview du développeur
+
+L'assistant interroge le développeur lorsque certaines
+informations restent indéterminées.
+
+Les questions doivent :
+
+- Être pertinentes pour le projet.
+- Tenir compte des informations déjà disponibles.
+- Éviter les répétitions.
+- Permettre de résoudre les choix architecturaux importants.
+- Être posées progressivement.
+
+L'assistant ne doit pas imposer arbitrairement
+une technologie ou une architecture.
+
+### 3. Sélection des ressources
+
+À partir des informations recueillies, l'assistant sélectionne :
+
+- Les agents nécessaires.
+- Les skills applicables.
+- Les conventions pertinentes.
+- Les workflows adaptés.
+- Les templates correspondant au projet.
+
+Seules les ressources réellement utiles doivent être retenues.
+
+L'assistant doit vérifier les éventuelles dépendances
+entre les ressources sélectionnées.
+
+### 4. Installation des ressources
+
+L'installation est réalisée conformément aux instructions
+du skill `resource-installer`.
+
+Les ressources doivent être copiées dans les emplacements
+reconnus par l'environnement agentique du projet.
+
+Pour GitHub Copilot :
+
+Agents :
+
+`.github/agents/`
+
+Skills :
+
+`.github/skills/`
+
+Instructions générales :
+
+`.github/copilot-instructions.md`
+
+Les agents doivent utiliser le format :
+
+`<nom-agent>.agent.md`
+
+Les skills doivent conserver leur structure,
+notamment leur fichier `SKILL.md`.
+
+Pour les autres assistants IA, les emplacements
+et formats doivent être adaptés à leurs exigences.
+
+### 5. Adaptation au projet
+
+Les ressources installées peuvent être adaptées
+aux caractéristiques du projet cible.
+
+Ces adaptations peuvent concerner :
+
+- Les technologies utilisées.
+- L'architecture applicative.
+- Les conventions de développement.
+- Les outils disponibles.
+- Les contraintes du projet.
+- Les procédures de validation.
+
+Les ressources originales du dépôt central
+ne doivent jamais être modifiées.
+
+Les adaptations doivent rester dans le projet cible.
+
+### 6. Validation
+
+Après l'installation, l'assistant doit :
+
+1. Vérifier la présence des fichiers attendus.
+2. Vérifier leur structure et leur format.
+3. Contrôler les références entre ressources.
+4. Détecter les éventuels conflits.
+5. Vérifier la compatibilité avec l'assistant IA utilisé.
+6. Présenter un compte rendu de l'installation.
+
+L'assistant ne doit pas déclarer une installation réussie
+si certaines opérations n'ont pas été effectuées.
+
+## Synchronisation des ressources
+
+Les ressources installées doivent pouvoir être mises à jour
+à partir du dépôt central.
+
+Le processus de synchronisation doit :
+
+1. Identifier les ressources précédemment installées.
+2. Comparer les versions locales avec les ressources centrales.
+3. Détecter les modifications propres au projet.
+4. Préserver les personnalisations locales.
+5. Mettre à jour les ressources sans conflit.
+6. Demander une décision en cas de conflit.
+7. Actualiser les informations de suivi.
+
+Pour GitHub Copilot, le suivi peut être enregistré dans :
+
+`.github/agentic-resources.lock.json`
+
+Ce fichier peut contenir :
+
+- L'origine des ressources.
+- Leur emplacement d'installation.
+- Leur version de référence.
+- Leur empreinte SHA-256.
+
+Aucune synchronisation ne doit écraser
+automatiquement les personnalisations locales.
+
+## Indépendance des assistants IA
+
+Le dépôt `agentic-resources` doit rester indépendant
+des outils qui utilisent ses ressources.
+
+Les agents, skills, conventions et workflows
+sont définis de manière générique.
+
+Le processus d'installation est responsable
+de leur adaptation aux formats attendus.
+
+Les environnements concernés peuvent notamment être :
+
+- GitHub Copilot
+- Claude Code
+- Cursor
+- D'autres assistants compatibles
+
+Les particularités de chaque environnement
+ne doivent pas être imposées à l'ensemble du dépôt.
+
+## Utilisation
+
+Le développeur demande à son assistant IA :
+
+> Initialise ce projet à partir de mon dépôt
+> `ArnaudBDL/agentic-resources`.
+>
+> Analyse le projet et ses technologies.
+>
+> Interroge-moi lorsque des décisions sont nécessaires.
+>
+> Sélectionne les ressources adaptées.
+>
+> Installe les agents, skills et conventions nécessaires.
+>
+> Vérifie leur installation.
+
+L'assistant doit disposer d'un accès au dépôt central
+et des autorisations nécessaires sur le projet cible.
+
+## Résultat attendu
+
+À l'issue du processus :
+
+- Le projet possède les ressources agentiques adaptées à ses besoins.
+- Les ressources sont installées dans les emplacements appropriés.
+- Les instructions tiennent compte du contexte du projet.
+- Les ressources installées peuvent fonctionner indépendamment du dépôt central.
+- Les futures mises à jour peuvent être effectuées de manière contrôlée.
+
+Le dépôt `agentic-resources` reste la source de référence
+pour l'ensemble des ressources réutilisables.
