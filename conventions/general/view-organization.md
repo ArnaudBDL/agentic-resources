@@ -153,3 +153,13 @@ L'organisation doit rendre la responsabilité et le périmètre d'une vue
 faciles à identifier. Les vues de page, les structures partagées,
 les composants réutilisables et les ressources statiques ne doivent pas
 être mélangés.
+
+## Mise en œuvre
+
+Pour Angular, cette convention est mise en œuvre par le skill
+`skills/frontend/angular/angular-layouts-shared-components/SKILL.md`
+(arbre `layouts/`, contrats d'API, accessibilité, tokens SCSS,
+tests, critères de promotion vers `shared/`), à partir du gabarit
+`templates/frontend/angular/shared-components/` (modal, toast,
+alert, accordion, carousel de référence, à copier dans
+`shared/components/` et adapter au projet).

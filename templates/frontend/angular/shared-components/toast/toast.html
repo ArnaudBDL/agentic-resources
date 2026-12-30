@@ -1,0 +1,18 @@
+<div
+  class="toast toast--{{ variant() }}"
+  [attr.role]="assertive ? 'alert' : 'status'"
+  [attr.aria-live]="assertive ? 'assertive' : 'polite'"
+>
+  <span class="toast__icon" aria-hidden="true"></span>
+  <p class="toast__message">{{ message() }}</p>
+  @if (dismissible()) {
+    <button
+      type="button"
+      class="toast__close"
+      [attr.aria-label]="closeLabel()"
+      (click)="dismissed.emit()"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+  }
+</div>

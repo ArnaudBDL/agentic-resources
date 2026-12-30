@@ -1,0 +1,25 @@
+<div
+  class="alert alert--{{ variant() }}"
+  [attr.role]="assertive ? 'alert' : 'status'"
+>
+  <span class="alert__icon" aria-hidden="true"></span>
+  <div class="alert__content">
+    @if (title()) {
+      <p class="alert__title">{{ title() }}</p>
+    }
+    @if (message()) {
+      <p class="alert__message">{{ message() }}</p>
+    }
+    <ng-content />
+  </div>
+  @if (dismissible()) {
+    <button
+      type="button"
+      class="alert__close"
+      [attr.aria-label]="closeLabel()"
+      (click)="dismissed.emit()"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+  }
+</div>

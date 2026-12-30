@@ -1,0 +1,30 @@
+<div class="accordion">
+  @for (item of items(); track item.id; let i = $index) {
+    <div class="accordion__item">
+      <h3 class="accordion__heading">
+        <button
+          type="button"
+          class="accordion__header"
+          id="accordion-header-{{ item.id }}"
+          [attr.aria-expanded]="isOpen(item.id)"
+          [attr.aria-controls]="'accordion-panel-' + item.id"
+          (click)="toggle(item.id)"
+          (keydown)="onHeaderKeydown($event, i)"
+        >
+          <span>{{ item.title }}</span>
+          <span class="accordion__chevron" aria-hidden="true"></span>
+        </button>
+      </h3>
+      @if (isOpen(item.id)) {
+        <div
+          class="accordion__panel"
+          id="accordion-panel-{{ item.id }}"
+          role="region"
+          [attr.aria-labelledby]="'accordion-header-' + item.id"
+        >
+          <p>{{ item.content }}</p>
+        </div>
+      }
+    </div>
+  }
+</div>

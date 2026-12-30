@@ -1,0 +1,88 @@
+// Tokens : variables CSS custom properties avec repli.
+// La variante ne repose jamais sur la seule couleur : l'icône
+// (forme via ::before, à remplacer par l'iconographie du projet)
+// distingue aussi les niveaux.
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm, 0.5rem);
+  padding: var(--space-md, 1rem);
+  border: 1px solid var(--toast-border, currentColor);
+  border-radius: var(--toast-radius, var(--radius-md, 0.5rem));
+  box-shadow: var(--toast-shadow, var(--shadow-md, 0 0.5rem 1.5rem rgb(0 0 0 / 20%)));
+  animation: toast-in var(--duration-fast, 150ms) ease-out;
+
+  &--info {
+    background: var(--color-info-bg, #e8f0fe);
+    color: var(--color-info-text, #174ea6);
+  }
+
+  &--success {
+    background: var(--color-success-bg, #e6f4ea);
+    color: var(--color-success-text, #137333);
+  }
+
+  &--warning {
+    background: var(--color-warning-bg, #fef7e0);
+    color: var(--color-warning-text, #b06000);
+  }
+
+  &--error {
+    background: var(--color-error-bg, #fce8e6);
+    color: var(--color-error-text, #a50e0e);
+  }
+}
+
+.toast__icon::before {
+  font-weight: 700;
+}
+
+.toast--info .toast__icon::before {
+  content: 'i';
+}
+
+.toast--success .toast__icon::before {
+  content: '✓';
+}
+
+.toast--warning .toast__icon::before {
+  content: '!';
+}
+
+.toast--error .toast__icon::before {
+  content: '×';
+}
+
+.toast__message {
+  flex: 1;
+  margin: 0;
+}
+
+.toast__close {
+  flex: none;
+  padding: 0 var(--space-xs, 0.25rem);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--font-size-md, 1rem);
+  line-height: 1;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--focus-ring, 2px solid currentColor);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-sm, 0.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

@@ -395,3 +395,28 @@ resources:
       - task-tracking-convention
     status: draft
     maturity: experimental
+
+  - id: angular-layouts-shared-components-skill
+    name: Angular Layouts and Shared Components
+    description: >
+      Generates the layouts/ shell responsibilities (header, top bar,
+      sidebar, footer, breadcrumb, mobile menu, drawer, global loader)
+      and the shared/components/ reference set (modal above the layout,
+      toast, alert, accordion, carousel) as standalone Angular
+      components styled in SCSS, with accessibility and tests.
+    path: skills/frontend/angular/angular-layouts-shared-components/SKILL.md
+    tags:
+      - frontend
+      - angular
+      - layouts
+      - components
+    technologies:
+      - angular
+      - scss
+    capabilities:
+      - angular-layouts-shared-components
+    dependencies:
+      - angular-convention
+      - view-organization-convention
+    status: draft
+    maturity: experimental

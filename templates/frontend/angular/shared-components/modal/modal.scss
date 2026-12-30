@@ -1,0 +1,82 @@
+// Tokens : variables CSS custom properties avec repli.
+// Remplacer les replis par les variables SCSS du projet si elles existent.
+.modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 1000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md, 1rem);
+  background: var(--modal-backdrop, rgb(0 0 0 / 50%));
+}
+
+.modal__panel {
+  width: 100%;
+  max-width: var(--modal-max-width, 36rem);
+  max-height: calc(100dvh - 2 * var(--space-md, 1rem));
+  overflow: auto;
+  background: var(--surface, #fff);
+  color: var(--text, #1a1a1a);
+  border-radius: var(--modal-radius, var(--radius-lg, 0.75rem));
+  box-shadow: var(--modal-shadow, var(--shadow-lg, 0 1rem 2.5rem rgb(0 0 0 / 25%)));
+  animation: modal-in var(--duration-fast, 150ms) ease-out;
+}
+
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md, 1rem);
+  padding: var(--space-lg, 1.5rem) var(--space-lg, 1.5rem) 0;
+}
+
+.modal__title {
+  margin: 0;
+  font-size: var(--font-size-lg, 1.25rem);
+}
+
+.modal__close {
+  flex: none;
+  padding: var(--space-xs, 0.25rem) var(--space-sm, 0.5rem);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--font-size-lg, 1.25rem);
+  line-height: 1;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--focus-ring, 2px solid currentColor);
+    outline-offset: 2px;
+  }
+}
+
+.modal__body {
+  padding: var(--space-md, 1rem) var(--space-lg, 1.5rem);
+}
+
+.modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm, 0.5rem);
+  padding: 0 var(--space-lg, 1.5rem) var(--space-lg, 1.5rem);
+
+  &:empty {
+    display: none;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-sm, 0.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal__panel {
+    animation: none;
+  }
+}

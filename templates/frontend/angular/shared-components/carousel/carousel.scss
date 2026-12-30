@@ -1,0 +1,90 @@
+// Tokens : variables CSS custom properties avec repli.
+.carousel {
+  &:focus-visible {
+    outline: var(--focus-ring, 2px solid currentColor);
+    outline-offset: 2px;
+  }
+}
+
+.carousel__viewport {
+  overflow: hidden;
+  border-radius: var(--carousel-radius, var(--radius-md, 0.5rem));
+}
+
+.carousel__track {
+  display: flex;
+  transition: transform var(--duration-medium, 300ms) ease-out;
+}
+
+.carousel__slide {
+  flex: 0 0 100%;
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    padding: var(--space-sm, 0.5rem) var(--space-md, 1rem);
+    color: var(--text-muted, #555);
+    font-size: var(--font-size-sm, 0.875rem);
+  }
+}
+
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md, 1rem);
+  padding-top: var(--space-sm, 0.5rem);
+}
+
+.carousel__button {
+  flex: none;
+  width: var(--carousel-button-size, 2.5rem);
+  height: var(--carousel-button-size, 2.5rem);
+  border: 1px solid var(--carousel-border, var(--border, #d0d0d0));
+  border-radius: 50%;
+  background: var(--surface, #fff);
+  color: var(--text, #1a1a1a);
+  font-size: var(--font-size-lg, 1.25rem);
+  line-height: 1;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--focus-ring, 2px solid currentColor);
+    outline-offset: 2px;
+  }
+}
+
+.carousel__indicators {
+  display: flex;
+  gap: var(--space-sm, 0.5rem);
+}
+
+.carousel__indicator {
+  width: var(--carousel-indicator-size, 0.75rem);
+  height: var(--carousel-indicator-size, 0.75rem);
+  padding: 0;
+  border: 1px solid var(--carousel-border, var(--border, #d0d0d0));
+  border-radius: 50%;
+  background: var(--surface, #fff);
+  cursor: pointer;
+
+  &--active {
+    background: var(--color-primary, #1a1a1a);
+  }
+
+  &:focus-visible {
+    outline: var(--focus-ring, 2px solid currentColor);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__track {
+    transition: none;
+  }
+}

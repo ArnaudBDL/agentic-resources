@@ -458,3 +458,27 @@ resources:
       - pre-commit-secret-scan-skill
     status: draft
     maturity: experimental
+
+  - id: angular-shared-components-template
+    name: Angular Shared Components
+    description: >
+      Reference standalone Angular components for shared/components/
+      (modal, toast, alert, accordion, carousel), each with external
+      template and SCSS, typed inputs/outputs and basic accessibility.
+    path: templates/frontend/angular/shared-components/README.md
+    tags:
+      - template
+      - frontend
+      - angular
+      - components
+    technologies:
+      - angular
+      - scss
+    capabilities:
+      - project-template
+    dependencies:
+      - angular-convention
+      - view-organization-convention
+      - angular-layouts-shared-components-skill
+    status: draft
+    maturity: experimental
