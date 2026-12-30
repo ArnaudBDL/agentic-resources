@@ -23,6 +23,9 @@ Seules les familles contenant au moins une ressource sont annoncées dans `index
 Le registre ne contient pas les ressources elles-mêmes.
 Il fournit uniquement les métadonnées nécessaires à leur découverte.
 
+Par où commencer pour créer un projet : [BOOTSTRAP.md](../BOOTSTRAP.md).
+Règles de contribution à cette bibliothèque : [AGENTS.md](../AGENTS.md).
+
 ## Structure
 
 Le registre est organisé autour d'un index principal et de catalogues
@@ -39,6 +42,14 @@ registry/
 ├── templates.yaml
 ├── schemas.yaml
 ├── policies.yaml
+├── evaluations.yaml   (vide, non annoncé dans index.yaml)
+├── examples.yaml      (vide, non annoncé dans index.yaml)
+├── integrations.yaml  (vide, non annoncé dans index.yaml)
+├── mcp.yaml           (vide, non annoncé dans index.yaml)
+├── memory.yaml        (vide, non annoncé dans index.yaml)
+├── orchestration.yaml (vide, non annoncé dans index.yaml)
+├── prompts.yaml       (vide, non annoncé dans index.yaml)
+└── tools.yaml         (vide, non annoncé dans index.yaml)
 ```
 
 ### Index principal
@@ -185,7 +196,7 @@ Exemple :
 
 ```yaml
 id: symfony-crud-skill
-path: skills/backend/symfony/crud/SKILL.md
+path: skills/backend/symfony/symfony-crud/SKILL.md
 ```
 
 Les chemins doivent :
@@ -369,26 +380,29 @@ Fichier : `registry/agents.yaml`
 version: "1.0"
 
 resources:
-  - id: project-initializer-agent
-    name: Project Initializer
+  - id: project-init-agent
+    name: Project Init
     description: >
-      Designs and autonomously executes the technical initialization of a
-      software project, whatever the language, framework or architecture,
-      from need analysis to a working, structured, development-ready
-      project.
-    path: agents/development/project-initializer.md
+      Initializes a blank project (adaptive interview, 5-step framing, stack
+      versions chosen in the interview, validated generation plan) or
+      reframes and consolidates an existing one; plan and diff before
+      applying, never overwrites.
+    path: agents/development/project-init.md
     tags:
       - initialization
-      - project
-      - development
-    technologies: []
+      - interview
+      - framing
+      - copilot
+    technologies:
+      - github-copilot
     capabilities:
       - project-initialization
-      - resource-selection
+      - project-framing
     dependencies:
-      - human-in-the-loop-policy
-      - project-discovery-convention
-      - resource-validation-policy
+      - project-framing-workflow
+      - framing-interview-skill
+      - project-profile-schema
+      - project-workspace-layout-convention
     status: draft
     maturity: experimental
 ```
@@ -404,10 +418,11 @@ resources:
   - id: symfony-crud-skill
     name: Symfony CRUD
     description: >
-      Creates a complete CRUD domain in a Symfony application: entity,
-      repository, form type, controller and templates, following the
-      Symfony convention.
-    path: skills/backend/symfony/crud/SKILL.md
+      Creates a complete Symfony feature for a domain: entity,
+      repository, form type, CRUD controller, templates by domain,
+      validation, access control, fixtures and unit and functional
+      tests, with the Symfony commands aide-memoire.
+    path: skills/backend/symfony/symfony-crud/SKILL.md
     tags:
       - backend
       - symfony
@@ -420,6 +435,7 @@ resources:
     dependencies:
       - symfony-convention
       - general-backend-structure-convention
+      - symfony-commands-template
     status: draft
     maturity: experimental
 ```
@@ -520,6 +536,9 @@ Avant de supprimer une ressource :
 3. Prévoir une alternative si nécessaire.
 4. Supprimer ou actualiser les références concernées.
 5. Retirer son entrée du registre.
+6. Vider le fichier de la ressource en y laissant un commentaire
+   `TODO: supprimer le fichier`, pour que le mainteneur le retrouve
+   et le supprime lui-même.
 
 Une ressource encore utilisée peut être marquée
 `deprecated` avant sa suppression définitive.
