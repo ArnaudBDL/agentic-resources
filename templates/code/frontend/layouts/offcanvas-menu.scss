@@ -1,0 +1,93 @@
+@use '../styles/variables' as *;
+
+// Menu mobile offcanvas : visible seulement sous le breakpoint
+// mobile ; fermé = invisible et non focusable (visibility).
+.layout-offcanvas {
+  display: none;
+
+  @media (max-width: $breakpoint-mobile) {
+    display: block;
+  }
+
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: $z-offcanvas;
+    border: 0;
+    padding: 0;
+    background: rgb(0 0 0 / 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s;
+    cursor: pointer;
+  }
+
+  &__panel {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: calc($z-offcanvas + 1);
+    display: flex;
+    flex-direction: column;
+    width: min(20rem, 85vw);
+    padding: $space-md;
+    padding-bottom: calc($space-md + env(safe-area-inset-bottom));
+    background: $color-bg;
+    color: $color-text;
+    box-shadow: $shadow-overlay;
+    overflow-y: auto;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease, visibility 0.25s;
+  }
+
+  &.is-open &__backdrop { opacity: 1; visibility: visible; }
+  &.is-open &__panel { visibility: visible; transform: none; }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-md;
+    margin-bottom: $space-md;
+  }
+
+  &__title { font-weight: 700; }
+
+  &__close {
+    min-width: $touch-target;
+    min-height: $touch-target;
+    border: 0;
+    background: transparent;
+    color: $color-muted;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover, &:focus-visible { color: $color-text; }
+  }
+
+  &__list {
+    display: grid;
+    gap: $space-xs;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    min-height: $touch-target;
+    padding: $space-sm $space-md;
+    border-radius: $radius-sm;
+    color: $color-muted;
+    text-decoration: none;
+
+    &:hover, &:focus-visible { background: $color-surface; color: $color-text; }
+    &.is-active { background: $color-surface; color: $color-accent; font-weight: 600; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__backdrop, &__panel { transition: none; }
+  }
+}

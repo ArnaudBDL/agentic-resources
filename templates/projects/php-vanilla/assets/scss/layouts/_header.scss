@@ -9,4 +9,19 @@
 
   &__brand { font-weight: 700; text-decoration: none; }
   &__nav { display: flex; gap: var(--space); }
+  &__menu-button {
+    display: none;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    border: 0;
+    background: transparent;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+
+  // Mobile : l'offcanvas prend le relais, nav desktop masquée
+  @media (max-width: 48rem) {
+    &__nav { display: none; }
+    &__menu-button { display: block; }
+  }
 }

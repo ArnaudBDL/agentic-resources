@@ -62,10 +62,21 @@ moment de la création, puis les verrouiller dans le projet créé
   et contrôleur d'exemple `HomeController`.
 - `src/View/View.php` — rendu de vues avec layout, échappement
   `e()`, génération d'URL `url()` depuis les routes nommées.
-- `views/layout/site/` — `main.php` assemble `header.php` et
-  `footer.php` (top bar, sidebar, breadcrumb, drawer, loader :
-  ajouter ici, jamais dans les pages) ; `views/layout/admin/` pour
-  l'administration (singulier `layout/` en vues serveur).
+- `views/layout/site/` — `main.php` assemble `header.php`,
+  `offcanvas-menu.php`, `bottom-nav.php` et `footer.php` (top bar,
+  sidebar, breadcrumb, drawer, loader : ajouter ici, jamais dans
+  les pages) ; `views/layout/admin/` pour l'administration
+  (singulier `layout/` en vues serveur).
+- **Navigation mobile** : responsive obligatoire ; menu
+  **offcanvas par défaut** (tiroir latéral, bouton dans le header,
+  Échap et clic extérieur ferment, focus piégé puis rendu au
+  bouton ; `assets/scripts/mobile-nav.js` copié/compilé vers
+  `public/js/`, styles `assets/scss/layouts/_mobile-nav.scss`) et,
+  selon l'application, **barre de navigation basse** (actions
+  principales au pouce, safe-area, contenu réservé via
+  `has-bottom-nav`). Choix à l'initialisation ou selon le type
+  d'application ; les deux peuvent coexister (barre = principal,
+  offcanvas = reste) ; retirer `bottom-nav.php` si offcanvas seul.
 - `views/pages/site/<page>/` — un répertoire par page publique,
   accueil dans `pages/site/homepage/` ; `views/pages/admin/<page>/`
   pour l'administration ; `views/pages/errors/` — pages 404 et 405.
@@ -121,7 +132,9 @@ Version PHP, outil SCSS (ou CSS simple), Vite ou Webpack, base de
 données éventuelle, hébergement (Docker sous `docker/`, rempli avec
 base de données démarrable, compose par environnement, ou écart
 explicite signalé ; workflow CI/CD GitHub Actions présent), admin
-nécessaire ou non, compte utilisateur ou non et champs du formulaire
+nécessaire ou non, navigation mobile (offcanvas seul par défaut,
+barre basse seule, ou les deux selon le type d'application),
+compte utilisateur ou non et champs du formulaire
 de création de compte (voir le template compagnon `user-account/`),
 version API publique/admin avec documentation OpenAPI (upload
 multipart si fichiers), langue(s) des vues. Code aéré et commenté

@@ -1,0 +1,52 @@
+<!-- Barre basse mobile : icône décorative + libellé visible. -->
+<nav class="layout-bottom-nav" aria-label="Navigation principale mobile">
+  <ul class="layout-bottom-nav__list">
+    <li>
+      <a
+        class="layout-bottom-nav__link"
+        routerLink="/"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >
+        <span class="layout-bottom-nav__icon" aria-hidden="true">⌂</span>
+        <span>Accueil</span>
+      </a>
+    </li>
+    <li>
+      <a
+        class="layout-bottom-nav__link"
+        routerLink="/recherche"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+      >
+        <span class="layout-bottom-nav__icon" aria-hidden="true">⌕</span>
+        <span>Recherche</span>
+      </a>
+    </li>
+    <li>
+      <a
+        class="layout-bottom-nav__link"
+        routerLink="/compte"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+      >
+        <span class="layout-bottom-nav__icon" aria-hidden="true">◉</span>
+        <span>Compte</span>
+      </a>
+    </li>
+    <li>
+      <button
+        class="layout-bottom-nav__link"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-controls="offcanvas-menu"
+        [attr.aria-expanded]="menu.isOpen()"
+        (click)="openMenu()"
+      >
+        <span class="layout-bottom-nav__icon" aria-hidden="true">☰</span>
+        <span>Menu</span>
+      </button>
+    </li>
+  </ul>
+</nav>

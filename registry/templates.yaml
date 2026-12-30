@@ -518,7 +518,9 @@ resources:
       routes with typed parameters and 404/405 handling, example controller,
       imposed view split (layout/site/, layout/admin/,
       components/<component>/, pages/site/<page>/, pages/admin/<page>/,
-      pages/errors/), assets/ sources, SCSS by default, empty
+      pages/errors/), mandatory responsive design with an offcanvas
+      mobile menu by default and a bottom navigation bar depending on
+      the application, assets/ sources, SCSS by default, empty
       .env.example, PSR-4 composer.json with a PHP version placeholder, and a
       commands cheatsheet.
     path: templates/projects/php-vanilla/README.md
@@ -609,7 +611,9 @@ resources:
     name: 'Frontend Code Templates'
     description: >
       Framework-free HTML and SCSS snippets for layouts (header, top bar,
-      sidebar, footer) and shared components (toast, alert, modal, accordion).
+      sidebar, offcanvas mobile menu by default, bottom navigation bar
+      depending on the application, footer) and shared components (toast,
+      alert, modal, accordion).
     path: templates/code/frontend/README.md
     tags:
       - frontend
@@ -635,7 +639,8 @@ resources:
     description: >
       Starter for an Angular web application with the imposed
       configs/core/features/pages/shared/layouts architecture, autonomous
-      header, top bar, sidebar and footer layouts, a toast component, a
+      header, top bar, sidebar, footer, offcanvas mobile menu (default)
+      and bottom navigation bar layouts, a toast component, a
       generic lazy-loaded catalogue feature and SCSS. Draft, untested,
       versions are placeholders chosen at the framing interview.
     path: templates/projects/web-application/angular/README.md
@@ -697,7 +702,10 @@ resources:
       (components/<component>/, pages/site/<page>/, pages/admin/<page>/,
       pages/errors/, layout/site/, layout/admin/, no partials/), config/
       with readable routing, .env + dotenv, database/migrations/ outside
-      src/, assets/ sources compiled to public/, flash messages as toasts,
+      src/, assets/ sources compiled to public/, mandatory responsive
+      design with an offcanvas mobile menu by default (site and admin)
+      and a bottom navigation bar depending on the application, flash
+      messages as toasts,
       sessions and an explicit blocking CSRF TODO before production. Draft,
       untested, versions are placeholders.
     path: templates/projects/web-application/express-ejs/README.md

@@ -72,7 +72,9 @@ métier des pages.
 
 Chaque responsabilité du layout est un composant autonome séparé,
 visible dans le répertoire de layout : conteneur principal, header, top bar,
-sidebar, footer, breadcrumb, menu mobile, drawer, loader global.
+sidebar, footer, breadcrumb, menu mobile (offcanvas, et barre de
+navigation basse selon l'application — voir « Navigation mobile »),
+drawer, loader global.
 Jamais tout le layout dans un seul fichier.
 
 ### `pages/`
@@ -135,12 +137,88 @@ des contraintes de présentation ou de rendu différentes.
 
 - **Toujours là, même place, toutes les pages = layout**
   (conteneur principal, header, top bar, sidebar, footer,
-  breadcrumb, menu mobile, drawer, loader global).
+  breadcrumb, menu mobile offcanvas, barre de navigation basse,
+  drawer, loader global).
 - **Apparaît/disparaît, ou réutilisé dans une page = composant
   partagé** (modal, toast, barre d'alerte, accordéon, carousel).
 
 En cas de doute, appliquer ce test plutôt que l'habitude du
 framework.
+
+## Navigation mobile et responsive
+
+**Responsive obligatoire**, quelle que soit la stack front ou de
+vues serveur, pour la partie publique comme pour l'administration :
+aucune page ne doit exiger un défilement horizontal sur mobile, la
+navigation desktop ne doit jamais être simplement écrasée ou coupée,
+et les points de rupture (breakpoints) sont des jetons partagés
+(SCSS/CSS), pas des valeurs recopiées écran par écran. La balise
+`viewport` est présente dans chaque layout. Zones tactiles d'au
+moins 44 × 44 px (2,75 rem), libellés visibles — jamais une icône
+seule sans nom accessible —, page courante marquée
+(`aria-current="page"`), focus toujours visible au clavier.
+
+### Menu mobile en offcanvas, par défaut
+
+Défaut maison pour la navigation mobile : un **menu offcanvas**
+(tiroir latéral) appartenant au layout — `layout/site/` et
+`layout/admin/` en vues serveur, `layouts/offcanvas-menu/` dans un
+front à composants. Jamais un menu replié dans le flux de la page,
+jamais la sidebar desktop affichée telle quelle sur mobile.
+
+Comportement exigé, quelle que soit l'implémentation :
+
+- bouton d'ouverture réel (`<button>`), visible seulement sous le
+  breakpoint mobile, avec `aria-expanded`, `aria-controls` vers le
+  panneau et un libellé explicite (« Ouvrir le menu ») ;
+- panneau latéral avec bouton de fermeture, navigation étiquetée
+  (`aria-label`), liens en zones tactiles pleine largeur ;
+- fermeture par le bouton, par **Échap**, par **clic extérieur**
+  (fond assombri cliquable) et à la navigation vers une autre page ;
+- **focus géré** : à l'ouverture, le focus entre dans le panneau
+  (bouton de fermeture ou premier lien) et y reste piégé tant qu'il
+  est ouvert ; à la fermeture, il revient au bouton d'ouverture ;
+  panneau fermé = ni visible, ni focusable, ni lu par les
+  technologies d'assistance ;
+- défilement du fond bloqué pendant l'ouverture ; retour au
+  breakpoint desktop = menu refermé proprement, navigation desktop
+  inchangée ;
+- transition d'ouverture respectant `prefers-reduced-motion` ;
+- une seule source de navigation : les mêmes destinations que la
+  navigation desktop, déclarées une fois (données de navigation du
+  projet), pas deux listes recopiées qui divergent.
+
+### Barre de navigation basse, selon l'application
+
+Selon le type d'application — usage fréquent au pouce, actions
+principales peu nombreuses et stables (accueil, recherche, compte…)
+— on ajoute, ou on substitue, une **barre de navigation basse**
+fixe en bas d'écran, pièce de layout elle aussi
+(`layouts/bottom-nav/`, ou le fichier équivalent du layout serveur).
+
+- 3 à 5 destinations principales maximum, icône **et** libellé
+  court, zone tactile pleine hauteur de la barre, accès pouce ;
+- `padding-bottom: env(safe-area-inset-bottom)` pour les écrans à
+  encoche/barre gestuelle, et marge basse équivalente sur le
+  contenu pour que la barre ne masque ni le pied de page, ni un
+  formulaire, ni un bouton d'action ;
+- état actif visible et `aria-current="page"` ; barre masquée au
+  breakpoint desktop sauf si le type d'application la justifie
+  partout (décision tracée) ;
+- empilement (z-index) sous l'offcanvas et les modales : un panneau
+  ouvert passe au-dessus de la barre.
+
+### Choix et coexistence
+
+Le choix — offcanvas seul, barre basse seule, ou les deux — se fait
+**à l'initialisation** (question si le brief est muet) ou découle du
+**type d'application** ; il est enregistré dans le profil du projet.
+À défaut de réponse : offcanvas seul. Les deux **peuvent coexister** :
+la barre basse porte les actions principales, l'offcanvas le reste
+(navigation complète, compte, aide) — jamais deux menus concurrents
+au même niveau reprenant les mêmes entrées sans hiérarchie. Pour
+l'administration, offcanvas par défaut ; barre basse seulement si
+l'usage mobile de l'admin le justifie (terrain, saisie fréquente).
 
 ## Styles : SCSS par défaut
 
@@ -216,3 +294,10 @@ tests, critères de promotion vers `shared/`), à partir du gabarit
 `templates/frontend/angular/shared-components/` (modal, toast,
 alert, accordion, carousel de référence, à copier dans
 `shared/components/` et adapter au projet).
+
+Navigation mobile : gabarits hors framework dans
+`templates/code/frontend/layouts/` (`offcanvas-menu`,
+`bottom-nav`), déclinés dans les starters web (Express-EJS et PHP
+vanilla : pièces de `views/layout/site/` + script d'ouverture/
+fermeture ; Angular : `layouts/offcanvas-menu/` et
+`layouts/bottom-nav/` autonomes).

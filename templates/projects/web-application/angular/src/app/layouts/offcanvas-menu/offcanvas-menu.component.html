@@ -1,0 +1,79 @@
+<!-- Bouton d'ouverture : mobile uniquement (voir le SCSS). -->
+<button
+  class="layout-offcanvas__open"
+  type="button"
+  aria-label="Ouvrir le menu"
+  aria-controls="offcanvas-menu"
+  [attr.aria-expanded]="menu.isOpen()"
+  (click)="open()"
+>
+  <span aria-hidden="true">☰</span>
+</button>
+
+<!-- Fond assombri cliquable + tiroir latéral. -->
+<div class="layout-offcanvas" [class.is-open]="menu.isOpen()">
+  <button
+    class="layout-offcanvas__backdrop"
+    type="button"
+    aria-label="Fermer le menu"
+    tabindex="-1"
+    (click)="close()"
+  ></button>
+  <div
+    class="layout-offcanvas__panel"
+    id="offcanvas-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+  >
+    <div class="layout-offcanvas__header">
+      <span class="layout-offcanvas__title">Menu</span>
+      <button
+        class="layout-offcanvas__close"
+        type="button"
+        aria-label="Fermer le menu"
+        (click)="close()"
+      >
+        ×
+      </button>
+    </div>
+    <nav aria-label="Navigation mobile">
+      <ul class="layout-offcanvas__list">
+        <li>
+          <a
+            class="layout-offcanvas__link"
+            routerLink="/"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            ariaCurrentWhenActive="page"
+            (click)="close()"
+          >
+            Accueil
+          </a>
+        </li>
+        <li>
+          <a
+            class="layout-offcanvas__link"
+            routerLink="/aide"
+            routerLinkActive="is-active"
+            ariaCurrentWhenActive="page"
+            (click)="close()"
+          >
+            Aide
+          </a>
+        </li>
+        <li>
+          <a
+            class="layout-offcanvas__link"
+            routerLink="/compte"
+            routerLinkActive="is-active"
+            ariaCurrentWhenActive="page"
+            (click)="close()"
+          >
+            Compte
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

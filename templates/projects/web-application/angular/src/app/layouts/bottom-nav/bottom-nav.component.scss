@@ -1,0 +1,50 @@
+// Barre basse mobile : fixe, accès pouce, safe-area respectée.
+// Masquée au breakpoint desktop (sauf décision tracée contraire).
+// Le contenu réserve sa hauteur : voir styles.scss (.has-bottom-nav).
+$breakpoint-mobile: 48rem;
+$bottom-nav-height: 3.5rem;
+
+.layout-bottom-nav {
+  display: none;
+
+  @media (max-width: $breakpoint-mobile) {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40; // sous l'offcanvas et les modales
+    display: block;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--color-bg, #ffffff);
+    border-top: 1px solid rgb(0 0 0 / 0.14);
+  }
+
+  &__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    width: 100%;
+    min-height: $bottom-nav-height;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.75rem;
+    text-decoration: none;
+    cursor: pointer;
+
+    &.is-active { font-weight: 600; }
+  }
+
+  &__icon { font-size: 1.25rem; line-height: 1; }
+}

@@ -25,9 +25,11 @@ frontend/
     _variables.scss   # jetons : couleurs, espacements, rayons
     main.scss         # point d'entrée, importe layouts/composants
   layouts/
-    header.html / header.scss
+    header.html / header.scss      # bouton menu mobile inclus
     top-bar.html / top-bar.scss
     sidebar.html / sidebar.scss
+    offcanvas-menu.html / .scss    # menu mobile, défaut
+    bottom-nav.html / .scss        # barre basse, selon l'app
     footer.html / footer.scss
   components/
     toast.html / toast.scss
@@ -41,10 +43,20 @@ séparation (layouts pour les trois premiers, composant partagé
 pour le carousel) mais ne sont pas fournis ici : les créer en
 suivant les mêmes conventions quand le projet en a besoin.
 
+**Navigation mobile** (convention d'organisation des vues) :
+responsive obligatoire ; menu **offcanvas par défaut** (tiroir
+latéral, bouton dans le header, Échap et clic extérieur ferment,
+focus piégé puis rendu au bouton) et, selon l'application,
+**barre de navigation basse** (actions principales au pouce,
+safe-area, marge basse du contenu). Choix à l'initialisation ou
+selon le type d'application ; les deux peuvent coexister (barre
+basse = principal, offcanvas = reste).
+
 ## Conventions des snippets
 
 - Classes préfixées par le rôle : `layout-header`, `layout-top-bar`,
-  `layout-sidebar`, `layout-footer` pour les layouts ;
+  `layout-sidebar`, `layout-offcanvas`, `layout-bottom-nav`,
+  `layout-footer` pour les layouts ;
   `c-toast`, `c-alert`, `c-modal`, `c-accordion` pour les
   composants. Éléments en suffixe `__element`, variantes en
   `--variante` (esprit BEM, sans dogme).
@@ -59,9 +71,13 @@ suivant les mêmes conventions quand le projet en a besoin.
   quelque chose, libellés explicites, focus visible, boutons
   réels plutôt que zones cliquables muettes.
 - Aucun JavaScript fourni : les comportements (ouvrir la modal,
-  fermer le toast, déplier l'accordéon) sont branchés par la
-  stack du projet ; les snippets marquent les crochets prévus
-  (`data-*`, classes d'état `is-open`, `is-visible`).
+  fermer le toast, déplier l'accordéon, ouvrir/fermer
+  l'offcanvas) sont branchés par la stack du projet ; les
+  snippets marquent les crochets prévus (`data-*`, classes
+  d'état `is-open`, `is-visible`). Pour l'offcanvas, brancher :
+  `data-offcanvas-open` / `data-offcanvas-close`, synchronisation
+  d'`aria-expanded`, Échap, clic extérieur, focus piégé puis
+  rendu au déclencheur, blocage du défilement du fond.
 
 ## Intégration dans un projet créé
 
@@ -86,6 +102,8 @@ suivant les mêmes conventions quand le projet en a besoin.
 - Layouts réellement nécessaires (sidebar ou non, top bar ou
   header seul) : retirer proprement ce qui ne sert pas plutôt
   que le laisser mort.
+- Navigation mobile : offcanvas seul (défaut), barre basse
+  seule, ou les deux, selon le type d'application.
 - Identité visuelle : jetons de `_variables.scss`.
 - Niveau d'accessibilité visé dans les exigences non
   fonctionnelles du projet.

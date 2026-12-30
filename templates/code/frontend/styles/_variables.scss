@@ -23,6 +23,10 @@ $radius-md: 0.625rem;
 
 $layout-sidebar-width: 16rem;
 $layout-max-width: 72rem;
+$layout-bottom-nav-height: 3.5rem;
 $breakpoint-mobile: 48rem;
+$touch-target: 2.75rem; // 44 px minimum, zones tactiles mobiles
+$z-bottom-nav: 40; // sous l'offcanvas et les modales
+$z-offcanvas: 60;
 
 $shadow-overlay: 0 1rem 2.5rem rgb(0 0 0 / 0.22);

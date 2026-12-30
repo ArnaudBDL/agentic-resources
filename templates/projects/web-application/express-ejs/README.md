@@ -22,6 +22,8 @@ views/components/<composant>/
 views/pages/site/<page>/      (dont homepage/)
 views/pages/admin/<page>/     views/pages/errors/
 views/layout/site/            views/layout/admin/
+  (header, offcanvas-menu, bottom-nav, footer / offcanvas admin)
+assets/scripts/mobile-nav.js  (source, copié vers public/js/)
 public/                       (servi/compilé uniquement)
 ```
 
@@ -40,6 +42,16 @@ public/                       (servi/compilé uniquement)
   `views/layout/site/`, `views/layout/admin/`. Pas de `partials/` :
   header/footer appartiennent au layout. Aucune logique métier dans
   les templates.
+- **Navigation mobile** : responsive obligatoire, site et admin ;
+  menu **offcanvas par défaut** (`views/layout/site/offcanvas-menu.ejs`,
+  idem admin : tiroir latéral, Échap et clic extérieur ferment,
+  focus piégé puis rendu au bouton, `assets/scripts/mobile-nav.js`
+  copié/compilé vers `public/js/`) et, selon l'application,
+  **barre de navigation basse** (`bottom-nav.ejs`, actions
+  principales au pouce, safe-area, contenu réservé via
+  `has-bottom-nav`). Choix à l'initialisation ou selon le type
+  d'application ; les deux peuvent coexister (barre = principal,
+  offcanvas = reste) ; retirer `bottom-nav` si offcanvas seul.
 - **Admin par défaut** : on part du principe qu'il en faut une,
   l'agent évalue et demande à l'initialisation si elle est
   nécessaire ; le squelette montre les deux espaces, retirer l'admin
@@ -86,9 +98,10 @@ public/                       (servi/compilé uniquement)
   consignée à l'interview de cadrage.
 - Versions : choisies pendant l'interview, jamais figées ici. Remplacer
   chaque `<version>` par la version retenue, puis verrouiller (lockfile).
-- Layouts (header, top bar, sidebar, footer, breadcrumb, drawer, loader)
-  séparés des composants partagés (modal, toast, alerte, accordéon,
-  carousel) quand l'application a une interface.
+- Layouts (header, top bar, sidebar, footer, breadcrumb, menu mobile
+  offcanvas, barre de navigation basse, drawer, loader) séparés des
+  composants partagés (modal, toast, alerte, accordéon, carousel)
+  quand l'application a une interface. Responsive obligatoire.
 - SCSS par défaut ; CSS simple seulement si l'interview le retient pour un
   petit site statique.
 - GitFlow maison : une branche par feature, merge dans `dev`, `main` =
@@ -117,6 +130,8 @@ npm run build:css  # compilation SCSS
 
 - Versions Node / Express / EJS : `<version>` à remplacer.
 - Admin nécessaire ? EJS ou HTML ? Vite ou Webpack ?
+- Navigation mobile : offcanvas seul (défaut), barre basse seule,
+  ou les deux, selon le type d'application ?
 - Champs du formulaire de création de compte (si comptes).
 - Version API de la partie publique et de l'admin, documentation
   OpenAPI (upload multipart si fichiers) ?

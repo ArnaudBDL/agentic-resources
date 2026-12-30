@@ -1,5 +1,12 @@
-<!-- Layout : en-tête principal du site. Aucune logique métier. -->
+<!-- Layout : en-tête principal du site. Aucune logique métier.
+     Sur mobile, la navigation passe en offcanvas (défaut) :
+     le bouton ci-dessous l'ouvre, voir offcanvas-menu.html. -->
 <header class="layout-header">
+  <button class="layout-header__menu-button" type="button"
+          data-offcanvas-open aria-expanded="false"
+          aria-controls="offcanvas-menu" aria-label="Ouvrir le menu">
+    <span aria-hidden="true">☰</span>
+  </button>
   <a class="layout-header__brand" href="/">
     <span class="layout-header__logo" aria-hidden="true"></span>
     <span class="layout-header__name">Nom du projet</span>

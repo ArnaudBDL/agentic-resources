@@ -8,6 +8,21 @@
   background: $color-bg;
   border-bottom: 1px solid $color-border;
 
+  // Bouton d'ouverture de l'offcanvas : mobile uniquement.
+  &__menu-button {
+    display: none;
+    min-width: $touch-target;
+    min-height: $touch-target;
+    border: 0;
+    background: transparent;
+    color: $color-text;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+
+    @media (max-width: $breakpoint-mobile) { display: block; }
+  }
+
   &__brand {
     display: inline-flex;
     align-items: center;
@@ -55,8 +70,9 @@
     text-decoration: none;
   }
 
+  // Mobile : navigation desktop masquée, l'offcanvas prend le
+  // relais (jamais la nav écrasée dans le flux).
   @media (max-width: $breakpoint-mobile) {
-    flex-wrap: wrap;
-    &__nav { order: 3; width: 100%; }
+    &__nav { display: none; }
   }
 }

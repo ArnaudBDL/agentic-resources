@@ -3,6 +3,8 @@
 @use '../layouts/header';
 @use '../layouts/top-bar';
 @use '../layouts/sidebar';
+@use '../layouts/offcanvas-menu';
+@use '../layouts/bottom-nav';
 @use '../layouts/footer';
 @use '../components/toast';
 @use '../components/alert';

@@ -20,7 +20,7 @@ src/
   app/
     app.config.ts  app.routes.ts  app.component.ts
     configs/  core/  pages/home/
-    layouts/{header,top-bar,sidebar,footer}/
+    layouts/{header,top-bar,sidebar,footer,offcanvas-menu,bottom-nav}/
     shared/components/toast/
     features/catalogue/  (routes lazy + liste)
 ```
@@ -38,6 +38,16 @@ src/
   alerte, accordéon, carousel à ajouter selon besoin) et utilitaires purs.
 - `layouts/` : header, top-bar, sidebar et footer, chacun autonome
   (composant + template + SCSS propres), composés par le shell racine.
+- **Navigation mobile** : responsive obligatoire ; menu
+  **offcanvas par défaut** (`layouts/offcanvas-menu/` : tiroir
+  latéral, Échap et clic extérieur ferment, focus piégé puis rendu
+  au bouton, état partagé par `OffcanvasMenuService`) et, selon
+  l'application, **barre de navigation basse**
+  (`layouts/bottom-nav/` : actions principales au pouce, safe-area,
+  hauteur réservée dans le shell). Choix à l'initialisation ou
+  selon le type d'application ; les deux peuvent coexister (barre
+  = principal, offcanvas = reste) ; retirer `bottom-nav` si
+  offcanvas seul. Syntaxe signaux à adapter à la version choisie.
 - SCSS par composant, variables partagées dans `src/styles/`.
 - Toast : service `shared/components/toast/toast.service.ts`, file de
   messages, types succès/erreur/info, fermeture automatique configurable.
@@ -53,9 +63,10 @@ src/
   consignée à l'interview de cadrage.
 - Versions : choisies pendant l'interview, jamais figées ici. Remplacer
   chaque `<version>` par la version retenue, puis verrouiller (lockfile).
-- Layouts (header, top bar, sidebar, footer, breadcrumb, drawer, loader)
-  séparés des composants partagés (modal, toast, alerte, accordéon,
-  carousel) quand l'application a une interface.
+- Layouts (header, top bar, sidebar, footer, breadcrumb, menu mobile
+  offcanvas, barre de navigation basse, drawer, loader) séparés des
+  composants partagés (modal, toast, alerte, accordéon, carousel)
+  quand l'application a une interface. Responsive obligatoire.
 - SCSS par défaut ; CSS simple seulement si l'interview le retient pour un
   petit site statique.
 - GitFlow maison : une branche par feature, merge dans `dev`, `main` =
@@ -87,6 +98,8 @@ npm test           # tests unitaires (runner choisi à l'interview)
 - Bibliothèque UI éventuelle, ou composants maison uniquement.
 - Stratégie d'authentification côté API (session, jeton) et garde de route.
 - Langues de l'interface et outil i18n si multilingue.
+- Navigation mobile : offcanvas seul (défaut), barre basse seule,
+  ou les deux, selon le type d'application.
 
 ## Vérification avant premier commit
 

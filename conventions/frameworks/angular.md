@@ -129,7 +129,15 @@ domaines qui le consomment.
 L'habillage permanent qui entoure tous les écrans, découpé en
 composants autonomes séparés, chacun visible dans `layouts/` :
 conteneur principal, header, top bar, sidebar, footer,
-breadcrumb, menu mobile, drawer, loader global. Le document HTML
+breadcrumb, menu mobile offcanvas (`layouts/offcanvas-menu/`,
+défaut mobile) et, selon l'application, barre de navigation basse
+(`layouts/bottom-nav/`, actions principales au pouce ; les deux
+peuvent coexister), drawer, loader global. Responsive obligatoire ;
+choix offcanvas / barre basse à l'initialisation ou selon le type
+d'application, comportement accessible (Échap, clic extérieur,
+focus piégé puis rendu au déclencheur) : voir la section
+« Navigation mobile » de la convention d'organisation des vues,
+transverse à toutes les stacks. Le document HTML
 d'accueil (`index.html`) vit avec le layout principal. On dit
 **layouts**, pas « shell ». Le layout affiche la navigation
 déclarée dans `configs/navigation.ts` ; il ne contient aucune

@@ -232,7 +232,7 @@ resources:
   - id: view-organization-convention
     name: View Organization
     description: >
-      Transversal layout versus shared-component organization for any project type, server-rendered views, Angular and other fronts alike: imposed split components/<component>/, pages/site/<page>/ (homepage included), pages/admin/<page>/, pages/errors/, layout/site/ and layout/admin/ (layouts/ plural in component fronts), admin assumed by default and asked at initialization, no partials/, assets/ sources compiled to public/ by Vite or Webpack, SCSS by default, provided graphic reference as a verifiable constraint.
+      Transversal layout versus shared-component organization for any project type, server-rendered views, Angular and other fronts alike: imposed split components/<component>/, pages/site/<page>/ (homepage included), pages/admin/<page>/, pages/errors/, layout/site/ and layout/admin/ (layouts/ plural in component fronts), admin assumed by default and asked at initialization, no partials/, mandatory responsive design with an offcanvas mobile menu by default (accessible drawer, Escape and outside click close, focus trapped then returned) and, depending on the application, a bottom navigation bar for thumb access (choice at initialization or by application type, both may coexist), assets/ sources compiled to public/ by Vite or Webpack, SCSS by default, provided graphic reference as a verifiable constraint.
     path: conventions/general/view-organization.md
     tags:
       - frontend

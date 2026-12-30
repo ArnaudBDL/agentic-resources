@@ -1,0 +1,61 @@
+@use '../styles/variables' as *;
+
+// Barre basse mobile : fixe, accès pouce, safe-area respectée.
+// Masquée au breakpoint desktop (sauf décision tracée contraire).
+// Le contenu réserve sa hauteur : appliquer la classe utilitaire
+// ci-dessous (ou l'équivalent du layout principal) au conteneur.
+.layout-bottom-nav {
+  display: none;
+
+  @media (max-width: $breakpoint-mobile) {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: $z-bottom-nav;
+    display: block;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: $color-bg;
+    border-top: 1px solid $color-border;
+  }
+
+  &__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $space-xs;
+    width: 100%;
+    min-height: $layout-bottom-nav-height;
+    padding: $space-xs $space-sm;
+    border: 0;
+    background: transparent;
+    color: $color-muted;
+    font: inherit;
+    font-size: 0.75rem;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover, &:focus-visible { color: $color-text; }
+    &.is-active { color: $color-accent; font-weight: 600; }
+  }
+
+  &__icon { font-size: 1.25rem; line-height: 1; }
+}
+
+// Réserve la place de la barre pour ne masquer ni pied de page,
+// ni formulaire, ni bouton d'action.
+@media (max-width: $breakpoint-mobile) {
+  .has-bottom-nav {
+    padding-bottom: calc(
+      $layout-bottom-nav-height + env(safe-area-inset-bottom)
+    );
+  }
+}
