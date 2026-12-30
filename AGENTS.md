@@ -1,37 +1,71 @@
-# Instructions pour les agents
+# Instructions pour les agents — agentic-resources
 
 ## Nature du dépôt
 
-Agentic Resources est un référentiel de ressources agentiques réutilisables.
-Ce n'est pas une application ni un logiciel de création de projets.
+Bibliothèque centralisée de ressources agentiques réutilisables
+(agents, skills, workflows, conventions, policies, templates,
+schémas, registry). Ce n'est pas une application, et le dépôt
+n'exécute pas lui-même les workflows qu'il décrit.
 
-Il contient notamment des définitions d'agents, skills, workflows,
-conventions, policies, templates et schémas destinés à des environnements IA.
+Point d'entrée du processus d'initialisation d'un projet :
+`BOOTSTRAP.md`. Catalogue des ressources : `registry/index.yaml`,
+puis un catalogue par famille.
 
-## Périmètre du travail
+## Carte
 
-Lorsqu'une demande concerne ce dépôt :
+- `agents/`, `skills/`, `workflows/` : rôles, procédures, processus.
+- `conventions/` : règles par domaine et par stack.
+- `policies/` : gouvernance (validation humaine, secrets,
+  génération non destructive, baseline sécurité).
+- `templates/` : gabarits installés dans les projets, dont
+  `templates/copilot/` (projection aux formats natifs Copilot).
+- `schemas/` : contrats machine (profil projet, registry…).
+- `registry/` : découverte et dépendances ; une ressource qui
+  n'y est pas n'est pas sélectionnable.
 
-- identifier la ressource à créer ou à modifier ;
-- préserver la séparation des responsabilités entre les ressources ;
-- rédiger des instructions génériques, indépendantes d'un projet particulier ;
-- ne pas introduire de nom ou de données propres à un projet dans une
-  ressource commune, sauf demande explicite ;
-- distinguer les fonctionnalités déjà disponibles des objectifs futurs ;
-- ne pas supposer que le dépôt exécute lui-même les workflows qu'il décrit.
+N'annoncer une famille que si elle contient au moins une ressource.
 
-## Outils et automatisation
+## Règles de contribution
 
-Ne pas ajouter de logiciel, de script de maintenance ou de pipeline CI
-pour ce dépôt sans demande explicite de l'utilisateur.
+- Exemples génériques uniquement : aucun projet réel cité par son
+  nom dans une ressource commune.
+- Ne jamais copier un fichier source tel quel : générer un fichier
+  neuf à partir de la matière.
+- Honnêteté d'état : stub déclaré, skill générique déclaré,
+  préparé ≠ publié, codé ≠ terminé ; aucun fait ni date inventés.
+- Statuts `draft` / maturité `experimental` par défaut ; passer en
+  `active` est la décision du mainteneur.
+- Skill : `name` du frontmatter = nom du dossier, description
+  quoi + quand (FR et EN). Agent : frontmatter natif
+  (`description`, `tools` restreints), installé en
+  `.github/agents/<nom>.agent.md`.
+- Toute ressource ajoutée, déplacée ou retirée met à jour le
+  registry dans le même changement : identifiant unique,
+  dépendances déclarées et existantes.
+- Suppression d'une ressource : retirer l'entrée du registry et
+  vider le fichier en y laissant un commentaire
+  `TODO: supprimer le fichier`, pour que le mainteneur le retrouve.
+- Ne pas ajouter de logiciel, script de maintenance ou pipeline CI
+  pour ce dépôt sans demande explicite du mainteneur. Les outils
+  destinés aux projets utilisateurs restent des ressources.
 
-Les outils, templates et exemples destinés aux projets utilisateurs restent
-des ressources possibles lorsqu'ils sont demandés.
+## Règles que la bibliothèque impose aux projets
+
+- Racine d'un projet créé : `.git`, `.ai`, `apps`, `docker`,
+  `docs`. `.ai/` = dossier de travail de l'agent ; ce que Copilot
+  charge vit aux endroits natifs (`AGENTS.md` court, instructions
+  scopées `applyTo`, skills/agents natifs).
+- Génération non destructive : jamais d'écrasement, plan et diff
+  avant application, rapport créés / préservés / non générés.
+- Login User = adresse e-mail unique, quelle que soit la stack.
+- `.gitignore` de référence avant le premier commit ; ajout Git
+  sélectif ; contrôle secrets avant commit.
+- Versions des stacks choisies pendant l'interview
+  d'initialisation, jamais en silence.
 
 ## Validation
 
-Avant de terminer, vérifier que les modifications répondent à la demande
-et restent cohérentes avec les ressources existantes.
-
-Signaler les ressources manquantes ou les contradictions, sans prétendre
-qu'une fonctionnalité non implémentée existe.
+Avant de terminer : registry cohérent (identifiants uniques,
+dépendances existantes, schéma respecté), grep anti-noms de
+projets et anti-secrets sur les fichiers touchés, contradictions
+avec les ressources existantes signalées plutôt que masquées.

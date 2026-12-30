@@ -1,0 +1,42 @@
+# TODO nom du projet — instructions pour les agents
+
+TODO une phrase : ce qu'est le projet, pour qui.
+
+## Commandes
+
+```bash
+TODO commande d'installation des dépendances
+TODO commande de lancement en développement
+TODO commande de tests
+TODO commande lint / analyse statique
+TODO commande build
+```
+
+## Carte des dossiers
+
+- `apps/` — TODO applications (une par surface).
+- `docker/` — TODO définitions de conteneurs et environnements.
+- `docs/` — documentation humaine, ADR dans `docs/adr/`.
+- `.ai/` — dossier de travail de l'agent : contexte, cadrage,
+  notes, arbitrages ouverts. Pas un emplacement de chargement.
+- `.github/instructions/` — règles scopées par chemin (`applyTo`).
+- `.github/skills/` — procédures rejouables du projet.
+
+## Règles non négociables
+
+- Ne jamais écraser un fichier existant sans diff montré et
+  validation ; rapporter créés / préservés / non générés.
+- Ajout Git sélectif, jamais d'ajout global aveugle ; contrôle
+  secrets avant commit ; aucun secret dans le dépôt.
+- Branches : une branche par feature, merge dans `dev` une fois
+  validée, `main` uniquement pour la publication.
+- Commits : Conventional Commits. Suivi : GitHub Issues/Projects.
+- Login User = adresse e-mail unique, quelle que soit la stack.
+- Aucun fait ni version inventés : « à confirmer ».
+
+## Pointeurs
+
+- Cadrage et contexte : `.ai/` (lire l'état courant avant de
+  reposer une question déjà tranchée).
+- Décisions : `docs/adr/`. Documentation : `docs/`.
+- Règles par stack : `.github/instructions/`.

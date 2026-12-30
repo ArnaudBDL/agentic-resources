@@ -354,7 +354,6 @@ resources:
       - authorization
     dependencies:
       - user-identity-convention
-      - anti-phishing-memo-template
       - secrets-hygiene-policy
     status: draft
     maturity: experimental
@@ -386,8 +385,7 @@ resources:
     technologies: []
     capabilities:
       - formatting
-    dependencies:
-      - editorconfig-template
+    dependencies: []
     status: draft
     maturity: experimental
   - id: git-workflow-convention
@@ -448,5 +446,27 @@ resources:
       - gitignore-convention
       - authentication-convention
       - application-security-baseline-policy
+    status: draft
+    maturity: experimental
+  - id: copilot-projection-convention
+    name: Copilot Projection
+    description: >
+      Projects library resources into a generated project at native Copilot
+      and VS Code locations: short AGENTS.md, scoped applyTo instructions,
+      .agent.md agents, Agent Skills with name equal to folder, user-level
+      entry point; .ai stays the agent working folder.
+    path: conventions/general/copilot-projection.md
+    tags:
+      - copilot
+      - vscode
+      - projection
+      - initialization
+    technologies:
+      - github-copilot
+    capabilities:
+      - copilot-projection
+    dependencies:
+      - non-destructive-generation-policy
+      - human-in-the-loop-policy
     status: draft
     maturity: experimental

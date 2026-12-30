@@ -312,8 +312,6 @@ resources:
       - kanban-management
     dependencies:
       - specifications-convention
-      - tasks-board-template
-      - task-detail-template
       - task-schema
     status: draft
     maturity: experimental
@@ -341,7 +339,7 @@ resources:
     description: >
       Creates and extends a WordPress theme, block theme first: theme.json,
       templates, patterns, accessibility and responsive design.
-    path: skills/cms/wordpress/theme-development/SKILL.md
+    path: skills/cms/wordpress/wordpress-theme-development/SKILL.md
     tags:
       - wordpress
       - theme
@@ -360,7 +358,7 @@ resources:
     description: >
       Creates a house WordPress plugin: hooks, settings, custom post types,
       blocks, REST API and non-negotiable security checks.
-    path: skills/cms/wordpress/plugin-development/SKILL.md
+    path: skills/cms/wordpress/wordpress-plugin-development/SKILL.md
     tags:
       - wordpress
       - plugin
@@ -381,7 +379,7 @@ resources:
       Secures and maintains a WordPress site: updates, accounts with unique
       email login, hardening, tested backups, monitoring and incident
       response.
-    path: skills/cms/wordpress/security-maintenance/SKILL.md
+    path: skills/cms/wordpress/wordpress-security-maintenance/SKILL.md
     tags:
       - wordpress
       - security

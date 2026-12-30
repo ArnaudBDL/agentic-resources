@@ -456,3 +456,23 @@ resources:
       - gitignore-template
     status: draft
     maturity: experimental
+  - id: copilot-projection-template
+    name: Copilot Projection Templates
+    description: >
+      Ready-to-copy Copilot templates: user-level project-init agent and
+      skill, project AGENTS.md, scoped instructions, project agent and skill
+      examples, VS Code settings, with install and test steps.
+    path: templates/copilot/README.md
+    tags:
+      - template
+      - copilot
+      - vscode
+      - initialization
+    technologies:
+      - github-copilot
+    capabilities:
+      - project-template
+    dependencies:
+      - copilot-projection-convention
+    status: draft
+    maturity: experimental
