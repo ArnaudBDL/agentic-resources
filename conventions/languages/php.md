@@ -149,6 +149,13 @@ projet.
 - Préférer du code simple et direct à une abstraction anticipée :
   sans framework, chaque couche ajoutée est une couche à
   maintenir soi-même.
+- **SOLID et DRY** (`conventions/general/code-principles.md`) :
+  contrôleur-fonction mince, règle métier dans un service à
+  responsabilité unique, dépendances passées en paramètres
+  plutôt qu'instanciées en dur, interfaces petites aux
+  frontières (e-mail, paiement, stockage) ; une règle ou une
+  constante à un seul endroit, extraction à la troisième
+  occurrence, pas avant.
 
 ## Règles d'adaptation
 

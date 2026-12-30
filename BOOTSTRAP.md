@@ -147,6 +147,11 @@ livré sans explication.
 - `.ai/` = dossier de travail de l'agent (contexte, cadrage,
   notes) ; le chargé automatiquement vit aux endroits natifs.
 - Login User = adresse e-mail unique, quelle que soit la stack.
+- SOLID et DRY respectés peu importe le projet, sans dogme ni
+  abstraction prématurée ; bonnes pratiques SCSS (jetons,
+  partials, imbrication limitée, nommage, pas de valeurs en dur
+  répétées, ordre des imports) :
+  `conventions/general/code-principles.md`.
 - Suivi de tâches GitHub Issues/Projects partout, visible dans
   VS Code.
 - Versions : précisées par le brief ou choisies parmi les versions

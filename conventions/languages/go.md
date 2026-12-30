@@ -98,6 +98,18 @@ apps/<app>/
 - Constantes typées pour les énumérations métier plutôt que des chaînes
   libres.
 
+## SOLID et DRY
+
+`conventions/general/code-principles.md`, forme Go : petits
+paquets par domaine (responsabilité unique), interfaces
+définies côté consommateur et réduites à l'usage réel
+(ségrégation + inversion : le domaine ne dépend pas des
+détails), composition plutôt que hiérarchies, implémentations
+substituables sans surprise pour l'appelant. DRY : constantes
+et règles à un seul endroit, extraction à la troisième
+occurrence ; un peu de duplication vaut mieux qu'une mauvaise
+abstraction générique.
+
 ## Configuration et déploiement
 
 - Configuration par variables d'environnement, lue et validée une fois au

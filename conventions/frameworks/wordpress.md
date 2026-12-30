@@ -480,6 +480,18 @@ Un seul plugin SEO, choisi et documenté. Préproduction en `noindex`
   (checklist) ou scriptés en WP-CLI idempotent, pas « à la main en
   production ».
 
+## 17 bis. SOLID, DRY et SCSS
+
+`conventions/general/code-principles.md` : hooks et filtres
+comme points d'extension (ouvert/fermé : étendre sans modifier
+le cœur ni les extensions tierces), logique métier dans le
+plugin maison à responsabilité unique, thème limité à la
+présentation, dépendances explicites plutôt que globales
+cachées. DRY : constantes, options et libellés à un seul
+endroit ; extraction à la troisième occurrence. SCSS du thème :
+jetons, partials par partie de thème, imbrication limitée, pas
+de valeur en dur répétée ni de `!important` de rattrapage.
+
 ## 18. Articulation avec la bibliothèque
 
 - `php-convention` : socle PHP, décliné ici par WPCS.

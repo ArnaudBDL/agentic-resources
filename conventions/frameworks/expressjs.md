@@ -242,6 +242,16 @@ chaque service.
 Les outils derrière `dev`, `test` et `lint` sont choisis au
 cadrage ; les noms de scripts, eux, sont stables.
 
+## SOLID et DRY
+
+`conventions/general/code-principles.md` : couches à
+responsabilité unique (route → contrôleur → service →
+repository), dépendances (base, e-mail, horloge) injectées ou
+isolées aux bords plutôt qu'instanciées dans les services,
+contrats petits entre couches. DRY : validation, constantes et
+règles à un seul endroit ; extraction à la troisième occurrence,
+pas d'abstraction prématurée.
+
 ## Tests
 
 - Tests unitaires sur les services et validateurs (logique métier

@@ -276,6 +276,35 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: code-principles-convention
+    name: Code Principles (SOLID, DRY, SCSS)
+    description: >
+      Transversal code principles for every project and stack:
+      SOLID declined concretely per stack family (single
+      responsibility, open/closed, Liskov substitution, interface
+      segregation, dependency inversion) without dogma, DRY without
+      premature abstraction (rule of three, single source of truth,
+      knowledge duplication versus shape resemblance), and SCSS best
+      practices (shared tokens and variables, partials by
+      responsibility, limited nesting, role-based naming, no repeated
+      hard-coded values, stable @use/@forward import order, mixins
+      with parsimony, no !important fixes); declined in the backend
+      architecture, language and framework conventions and reminded
+      in every web starter README.
+    path: conventions/general/code-principles.md
+    tags:
+      - general
+      - solid
+      - dry
+      - scss
+    technologies: []
+    capabilities:
+      - code-principles
+    dependencies:
+      - view-organization-convention
+    status: draft
+    maturity: experimental
+
   - id: user-identity-convention
     name: User Identity
     description: >

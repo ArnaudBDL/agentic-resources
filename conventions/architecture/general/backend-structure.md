@@ -289,6 +289,20 @@ routage → contrôleur → service → repository → persistance
 - Une règle métier ne vit qu'à un seul endroit : si deux couches
   semblent la porter, l'une des deux doit déléguer.
 
+## SOLID et DRY dans le squelette
+
+Point de vigilance transverse (`conventions/general/code-principles.md`) :
+le découpage en couches est la déclinaison backend de **SOLID** —
+responsabilité unique par couche et par fichier, extension par
+ajout d'une implémentation plutôt que modification du stable,
+contrats petits aux frontières (services, repositories),
+dépendances injectées et sens descendant ci-dessus (inversion :
+le métier ne dépend pas des détails d'infrastructure). **DRY** :
+une règle métier, une constante, une liste vivent à un seul
+endroit (source unique de vérité) ; extraction à la troisième
+occurrence (règle de trois), jamais d'abstraction prématurée
+pour un seul usage.
+
 ## Règles d'adaptation
 
 - Préserver l'organisation cohérente déjà utilisée par un projet

@@ -242,6 +242,18 @@ faire l'objet d'une question pendant l'interview
 d'initialisation, et la réponse est enregistrée dans le profil
 du projet. Ne pas mélanger CSS et SCSS sans raison écrite.
 
+Bonnes pratiques SCSS obligatoires
+(`conventions/general/code-principles.md`, section SCSS) :
+jetons/variables partagés pour couleurs, espacements,
+breakpoints, icônes et z-index — pas de valeurs en dur
+répétées ; partials par responsabilité (miroir layouts/
+composants) ; ordre des imports stable via `@use`/`@forward`
+(jetons → base → layouts → composants → pages) ; imbrication
+limitée à 2–3 niveaux (élément, variante, état) ; nommage par
+rôle (`layout-*`, `c-*`, `__element`, `--variante`) ; mixins
+avec parcimonie pour les motifs réellement répétés ; pas de
+`!important` de rattrapage.
+
 ## Assets sources et ressources statiques
 
 Les **sources** vivent dans `assets/`, au même niveau que `public/`

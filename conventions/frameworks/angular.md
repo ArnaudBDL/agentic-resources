@@ -308,6 +308,18 @@ routes concernées et implémentés dans `core/behaviors/`.
   services et types. Si deux noms désignent le même concept, c'est
   le vocabulaire qu'il faut trancher avant le code.
 
+## SOLID, DRY et SCSS
+
+`conventions/general/code-principles.md` : composant = une
+responsabilité d'affichage, logique dans les services injectés
+(inversion de dépendance native Angular), entrées/sorties
+typées et minimales, promotion vers `shared/` seulement au
+deuxième usage réel (DRY sans abstraction prématurée, source
+unique pour navigation, constantes et jetons). Styles SCSS des
+composants : jetons partagés, imbrication limitée à
+l'élément/variante/état, pas de valeur en dur répétée, pas de
+`!important`.
+
 ## Tests
 
 - Chaque écran a son test à côté de lui : `commandes-page.spec.ts`

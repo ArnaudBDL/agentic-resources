@@ -99,6 +99,16 @@ La version du runtime (navigateur cible ou Node.js `<version>`) est choisie
 - Configuration par variables d'environnement lues en un seul endroit,
   validées au démarrage ; `.env.example` avec clés vides seulement.
 
+## SOLID et DRY
+
+`conventions/general/code-principles.md`, sans forcer les
+classes là où une fonction suffit : modules à responsabilité
+unique, fonctions pures pour les règles, effets de bord
+(réseau, disque, horloge) injectés ou isolés aux bords,
+contrats JSDoc petits et stables. DRY : configuration et
+constantes lues à un seul endroit, règle métier jamais recopiée
+d'un module à l'autre ; extraction à la troisième occurrence.
+
 ## Sécurité minimale
 
 - Jamais d'`eval`, `Function`, ni `innerHTML` avec une donnée non échappée.

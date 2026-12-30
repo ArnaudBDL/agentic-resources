@@ -240,6 +240,17 @@ ce que le contrôleur lui a préparé.
   lorsque cela peut être évité ; le contrôleur lui passe des
   valeurs, pas la requête entière.
 
+## SOLID et DRY
+
+`conventions/general/code-principles.md` : injection par le
+conteneur (autowiring) plutôt qu'instanciation en dur,
+interfaces aux frontières quand une deuxième implémentation
+est réelle ou les tests l'exigent, contrôleurs minces, services
+à responsabilité unique, entités sans logique d'infrastructure.
+DRY : règle métier et constantes à un seul endroit, extraction
+à la troisième occurrence ; la classe de base CRUD ne devient
+pas un fourre-tout.
+
 ## Règles d'adaptation
 
 - Préserver l'organisation cohérente déjà utilisée par un projet

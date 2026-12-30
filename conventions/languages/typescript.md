@@ -111,6 +111,18 @@ l'interview de cadrage (`<version>`), jamais figée ici.
   `UPPER_SNAKE_CASE` constantes globales, fichiers en `kebab-case.ts`
   (ou convention du framework si elle impose autre chose).
 
+## SOLID et DRY
+
+`conventions/general/code-principles.md` : modules et classes à
+responsabilité unique, types/interfaces petits et ciblés par
+usage (ségrégation) plutôt qu'un type fourre-tout, dépendances
+injectées (constructeur, paramètres, conteneur du framework)
+plutôt qu'instanciées dans la logique métier, extension par
+nouvelle implémentation d'un contrat stable. DRY : source unique
+de vérité pour règles, constantes et types partagés ; extraction
+à la troisième occurrence, abstraction nommée dans le vocabulaire
+du domaine, jamais prématurée.
+
 ## Validation aux frontières
 
 - Toute donnée externe (requête HTTP, fichier, variable d'environnement,

@@ -67,6 +67,12 @@ N'annoncer une famille que si elle contient au moins une ressource.
   sensible/irréversible, écrasement, secret ou paiement réel
   (`policies/human-in-the-loop.md`).
 - Login User = adresse e-mail unique, quelle que soit la stack.
+- Principes de code, tous projets : **SOLID** décliné par stack
+  sans dogme, **DRY** sans abstraction prématurée (règle de
+  trois, source unique de vérité), **bonnes pratiques SCSS**
+  (jetons, partials, imbrication limitée, nommage, pas de
+  valeurs en dur répétées, ordre des imports) —
+  `conventions/general/code-principles.md`.
 - `.gitignore` de référence avant le premier commit ; ajout Git
   sélectif ; contrôle secrets avant commit.
 - Versions des stacks : précisées par le brief ou choisies parmi
