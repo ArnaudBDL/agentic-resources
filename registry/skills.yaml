@@ -103,3 +103,43 @@ resources:
     dependencies: []
     status: draft
     maturity: experimental
+
+  - id: symfony-crud-skill
+    name: Symfony CRUD
+    description: >
+      Creates a complete CRUD domain in a Symfony application: entity,
+      repository, form type, controller and templates, following the
+      Symfony convention.
+    path: skills/backend/symfony/crud/SKILL.md
+    tags:
+      - backend
+      - symfony
+      - crud
+    technologies:
+      - symfony
+      - php
+    capabilities:
+      - crud
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: angular-feature-skill
+    name: Angular Feature
+    description: >
+      Creates an autonomous Angular feature: routes, pages, API service,
+      interfaces and tests, wired into the central routing table and
+      navigation, following the Angular convention.
+    path: skills/frontend/angular/feature/SKILL.md
+    tags:
+      - frontend
+      - angular
+      - feature
+    technologies:
+      - angular
+      - typescript
+    capabilities:
+      - feature-creation
+    dependencies: []
+    status: draft
+    maturity: experimental

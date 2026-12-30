@@ -1,0 +1,23 @@
+version: "1.0"
+
+resources:
+  - id: angular-builder-agent
+    name: Angular Builder
+    description: >
+      Initializes an Angular application in the six-directory architecture
+      and adds autonomous features one by one, respecting routing and
+      business concept separation.
+    path: agents/development/angular-builder.md
+    tags:
+      - frontend
+      - angular
+      - architecture
+    technologies:
+      - angular
+      - typescript
+    capabilities:
+      - application-initialization
+      - feature-creation
+    dependencies: []
+    status: draft
+    maturity: experimental
