@@ -71,3 +71,23 @@ resources:
       - human-in-the-loop-policy
     status: draft
     maturity: experimental
+  - id: application-security-baseline-policy
+    name: Application Security Baseline
+    description: >
+      Baseline application security policy: secrets and configuration, logs,
+      dependencies, privacy and data protection, incidents. Complements
+      secrets hygiene.
+    path: policies/security/application-security-baseline.md
+    tags:
+      - security
+      - privacy
+      - baseline
+    technologies: []
+    capabilities:
+      - application-security
+    dependencies:
+      - secrets-hygiene-policy
+      - authentication-convention
+      - anti-phishing-memo-template
+    status: draft
+    maturity: experimental

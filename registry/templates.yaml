@@ -254,3 +254,20 @@ resources:
       - authentication-convention
     status: draft
     maturity: experimental
+  - id: editorconfig-template
+    name: Reference .editorconfig
+    description: >
+      Reference .editorconfig to install at the root of every project,
+      aligned with the formatting convention.
+    path: templates/code/editorconfig/README.md
+    tags:
+      - template
+      - formatting
+      - editorconfig
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - formatting-convention
+    status: draft
+    maturity: experimental

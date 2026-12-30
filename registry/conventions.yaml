@@ -358,3 +358,54 @@ resources:
       - secrets-hygiene-policy
     status: draft
     maturity: experimental
+  - id: naming-convention
+    name: Naming
+    description: >
+      Cross-cutting naming rules: files, folders, slugs, machine identifiers
+      versus displayed labels, meta folders, branches and environment
+      variables.
+    path: conventions/general/naming.md
+    tags:
+      - naming
+      - general
+    technologies: []
+    capabilities:
+      - naming
+    dependencies: []
+    status: draft
+    maturity: experimental
+  - id: formatting-convention
+    name: Formatting
+    description: >
+      Cross-cutting formatting rules: encoding, line endings, indentation
+      and per-stack exceptions, with the reference editorconfig.
+    path: conventions/general/formatting.md
+    tags:
+      - formatting
+      - general
+    technologies: []
+    capabilities:
+      - formatting
+    dependencies:
+      - editorconfig-template
+    status: draft
+    maturity: experimental
+  - id: git-workflow-convention
+    name: Git Workflow
+    description: >
+      Focused commits, selective staging with secret checks before commit,
+      branch and review rules, linked to the gitignore and CI conventions.
+    path: conventions/general/git-workflow.md
+    tags:
+      - git
+      - workflow
+    technologies:
+      - git
+    capabilities:
+      - git-workflow
+    dependencies:
+      - gitignore-convention
+      - secrets-hygiene-policy
+      - pre-commit-secret-scan-skill
+    status: draft
+    maturity: experimental

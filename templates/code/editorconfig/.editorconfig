@@ -1,0 +1,78 @@
+# .editorconfig de référence — agentic-resources
+#
+# Matérialise conventions/general/formatting.md :
+# UTF-8 sans BOM, fins de ligne LF, espaces, pas d'espace en fin
+# de ligne, ligne finale. À installer à la racine du projet.
+# Le style de code reste régi par le formateur de chaque stack ;
+# en cas de contradiction, aligner ce fichier sur le formateur.
+
+# Ce fichier fait autorité : ne pas chercher de configuration
+# parente au-dessus de la racine du projet.
+root = true
+
+# Socle transversal, tous fichiers texte.
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+# Repère pour le texte rédigé, pas une limite mécanique ;
+# la longueur des lignes de code relève du formateur de stack.
+max_line_length = 100
+
+# Markdown : les espaces de fin de ligne peuvent porter un saut
+# de ligne forcé ; on les tolère plutôt que de les détruire.
+[*.md]
+trim_trailing_whitespace = false
+
+# YAML : 2 espaces, tabulations interdites par le format.
+[*.{yml,yaml}]
+indent_size = 2
+
+# JSON : 2 espaces.
+[*.json]
+indent_size = 2
+
+# HTML, CSS et dérivés : 2 espaces.
+[*.{html,htm,css,scss,less}]
+indent_size = 2
+
+# JavaScript, TypeScript et frameworks associés : 2 espaces,
+# alignés sur le formateur de l'écosystème (Prettier ou équivalent).
+[*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue,svelte}]
+indent_size = 2
+
+# PHP : 4 espaces, alignés sur le formateur de l'écosystème.
+[*.php]
+indent_size = 4
+
+# Python : 4 espaces, alignés sur le formateur de l'écosystème.
+[*.py]
+indent_size = 4
+
+# Rust : 4 espaces, alignés sur rustfmt.
+[*.rs]
+indent_size = 4
+
+# Go : gofmt impose les tabulations, aucun réglage maison.
+[*.go]
+indent_style = tab
+indent_size = tab
+tab_width = 4
+
+# Makefile : les recettes exigent des tabulations.
+[{Makefile,*.mk}]
+indent_style = tab
+indent_size = tab
+tab_width = 4
+
+# Scripts shell : 2 espaces.
+[*.{sh,bash,zsh}]
+indent_size = 2
+
+# SQL : 2 espaces ; casse des mots-clés selon la convention de
+# base de données du projet.
+[*.sql]
+indent_size = 2
