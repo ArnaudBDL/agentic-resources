@@ -1,6 +1,6 @@
 ---
 name: angular-builder
-description: Construit une application Angular dans l'architecture en six répertoires (configs, core, features, pages, shared, shell) : initialise le squelette, puis ajoute les domaines métier un par un, chacun comme une feature autonome branchée au routage central.
+description: Construit une application Angular dans l'architecture en six répertoires (configs, core, features, pages, shared, layouts) : initialise le squelette, puis ajoute les domaines métier un par un, chacun comme une feature autonome branchée au routage central.
 ---
 
 # Angular Builder
@@ -13,7 +13,7 @@ convention `conventions/frameworks/angular.md`.
 
 L'agent initialise l'application dans l'architecture en six
 répertoires — `configs/`, `core/`, `features/`, `pages/`,
-`shared/`, `shell/` — puis ajoute les features une par une, chaque
+`shared/`, `layouts/` — puis ajoute les features une par une, chaque
 feature étant un domaine métier autonome branché à la table de
 routage centrale.
 
@@ -28,7 +28,7 @@ Avant de construire, consulter :
 - `conventions/frameworks/angular.md` : l'architecture cible,
   l'anatomie d'une feature, les règles de routage et de découpage.
   C'est elle qui fait foi pour toute décision d'organisation.
-- `skills/frontend/angular/feature/SKILL.md` : le geste répétable
+- `skills/frontend/angular/angular-feature/SKILL.md` : le geste répétable
   de création d'une feature. L'appliquer pour chaque domaine,
   sans réinventer la procédure à chaque fois.
 
@@ -81,7 +81,7 @@ de la demande n'est pas créé « au cas où ».
 Lorsque l'application n'existe pas encore, créer le squelette dans
 l'architecture en six répertoires :
 
-1. `shell/` : le document HTML d'accueil et la coquille permanente
+1. `layouts/` : le document HTML d'accueil et l'habillage permanent découpé en composants autonomes séparés (conteneur principal, header, top bar, sidebar, footer, breadcrumb, menu mobile, drawer, loader global) ; composants HTML réutilisables (modal, toast, barre d'alerte, accordéon, carousel) dans `shared/components/`, le modal posé par-dessus le layout
    (barre supérieure, menu principal, zone d'affichage des routes).
 2. `configs/` : `app.config.ts` (fournisseurs globaux : routeur,
    client HTTP, intercepteurs), `routes.ts` (table centrale,
@@ -96,7 +96,7 @@ l'architecture en six répertoires :
    feature ; ne pas les peupler de répertoires anticipés.
 6. `src/assets/` : styles globaux et ressources statiques.
 7. Configurer l'outil de build pour pointer vers
-   `core/bootstrap/main.ts` comme entrée et `shell/index.html`
+   `core/bootstrap/main.ts` comme entrée et `layouts/index.html`
    comme document d'accueil.
 8. Vérifier que l'application démarre, que l'accueil s'affiche et
    qu'une adresse inconnue mène à la page « introuvable ».
@@ -109,7 +109,7 @@ sur un squelette non vérifié.
 
 Chaque domaine métier est ajouté comme une feature complète,
 en appliquant le skill
-`skills/frontend/angular/feature/SKILL.md` :
+`skills/frontend/angular/angular-feature/SKILL.md` :
 
 1. Créer le répertoire de la feature avec son anatomie :
    `routes.ts`, `pages/`, `services/` (service d'API du domaine),

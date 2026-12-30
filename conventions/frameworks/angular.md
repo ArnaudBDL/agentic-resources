@@ -15,7 +15,7 @@ une bibliothèque de composants publiée seule.
 
 Elle est mise en œuvre par l'agent
 `agents/development/angular-builder.md` et par le skill
-`skills/frontend/angular/feature/SKILL.md`.
+`skills/frontend/angular/angular-feature/SKILL.md`.
 
 ## Structure de référence
 
@@ -29,7 +29,7 @@ src/
 ├── features/   un répertoire par domaine métier
 ├── pages/      pages hors domaine métier
 ├── shared/     éléments partagés entre domaines
-└── shell/      coquille de l'application
+└── layouts/    habillage permanent (header, top bar, sidebar, footer…)
 ```
 
 Cette structure remplace le découpage par défaut du générateur
@@ -109,8 +109,10 @@ page hors domaine : elle appartient à la feature de ce concept.
 
 Regroupe ce qui est réellement partagé entre plusieurs features :
 
-- `components/` : composants d'interface réutilisés par plusieurs
-  domaines (en-tête de page, tableau triable, sélecteur générique) ;
+- `components/` : composants HTML réutilisables par plusieurs
+  domaines (modal — posé par-dessus le layout, pas une partie du
+  layout —, toast, barre d'alerte, accordéon, carousel, tableau
+  triable, sélecteur générique) ;
 - `directives/` : directives réutilisées par plusieurs domaines ;
 - `services/` : services utilitaires sans domaine propre ;
 - `interfaces/` : types partagés entre domaines ;
@@ -122,17 +124,24 @@ reste dans sa feature. `shared/` ne doit jamais devenir un
 fourre-tout : chaque élément qui y entre doit pouvoir nommer les
 domaines qui le consomment.
 
-### `shell/`
+### `layouts/`
 
-La coquille de l'application : le document HTML d'accueil
-(`index.html`) et l'habillage permanent qui entoure tous les
-écrans (barre supérieure, menu principal, zone d'affichage des
-routes). La coquille affiche la navigation déclarée dans
-`configs/navigation.ts` ; elle ne contient aucune logique métier
-et aucun écran de domaine.
+L'habillage permanent qui entoure tous les écrans, découpé en
+composants autonomes séparés, chacun visible dans `layouts/` :
+conteneur principal, header, top bar, sidebar, footer,
+breadcrumb, menu mobile, drawer, loader global. Le document HTML
+d'accueil (`index.html`) vit avec le layout principal. On dit
+**layouts**, pas « shell ». Le layout affiche la navigation
+déclarée dans `configs/navigation.ts` ; il ne contient aucune
+logique métier et aucun écran de domaine. Règle transversale :
+toujours là, même place, toutes les pages = layout ;
+apparaît/disparaît ou réutilisé dans une page = composant
+partagé (`shared/`). Voir la convention d'organisation des vues.
 
 Les ressources statiques (styles globaux, images, polices) vivent
-dans `src/assets/`, hors des six répertoires de code.
+dans `src/assets/`, hors des six répertoires de code. Styles :
+**SCSS par défaut** (petit projet statique type CV : question à
+l'interview d'initialisation).
 
 ## Anatomie d'une feature
 

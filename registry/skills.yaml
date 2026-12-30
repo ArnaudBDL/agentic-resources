@@ -142,7 +142,7 @@ resources:
       Creates an autonomous Angular feature: routes, pages, API service,
       interfaces and tests, wired into the central routing table and
       navigation, following the Angular convention.
-    path: skills/frontend/angular/feature/SKILL.md
+    path: skills/frontend/angular/angular-feature/SKILL.md
     tags:
       - frontend
       - angular

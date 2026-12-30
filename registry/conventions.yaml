@@ -117,7 +117,8 @@ resources:
       - typescript
     capabilities:
       - frontend-architecture
-    dependencies: []
+    dependencies:
+      - view-organization-convention
     status: draft
     maturity: experimental
 
@@ -225,9 +226,7 @@ resources:
   - id: view-organization-convention
     name: View Organization
     description: >
-      Clear and evolvable organization of application views, independent
-      of framework, rendering engine or language: layouts, pages,
-      components, errors and emails.
+      Transversal layout versus shared-component organization for any project type: layouts (main container, header, top bar, sidebar, footer, breadcrumb, mobile menu, drawer, global loader) as separate autonomous components, shared HTML components (modal over the layout, toast, alert bar, accordion, carousel), SCSS by default.
     path: conventions/general/view-organization.md
     tags:
       - frontend

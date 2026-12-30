@@ -43,11 +43,19 @@ séparément afin que chacune puisse avoir ses propres pages et layouts.
 
 Contient les structures générales partagées par plusieurs pages, par exemple
 le cadre du site, de l'administration ou d'un espace de compte.
+Cette répartition vaut pour **n'importe quel type de projet**, pas
+seulement un framework donné ; on parle de **layouts**, pas de
+« shell ».
 
 Un layout définit la structure commune et le point d'insertion du contenu
 de la page. Les layouts peuvent être séparés par espace, par exemple
 `layouts/public/` et `layouts/admin/`. Il ne doit pas contenir la logique
 métier des pages.
+
+Chaque responsabilité du layout est un composant autonome séparé,
+visible dans `layouts/` : conteneur principal, header, top bar,
+sidebar, footer, breadcrumb, menu mobile, drawer, loader global.
+Jamais tout le layout dans un seul fichier.
 
 ### `pages/`
 
@@ -61,9 +69,12 @@ cela améliore la compréhension.
 
 ### `components/`
 
-Contient les éléments de présentation réutilisés par plusieurs pages
-ou domaines, comme la navigation, les cartes, les formulaires partagés,
-les messages d'état ou les carrousels.
+Contient les composants HTML réutilisables par plusieurs pages
+ou domaines : modal, toast, barre d'alerte, accordéon, carousel,
+cartes, formulaires partagés, messages d'état. Dans une
+architecture à `shared/`, ils vivent dans `shared/components/`.
+Le modal se pose **par-dessus** le layout : ce n'est pas une
+partie prenante du layout.
 
 Un élément utilisé par une seule page doit rester local à cette page,
 sauf si une extraction améliore clairement sa lisibilité ou sa maintenance.
@@ -93,6 +104,26 @@ par le même mécanisme que les autres vues.
 
 Les modèles de courriels doivent être séparés des pages web lorsqu'ils ont
 des contraintes de présentation ou de rendu différentes.
+
+## Règle de répartition layout / composant partagé
+
+- **Toujours là, même place, toutes les pages = layout**
+  (conteneur principal, header, top bar, sidebar, footer,
+  breadcrumb, menu mobile, drawer, loader global).
+- **Apparaît/disparaît, ou réutilisé dans une page = composant
+  partagé** (modal, toast, barre d'alerte, accordéon, carousel).
+
+En cas de doute, appliquer ce test plutôt que l'habitude du
+framework.
+
+## Styles : SCSS par défaut
+
+Pour les projets avec styles, **SCSS est le défaut maison**,
+quelle que soit la stack front. Exception : un petit projet
+statique type CV n'en a pas forcément besoin ; le choix peut
+faire l'objet d'une question pendant l'interview
+d'initialisation, et la réponse est enregistrée dans le profil
+du projet. Ne pas mélanger CSS et SCSS sans raison écrite.
 
 ## Ressources statiques
 
