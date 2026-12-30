@@ -66,7 +66,15 @@ incomplet ou ambigu sur un point structurant, décision
 structurante non couverte, action sensible ou irréversible,
 écrasement de l'existant, secret ou paiement réel. Ne pas
 s'arrêter à un pourcentage : aller au bout, ou dire précisément le
-blocage. Détail et autorité : `policies/human-in-the-loop.md`.
+blocage. Compte rendu seulement à la fin ou sur blocage réel
+documenté, jamais à un pourcentage intermédiaire. **Fini** =
+fonctionnalités du brief développées, dépendances installées,
+fixtures chargées, tests verts, README de démarrage à jour, commit
+effectué. **Boucle checklist** : en fin d'exécution, lancer le
+`checklist-verifier`, corriger les bloquants du périmètre, relancer,
+jusqu'à checklist verte ou blocage réel documenté ; seulement
+ensuite rendre la main. Détail et autorité :
+`policies/human-in-the-loop.md`.
 
 ## Questions d'initialisation obligatoires
 
@@ -217,9 +225,12 @@ seulement). Sinon l'initialisation n'est pas terminée.
   en production (SEO/GEO, icônes installées, CI, docker rempli,
   fixtures, admin, navigation mobile, config/routes, code aéré,
   SOLID/DRY/SCSS, aucun message technique public, aucun secret),
-  rapport bloquant / non bloquant, corrections proposées, ne
-  modifie rien sans feu vert. Lancé en fin d'initialisation avant
-  de déclarer le projet terminé, et avant publication.
+  rapport bloquant / non bloquant, corrections proposées ; invoqué seul il ne modifie
+  rien sans feu vert, mais dans la boucle de fin d'exécution
+  autorisée par le brief, l'agent corrige les bloquants du
+  périmètre et relance jusqu'à checklist verte ou blocage réel
+  documenté. Lancé en fin d'initialisation avant de déclarer le
+  projet terminé, et avant publication.
 - `skills/methodology/framing-interview/` : l'interview de cadrage.
 - `skills/resource-installer/` : installe et adapte les ressources
   sélectionnées aux formats natifs, vérifie, trace la provenance

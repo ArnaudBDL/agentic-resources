@@ -175,15 +175,16 @@ manifeste front, lockfile généré, build SCSS qui passe, icône de
 contrôle rendue (ou repli local `assets/icons/` vérifié, PHP
 vanilla / WordPress seulement). Sinon l'initialisation n'est pas
 terminée.
- Avant de déclarer le projet terminé, lancer l'agent
-`checklist-verifier` (`agents/review/checklist-verifier.md`) :
-vérification du projet généré contre les checklists de la
-bibliothèque (SEO/GEO, icônes, CI, docker, fixtures, admin,
-navigation mobile, config/routes, code aéré, SOLID/DRY/SCSS,
-aucun message technique public, aucun secret), rapport bloquant /
-non bloquant ; corriger les bloquants dans la même exécution quand
-ils relèvent du périmètre demandé, sinon les signaler
-précisément.
+ Avant de déclarer le projet terminé, **boucle checklist** :
+lancer l'agent `checklist-verifier`
+(`agents/review/checklist-verifier.md`) sur le projet généré
+(SEO/GEO, icônes, CI, docker, fixtures, admin/manager, navigation
+mobile, config/routes, code aéré, SOLID/DRY/SCSS, aucun message
+technique public, aucun secret), corriger les bloquants relevant
+du périmètre demandé dans la même exécution, relancer la
+vérification, et boucler jusqu'à checklist verte ou blocage réel
+documenté. Seulement ensuite rendre la main, avec le compte rendu
+final.
 ### Planifier, puis exécuter
 
 Sélectionner les ressources dans le registry (dépendances
@@ -206,7 +207,22 @@ de référence avant le premier commit, ajout Git sélectif. Puis
 installation des dépendances, développement complet du périmètre
 demandé, tests exécutés, instructions de démarrage. Ne pas
 s'arrêter à un pourcentage : aller au bout, ou dire précisément le
-blocage. Blocage et question courte seulement si : brief
+blocage. Compte rendu seulement à la fin ou sur blocage réel
+documenté, jamais à un pourcentage intermédiaire. **Fini** =
+fonctionnalités du brief développées, dépendances installées,
+fixtures chargées, tests verts, README de démarrage à jour, commit
+effectué — tant qu'un point manque sans blocage réel documenté,
+continuer. Compte rendu seulement à la fin ou sur blocage réel
+documenté, jamais à un pourcentage intermédiaire. **Fini** =
+fonctionnalités du brief développées, dépendances installées,
+fixtures chargées, tests verts, README de démarrage à jour, commit
+effectué — tant qu'un point manque sans blocage réel documenté,
+continuer. Compte rendu seulement à la fin ou sur blocage réel
+documenté, jamais à un pourcentage intermédiaire. **Fini** =
+fonctionnalités du brief développées, dépendances installées,
+fixtures chargées, tests verts, README de démarrage à jour, commit
+effectué — tant qu'un point manque sans blocage réel documenté,
+continuer. Blocage et question courte seulement si : brief
 incomplet ou ambigu sur un point structurant, décision
 structurante non couverte, action sensible ou irréversible,
 écrasement de l'existant, secret ou paiement réel ; après la

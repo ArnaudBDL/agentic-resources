@@ -71,7 +71,28 @@ N'annoncer une famille que si elle contient au moins une ressource.
   Blocage seulement si brief incomplet/ambigu sur un point
   structurant, décision structurante non couverte, action
   sensible/irréversible, écrasement, secret ou paiement réel
-  (`policies/human-in-the-loop.md`).
+  (`policies/human-in-the-loop.md`). Compte rendu seulement à la
+  fin ou sur blocage réel documenté, jamais à un pourcentage
+  intermédiaire. Fini = fonctionnalités du brief développées,
+  dépendances installées, fixtures chargées, tests verts, README
+  de démarrage à jour, commit effectué. Boucle checklist en fin
+  d'exécution : verifier, corrections des bloquants du périmètre,
+  revérification, jusqu'à checklist verte ou blocage réel
+  documenté, puis seulement rendre la main. Compte rendu seulement à la
+  fin ou sur blocage réel documenté, jamais à un pourcentage
+  intermédiaire. Fini = fonctionnalités du brief développées,
+  dépendances installées, fixtures chargées, tests verts, README
+  de démarrage à jour, commit effectué. Boucle checklist en fin
+  d'exécution : verifier, corrections des bloquants du périmètre,
+  revérification, jusqu'à checklist verte ou blocage réel
+  documenté, puis seulement rendre la main. Compte rendu seulement à la
+  fin ou sur blocage réel documenté, jamais à un pourcentage
+  intermédiaire. Fini = fonctionnalités du brief développées,
+  dépendances installées, fixtures chargées, tests verts, README
+  de démarrage à jour, commit effectué. Boucle checklist en fin
+  d'exécution : verifier, corrections des bloquants du périmètre,
+  revérification, jusqu'à checklist verte ou blocage réel
+  documenté, puis seulement rendre la main.
 - Login User = adresse e-mail unique, quelle que soit la stack.
 - Principes de code, tous projets : **SOLID** décliné par stack
   sans dogme, **DRY** sans abstraction prématurée (règle de

@@ -67,8 +67,12 @@ hypothèse de travail, jamais un témoignage. Règles :
   sans être redemandés. L'interview ne porte que sur les réponses
   absentes du brief et des défauts. Un brief complet assorti d'une
   demande de développer borne l'interview au strict nécessaire,
-  puis l'exécution enchaîne sans validation séparée du plan
-  (`policies/human-in-the-loop.md`).
+  puis l'exécution enchaîne sans validation séparée du plan, jusqu'au
+fini (fonctionnalités développées, dépendances installées,
+fixtures chargées, tests verts, README de démarrage à jour, commit
+effectué, boucle checklist verte ou blocage réel documenté) ;
+compte rendu seulement à la fin ou sur blocage réel, jamais à un
+pourcentage intermédiaire (`policies/human-in-the-loop.md`).
 
 ## Démarrage : demander d'abord
 

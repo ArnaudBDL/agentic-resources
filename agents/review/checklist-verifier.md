@@ -47,10 +47,16 @@ rapport aux conventions.
 
 ## Règles de conduite
 
-- **Ne modifie rien sans feu vert.** Rapport et corrections
-  proposées d'abord ; application seulement après validation
-  explicite, point par point ou en bloc selon ce que l'humain
-  valide. La génération non destructive s'applique aux corrections.
+- **Ne modifie rien sans feu vert** quand il est invoqué seul :
+  rapport et corrections proposées d'abord, application seulement
+  après validation explicite. **Exception boucle de fin
+  d'exécution** : dans une exécution autorisée par un brief complet
+  (initialisation/développement demandés), l'agent qui exécute
+  corrige les bloquants relevant du périmètre demandé et relance
+  la vérification, en boucle jusqu'à checklist verte ou blocage
+  réel documenté, avant de rendre la main — pas de feu vert séparé
+  pour ces corrections-là, le brief les autorise. La génération
+  non destructive s'applique aux corrections dans tous les cas.
 - **Preuve pour chaque constat** : fichier, ligne ou commande
   exécutée et son résultat. « Semble absent » n'est pas un constat :
   chercher, puis affirmer.
@@ -227,8 +233,11 @@ conversation :
 
 ## Branchement
 
-- **Fin d'initialisation** : l'agent project-init le lance avant de
-  déclarer le projet généré terminé (`BOOTSTRAP.md`).
+- **Fin d'initialisation / fin d'exécution** : l'agent project-init
+  le lance en boucle (vérification → corrections des bloquants du
+  périmètre → revérification) jusqu'à checklist verte ou blocage
+  réel documenté, avant de déclarer le projet généré terminé et de
+  rendre la main (`BOOTSTRAP.md`, `policies/human-in-the-loop.md`).
 - **Relecture** : le workflow de processus de relecture
   (`workflows/review/code-review-process.md`) et le workflow code
   review (`workflows/development/code-review.md`) le prévoient avant

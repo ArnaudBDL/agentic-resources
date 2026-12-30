@@ -33,7 +33,12 @@ TODO commande build
   structurant incomplet/ambigu, décision non couverte, action
   sensible/irréversible, écrasement, secret ou paiement réel.
   Ne pas s'arrêter à un pourcentage : aller au bout ou dire
-  précisément le blocage.
+  précisément le blocage. Compte rendu seulement à la fin ou sur
+  blocage réel documenté. Fini = fonctionnalités du brief
+  développées, dépendances installées, fixtures chargées, tests
+  verts, README de démarrage à jour, commit effectué. Boucle
+  checklist en fin d'exécution jusqu'à checklist verte ou blocage
+  réel documenté, puis seulement rendre la main.
 - Ajout Git sélectif, jamais d'ajout global aveugle ; contrôle
   secrets avant commit ; aucun secret dans le dépôt.
 - Branches : une branche par feature, merge dans `dev` une fois
@@ -75,7 +80,10 @@ TODO commande build
 - Avant livraison ou mise en production : agent
   `checklist-verifier` (`.github/agents/checklist-verifier.agent.md`)
   contre les checklists de la bibliothèque, rapport bloquant /
-  non bloquant, corrections seulement après feu vert.
+  non bloquant. Dans une exécution autorisée par le brief, boucle
+  corrections des bloquants du périmètre + revérification jusqu'à
+  checklist verte ou blocage réel documenté ; invoqué seul,
+  corrections seulement après feu vert.
 
 ## Pointeurs## Pointeurs
 

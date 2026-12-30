@@ -71,9 +71,31 @@ périmètre explicitement limité par le brief est respecté tel quel :
 il ne déclenche pas de question, il borne l'exécution.
 
 Avancement : l'agent ne s'arrête pas à un pourcentage ni à une
-étape intermédiaire présentée comme un résultat. Il va au bout du
-périmètre demandé, ou dit précisément ce qui bloque, ce qui a été
-fait, et ce qui reste.
+étape intermédiaire présentée comme un résultat — un compte rendu
+« initialisation commencée, X % fait, reste à développer » n'est
+pas une fin d'exécution. Le compte rendu ne vient qu'à la fin, ou
+sur blocage réel documenté (ce qui bloque, ce qui a été fait, ce
+qui reste, ce qu'il faut pour débloquer). Si le brief demande de
+présenter un plan avant de développer, le plan se présente
+brièvement et le développement enchaîne dans la même exécution,
+sauf demande explicite d'attendre une validation.
+
+**Définition de fini** : fonctionnalités du brief développées,
+dépendances installées, fixtures chargées, tests verts, README de
+démarrage à jour, commit effectué. Tant qu'un de ces points manque
+sans blocage réel documenté, l'exécution n'est pas terminée et
+l'agent continue — il ne rend pas la main sur un état partiel
+présenté comme un résultat.
+
+**Boucle checklist en fin d'exécution** : avant de rendre la main,
+l'agent lance le `checklist-verifier` sur le projet généré, corrige
+les constats bloquants relevant du périmètre demandé, relance la
+vérification, et boucle ainsi jusqu'à checklist verte ou blocage
+réel documenté (constat, preuve, ce qui manque pour débloquer).
+Seulement ensuite, compte rendu final. Dans cette boucle, les
+corrections du périmètre autorisé par le brief ne demandent pas de
+feu vert séparé ; le verifier invoqué seul, hors exécution
+autorisée, reste en rapport sans modification.
 
 Questions d'initialisation obligatoires (détail dans
 `BOOTSTRAP.md`) : admin nécessaire ? admin seule ou admin + manager ? (défaut oui présumé, évaluer et demander ; un seul espace deux niveaux — manager quotidien limité, admin complet — les deux dès utilisateurs métier non techniques, admin seule mono-utilisateur), interview des métiers à démarrer ou non, EJS ou HTML,

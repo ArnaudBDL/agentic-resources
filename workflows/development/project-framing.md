@@ -436,7 +436,12 @@ capitalisés.
 - Génération de fichiers : plan présenté brièvement, diff
   prévisualisé, application ensuite dans la même exécution,
   jamais d'écrasement silencieux. Ne pas s'arrêter à un
-  pourcentage : aller au bout du périmètre demandé, ou dire
+  pourcentage : aller au bout du périmètre demandé (fini =
+  fonctionnalités développées, dépendances installées, fixtures
+  chargées, tests verts, README de démarrage à jour, commit
+  effectué ; boucle checklist-verifier en fin d'exécution jusqu'à
+  checklist verte ou blocage réel documenté ; compte rendu
+  seulement à la fin ou sur blocage réel), ou dire
   précisément le blocage.
 
 ## Annexe — Checklist des 13 phases, mappée sur les cinq temps

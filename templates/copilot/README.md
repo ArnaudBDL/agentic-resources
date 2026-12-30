@@ -30,7 +30,11 @@ possible, ils ne se contredisent pas.
    dépendances, génération, développement, tests — sans attendre
    une validation séparée du plan. Il ne bloque que sur un point
    structurant incomplet/ambigu, une action sensible, un
-   écrasement, un secret ou un paiement réel.
+   écrasement, un secret ou un paiement réel. Il ne s'arrête pas à
+   un pourcentage : compte rendu seulement à la fin (fonctionnalités
+   développées, dépendances installées, fixtures chargées, tests
+   verts, README de démarrage à jour, commit effectué, boucle
+   checklist-verifier verte) ou sur blocage réel documenté.
 4. Vérifier qu'il lit bien le clone local de la bibliothèque
    (BOOTSTRAP, registry) au chemin indiqué dans le fichier copié.
 
