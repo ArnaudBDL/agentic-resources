@@ -450,3 +450,181 @@ resources:
       - secrets-hygiene-policy
     status: draft
     maturity: experimental
+  - id: php-skill
+    name: 'php'
+    description: >
+      Write modern PHP in a created project, with or without a framework:
+      strict types, single front controller under public, PSR-4 autoloading,
+      prepared PDO queries, hardened sessions and CSRF protection.
+    path: skills/languages/php/SKILL.md
+    tags:
+      - php
+      - language
+      - backend
+      - security
+    technologies:
+      - php
+      - composer
+      - pdo
+    capabilities:
+      - php-development
+      - front-controller
+      - csrf-protection
+    dependencies:
+      - php-convention
+      - user-identity-convention
+      - anti-phishing-memo-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: sql-skill
+    name: 'sql'
+    description: >
+      Write, review and optimize safe readable SQL for a created project's
+      relational databases: bound parameters only, explicit joins,
+      deterministic pagination, and execution-plan driven indexing.
+    path: skills/languages/sql/SKILL.md
+    tags:
+      - sql
+      - database
+      - queries
+      - performance
+    technologies:
+      - sql
+      - postgresql
+    capabilities:
+      - query-writing
+      - query-optimization
+      - execution-plans
+    dependencies:
+      - postgresql-convention
+      - naming-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: html-skill
+    name: 'html'
+    description: >
+      Write semantic accessible HTML for a created project's views: landmark
+      structure, labelled forms, keyboard support, ARIA only when native
+      elements fall short, and clean document metadata.
+    path: skills/languages/html/SKILL.md
+    tags:
+      - html
+      - frontend
+      - accessibility
+      - semantics
+    technologies:
+      - html
+    capabilities:
+      - semantic-markup
+      - accessibility
+      - accessible-forms
+    dependencies:
+      - view-organization-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: css-skill
+    name: 'css'
+    description: >
+      Write a created project's styles in SCSS by default: design tokens as
+      the single source of values, layouts separated from shared components,
+      mobile-first responsive rules, and theming.
+    path: skills/languages/css/SKILL.md
+    tags:
+      - css
+      - scss
+      - frontend
+      - design-tokens
+    technologies:
+      - scss
+      - css
+    capabilities:
+      - design-tokens
+      - responsive-layout
+      - shared-components-styling
+    dependencies:
+      - view-organization-convention
+      - angular-layouts-shared-components-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: phpunit-skill
+    name: 'phpunit'
+    description: >
+      Write and run PHPUnit tests for a created PHP project: unit, integration
+      and functional suites, test doubles, deterministic data, and regression
+      tests written before bug fixes.
+    path: skills/testing/phpunit/SKILL.md
+    tags:
+      - phpunit
+      - php
+      - testing
+    technologies:
+      - phpunit
+      - php
+    capabilities:
+      - unit-testing
+      - integration-testing
+      - regression-testing
+    dependencies:
+      - php-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: postgresql-skill
+    name: 'postgresql'
+    description: >
+      Design, migrate and operate PostgreSQL in a created project: schema and
+      constraints, safe migrations, index diagnostics with execution plans,
+      least-privilege roles, and proven restore procedures.
+    path: skills/databases/postgresql/SKILL.md
+    tags:
+      - postgresql
+      - database
+      - operations
+      - migrations
+    technologies:
+      - postgresql
+    capabilities:
+      - database-design
+      - database-migrations
+      - slow-query-diagnosis
+    dependencies:
+      - postgresql-convention
+      - sql-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: rest-api-skill
+    name: 'rest-api'
+    description: >
+      Design and implement a REST API in a created project: resource routes, a
+      uniform error format, bounded pagination, authentication and
+      authorization, idempotent writes, and a versioned contract.
+    path: skills/integrations/rest-api/SKILL.md
+    tags:
+      - rest
+      - api
+      - http
+      - integration
+    technologies:
+      - http
+      - openapi
+    capabilities:
+      - api-design
+      - error-format
+      - idempotency
+    dependencies:
+      - authentication-convention
+      - general-backend-structure-convention
+    status: draft
+    maturity: experimental
+

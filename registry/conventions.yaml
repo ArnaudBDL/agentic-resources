@@ -565,3 +565,127 @@ resources:
       - expressjs-convention
     status: draft
     maturity: experimental
+  - id: typescript-convention
+    name: 'TypeScript'
+    description: >
+      Strict TypeScript conventions for created projects: strict compiler
+      options, any forbidden unless justified at a typed boundary, shared
+      types and DTO contracts, discriminated unions, runtime validation of
+      external data. Versions are chosen during the framing interview.
+    path: conventions/languages/typescript.md
+    tags:
+      - typescript
+      - language
+      - strict
+      - types
+    technologies:
+      - typescript
+    capabilities:
+      - strict-typing
+      - shared-types
+      - runtime-validation
+    dependencies:
+      - naming-convention
+      - formatting-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: javascript-convention
+    name: 'JavaScript'
+    description: >
+      Modern JavaScript conventions for created projects when TypeScript is
+      not selected: ES modules by default, async/await discipline, explicit
+      error handling, and JSDoc types on every exported function.
+    path: conventions/languages/javascript.md
+    tags:
+      - javascript
+      - language
+      - esm
+      - jsdoc
+    technologies:
+      - javascript
+    capabilities:
+      - esm-modules
+      - async-error-handling
+      - jsdoc-typing
+    dependencies:
+      - naming-convention
+      - formatting-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: go-convention
+    name: 'Go'
+    description: >
+      Go conventions for created projects: imposed apps layout with cmd and
+      internal packages, a single deployable binary, error wrapping with
+      percent-w, context propagation, and bounded concurrency.
+    path: conventions/languages/go.md
+    tags:
+      - go
+      - language
+      - backend
+      - binary
+    technologies:
+      - go
+    capabilities:
+      - go-project-layout
+      - error-wrapping
+      - context-propagation
+    dependencies:
+      - naming-convention
+      - formatting-convention
+      - project-root-organization-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: postgresql-convention
+    name: 'PostgreSQL'
+    description: >
+      PostgreSQL conventions for created projects: constrained schema and
+      naming, versioned backward-compatible migrations, query-driven indexes,
+      least-privilege roles, and tested backup and restore.
+    path: conventions/databases/postgresql.md
+    tags:
+      - postgresql
+      - database
+      - migrations
+      - backup
+    technologies:
+      - postgresql
+    capabilities:
+      - schema-design
+      - database-migrations
+      - backup-restore
+    dependencies:
+      - naming-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: mongodb-convention
+    name: 'MongoDB'
+    description: >
+      MongoDB conventions for created projects: embed versus reference
+      decision rules, server-side schema validation, query-driven indexes,
+      least-privilege access, and tested backup and restore.
+    path: conventions/databases/mongodb.md
+    tags:
+      - mongodb
+      - database
+      - documents
+      - validation
+    technologies:
+      - mongodb
+    capabilities:
+      - document-modeling
+      - schema-validation
+      - database-indexing
+    dependencies:
+      - naming-convention
+    status: draft
+    maturity: experimental
+
