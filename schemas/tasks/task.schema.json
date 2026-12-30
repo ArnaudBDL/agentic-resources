@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentic-resources/schemas/tasks/task.schema.json",
+  "title": "Kanban Task Metadata",
+  "description": "Métadonnées d'une tâche du board TASKS.md (extension Markdown Kanban Roadmap). Propriétés fermées : aucune propriété hors de cette liste, et notamment aucune propriété status — l'état d'une tâche est la colonne du board (BACKLOG, DOING, REVIEW, DONE, PAUSED). Règles de rédaction : skill kanban-tasks.",
+  "additionalProperties": false,
+  "examples": [
+    {
+      "column": "DOING",
+      "defaultExpanded": true,
+      "detail": "./tasks/T-001.md",
+      "due": "2026-05-15",
+      "id": "T-001",
+      "milestone": "sprint-26-05_1",
+      "priority": "high",
+      "start": "2026-05-04",
+      "tags": [
+        "frontend",
+        "validation"
+      ],
+      "title": "Ajouter la validation du formulaire de contact",
+      "workload": "Medium"
+    },
+    {
+      "column": "BACKLOG",
+      "id": "T-004",
+      "priority": "low",
+      "tags": [
+        "backend",
+        "export"
+      ],
+      "title": "Étudier l'export des données au format CSV"
+    }
+  ],
+  "properties": {
+    "column": {
+      "description": "État de la tâche, porté par la colonne du board dans laquelle elle se trouve. Présent dans la représentation machine d'une tâche extraite du board ; ce n'est pas une propriété écrite dans TASKS.md (aucune propriété status n'est autorisée). NOTAS est exclue : cette colonne ne contient pas de tâches.",
+      "enum": [
+        "BACKLOG",
+        "DOING",
+        "REVIEW",
+        "DONE",
+        "PAUSED"
+      ],
+      "type": "string"
+    },
+    "defaultExpanded": {
+      "default": true,
+      "description": "Affichage déplié de la tâche dans l'extension. Vrai par défaut ; ne passer à false que pour les tâches longues ou terminées qui encombrent le board.",
+      "type": "boolean"
+    },
+    "detail": {
+      "description": "Chemin relatif du fichier de détail, ./tasks/T-XXX.md, avec le même identifiant que la tâche. Renseigné implique que le fichier existe et respecte la structure steps (checklist) + bloc de description. La correspondance entre l'identifiant du chemin et la propriété id est un contrôle applicatif, hors schéma.",
+      "examples": [
+        "./tasks/T-001.md"
+      ],
+      "pattern": "^\\./tasks/T-[0-9]{3,}\\.md$",
+      "type": "string"
+    },
+    "due": {
+      "description": "Échéance, au format YYYY-MM-DD. Quand start et due existent tous les deux, start doit être antérieure ou égale à due (contrôle applicatif, hors schéma).",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "type": "string"
+    },
+    "id": {
+      "description": "Identifiant unique et permanent de la tâche, au format T-XXX (trois chiffres minimum, jamais réutilisé après suppression). Le titre du fichier de détail reprend exactement cet identifiant : « # T-XXX ».",
+      "examples": [
+        "T-001",
+        "T-042",
+        "T-1000"
+      ],
+      "pattern": "^T-[0-9]{3,}$",
+      "type": "string"
+    },
+    "milestone": {
+      "description": "Sprint de rattachement, seul mécanisme de sprint autorisé : sprint-YY-MM_N (YY année sur deux chiffres, MM mois sur deux chiffres, N numéro du sprint dans le mois). Pas de section par sprint, pas de propriété sprint ou iteration. Absent pour une tâche en backlog non planifiée.",
+      "examples": [
+        "sprint-26-05_1",
+        "sprint-26-05_2",
+        "sprint-26-06_1"
+      ],
+      "pattern": "^sprint-[0-9]{2}-(0[1-9]|1[0-2])_[1-9][0-9]*$",
+      "type": "string"
+    },
+    "priority": {
+      "description": "Ordre de traitement relatif au board. Si tout est high, rien ne l'est : réévaluer lors de la planification du sprint.",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "type": "string"
+    },
+    "start": {
+      "description": "Date de début prévue ou réelle, au format YYYY-MM-DD. Date réelle ou engagée seulement, jamais de date de complaisance.",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "type": "string"
+    },
+    "tags": {
+      "description": "Thèmes, couches ou domaines concernés, en kebab-case minuscule. Dans TASKS.md : tags: [frontend, validation]. Peu de tags, stables ; ils ne remplacent pas la spécification.",
+      "examples": [
+        [
+          "frontend",
+          "validation"
+        ],
+        [
+          "backend",
+          "api"
+        ]
+      ],
+      "items": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "title": {
+      "description": "Titre d'action de la tâche, porté par le titre Markdown ### du board. Présent dans la représentation machine d'une tâche extraite du board ; ce n'est pas une propriété écrite dans TASKS.md.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "updated": {
+      "description": "Date du dernier changement significatif d'état, notamment passage en REVIEW, DONE ou PAUSED, au format YYYY-MM-DD.",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "type": "string"
+    },
+    "workload": {
+      "description": "Effort estimé, grossier et honnête. Estime l'effort, pas la durée calendaire. Extreme signale presque toujours une tâche à découper.",
+      "enum": [
+        "Easy",
+        "Medium",
+        "Hard",
+        "Extreme"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "tags",
+    "priority"
+  ],
+  "type": "object"
+}

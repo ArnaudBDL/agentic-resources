@@ -296,3 +296,24 @@ resources:
       - human-in-the-loop-policy
     status: draft
     maturity: experimental
+  - id: kanban-tasks-skill
+    name: Kanban Tasks
+    description: >
+      Creates and maintains a TASKS.md board compatible with the Markdown
+      Kanban Roadmap extension: closed task properties, sprint milestones,
+      detail files and pre-delivery checks.
+    path: skills/methodology/kanban-tasks/SKILL.md
+    tags:
+      - methodology
+      - kanban
+      - tasks
+    technologies: []
+    capabilities:
+      - kanban-management
+    dependencies:
+      - specifications-convention
+      - tasks-board-template
+      - task-detail-template
+      - task-schema
+    status: draft
+    maturity: experimental

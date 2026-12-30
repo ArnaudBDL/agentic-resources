@@ -271,3 +271,37 @@ resources:
       - formatting-convention
     status: draft
     maturity: experimental
+  - id: tasks-board-template
+    name: Tasks Board Template
+    description: >
+      Ready-to-copy TASKS.md board template with the mandatory columns and a
+      generic worked example.
+    path: templates/documentation/specifications/tasks-board.md
+    tags:
+      - template
+      - kanban
+      - tasks
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - kanban-tasks-skill
+    status: draft
+    maturity: experimental
+  - id: task-detail-template
+    name: Task Detail Template
+    description: >
+      Template for a task detail file with steps checklist and description
+      block.
+    path: templates/documentation/specifications/task-detail.md
+    tags:
+      - template
+      - kanban
+      - tasks
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - kanban-tasks-skill
+    status: draft
+    maturity: experimental

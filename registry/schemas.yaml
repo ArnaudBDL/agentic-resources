@@ -70,3 +70,18 @@ resources:
     dependencies: []
     status: draft
     maturity: experimental
+  - id: task-schema
+    name: Kanban Task
+    description: >
+      JSON Schema contract for kanban task metadata: identifier, tags,
+      priority, workload, milestone, dates and detail file.
+    path: schemas/tasks/task.schema.json
+    tags:
+      - tasks
+      - kanban
+    technologies: []
+    capabilities:
+      - task-validation
+    dependencies: []
+    status: draft
+    maturity: experimental
