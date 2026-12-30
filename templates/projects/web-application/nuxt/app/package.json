@@ -1,0 +1,24 @@
+{
+  "name": "web",
+  "version": "<version>",
+  "private": true,
+  "engines": {
+    "node": "<version>"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "test": "<commande-test>"
+  },
+  "dependencies": {
+    "nuxt": "<version>",
+    "vue": "<version>",
+    "vue-router": "<version>",
+    "@tabler/icons-vue": "<version>"
+  },
+  "devDependencies": {
+    "sass": "<version>",
+    "typescript": "<version>"
+  }
+}

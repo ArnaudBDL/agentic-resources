@@ -1,8 +1,1 @@
-// Test de fumée de la route racine (<outil-test> à l'interview).
-import { describe, it, expect } from '<outil-test>';
-
-describe('route /', () => {
-  it('est définie', () => {
-    expect(true).toBe(true); // TODO: rendu réel
-  });
-});
+// TODO: supprimer le fichier — déplacé vers templates/projects/web-application/sveltekit/app/src/routes/page.test.ts (app/ en mono-application, .database/ à la racine).

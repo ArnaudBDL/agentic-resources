@@ -1,0 +1,25 @@
+{
+  "name": "web",
+  "version": "<version>",
+  "private": true,
+  "engines": {
+    "node": "<version>"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "<commande-test>",
+    "lint": "<commande-lint>"
+  },
+  "dependencies": {
+    "next": "<version>",
+    "react": "<version>",
+    "react-dom": "<version>",
+    "@tabler/icons-react": "<version>"
+  },
+  "devDependencies": {
+    "sass": "<version>",
+    "typescript": "<version>"
+  }
+}

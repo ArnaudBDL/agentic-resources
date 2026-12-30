@@ -1,4 +1,1 @@
-// Package jobs : un gestionnaire par type de tâche.
-// Chaque gestionnaire est idempotent : rejouer la même tâche
-// ne doit pas produire d'effet en double.
-package jobs
+// TODO: supprimer le fichier — déplacé vers templates/projects/background-worker/go/app/internal/jobs/jobs.go (app/ en mono-application, .database/ à la racine).

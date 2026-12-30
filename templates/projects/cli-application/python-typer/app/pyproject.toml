@@ -1,0 +1,11 @@
+[project]
+name = "cli"
+version = "<version>"
+requires-python = "<version>"
+dependencies = [
+  "typer==<version>",
+]
+
+[build-system]
+requires = ["<build-backend>==<version>"]
+build-backend = "<build-backend>"

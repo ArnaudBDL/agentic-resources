@@ -1,8 +1,1 @@
-// Test de fumée du composant racine (<outil-test> choisi à l'interview).
-import { describe, it, expect } from '<outil-test>';
-
-describe('App', () => {
-  it('se monte sans erreur', () => {
-    expect(true).toBe(true); // TODO: rendu réel
-  });
-});
+# TODO: supprimer le fichier — déplacé vers templates/projects/web-application/react-vite/app/src/App.test.tsx (app/ en mono-application, .database/ à la racine).

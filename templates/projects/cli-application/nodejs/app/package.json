@@ -1,0 +1,17 @@
+{
+  "name": "cli",
+  "version": "<version>",
+  "private": true,
+  "engines": {
+    "node": "<version>"
+  },
+  "scripts": {
+    "build": "<commande-build>",
+    "start": "node dist/main.js",
+    "test": "<commande-test>"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "<version>"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "api",
+  "version": "<version>",
+  "private": true,
+  "engines": {
+    "node": "<version>"
+  },
+  "scripts": {
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "build": "nest build",
+    "test": "<commande-test>"
+  },
+  "dependencies": {
+    "@nestjs/common": "<version>",
+    "@nestjs/core": "<version>",
+    "@nestjs/platform-express": "<version>"
+  },
+  "devDependencies": {
+    "typescript": "<version>"
+  }
+}

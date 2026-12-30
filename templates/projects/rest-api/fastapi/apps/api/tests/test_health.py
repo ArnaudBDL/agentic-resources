@@ -1,10 +1,1 @@
-"""Test de fumée de l'endpoint de santé."""
-from fastapi.testclient import TestClient
-
-from app.main import app
-
-client = TestClient(app)
-
-
-def test_health():
-    assert client.get("/health").json() == {"status": "ok"}
+# TODO: supprimer le fichier — déplacé vers templates/projects/rest-api/fastapi/app/tests/test_health.py (app/ en mono-application, .database/ à la racine).

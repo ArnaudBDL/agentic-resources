@@ -1,6 +1,1 @@
-"""Test de fumée : l'application se crée."""
-from app import create_app
-
-
-def test_application_se_cree():
-    assert create_app({"TESTING": True}) is not None
+# TODO: supprimer le fichier — déplacé vers templates/projects/web-application/flask/app/tests/test_smoke.py (app/ en mono-application, .database/ à la racine).

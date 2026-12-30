@@ -1,7 +1,3 @@
 {
-  "manifest_version": 3,
-  "name": "<nom-de-l-extension>",
-  "version": "<version>",
-  "description": "<description-courte>",
-  "permissions": []
+  "TODO": "TODO: supprimer le fichier — déplacé vers templates/projects/browser-extension/typescript/app/public/manifest.json (app/ en mono-application, .database/ à la racine)."
 }

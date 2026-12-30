@@ -1,11 +1,1 @@
-"""Point d'entrée FastAPI — squelette."""
-from fastapi import FastAPI
-
-app = FastAPI(title="<nom-du-projet>", version="<version>")
-
-
-@app.get("/health", tags=["system"])
-def health() -> dict[str, str]:
-    return {"status": "ok"}
-
-# TODO: monter les routeurs de domaine sous /api/v1.
+# TODO: supprimer le fichier — déplacé vers templates/projects/rest-api/fastapi/app/app/main.py (app/ en mono-application, .database/ à la racine).

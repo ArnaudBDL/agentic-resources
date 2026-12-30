@@ -1,10 +1,1 @@
-#!/usr/bin/env python
-"""Point d'entrée de gestion Django — squelette."""
-import os
-import sys
-
-if __name__ == "__main__":
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
-    from django.core.management import execute_from_command_line
-
-    execute_from_command_line(sys.argv)
+# TODO: supprimer le fichier — déplacé vers templates/projects/web-application/django/app/manage.py (app/ en mono-application, .database/ à la racine).

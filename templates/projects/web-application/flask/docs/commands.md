@@ -12,7 +12,7 @@ flask --app app run --debug
 - Déploiement : feu vert humain avant publication.
 
 ```bash
-# Manifeste front (apps/web/package.json) : sass, @tabler/icons, compilateur retenu
+# Manifeste front (app/package.json) : sass, @tabler/icons, compilateur retenu
 npm install
 npm run build:css   # assets/scss/main.scss -> répertoire static/ servi
 npm run watch:css

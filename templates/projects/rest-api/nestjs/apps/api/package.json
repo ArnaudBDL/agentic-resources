@@ -1,22 +1,3 @@
 {
-  "name": "api",
-  "version": "<version>",
-  "private": true,
-  "engines": {
-    "node": "<version>"
-  },
-  "scripts": {
-    "start": "nest start",
-    "start:dev": "nest start --watch",
-    "build": "nest build",
-    "test": "<commande-test>"
-  },
-  "dependencies": {
-    "@nestjs/common": "<version>",
-    "@nestjs/core": "<version>",
-    "@nestjs/platform-express": "<version>"
-  },
-  "devDependencies": {
-    "typescript": "<version>"
-  }
+  "TODO": "TODO: supprimer le fichier — déplacé vers templates/projects/rest-api/nestjs/app/package.json (app/ en mono-application, .database/ à la racine)."
 }

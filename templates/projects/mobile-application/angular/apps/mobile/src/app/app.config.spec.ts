@@ -1,8 +1,1 @@
-// Test de fumée de la configuration racine (<outil-test> à l'interview).
-import { appConfig } from './app.config';
-
-describe('appConfig', () => {
-  it('déclare ses fournisseurs', () => {
-    expect(appConfig.providers.length).toBeGreaterThan(0);
-  });
-});
+// TODO: supprimer le fichier — déplacé vers templates/projects/mobile-application/angular/app/src/app/app.config.spec.ts (app/ en mono-application, .database/ à la racine).

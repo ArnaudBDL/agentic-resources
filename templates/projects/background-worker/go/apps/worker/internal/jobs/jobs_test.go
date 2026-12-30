@@ -1,7 +1,1 @@
-package jobs
-
-import "testing"
-
-func TestSquelette(t *testing.T) {
-	// TODO: tester l'idempotence d'un gestionnaire réel.
-}
+// TODO: supprimer le fichier — déplacé vers templates/projects/background-worker/go/app/internal/jobs/jobs_test.go (app/ en mono-application, .database/ à la racine).

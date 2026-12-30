@@ -1,9 +1,1 @@
-// Arrière-plan de l'extension — squelette.
-// Écouter les messages typés du popup et des scripts de contenu.
-type Message = { type: 'ping' };
-
-function handle(message: Message): string {
-  return message.type === 'ping' ? 'pong' : 'inconnu';
-}
-
-export { handle };
+// TODO: supprimer le fichier — déplacé vers templates/projects/browser-extension/typescript/app/src/background/main.ts (app/ en mono-application, .database/ à la racine).

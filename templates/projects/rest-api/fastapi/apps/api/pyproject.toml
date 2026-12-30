@@ -1,13 +1,1 @@
-[project]
-name = "api"
-version = "<version>"
-requires-python = "<version>"
-dependencies = [
-  "fastapi==<version>",
-  "uvicorn==<version>",
-  "pydantic==<version>",
-]
-
-[build-system]
-requires = ["<build-backend>==<version>"]
-build-backend = "<build-backend>"
+# TODO: supprimer le fichier — déplacé vers templates/projects/rest-api/fastapi/app/pyproject.toml (app/ en mono-application, .database/ à la racine).

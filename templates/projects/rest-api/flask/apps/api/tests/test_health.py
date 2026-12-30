@@ -1,7 +1,1 @@
-"""Test de fumée de l'endpoint de santé."""
-from app import create_app
-
-
-def test_health():
-    client = create_app({"TESTING": True}).test_client()
-    assert client.get("/health").get_json() == {"status": "ok"}
+# TODO: supprimer le fichier — déplacé vers templates/projects/rest-api/flask/app/tests/test_health.py (app/ en mono-application, .database/ à la racine).

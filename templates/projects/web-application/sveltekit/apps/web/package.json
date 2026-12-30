@@ -1,24 +1,3 @@
 {
-  "name": "web",
-  "version": "<version>",
-  "private": true,
-  "engines": {
-    "node": "<version>"
-  },
-  "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
-    "preview": "vite preview",
-    "test": "<commande-test>"
-  },
-  "dependencies": {
-    "@sveltejs/kit": "<version>",
-    "svelte": "<version>",
-    "vite": "<version>",
-    "@tabler/icons-svelte": "<version>"
-  },
-  "devDependencies": {
-    "sass": "<version>",
-    "typescript": "<version>"
-  }
+  "TODO": "TODO: supprimer le fichier — déplacé vers templates/projects/web-application/sveltekit/app/package.json (app/ en mono-application, .database/ à la racine)."
 }

@@ -1,12 +1,1 @@
-[project]
-name = "web"
-version = "<version>"
-requires-python = "<version>"
-dependencies = [
-  "django==<version>",
-  "gunicorn==<version>",
-]
-
-[build-system]
-requires = ["<build-backend>==<version>"]
-build-backend = "<build-backend>"
+# TODO: supprimer le fichier — déplacé vers templates/projects/web-application/django/app/pyproject.toml (app/ en mono-application, .database/ à la racine).

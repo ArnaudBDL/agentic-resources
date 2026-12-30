@@ -1,8 +1,2 @@
 <?php
-// Routes API versionnées — squelette.
-use Illuminate\Support\Facades\Route;
-
-Route::prefix('v1')->group(function () {
-    Route::get('/health', fn () => response()->json(['status' => 'ok']));
-    // TODO: ressources du domaine, protégées par authentification.
-});
+// TODO: supprimer le fichier — déplacé vers templates/projects/rest-api/laravel/app/routes/api.php (app/ en mono-application, .database/ à la racine).

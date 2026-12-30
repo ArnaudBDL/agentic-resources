@@ -1,9 +1,1 @@
-// Test de fumée : la page d'accueil se rend sans erreur.
-// Outil de test choisi à l'interview (<outil-test>).
-import { describe, it, expect } from '<outil-test>';
-
-describe('HomePage', () => {
-  it('est définie', () => {
-    expect(true).toBe(true); // TODO: rendu réel du composant
-  });
-});
+# TODO: supprimer le fichier — déplacé vers templates/projects/web-application/nextjs/app/src/app/page.test.tsx (app/ en mono-application, .database/ à la racine).

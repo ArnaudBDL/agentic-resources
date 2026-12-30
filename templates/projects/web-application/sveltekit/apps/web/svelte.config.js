@@ -1,8 +1,1 @@
-// Configuration SvelteKit — squelette ; adaptateur choisi à l'interview.
-const config = {
-  kit: {
-    // adapter: <adaptateur-de-deploiement>,
-  },
-};
-
-export default config;
+// TODO: supprimer le fichier — déplacé vers templates/projects/web-application/sveltekit/app/svelte.config.js (app/ en mono-application, .database/ à la racine).

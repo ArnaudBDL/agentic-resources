@@ -1,4 +1,1 @@
-"""Point d'entrée WSGI de l'API — squelette."""
-from app import create_app
-
-app = create_app()
+# TODO: supprimer le fichier — déplacé vers templates/projects/rest-api/flask/app/wsgi.py (app/ en mono-application, .database/ à la racine).

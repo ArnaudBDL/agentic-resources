@@ -1,22 +1,3 @@
 {
-  "name": "mobile",
-  "version": "<version>",
-  "private": true,
-  "engines": {
-    "node": "<version>"
-  },
-  "scripts": {
-    "start": "ng serve",
-    "build": "ng build",
-    "sync": "<commande-sync-native>",
-    "test": "<commande-test>"
-  },
-  "dependencies": {
-    "@angular/core": "<version>",
-    "@angular/router": "<version>",
-    "@capacitor/core": "<version>"
-  },
-  "devDependencies": {
-    "typescript": "<version>"
-  }
+  "TODO": "TODO: supprimer le fichier — déplacé vers templates/projects/mobile-application/angular/app/package.json (app/ en mono-application, .database/ à la racine)."
 }

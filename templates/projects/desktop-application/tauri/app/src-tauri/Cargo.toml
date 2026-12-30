@@ -1,0 +1,7 @@
+[package]
+name = "desktop"
+version = "<version>"
+edition = "<version>"
+
+[dependencies]
+tauri = "<version>"

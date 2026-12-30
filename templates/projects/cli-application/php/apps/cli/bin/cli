@@ -1,12 +1,1 @@
-#!/usr/bin/env php
-<?php
-// Point d'entrée CLI — squelette.
-declare(strict_types=1);
-
-$args = array_slice($argv, 1);
-if ($args === [] || in_array('--help', $args, true)) {
-    echo "Usage : <nom-cli> <commande> [options]\n";
-    exit(0);
-}
-fwrite(STDERR, "Commande inconnue : {$args[0]}\n");
-exit(2);
+# TODO: supprimer le fichier — déplacé vers templates/projects/cli-application/php/app/bin/cli (app/ en mono-application, .database/ à la racine).

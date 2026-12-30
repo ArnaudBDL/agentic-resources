@@ -1,17 +1,3 @@
 {
-  "name": "cli",
-  "version": "<version>",
-  "private": true,
-  "engines": {
-    "node": "<version>"
-  },
-  "scripts": {
-    "build": "<commande-build>",
-    "start": "node dist/main.js",
-    "test": "<commande-test>"
-  },
-  "dependencies": {},
-  "devDependencies": {
-    "typescript": "<version>"
-  }
+  "TODO": "TODO: supprimer le fichier — déplacé vers templates/projects/cli-application/nodejs/app/package.json (app/ en mono-application, .database/ à la racine)."
 }

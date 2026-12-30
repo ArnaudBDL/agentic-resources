@@ -1,0 +1,13 @@
+[project]
+name = "api"
+version = "<version>"
+requires-python = "<version>"
+dependencies = [
+  "django==<version>",
+  "djangorestframework==<version>",
+  "gunicorn==<version>",
+]
+
+[build-system]
+requires = ["<build-backend>==<version>"]
+build-backend = "<build-backend>"

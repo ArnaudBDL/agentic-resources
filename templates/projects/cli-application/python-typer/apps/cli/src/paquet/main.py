@@ -1,14 +1,1 @@
-"""Point d'entrée CLI Typer — squelette."""
-import typer
-
-app = typer.Typer(help="<description-de-l-outil>")
-
-
-@app.command()
-def saluer(nom: str = "monde") -> None:
-    """Exemple de commande à remplacer par le domaine réel."""
-    typer.echo(f"Bonjour {nom}")
-
-
-if __name__ == "__main__":
-    app()
+# TODO: supprimer le fichier — déplacé vers templates/projects/cli-application/python-typer/app/src/paquet/main.py (app/ en mono-application, .database/ à la racine).

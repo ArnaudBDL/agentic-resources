@@ -1,17 +1,3 @@
 {
-  "name": "worker",
-  "version": "<version>",
-  "private": true,
-  "engines": {
-    "node": "<version>"
-  },
-  "scripts": {
-    "start": "node dist/main.js",
-    "dev": "<commande-dev>",
-    "test": "<commande-test>"
-  },
-  "dependencies": {},
-  "devDependencies": {
-    "typescript": "<version>"
-  }
+  "TODO": "TODO: supprimer le fichier — déplacé vers templates/projects/background-worker/nodejs/app/package.json (app/ en mono-application, .database/ à la racine)."
 }

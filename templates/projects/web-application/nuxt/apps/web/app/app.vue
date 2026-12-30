@@ -1,6 +1,1 @@
-<template>
-  <!-- Point d'entrée Nuxt : layout par défaut + page routée. -->
-  <NuxtLayout>
-    <NuxtPage />
-  </NuxtLayout>
-</template>
+# TODO: supprimer le fichier — déplacé vers templates/projects/web-application/nuxt/app/app/app.vue (app/ en mono-application, .database/ à la racine).

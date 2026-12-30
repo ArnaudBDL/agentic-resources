@@ -1,0 +1,12 @@
+[project]
+name = "api"
+version = "<version>"
+requires-python = "<version>"
+dependencies = [
+  "flask==<version>",
+  "gunicorn==<version>",
+]
+
+[build-system]
+requires = ["<build-backend>==<version>"]
+build-backend = "<build-backend>"

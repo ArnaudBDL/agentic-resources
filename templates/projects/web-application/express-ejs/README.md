@@ -15,7 +15,7 @@ front serait excessif.
 ```text
 package.json  .env.example
 config/{config.js,routes.js}
-database/migrations/          (hors src/)
+.database/migrations/          (hors src/)
 assets/scss/main.scss         (sources, compilées vers public/)
 src/{app.js,server.js}
 views/components/<composant>/
@@ -56,8 +56,8 @@ public/                       (servi/compilé uniquement)
   l'agent évalue et demande à l'initialisation si elle est
   nécessaire ; le squelette montre les deux espaces, retirer l'admin
   si la réponse est non (décision tracée).
-- Migrations SQL dans `database/migrations/` (hors `src/`,
-  `database/seeds/` si besoin), nommage générique provisoire en
+- Migrations SQL dans `.database/migrations/` (hors `src/`,
+  `.database/seeds/` si besoin), nommage générique provisoire en
   attendant la syntaxe maison du mainteneur.
 - Code aéré et commenté simplement : sections séparées, commentaire
   court en tête de bloc logique, pas de paraphrase.
@@ -66,7 +66,7 @@ public/                       (servi/compilé uniquement)
   logs et ce README. E-mails : SMTP configurable sans donnée d'accès
   dans le projet, transport simulé pour les tests.
 - Fixtures/seeds obligatoires si base de données
-  (`database/fixtures/`, `database/seeds/`) : catalogue et données
+  (`.database/fixtures/`, `.database/seeds/`) : catalogue et données
   métier en BDD, pas en dur dans le code ; commande documentée
   `npm run fixtures:load` ; comptes fictifs de dev `john@doe.com`
   (admin), `bob@doe.com` (user), `jane@doe.com` (contributrice),
