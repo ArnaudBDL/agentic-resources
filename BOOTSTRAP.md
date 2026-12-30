@@ -66,6 +66,44 @@ structurante non couverte, action sensible ou irréversible,
 s'arrêter à un pourcentage : aller au bout, ou dire précisément le
 blocage. Détail et autorité : `policies/human-in-the-loop.md`.
 
+## Questions d'initialisation obligatoires
+
+Si le brief y répond déjà, ne pas reposer la question. S'il est muet,
+ces points se demandent — regroupés en questions courtes — avant de
+générer, car ce sont des décisions structurantes non couvertes par
+les défauts maison ; après la réponse, l'exécution enchaîne sans
+revalider l'ensemble :
+
+1. **Admin ?** Par défaut on part du principe qu'il faut une
+   administration : évaluer le projet et demander si une admin est
+   nécessaire. Si oui : `pages/admin/` + `layout/admin/` dès la
+   génération ; si non, décision tracée.
+2. **Interview des métiers ?** Demander d'abord si l'interview
+   multi-points de vue doit démarrer ; ne pas l'imposer à chaque
+   projet. Brief complet : elle ne se lance que si elle est demandée
+   ou si un point structurant reste ouvert.
+3. **Vues serveur : EJS ou HTML ?** (projets Node rendus côté
+   serveur) Jamais choisi en silence.
+4. **Bundler assets : Vite ou Webpack ?** Pour compiler/copier
+   `assets/` (scss, images, fonts, video, audio, scripts si
+   nécessaire) vers `public/`.
+5. **Comptes : quels champs au formulaire de création de compte ?**
+   Question obligatoire dès qu'il y a des comptes ; inscription
+   légère par défaut. Et l'envoi d'e-mails : SMTP configurable sans
+   donnée d'accès dans le projet, transport simulé pour les tests,
+   mode démo/fictif signalé sans message technique public.
+6. **API ?** Pour chaque projet, demander si une version API de la
+   partie publique et de l'admin est voulue, avec documentation API
+   (OpenAPI) ; upload multipart si des fichiers sont envoyés.
+7. **Référence graphique fournie ?** La relever (structure, couleurs,
+   typographie) comme contrainte vérifiable ; tout écart signalé.
+
+Projet généré complet : workflow CI/CD GitHub Actions présent,
+`docker/` rempli avec base de données démarrable (compose par
+environnement), `.env.example`, fichier de routage lisible — ou écart
+explicite signalé pour chaque élément absent. Pas de dossier vide
+livré sans explication.
+
 ## Rôles
 
 - `agents/development/project-init.md` : conduit l'initialisation

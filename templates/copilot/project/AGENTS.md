@@ -42,6 +42,18 @@ TODO commande build
 - Login User = adresse e-mail unique, quelle que soit la stack.
 - Aucun fait ni version inventés : « à confirmer ».
 
+- Vues serveur : `views/components/<composant>/`,
+  `views/pages/site/<page>/` (dont `homepage/`),
+  `views/pages/admin/<page>/`, `views/pages/errors/`,
+  `views/layout/site/`, `views/layout/admin/` ; pas de `partials/`.
+  Assets sources dans `assets/`, compilés vers `public/` (Vite ou
+  Webpack, choix à l'initialisation). Migrations SQL dans
+  `database/migrations/`, hors `src/`. Configuration dans `config/`
+  (routage lisible), `.env` + `dotenv` côté Node, fichier de
+  démarrage = démarrage seul. Code aéré, commentaire court en tête
+  de bloc logique. Jamais de message d'infrastructure au visiteur,
+  même en démo.
+
 ## Pointeurs
 
 - Cadrage et contexte : `.ai/` (lire l'état courant avant de

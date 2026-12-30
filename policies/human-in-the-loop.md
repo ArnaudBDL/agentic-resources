@@ -75,6 +75,15 @@ Avancement : l'agent ne s'arrête pas à un pourcentage ni à une
 périmètre demandé, ou dit précisément ce qui bloque, ce qui a été
 fait, et ce qui reste.
 
+Questions d'initialisation obligatoires (détail dans
+`BOOTSTRAP.md`) : admin nécessaire ? (défaut oui présumé, évaluer et
+demander), interview des métiers à démarrer ou non, EJS ou HTML,
+Vite ou Webpack, champs du formulaire de création de compte si
+comptes, version API publique/admin avec documentation OpenAPI.
+Si le brief est muet sur l'une d'elles, c'est une décision
+structurante non couverte : question courte regroupée, puis reprise
+sans revalider l'ensemble. Si le brief y répond, ne pas reposer.
+
 ## Niveaux de décision
 
 ### Décisions imposées

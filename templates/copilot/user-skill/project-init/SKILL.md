@@ -55,6 +55,26 @@ agentic-resources, dont le clone local se trouve à :
    validation seulement pour écraser, supprimer ou trancher un
    conflit.
 
+## Questions d'initialisation obligatoires
+
+Si le brief est muet, demander (questions courtes regroupées, puis
+enchaîner) : admin nécessaire ? (défaut : oui présumé, évaluer et
+demander) ; interview des métiers à démarrer ou non (ne pas
+l'imposer à chaque projet, brief complet = enchaîner) ; EJS ou HTML
+(vues serveur Node) ; Vite ou Webpack pour compiler `assets/` vers
+`public/` ; champs du formulaire de création de compte si comptes
+(SMTP configurable sans donnée d'accès dans le projet, transport
+simulé pour les tests, démo signalée sans message technique public) ;
+version API de la partie publique et de l'admin, avec documentation
+OpenAPI (upload multipart si fichiers). Référence graphique fournie
+= contrainte vérifiable (structure, couleurs, typographie relevées,
+écarts signalés). Projet généré complet : CI/CD GitHub Actions
+présent, `docker/` rempli (base de données démarrable, compose par
+environnement), `.env.example`, routage lisible — ou écart explicite
+signalé, jamais de dossier vide sans explication, jamais de message
+d'infrastructure au visiteur même en démo. Détail : `BOOTSTRAP.md`
+de la bibliothèque.
+
 ## Règle d'exécution
 
 Brief complet + demande de créer ou de développer = autorisation

@@ -74,6 +74,18 @@ N'annoncer une famille que si elle contient au moins une ressource.
   question à l'interview seulement si le choix est structurant.
   Jamais en silence.
 
+- Questions d'initialisation obligatoires si le brief est muet :
+  admin nécessaire ? (défaut : oui présumé, évaluer et demander),
+  interview des métiers à démarrer ou non, EJS ou HTML (vues serveur
+  Node), Vite ou Webpack pour `assets/` → `public/`, champs du
+  formulaire de création de compte (si comptes), version API de la
+  partie publique et de l'admin avec documentation OpenAPI (upload
+  multipart si fichiers). Détail : `BOOTSTRAP.md`.
+- Projet généré complet : CI/CD GitHub Actions présent, `docker/`
+  rempli (base de données démarrable, compose par environnement),
+  `.env.example`, routage lisible — ou écart explicite signalé.
+  Jamais de message d'infrastructure au visiteur, même en démo.
+
 ## Validation
 
 Avant de terminer : registry cohérent (identifiants uniques,

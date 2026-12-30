@@ -70,6 +70,19 @@ hypothèse de travail, jamais un témoignage. Règles :
   puis l'exécution enchaîne sans validation séparée du plan
   (`policies/human-in-the-loop.md`).
 
+## Démarrage : demander d'abord
+
+L'interview des métiers (multi-points de vue) ne s'impose pas à
+chaque projet : **demander d'abord si elle doit démarrer**. Brief
+complet + demande de développer : pas d'interview imposée, on
+enchaîne (plan bref puis exécution) ; elle ne se lance que si elle
+est demandée ou si un point structurant reste ouvert. Dans tous les
+cas, les questions d'initialisation obligatoires du `BOOTSTRAP.md`
+(admin, EJS ou HTML, Vite ou Webpack, champs de création de compte,
+API publique/admin + OpenAPI, référence graphique) se posent si le
+brief est muet — ce sont des questions courtes, pas l'interview
+complète.
+
 ## Profondeurs
 
 Choisie à la qualification, ajustable en cours de route, tracée :
