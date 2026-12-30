@@ -116,4 +116,4 @@ complets (le modèle peut les amorcer, la logique de renouvellement
 est un chantier séparé). Fiscalité : les taux et mentions légales
 relèvent du projet et de son conseil, pas de cette skill.
 Aucun prestataire n'est imposé ; aucun secret de paiement dans
-le dépôt (`.env`, clés vides dans `.env.example`).
+le dépôt (`.env`, clés vides dans `.env.dist`).

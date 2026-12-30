@@ -100,4 +100,4 @@ découpage en applications, intégration externe) :
   une dérogation exige un ADR et un feu vert humain.
 - Ne choisit pas les versions à la place de l'interview.
 - Aucun secret, aucune donnée réelle dans les ADR : exemples
-  génériques, `.env.example` à clés vides seulement.
+  génériques, `.env.dist` à clés vides seulement.

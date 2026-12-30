@@ -70,11 +70,11 @@ commandes du projet (`docs/`), une par ligne avec leur effet.
 ## Limites
 
 - Aucun secret dans les fichiers Compose versionnés ;
-  `.env.example` clés vides, valeurs hors dépôt.
+  `.env.dist` clés vides, valeurs hors dépôt.
 - Aucun port de base de données exposé publiquement par défaut.
 - Déploiement production : feu vert humain obligatoire.
 
-- Aucun secret dans les fichiers copiés ; `.env.example` ne
+- Aucun secret dans les fichiers copiés ; `.env.dist` ne
   contient que des clés vides.
 - Génération non destructive : diff avant écrasement, fichier
   à retirer vidé avec un commentaire TODO, pas supprimé.

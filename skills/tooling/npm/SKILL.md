@@ -64,7 +64,7 @@ préciser ce qui reste non vérifié et pourquoi.
 - Génération non destructive : diff avant écrasement, feu vert
   humain avant push, publication ou déploiement.
 - Aucun secret dans le code ou la configuration versionnée ;
-  `.env.example` ne contient que des clés vides.
+  `.env.dist` ne contient que des clés vides.
 - Exemples génériques uniquement ; aucun projet réel cité.
 - Ne pas ajouter de dépendance sans utilité identifiée et
   alternative écartée en une phrase.

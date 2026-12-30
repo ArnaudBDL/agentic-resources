@@ -95,7 +95,7 @@ réellement exécutée ; dire ce qui reste non vérifié et pourquoi.
 - Génération non destructive : aucun fichier existant écrasé ou
   supprimé sans diff et feu vert humain explicite.
 - Aucun secret dans le code, les tests ou la documentation ;
-  `.env.example` ne contient que des clés vides.
+  `.env.dist` ne contient que des clés vides.
 - Aucun push, aucune publication, aucun déploiement sans feu vert.
 - Exemples génériques uniquement ; aucun projet réel cité.
 

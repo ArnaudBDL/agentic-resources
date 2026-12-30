@@ -223,7 +223,7 @@ revalider l'ensemble :
     (configurable), réponse au profil.
 
 Projet généré complet : workflow CI/CD GitHub Actions présent,
-`docker/` **obligatoire, jamais absent ni vide** : compose fonctionnel base de données et services (application si pertinent), `.env.example` aligné, commande de démarrage dans le README, vérification que la base démarre ; pas de question, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée). `.env.example`, fichier de routage lisible — ou écart explicite signalé pour chaque autre élément absent. Pas de dossier vide
+`docker/` **obligatoire, jamais absent ni vide** : compose fonctionnel base de données et services (application si pertinent), `.env.dist` aligné, commande de démarrage dans le README, vérification que la base démarre ; pas de question, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée). `.env.dist`, fichier de routage lisible — ou écart explicite signalé pour chaque autre élément absent. Pas de dossier vide
 livré sans explication. **Vérification bloquante** : icônes
 installées (manifeste front, lockfile, build SCSS, icône de
 contrôle rendue ; repli local `app/assets/icons/` PHP vanilla /

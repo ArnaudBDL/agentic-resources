@@ -49,7 +49,7 @@ convention et le gabarit `templates/projects/rest-api/expressjs/`.
 - Brancher les middlewares de base : parsing JSON avec limite de
   taille, en-têtes de sécurité, CORS explicite depuis la
   configuration.
-- Configuration par variables d'environnement ; `.env.example`
+- Configuration par variables d'environnement ; `.env.dist`
   versionné avec les clés seulement, valeurs vides. Échec clair
   au démarrage si une variable obligatoire manque.
 - Scripts npm `start`, `dev`, `test`, `lint` présents dès le
@@ -150,7 +150,7 @@ service → model :
 
 - Démarrage réel (`dev` ou `start`) et parcours complet de la
   ressource à la main ou en test, y compris refus hors périmètre.
-- `.env.example` à jour (clés seulement), aucune valeur de secret
+- `.env.dist` à jour (clés seulement), aucune valeur de secret
   dans le dépôt, les logs ou les réponses.
 - Rapporter les fichiers créés et ce qui reste manuel (variables
   d'environnement à fournir, migration à appliquer, choix de

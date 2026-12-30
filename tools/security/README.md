@@ -19,7 +19,7 @@ au risque réel du projet.
 - En-têtes et configuration de production relus avant le premier déploiement.
 
 ## Données et accès
-- Secrets en variables d'environnement ou coffre ; .env.example ne contient que des clés vides.
+- Secrets en variables d'environnement ou coffre ; .env.dist ne contient que des clés vides.
 - Droits au plus juste partout : base de données, fichiers, services, outils des agents.
 - Journalisation sans secret ni donnée personnelle ; conservation bornée.
 - Sauvegardes chiffrées si données sensibles, restauration testée.

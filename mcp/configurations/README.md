@@ -83,7 +83,7 @@ commandes du projet (`docs/`), une par ligne avec leur effet.
 - Retirer les serveurs d'essai après l'essai.
 - Toute action externe irréversible via MCP : feu vert humain.
 
-- Aucun secret dans les fichiers copiés ; `.env.example` ne
+- Aucun secret dans les fichiers copiés ; `.env.dist` ne
   contient que des clés vides.
 - Génération non destructive : diff avant écrasement, fichier
   à retirer vidé avec un commentaire TODO, pas supprimé.

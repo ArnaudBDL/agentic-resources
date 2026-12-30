@@ -83,7 +83,7 @@ choisie à l'interview de cadrage, jamais figée ici.
 1. Rôles séparés : propriétaire du schéma pour les migrations, rôle
    applicatif limité au DML de ses tables, lecture seule si un besoin
    d'analyse existe. L'application ne se connecte jamais en superutilisateur.
-2. Secrets hors dépôt : variables d'environnement, `.env.example` avec
+2. Secrets hors dépôt : variables d'environnement, `.env.dist` avec
    clés vides seulement ; TLS dès que la base sort du réseau privé.
 3. Pool de connexions dimensionné (application ou pooler) et surveillé :
    connexions actives, requêtes en attente, transactions longues.

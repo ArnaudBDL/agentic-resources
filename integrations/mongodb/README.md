@@ -25,7 +25,7 @@ validation des documents et secrets hors dépôt.
 - Migrations de données versionnées et rejouables, comme le code.
 
 ## Exploitation
-- Chaîne de connexion en variable d'environnement ; .env.example ne contient que des clés vides.
+- Chaîne de connexion en variable d'environnement ; .env.dist ne contient que des clés vides.
 - Sauvegardes et restauration testées avant la production, pas après l'incident.
 - Droits au plus juste : l'application n'a pas les droits d'administration.
 - Versions du serveur et du pilote en placeholder <version> jusqu'à l'interview, puis épinglées.

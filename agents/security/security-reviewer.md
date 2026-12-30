@@ -40,7 +40,7 @@ choisi à l'interview de cadrage (ASVS et/ou NIST selon le projet).
 ### Secrets et configuration
 
 - Aucun secret commité : clés, jetons, mots de passe, URL avec
-  identifiants intégrés. `.env.example` ne contient que des
+  identifiants intégrés. `.env.dist` ne contient que des
   clés vides.
 - Le `.gitignore` de référence couvre les fichiers sensibles ;
   l'historique Git est vérifié si un secret a pu y entrer

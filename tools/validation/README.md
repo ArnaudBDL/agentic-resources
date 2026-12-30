@@ -91,7 +91,7 @@ casse et lire chaque résultat :
   cité dans une ressource commune ; la liste de contrôle du lot
   en cours fait foi, complétée par le bon sens.
 - **Secrets** : motifs de clés, jetons, mots de passe, URL avec
-  identifiants intégrés ; `.env.example` à clés vides seulement.
+  identifiants intégrés ; `.env.dist` à clés vides seulement.
   Un résultat positif bloque l'intégration jusqu'à correction,
   et la valeur n'est jamais recopiée dans un rapport.
 - **Marqueurs de chantier** : TODO, FIXME, XXX relus un à un :

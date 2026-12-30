@@ -95,7 +95,7 @@ légère du quotidien (aide-mémoire de commandes) vit dans
 - Génération non destructive : on propose, on ne remplace pas
   en silence ; un fichier à retirer est vidé avec un
   commentaire TODO, pas supprimé d'office.
-- Aucun secret manipulé ni recopié ; `.env.example` clés vides.
+- Aucun secret manipulé ni recopié ; `.env.dist` clés vides.
 - Exemples génériques uniquement ; aucun projet réel cité.
 - Si une étape échoue deux fois pour la même cause, s'arrêter,
   diagnostiquer et rendre compte plutôt que réessayer à l'aveugle.

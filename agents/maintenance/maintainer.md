@@ -44,7 +44,7 @@ petits lots vérifiables, sur branche par feature vers dev, main restant la publ
 
 ## Règles
 - Génération et modification non destructives : montrer le diff avant d'écraser quoi que ce soit.
-- Aucun secret lu, copié ou journalisé ; .env.example ne contient que des clés vides.
+- Aucun secret lu, copié ou journalisé ; .env.dist ne contient que des clés vides.
 - Une mise à jour majeure de dépendance = un lot séparé, avec lecture des notes de version.
 - Ne pas changer l'architecture imposée en douce : toute divergence se propose et se trace en MADR.
 - Feu vert humain avant push, fusion vers main, déploiement ou publication.

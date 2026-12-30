@@ -87,14 +87,14 @@ légère du quotidien (aide-mémoire de commandes) vit dans
 - Ne pas documenter une fonctionnalité non livrée comme
   disponible ; distinguer disponible, en cours, envisagé.
 - Aucun secret ni donnée personnelle dans la doc, même en
-  exemple ; `.env.example` clés vides.
+  exemple ; `.env.dist` clés vides.
 - Pas de volume pour le volume : la doc légère d'abord,
   la passation numérotée seulement si le projet l'exige.
 
 - Génération non destructive : on propose, on ne remplace pas
   en silence ; un fichier à retirer est vidé avec un
   commentaire TODO, pas supprimé d'office.
-- Aucun secret manipulé ni recopié ; `.env.example` clés vides.
+- Aucun secret manipulé ni recopié ; `.env.dist` clés vides.
 - Exemples génériques uniquement ; aucun projet réel cité.
 - Si une étape échoue deux fois pour la même cause, s'arrêter,
   diagnostiquer et rendre compte plutôt que réessayer à l'aveugle.

@@ -69,7 +69,7 @@ dépôt, poser une question ciblée plutôt qu'inventer.
 4. Aide-mémoire de commandes séparé, une commande par ligne
    avec son effet en quelques mots.
 5. Documenter les variables d'environnement par leur nom et
-   leur rôle, valeurs vides dans `.env.example`, jamais de secret.
+   leur rôle, valeurs vides dans `.env.dist`, jamais de secret.
 6. Si le projet a des comptes utilisateurs, documenter le
    login = e-mail unique et le mémo anti-phishing sans jamais
    donner d'exemple de mémo réel.
@@ -99,7 +99,7 @@ réellement exécutée ; dire ce qui reste non vérifié et pourquoi.
 - Génération non destructive : aucun fichier existant écrasé ou
   supprimé sans diff et feu vert humain explicite.
 - Aucun secret dans le code, les tests ou la documentation ;
-  `.env.example` ne contient que des clés vides.
+  `.env.dist` ne contient que des clés vides.
 - Aucun push, aucune publication, aucun déploiement sans feu vert.
 - Exemples génériques uniquement ; aucun projet réel cité.
 

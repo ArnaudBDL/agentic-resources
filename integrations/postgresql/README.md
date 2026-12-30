@@ -35,7 +35,7 @@ signaler l'écart et demander un arbitrage plutôt que déplacer.
 docker/            service postgresql (version <version>)
 app/              configuration de connexion par environnement (mono ; apps/<nom>/ en multi)
 docs/              sauvegarde, restauration, rôles
-.env.example       clés vides : hôte, port, base, utilisateur
+.env.dist          clés vides : hôte, port, base, utilisateur
 ```
 
 ## Placeholders et versions
@@ -70,7 +70,7 @@ commandes du projet (`docs/`), une par ligne avec leur effet.
 - Aucun mot de passe dans le dépôt ni les journaux.
 - Migration ou restauration en production : feu vert humain.
 
-- Aucun secret dans les fichiers copiés ; `.env.example` ne
+- Aucun secret dans les fichiers copiés ; `.env.dist` ne
   contient que des clés vides.
 - Génération non destructive : diff avant écrasement, fichier
   à retirer vidé avec un commentaire TODO, pas supprimé.

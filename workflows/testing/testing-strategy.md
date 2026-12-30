@@ -42,7 +42,7 @@ application avec comptes utilisateurs n'ont pas les mêmes besoins.
   authentification, envoi d'e-mails (avec le mémo anti-phishing
   retranscrit), autorisations côté serveur.
 - Base de test jetable, données génériques, aucun secret réel :
-  `.env.example` à clés vides, valeurs de test dédiées.
+  `.env.dist` à clés vides, valeurs de test dédiées.
 
 ### Tests de bout en bout
 

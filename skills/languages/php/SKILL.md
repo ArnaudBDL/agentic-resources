@@ -92,7 +92,7 @@ app/            (mono-application ; apps/<nom>/ en multi justifié)
 4. Transactions pour toute écriture multi-tables : `beginTransaction`,
    `commit`, `rollBack` en cas d'exception, au niveau service.
 5. Identifiants de connexion base hors dépôt : variables d'environnement,
-   `.env.example` avec clés vides seulement.
+   `.env.dist` avec clés vides seulement.
 
 ### Sessions, authentification, CSRF
 

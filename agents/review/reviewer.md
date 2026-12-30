@@ -63,7 +63,7 @@ commentaire sans décoration est non bloquant par défaut.
    genre optionnel conforme à la liste prévue.
 5. **Tests** : les comportements nouveaux sont testés, les tests
    existants passent, aucun test désactivé sans justification.
-6. **Sécurité de surface** : aucun secret commité, `.env.example`
+6. **Sécurité de surface** : aucun secret commité, `.env.dist`
    à clés vides, entrées validées ; le fond relève de l'agent
    security-reviewer.
 7. **Documentation** : aide-mémoire des commandes et docs légères

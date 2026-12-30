@@ -20,7 +20,7 @@ une exposition : rotation et purge relèvent d'un arbitrage humain.
 Selon le projet :
 
 - l'état Git : fichiers indexés, différences et historique ;
-- le `.gitignore` et les fichiers d'exemple (`.env.example`, `*-sample.*`) ;
+- le `.gitignore` et les fichiers d'exemple (`.env.dist`, `*-sample.*`) ;
 - les outils de scan disponibles (gitleaks, trufflehog, secret scanning
   de la plateforme) ;
 - la liste blanche éventuelle du scanner et ses justifications ;

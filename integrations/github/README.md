@@ -113,7 +113,7 @@ et un nettoyage périodique des labels inutilisés.
 - `.github/ISSUE_TEMPLATE/`, gabarit de PR avec critères
   d'acceptation et vérifications.
 - `.gitignore` de référence à la racine avant le premier commit ;
-  `.env.example` à clés vides seulement.
+  `.env.dist` à clés vides seulement.
 - Racine imposée : `.git`, `.ai`, `apps`, `docker`, `docs` ;
   aide-mémoire des commandes dans `docs/`.
 
