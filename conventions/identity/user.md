@@ -326,10 +326,12 @@ les relations métier existantes.
 
 ## 11. Authentification et sécurité
 
-Les règles détaillées d'authentification sont définies
-dans la convention :
-
-`conventions/identity/authentication.md`
+Les règles détaillées d'authentification relèveront de
+`conventions/identity/authentication.md`, qui est pour
+l'instant un fichier stub « à venir » : ce n'est pas encore
+une convention applicable, ne pas s'y référer comme à des
+règles en vigueur. En attendant, appliquer les règles
+ci-dessous et l'architecture de sécurité du projet.
 
 Le modèle utilisateur ne doit pas imposer directement
 une méthode particulière de stockage des credentials.
@@ -344,7 +346,8 @@ Ne jamais stocker de mot de passe en clair.
 Lorsqu'un agent crée ou modifie un modèle utilisateur :
 
 1. Lire les présentes conventions.
-2. Lire les conventions d'authentification applicables.
+2. Lire les conventions d'authentification applicables,
+   lorsqu'elles existent (voir section 11).
 3. Examiner le modèle existant.
 4. Identifier les contraintes du projet.
 5. Vérifier la présence des champs obligatoires.

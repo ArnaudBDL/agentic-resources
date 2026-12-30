@@ -1,12 +1,13 @@
 version: "1.0"
 
 resources:
-  - id: project-lifecycle
+  - id: project-lifecycle-workflow
     name: Project Lifecycle
     description: >
-      Coordinates the relevant specialized workflows from project discovery
-      through delivery and maintenance, including the technical architecture
-      phase when a compatible architecture workflow is available.
+      Coordinates the relevant specialized workflows from project
+      discovery through delivery and maintenance, including the technical
+      architecture phase when a compatible architecture workflow is
+      available.
     path: workflows/development/project-lifecycle.md
     tags:
       - project
@@ -17,11 +18,17 @@ resources:
     technologies: []
     capabilities:
       - project-lifecycle-coordination
-    dependencies: []
+    dependencies:
+      - human-in-the-loop-policy
+      - project-discovery-convention
+      - requirements-analysis-skill
+      - architecture-design-skill
+      - decision-schema
+      - project-resume-workflow
     status: draft
     maturity: experimental
 
-  - id: project-resume
+  - id: project-resume-workflow
     name: Project Resume
     description: >
       Resumes interrupted project work from its context, decisions, tasks,
@@ -35,6 +42,30 @@ resources:
     technologies: []
     capabilities:
       - project-resumption
-    dependencies: []
+    dependencies:
+      - session-resume-convention
+      - checkpoint-schema
+    status: draft
+    maturity: experimental
+
+  - id: github-actions-initialization-workflow
+    name: GitHub Actions Initialization
+    description: >
+      Coordinates initializing or extending a project's .github/
+      configuration with GitHub Actions that validate the project's real
+      code and build process.
+    path: workflows/devops/github-actions-initialization.md
+    tags:
+      - devops
+      - ci-cd
+      - github-actions
+      - initialization
+    technologies:
+      - github-actions
+    capabilities:
+      - ci-cd-initialization
+    dependencies:
+      - github-actions-workflow-setup-skill
+      - github-actions-convention
     status: draft
     maturity: experimental

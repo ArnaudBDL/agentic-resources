@@ -5,6 +5,7 @@ description: Centralized registry of reusable agentic resources.
 
 registries:
   agents: agents.yaml
+  conventions: conventions.yaml
   skills: skills.yaml
   workflows: workflows.yaml
   templates: templates.yaml

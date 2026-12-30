@@ -33,13 +33,28 @@ schemas/
 | Répertoire | Responsabilité |
 |---|---|
 | `agents/` | Validation des métadonnées et définitions structurées des agents |
-| `checkpoints/` |  |
+| `checkpoints/` | État d'exécution d'un projet : étape courante d'un workflow, étapes terminées et informations nécessaires à la reprise |
 | `decisions/` | Contrats des décisions de projet et d'architecture |
-| `projects/` |  |
+| `projects/` | Contexte minimal d'un projet : identification, technologies, gouvernance, ressources et avancement |
 | `registry/` | Validation des catalogues du registre |
 | `skills/` | Validation des métadonnées des skills |
 | `tasks/` | Structure des tâches et résultats |
 | `workflows/` | Validation des définitions de workflows |
+
+## Ressources disponibles
+
+Trois schémas sont définis :
+
+| Schéma | Objet |
+|---|---|
+| `checkpoints/checkpoint.schema.json` | Checkpoint d'exécution d'un projet : projet, workflow, statut, étape courante et étapes terminées, pour reprendre le travail sans le rejouer |
+| `decisions/decision.schema.json` | Enregistrement d'une décision de projet ou d'architecture : contexte, décision, justification, mode de décision et statut |
+| `projects/context.schema.json` | Contexte d'un projet : informations minimales pour comprendre et reprendre le projet (voir aussi `projects/README.md`) |
+
+Les catégories `agents/`, `registry/`, `skills/`, `tasks/` et
+`workflows/` sont vides : c'est un plan à remplir au fil des
+besoins, pas un périmètre abandonné. Elles accueilleront les
+schémas de validation de leur domaine lorsqu'ils seront formalisés.
 
 ## Formats
 
@@ -95,7 +110,7 @@ comme référence de validation.
 
 ## Relations avec les autres ressources
 
-- `registry/` : contient les données à indexer et valider.
+- `registry/` : contient les données à indexer et valider ; `registry/schemas.yaml` référence les schémas disponibles pour la découverte.
 - `agents/` : utilise les contrats de données.
 - `decisions/` : définit la structure des décisions enregistrées et utilisées par les agents.
 - `skills/` : respecte les formats applicables.

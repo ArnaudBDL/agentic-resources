@@ -13,15 +13,16 @@ resources:
     technologies: []
     capabilities:
       - requirements-analysis
-    dependencies: []
+    dependencies:
+      - project-discovery-convention
     status: draft
     maturity: experimental
 
   - id: architecture-design-skill
     name: Architecture Design
     description: >
-      Designs a project's initial architecture, components, responsibilities,
-      interactions, and structural decisions.
+      Designs a project's initial architecture, components,
+      responsibilities, interactions, and structural decisions.
     path: skills/methodology/architecture-design/SKILL.md
     tags:
       - methodology
@@ -30,14 +31,17 @@ resources:
     technologies: []
     capabilities:
       - architecture-design
-    dependencies: []
+    dependencies:
+      - decision-recording-convention
+      - human-in-the-loop-policy
     status: draft
     maturity: experimental
+
   - id: pre-commit-secret-scan-skill
     name: Pre-Commit Secret Scan
     description: >
-      Detects secrets in staged changes before commit, blocks the
-      commit on findings and reports exposure without values.
+      Detects secrets in staged changes before commit, blocks the commit
+      on findings and reports exposure without values.
     path: skills/tooling/git/pre-commit-secret-scan/SKILL.md
     tags:
       - git
@@ -64,15 +68,17 @@ resources:
     technologies: []
     capabilities:
       - deployment
-    dependencies: []
+    dependencies:
+      - docker-project-layout-skill
+      - secrets-hygiene-policy
     status: draft
     maturity: experimental
 
   - id: nginx-reverse-proxy-skill
     name: Nginx Reverse Proxy
     description: >
-      Exposes Docker applications behind a shared nginx reverse proxy
-      with TLS certificates and staging basic-auth.
+      Exposes Docker applications behind a shared nginx reverse proxy with
+      TLS certificates and staging basic-auth.
     path: skills/infrastructure/nginx/reverse-proxy/SKILL.md
     tags:
       - infrastructure
@@ -83,7 +89,9 @@ resources:
       - docker
     capabilities:
       - reverse-proxy
-    dependencies: []
+    dependencies:
+      - docker-project-layout-skill
+      - secrets-hygiene-policy
     status: draft
     maturity: experimental
 
@@ -100,7 +108,9 @@ resources:
       - docker
     capabilities:
       - docker-layout
-    dependencies: []
+    dependencies:
+      - docker-compose-environments-skill
+      - secrets-hygiene-policy
     status: draft
     maturity: experimental
 
@@ -120,7 +130,9 @@ resources:
       - php
     capabilities:
       - crud
-    dependencies: []
+    dependencies:
+      - symfony-convention
+      - general-backend-structure-convention
     status: draft
     maturity: experimental
 
@@ -140,6 +152,103 @@ resources:
       - typescript
     capabilities:
       - feature-creation
+    dependencies:
+      - angular-convention
+    status: draft
+    maturity: experimental
+
+  - id: sqlite-migrations-skill
+    name: SQLite Migrations
+    description: >
+      Designs and runs SQLite schema migrations, adding, changing or
+      removing tables, columns, constraints and indexes while preserving
+      existing data.
+    path: skills/databases/sqlite/migrations/SKILL.md
+    tags:
+      - database
+      - sqlite
+      - migrations
+    technologies:
+      - sqlite
+    capabilities:
+      - schema-migration
+    dependencies:
+      - sqlite-convention
+    status: draft
+    maturity: experimental
+
+  - id: sqlite-schema-design-skill
+    name: SQLite Schema Design
+    description: >
+      Designs, creates and organizes SQLite database schemas: tables,
+      columns, constraints, relations, indexes and SQL files.
+    path: skills/databases/sqlite/schema-design/SKILL.md
+    tags:
+      - database
+      - sqlite
+      - schema
+    technologies:
+      - sqlite
+    capabilities:
+      - schema-design
+    dependencies:
+      - sqlite-convention
+    status: draft
+    maturity: experimental
+
+  - id: docker-compose-environments-skill
+    name: Docker Compose Environments
+    description: >
+      Organizes and configures shared Docker Compose environments and
+      their per-environment variants, separating common services from
+      environment differences.
+    path: skills/infrastructure/docker/SKILL.md
+    tags:
+      - infrastructure
+      - docker
+      - compose
+    technologies:
+      - docker
+    capabilities:
+      - environment-configuration
+    dependencies:
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental
+
+  - id: github-actions-workflow-setup-skill
+    name: GitHub Actions Workflow Setup
+    description: >
+      Analyzes, creates and validates GitHub Actions workflows matching a
+      project's actual build, test, release and deployment requirements.
+    path: skills/infrastructure/github-actions/SKILL.md
+    tags:
+      - devops
+      - ci-cd
+      - github-actions
+    technologies:
+      - github-actions
+    capabilities:
+      - workflow-authoring
+    dependencies:
+      - github-actions-convention
+    status: draft
+    maturity: experimental
+
+  - id: resource-installer-skill
+    name: Resource Installer
+    description: >
+      Installs and synchronizes agents, skills and conventions from the
+      agentic-resources library into a target project, without silently
+      overwriting existing files.
+    path: skills/resource-installer/SKILL.md
+    tags:
+      - resources
+      - installation
+      - synchronization
+    technologies: []
+    capabilities:
+      - resource-installation
     dependencies: []
     status: draft
     maturity: experimental

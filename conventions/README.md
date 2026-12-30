@@ -17,27 +17,104 @@ homogènes, cohérents et conformes aux méthodes définies.
 conventions/
 ├── README.md
 ├── architecture/
+│   ├── general/
+│   └── nodejs/
 ├── databases/
-├── documentation/
+├── devops/
 ├── frameworks/
 ├── general/
 ├── identity/
-├── languages/
-└── api/
+└── languages/
 ```
 
 ### Domaines
 
 | Répertoire | Responsabilité |
 |---|---|
-| `api/` | Conception des API et contrats d'échange |
-| `architecture/` | Organisation et conception des applications |
+| `architecture/` | Organisation et conception des applications, en socle commun (`general/`) et en déclinaisons par stack (par exemple `nodejs/`) |
 | `databases/` | Modélisation et conventions des bases de données |
-| `documentation/` | Structure et rédaction de la documentation |
+| `devops/` | Intégration, livraison et automatisation |
 | `frameworks/` | Conventions propres aux frameworks |
 | `general/` | Règles transversales de développement |
 | `identity/` | Modélisation des utilisateurs et authentification |
 | `languages/` | Conventions propres aux langages |
+
+## Ressources disponibles
+
+Quatorze conventions sont rédigées et applicables.
+
+### Architecture
+
+| Convention | Objet |
+|---|---|
+| `architecture/general/backend-structure.md` | Squelette backend commun, indépendant du langage et du framework |
+| `architecture/general/project-root-organization.md` | Organisation des répertoires à la racine d'un projet |
+| `architecture/nodejs/backend-structure.md` | Déclinaison du squelette backend commun pour Node.js |
+
+### Bases de données
+
+| Convention | Objet |
+|---|---|
+| `databases/sqlite.md` | Conception, rédaction et organisation des fichiers SQL SQLite |
+
+### DevOps
+
+| Convention | Objet |
+|---|---|
+| `devops/github-actions.md` | Organisation, déclencheurs et sécurisation des workflows GitHub Actions |
+
+### Frameworks
+
+| Convention | Objet |
+|---|---|
+| `frameworks/angular.md` | Applications Angular découpées par domaine métier, routage central, composants autonomes |
+| `frameworks/expressjs.md` | Applications Express.js ; périmètre actuel : répertoire des vues et ressources statiques |
+| `frameworks/symfony.md` | Applications Symfony : structure par domaine, entités Doctrine, contrôleurs CRUD, routes et templates Twig |
+
+### Règles transversales
+
+| Convention | Objet |
+|---|---|
+| `general/decision-recording.md` | Quand et comment enregistrer les décisions importantes d'un projet |
+| `general/project-discovery.md` | Comprendre le contexte d'un projet et identifier les conventions applicables avant d'intervenir |
+| `general/session-resume.md` | Reprise du travail sur un projet après une interruption |
+| `general/view-organization.md` | Organisation des vues, indépendamment du framework et du moteur de rendu |
+
+### Identité
+
+| Convention | Objet |
+|---|---|
+| `identity/user.md` | Modélisation commune des comptes utilisateurs |
+
+### Langages
+
+| Convention | Objet |
+|---|---|
+| `languages/php.md` | Style et organisation du code PHP écrit sans framework |
+
+## Conventions à venir
+
+Neuf conventions sont annoncées par un fichier « à venir » : leur
+périmètre est prévu, mais elles ne contiennent pas encore de règles
+applicables. Un agent ne doit pas les appliquer comme si elles
+existaient ; il signale le manque et s'appuie sur les conventions
+rédigées les plus proches.
+
+| Convention à venir | Périmètre prévu |
+|---|---|
+| `databases/mongodb.md` | Modélisation et conventions MongoDB |
+| `databases/postgresql.md` | Modélisation et conventions PostgreSQL |
+| `general/documentation.md` | Structure et rédaction de la documentation |
+| `general/formatting.md` | Formatage du code et des fichiers |
+| `general/naming.md` | Nommage des éléments de code et des fichiers |
+| `identity/authentication.md` | Authentification des utilisateurs |
+| `languages/go.md` | Conventions du langage Go |
+| `languages/javascript.md` | Conventions du langage JavaScript |
+| `languages/typescript.md` | Conventions du langage TypeScript |
+
+Ces conventions seront rédigées au fil des besoins, notamment par
+transposition des conventions existantes vers les stacks concernées,
+en adaptant les règles au contexte de chaque technologie.
 
 ## Définition d'une convention
 
@@ -74,7 +151,7 @@ est explicitement définie.
 - `templates/` : fournit des modèles conformes aux conventions.
 - `policies/` : définit les obligations et restrictions.
 - `evaluations/` : vérifie la conformité des résultats.
-- `registry/` : référence les conventions disponibles.
+- `registry/conventions.yaml` : référence les conventions disponibles pour la découverte.
 
 Une convention ne doit pas remplacer un skill ou un workflow.
 

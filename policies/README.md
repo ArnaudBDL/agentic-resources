@@ -17,11 +17,13 @@ principalement ce qui doit être respecté ou interdit.
 ```text
 policies/
 ├── README.md
+├── human-in-the-loop.md
 ├── resource-validation.md
 ├── git/
 ├── permissions/
 ├── quality/
 └── security/
+    └── secrets-hygiene.md
 ```
 
 ### Domaines
@@ -32,7 +34,21 @@ policies/
 | `permissions/` | Autorisations et limites d'intervention |
 | `quality/` | Exigences minimales de qualité |
 | `security/` | Protection des systèmes et des données |
-| `resource-validation.md` | Détection et signalement des anomalies des ressources |
+
+## Ressources disponibles
+
+Trois policies sont rédigées et applicables :
+
+| Policy | Objet |
+|---|---|
+| `human-in-the-loop.md` | Décisions qu'un agent peut prendre de manière autonome et situations nécessitant une confirmation ou un arbitrage humain |
+| `resource-validation.md` | Détection et signalement des anomalies des ressources : manquantes, contradictoires, erronées, insuffisantes, incompatibles ou obsolètes |
+| `security/secrets-hygiene.md` | Empêcher qu'un secret réel entre dans un dépôt Git, une documentation, un message ou une sortie d'outil, et conduite à tenir en cas d'exposition |
+
+Les catégories `git/`, `permissions/` et `quality/` sont vides :
+c'est un plan à remplir au fil des besoins, pas un périmètre
+abandonné. Elles accueilleront les règles obligatoires de leur
+domaine lorsqu'elles seront formalisées.
 
 ## Définition d'une policy
 
@@ -84,6 +100,7 @@ et proposer des corrections lorsque cela est possible.
 - `tools/` : applique les permissions techniques.
 - `conventions/` : définit les pratiques de développement.
 - `evaluations/` : vérifie le respect des obligations.
+- `registry/policies.yaml` : référence les policies disponibles pour la découverte.
 
 ## Évolution
 

@@ -1,0 +1,27 @@
+version: "1.0"
+
+resources:
+  - id: symfony-web-application-template
+    name: Symfony Web Application
+    description: >
+      Architecture template for a Symfony web application with Docker
+      infrastructure in the same repository: application code, container
+      definitions and per-environment Compose files. Not a ready-to-run
+      project.
+    path: templates/projects/web-application/symfony/README.md
+    tags:
+      - template
+      - symfony
+      - docker
+      - web-application
+    technologies:
+      - symfony
+      - php
+      - docker
+    capabilities:
+      - project-template
+    dependencies:
+      - symfony-convention
+      - docker-project-layout-skill
+    status: draft
+    maturity: experimental

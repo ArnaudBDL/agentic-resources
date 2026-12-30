@@ -6,6 +6,16 @@ Définir comment les workflows GitHub Actions sont organisés,
 déclenchés et sécurisés, pour que chaque environnement ait
 un déclencheur clair et qu'aucun déploiement ne parte par accident.
 
+## Statut et renvois (défaut maison adaptable)
+
+Le flux décrit ici (`dev` -> `stage` -> `main` -> tag `v*`,
+`stage` = préproduction, tag = production) est le défaut maison
+adaptable pour un nouveau projet sans modèle de branches établi.
+Si un projet a déjà un modèle réel différent, le modèle du projet
+prime et on adapte : la méthode d'adaptation est le skill
+`skills/infrastructure/github-actions/SKILL.md`, coordonnée par le
+workflow `workflows/devops/github-actions-initialization.md`.
+
 ## Organisation
 
 - Un workflow par environnement et par responsabilité, dans
@@ -41,9 +51,10 @@ Le déclencheur fait partie du contrat de déploiement :
   Jamais en clair dans le workflow, jamais affichés dans les journaux.
 - Permissions minimales : déclarer `permissions:` au plus juste
   pour chaque workflow ou job.
-- Épingler les actions tierces par version ; pour les actions
-  sensibles (SSH, déploiement), préférer une version précise
-  et connue plutôt qu'une référence flottante.
+- Épingler les actions tierces au minimum par version, et
+  préférer une référence immuable (SHA) quand elle est
+  disponible, en particulier pour les actions sensibles
+  (SSH, déploiement) ; jamais de référence flottante.
 - La clé SSH de déploiement est dédiée au projet et à
   l'environnement, révocable sans toucher aux autres accès.
 

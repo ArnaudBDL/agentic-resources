@@ -10,6 +10,13 @@ description: conçoit, crée et organise les schémas de bases de données sqlit
 Concevoir des schémas SQLite cohérents, maintenables,
 performants et adaptés aux besoins métier du projet.
 
+## Convention applicable
+
+Ce skill est gouverné par la convention
+`conventions/databases/sqlite.md` : la lire avant d'agir.
+En cas de conflit, la convention fait foi ; ce skill décrit
+la méthode de conception, pas les règles de schéma.
+
 ## Instructions
 
 ### 1. Analyser le contexte

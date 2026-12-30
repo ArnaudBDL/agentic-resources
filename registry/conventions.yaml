@@ -1,0 +1,281 @@
+version: "1.0"
+
+resources:
+  - id: general-backend-structure-convention
+    name: General Backend Structure
+    description: >
+      Shared backend skeleton independent of language and framework: the
+      responsibilities to separate (routing, controllers, services,
+      repositories, models, security, events, configuration, views) and
+      how each stack declines them.
+    path: conventions/architecture/general/backend-structure.md
+    tags:
+      - architecture
+      - backend
+      - structure
+    technologies: []
+    capabilities:
+      - backend-architecture
+      - responsibility-separation
+    dependencies:
+      - view-organization-convention
+    status: draft
+    maturity: experimental
+
+  - id: project-root-organization-convention
+    name: Project Root Organization
+    description: >
+      Separation of responsibilities between a project's root directories:
+      application code, infrastructure, documentation, agentic resources
+      and automations, without imposing a universal tree.
+    path: conventions/architecture/general/project-root-organization.md
+    tags:
+      - architecture
+      - project
+      - structure
+    technologies: []
+    capabilities:
+      - project-structure
+    dependencies:
+      - project-context-schema
+    status: draft
+    maturity: experimental
+
+  - id: nodejs-backend-structure-convention
+    name: Node.js Backend Structure
+    description: >
+      Reference organization for Node.js backend source code, declining
+      the common backend skeleton into routes, controllers, middleware,
+      validators, services, models, repositories and related directories.
+    path: conventions/architecture/nodejs/backend-structure.md
+    tags:
+      - architecture
+      - backend
+      - nodejs
+    technologies:
+      - nodejs
+    capabilities:
+      - backend-architecture
+    dependencies:
+      - general-backend-structure-convention
+      - view-organization-convention
+    status: draft
+    maturity: experimental
+
+  - id: sqlite-convention
+    name: SQLite
+    description: >
+      Design, writing and organization conventions for SQLite SQL files:
+      naming, integrity constraints defined in the schema, STRICT tables,
+      indexes and triggers.
+    path: conventions/databases/sqlite.md
+    tags:
+      - database
+      - sqlite
+      - sql
+    technologies:
+      - sqlite
+    capabilities:
+      - schema-design
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: github-actions-convention
+    name: GitHub Actions
+    description: >
+      How GitHub Actions workflows are organized, triggered and secured,
+      so each environment has a clear trigger and no deployment starts by
+      accident.
+    path: conventions/devops/github-actions.md
+    tags:
+      - devops
+      - ci-cd
+      - github-actions
+    technologies:
+      - github-actions
+    capabilities:
+      - ci-cd
+      - deployment
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: angular-convention
+    name: Angular
+    description: >
+      Reference organization for Angular applications: code split by
+      business domain in six directories, central lazy routing, and
+      autonomous single-responsibility components.
+    path: conventions/frameworks/angular.md
+    tags:
+      - frontend
+      - angular
+      - architecture
+    technologies:
+      - angular
+      - typescript
+    capabilities:
+      - frontend-architecture
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: expressjs-convention
+    name: Express.js
+    description: >
+      Express.js view conventions: a views/ directory separate from
+      public/ static assets, and EJS template extension (.ejs or .html)
+      configuration. Current scope is views only.
+    path: conventions/frameworks/expressjs.md
+    tags:
+      - backend
+      - expressjs
+      - views
+    technologies:
+      - expressjs
+      - nodejs
+    capabilities:
+      - view-organization
+    dependencies:
+      - view-organization-convention
+      - nodejs-backend-structure-convention
+    status: draft
+    maturity: experimental
+
+  - id: symfony-convention
+    name: Symfony
+    description: >
+      Reference organization for Symfony applications: domain-split code
+      layers, Doctrine entities, CRUD controllers, routes and Twig
+      templates, declining the common backend skeleton.
+    path: conventions/frameworks/symfony.md
+    tags:
+      - backend
+      - symfony
+      - architecture
+    technologies:
+      - symfony
+      - php
+    capabilities:
+      - backend-architecture
+      - crud
+    dependencies:
+      - general-backend-structure-convention
+    status: draft
+    maturity: experimental
+
+  - id: decision-recording-convention
+    name: Decision Recording
+    description: >
+      When and how agents record a project's important decisions: decision
+      modes, decision states, and the common decision schema.
+    path: conventions/general/decision-recording.md
+    tags:
+      - methodology
+      - decisions
+      - documentation
+    technologies: []
+    capabilities:
+      - decision-recording
+    dependencies:
+      - decision-schema
+    status: draft
+    maturity: experimental
+
+  - id: project-discovery-convention
+    name: Project Discovery
+    description: >
+      Rules for understanding a project context and identifying the
+      applicable conventions before designing, creating or modifying its
+      components, proportionate to the task.
+    path: conventions/general/project-discovery.md
+    tags:
+      - methodology
+      - discovery
+      - context
+    technologies: []
+    capabilities:
+      - project-discovery
+    dependencies:
+      - project-context-schema
+      - resource-validation-policy
+    status: draft
+    maturity: experimental
+
+  - id: session-resume-convention
+    name: Session Resume
+    description: >
+      Rules for resuming project work after an interruption: context
+      sources, checkpoint verification against the current state, and
+      handling missing or contradictory information.
+    path: conventions/general/session-resume.md
+    tags:
+      - methodology
+      - resume
+      - continuity
+    technologies: []
+    capabilities:
+      - project-resumption
+    dependencies:
+      - checkpoint-schema
+    status: draft
+    maturity: experimental
+
+  - id: view-organization-convention
+    name: View Organization
+    description: >
+      Clear and evolvable organization of application views, independent
+      of framework, rendering engine or language: layouts, pages,
+      components, errors and emails.
+    path: conventions/general/view-organization.md
+    tags:
+      - frontend
+      - views
+      - templates
+    technologies: []
+    capabilities:
+      - view-organization
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: user-identity-convention
+    name: User Identity
+    description: >
+      Common user account modeling conventions, independent of language,
+      framework, database and authentication mechanism: stable technical
+      identifier, unique email, anti-phishing field, account status and
+      timestamps.
+    path: conventions/identity/user.md
+    tags:
+      - identity
+      - users
+      - modeling
+    technologies: []
+    capabilities:
+      - user-modeling
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: php-convention
+    name: PHP
+    description: >
+      Style and organization of framework-free PHP code: a homemade micro-
+      MVC structure declining the common backend skeleton, naming and code
+      presentation.
+    path: conventions/languages/php.md
+    tags:
+      - backend
+      - php
+      - architecture
+    technologies:
+      - php
+    capabilities:
+      - backend-architecture
+    dependencies:
+      - general-backend-structure-convention
+      - view-organization-convention
+    status: draft
+    maturity: experimental

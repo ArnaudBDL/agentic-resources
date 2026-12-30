@@ -11,6 +11,7 @@ identifier, sélectionner et localiser les ressources disponibles.
 Le registre référence notamment :
 
 - Les agents
+- Les conventions
 - Les skills
 - Les prompts
 - Les workflows
@@ -38,6 +39,7 @@ registry/
 ├── README.md
 ├── index.yaml
 ├── agents.yaml
+├── conventions.yaml
 ├── skills.yaml
 ├── prompts.yaml
 ├── workflows.yaml
@@ -67,6 +69,7 @@ description: Centralized registry of reusable agentic resources.
 
 registries:
   agents: agents.yaml
+  conventions: conventions.yaml
   skills: skills.yaml
   prompts: prompts.yaml
   workflows: workflows.yaml
@@ -132,6 +135,19 @@ resources:
 Les champs facultatifs peuvent être omis ou déclarés sous forme
 de listes vides.
 
+Un catalogue qui ne référence encore aucune ressource conserve
+le même format, avec une liste vide :
+
+```yaml
+version: "1.0"
+
+resources: []
+```
+
+Un catalogue vide n'est donc jamais un fichier vide : un chargeur
+peut toujours attendre un dictionnaire avec `version` et
+`resources`.
+
 ## Identifiants
 
 Chaque ressource possède un identifiant unique dans l'ensemble
@@ -145,15 +161,39 @@ Les identifiants doivent :
 - Être suffisamment explicites.
 - Rester stables après publication.
 
-Exemples :
+### Suffixe de type
+
+L'identifiant d'une ressource est formé de son nom de base suivi
+d'un suffixe qui indique son type :
+
+| Type de ressource | Suffixe | Exemple |
+|---|---|---|
+| Agent | `-agent` | `angular-builder-agent` |
+| Skill | `-skill` | `sqlite-migrations-skill` |
+| Convention | `-convention` | `symfony-convention` |
+| Policy | `-policy` | `human-in-the-loop-policy` |
+| Workflow | `-workflow` | `project-resume-workflow` |
+| Schéma | `-schema` | `checkpoint-schema` |
+| Template | `-template` | `symfony-web-application-template` |
+
+Le suffixe rend le type lisible dans les dépendances, où les
+identifiants de plusieurs catalogues se côtoient, et garantit
+l'unicité entre familles : une convention et un skill portant le
+même nom de base restent distinguables.
+
+Pour les agents et les skills, le nom déclaré dans le
+frontmatter de la ressource est l'identifiant sans le suffixe :
 
 ```text
-project-initializer
-backend-developer
-nodejs-project-setup
-nodejs-express-routing
-project-initialization
+identifiant registry : angular-builder-agent
+name (frontmatter)   : angular-builder
+
+identifiant registry : sqlite-migrations-skill
+name (frontmatter)   : sqlite-migrations
 ```
+
+Les autres familles n'ont pas de frontmatter : seul
+l'identifiant registry, suffixe compris, les désigne.
 
 Deux ressources ne doivent jamais partager le même identifiant,
 même si elles appartiennent à des catalogues différents.
@@ -166,8 +206,8 @@ Les chemins déclarés dans le champ `path` sont relatifs
 Exemple :
 
 ```yaml
-id: nodejs-project-setup
-path: skills/backend/nodejs/project-setup/SKILL.md
+id: symfony-crud-skill
+path: skills/backend/symfony/crud/SKILL.md
 ```
 
 Les chemins doivent :
@@ -259,8 +299,8 @@ Exemple :
 
 ```yaml
 dependencies:
-  - project-initializer
-  - nodejs-project-setup
+  - symfony-convention
+  - general-backend-structure-convention
 ```
 
 Chaque identifiant référencé doit exister dans le registre.
@@ -290,7 +330,9 @@ Le champ `status` décrit le cycle de vie de la ressource :
 
 Une ressource `draft` ne doit pas être sélectionnée automatiquement pour
 un usage normal ou de production. Une ressource `deprecated` doit être
-évitée lorsqu'une alternative compatible existe.
+évitée lorsqu'une alternative compatible existe. Le cas où toutes les
+ressources candidates sont `draft` est tranché plus bas (« Cas où toutes
+les candidates sont `draft` / `experimental` »).
 
 ### Maturité
 
@@ -304,6 +346,26 @@ Le champ `maturity` décrit le niveau de validation :
 
 Une maturité élevée ne rend pas une ressource `deprecated` utilisable.
 De même, `active` ne signifie pas nécessairement `stable`.
+
+### Cas où toutes les candidates sont `draft` / `experimental`
+
+Lorsque toutes les ressources candidates pour une tâche sont
+`draft` / `experimental` — par exemple parce que la bibliothèque
+entière est encore en cours de validation — la sélection reste
+possible, mais elle ne doit jamais être silencieuse :
+
+- L'agent signale explicitement à l'humain que les ressources
+  retenues sont en `draft`, donc non validées, et lesquelles.
+- Il ne bloque pas totalement le travail au seul motif qu'aucune
+  ressource `active` n'existe : signaler, puis avancer avec
+  l'accord de l'humain.
+- Un usage de production exige en plus une validation humaine
+  explicite portant sur cet usage ; sans elle, l'agent s'en tient
+  à un usage hors production et le dit.
+
+Autrement dit : pas de blocage total, pas de sélection
+silencieuse. Dès qu'une alternative `active` compatible existe,
+les règles ordinaires de sélection reprennent le dessus.
 
 ### Disponibilité dans l'environnement
 
@@ -329,24 +391,28 @@ Fichier : `registry/agents.yaml`
 version: "1.0"
 
 resources:
-  - id: project-initializer
+  - id: project-initializer-agent
     name: Project Initializer
-    description: Initializes new software projects.
+    description: >
+      Designs and autonomously executes the technical initialization of a
+      software project, whatever the language, framework or architecture,
+      from need analysis to a working, structured, development-ready
+      project.
     path: agents/development/project-initializer.md
-
     tags:
       - initialization
       - project
       - development
-
     technologies: []
-
     capabilities:
       - project-initialization
-
-    dependencies: []
-
-    status: active
+      - resource-selection
+    dependencies:
+      - human-in-the-loop-policy
+      - project-discovery-convention
+      - resource-validation-policy
+    status: draft
+    maturity: experimental
 ```
 
 ## Exemple d'indexation d'un skill
@@ -357,26 +423,27 @@ Fichier : `registry/skills.yaml`
 version: "1.0"
 
 resources:
-  - id: nodejs-project-setup
-    name: Node.js Project Setup
-    description: Initializes and configures Node.js projects.
-    path: skills/backend/nodejs/project-setup/SKILL.md
-
+  - id: symfony-crud-skill
+    name: Symfony CRUD
+    description: >
+      Creates a complete CRUD domain in a Symfony application: entity,
+      repository, form type, controller and templates, following the
+      Symfony convention.
+    path: skills/backend/symfony/crud/SKILL.md
     tags:
-      - nodejs
-      - npm
-      - initialization
-
+      - backend
+      - symfony
+      - crud
     technologies:
-      - nodejs
-
+      - symfony
+      - php
     capabilities:
-      - project-initialization
-      - dependency-configuration
-
-    dependencies: []
-
-    status: active
+      - crud
+    dependencies:
+      - symfony-convention
+      - general-backend-structure-convention
+    status: draft
+    maturity: experimental
 ```
 
 ## Découverte, sélection et chargement
@@ -403,6 +470,11 @@ chargée complètement.
 Une ressource `experimental` ne doit pas être choisie automatiquement pour
 un usage de production. Si aucune ressource compatible n'est disponible,
 l'agent doit le signaler plutôt que de supposer qu'une ressource est adaptée.
+Si les seules candidates compatibles sont `draft` / `experimental`,
+l'agent peut les proposer en le signalant explicitement à l'humain,
+selon la règle « Cas où toutes les candidates sont
+`draft` / `experimental` » ci-dessus ; un usage de production exige
+alors une validation humaine explicite.
 
 Le registre décrit les ressources et la manière de les découvrir. Il ne
 fournit pas lui-même un mécanisme universel de chargement : l'environnement
@@ -432,7 +504,8 @@ capable de consulter et d'interpréter le registre.
 Pour ajouter une nouvelle ressource :
 
 1. Créer le fichier ou le répertoire correspondant.
-2. Définir son identifiant unique.
+2. Définir son identifiant unique, nom de base plus suffixe de
+   type (voir « Suffixe de type »).
 3. Rédiger une description précise.
 4. Identifier ses technologies et capacités.
 5. Déclarer ses éventuelles dépendances.
@@ -478,7 +551,9 @@ Une ressource encore utilisée peut être marquée
 Le registre doit respecter les règles suivantes :
 
 - Tous les fichiers YAML doivent être syntaxiquement valides.
-- Chaque identifiant doit être unique.
+- Chaque identifiant doit être unique et porter le suffixe de
+  son type.
+- Un catalogue sans ressource déclare `resources: []`.
 - Chaque chemin doit pointer vers une ressource existante.
 - Les dépendances doivent référencer des identifiants existants.
 - Les dépendances circulaires sont interdites.

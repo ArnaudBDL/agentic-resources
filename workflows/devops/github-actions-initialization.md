@@ -1,5 +1,16 @@
 # GitHub Actions Initialization Workflow
 
+## Arbitrage et renvois
+
+La convention `conventions/devops/github-actions.md` (flux
+`dev` -> `stage` -> `main` -> tag `v*`) est le défaut maison
+adaptable pour un nouveau projet sans modèle de branches établi.
+Si le projet a déjà un modèle réel différent, le modèle du projet
+prime et on adapte, selon la méthode du skill
+`skills/infrastructure/github-actions/SKILL.md`. Épinglage
+harmonisé : épingler les actions au minimum par version, préférer
+une référence immuable (SHA) quand elle est disponible.
+
 ## Objective
 
 Initialize or extend a project's `.github/` configuration with GitHub Actions

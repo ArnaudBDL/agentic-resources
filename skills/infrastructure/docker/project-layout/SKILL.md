@@ -14,6 +14,18 @@ chaque environnement d'exécution.
 Ce skill complète le skill Docker Compose générique : il fixe
 l'arborescence, le nommage et les entrypoints.
 
+## Arbitrage et préséance (défaut maison adaptable)
+
+Ce layout est le modèle de référence maison pour les applications
+web multi-environnements déployées via SSH/nginx : un `compose.yml`
+complet par environnement et un nommage systématique
+`projet__environnement__service`. En cas de conflit avec le skill
+générique `skills/infrastructure/docker/SKILL.md` sur
+l'arborescence ou le nommage, le présent skill fait foi ; le skill
+générique fait foi sur les principes Compose non couverts ici et
+couvre le cas simple ou partagé (fichier commun + overrides).
+Les secrets suivent `policies/security/secrets-hygiene.md`.
+
 ## Entrées
 
 Selon le projet :

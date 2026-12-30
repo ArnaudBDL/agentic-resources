@@ -9,6 +9,16 @@ This resource is an architecture template, not a ready-to-run project. Add
 only the services and files required by the target application, then validate
 the resulting Dockerfiles and Compose configuration.
 
+> **Note d'arbitrage (français).** L'arborescence Docker de ce
+> template (fichier Compose commun + un fichier par environnement)
+> est une variante, pas le modèle de référence maison. Pour un
+> nouveau projet, suivre
+> `skills/infrastructure/docker/project-layout/SKILL.md`
+> (un `compose.yml` complet par environnement, nommage
+> `projet__environnement__service`) ; ce template sera aligné lors
+> d'une prochaine révision. Pour le code Symfony, voir la
+> convention `conventions/frameworks/symfony.md`.
+
 ## Technologies
 
 - Symfony and PHP-FPM.

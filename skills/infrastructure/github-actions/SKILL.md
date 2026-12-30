@@ -8,6 +8,18 @@ description: >
 
 # GitHub Actions Workflow Setup
 
+## Arbitrage et renvois
+
+La convention `conventions/devops/github-actions.md` (flux
+`dev` -> `stage` -> `main` -> tag `v*`) est le défaut maison
+adaptable pour un nouveau projet sans modèle de branches établi.
+Le présent skill est la méthode d'adaptation : si le projet a déjà
+un modèle réel différent, le modèle du projet prime et on adapte.
+Épinglage harmonisé : épingler les actions au minimum par version,
+préférer une référence immuable (SHA) quand elle est disponible.
+Voir aussi le workflow
+`workflows/devops/github-actions-initialization.md`.
+
 ## Objective
 
 Create or update GitHub Actions workflows that match the project's actual

@@ -9,6 +9,12 @@ l'application.
 Cette convention s'applique aux applications backend. Elle ne s'impose pas
 aux scripts simples, aux outils CLI autonomes ni aux projets frontend.
 
+Elle est la déclinaison Node.js du socle commun
+`conventions/architecture/general/backend-structure.md`.
+Préséance : le socle fait foi sur les règles communes
+(responsabilités à séparer), la présente déclinaison fait foi
+sur leur traduction Node.js (répertoires, mécanismes).
+
 ## Structure de référence
 
 ```text

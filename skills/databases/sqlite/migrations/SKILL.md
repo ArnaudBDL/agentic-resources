@@ -10,6 +10,13 @@ description: conçoit et exécute des migrations de schémas sqlite. utiliser po
 Faire évoluer les schémas SQLite de manière contrôlée,
 reproductible et sécurisée.
 
+## Convention applicable
+
+Ce skill est gouverné par la convention
+`conventions/databases/sqlite.md` : la lire avant d'agir.
+En cas de conflit, la convention fait foi ; ce skill décrit
+la méthode de migration, pas les règles de schéma.
+
 ## Instructions
 
 ### 1. Analyser l'existant

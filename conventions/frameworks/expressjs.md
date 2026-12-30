@@ -1,5 +1,14 @@
 # Express.js
 
+## Périmètre et renvois
+
+Cette note couvre uniquement les vues EJS d'Express (répertoire
+et extension) ; ce n'est pas une convention de framework complète.
+Pour la structure backend Node.js, voir
+`conventions/architecture/nodejs/backend-structure.md` ; pour
+l'organisation des vues en général, voir
+`conventions/general/view-organization.md`.
+
 ## Répertoire des vues
 
 Pour les vues rendues par Express, utiliser `views/` comme répertoire

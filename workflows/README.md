@@ -54,6 +54,22 @@ workflows/
 | `review/` | Revue de code, contrôle qualité et sécurité |
 | `testing/` | Organisation et exécution des campagnes de tests |
 
+## Ressources disponibles
+
+Trois workflows sont définis :
+
+| Workflow | Objet |
+|---|---|
+| `development/project-lifecycle.md` | Coordonner les travaux d'un projet, de l'expression du besoin jusqu'à la livraison et la maintenance, en orchestrant les workflows spécialisés |
+| `devops/github-actions-initialization.md` | Initialiser ou étendre la configuration GitHub Actions d'un projet, en s'appuyant sur le skill de mise en place des workflows GitHub Actions |
+| `maintenance/project-resume.md` | Reprendre un projet interrompu à partir des informations disponibles et du dernier état vérifiable, selon la convention de reprise de session |
+
+Les catégories `analysis/`, `architecture/`, `debugging/`,
+`documentation/`, `release/`, `review/` et `testing/` sont vides :
+c'est un plan à remplir au fil des besoins, pas un périmètre
+abandonné. Elles accueilleront les workflows de leur domaine
+lorsqu'un processus récurrent le justifiera.
+
 ## Définition d'un workflow
 
 Chaque workflow doit représenter un processus clairement identifié.

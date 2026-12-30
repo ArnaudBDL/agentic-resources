@@ -13,6 +13,11 @@ de la modification ou de la révision des fichiers SQL.
 Les conventions spécifiques à un projet peuvent compléter ou
 remplacer certaines règles lorsqu'elles sont explicitement définies.
 
+Skills associés, gouvernés par la présente convention (qui fait
+foi en cas de conflit) : `skills/databases/sqlite/schema-design/SKILL.md`
+(conception des schémas) et `skills/databases/sqlite/migrations/SKILL.md`
+(évolution des schémas).
+
 ## 2. Principes généraux
 
 - Produire du SQL compatible avec SQLite.

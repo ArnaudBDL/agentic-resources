@@ -15,6 +15,14 @@ version reste disponible jusqu'à validation du déploiement.
 Ce skill décrit le mécanisme de déploiement. Il ne déclenche aucun
 déploiement sans l'autorisation requise par les policies du projet.
 
+## Ressources liées
+
+Ce skill suppose le modèle de référence maison
+`skills/infrastructure/docker/project-layout/SKILL.md`
+(un `compose.yml` complet par environnement, nommage
+`projet__environnement__service`). Les secrets de déploiement
+suivent `policies/security/secrets-hygiene.md`.
+
 ## Entrées
 
 Selon le projet :

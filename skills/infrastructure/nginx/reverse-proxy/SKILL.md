@@ -14,6 +14,14 @@ ait à gérer ses propres ports publics ni ses certificats.
 Le proxy est une infrastructure commune : un projet s'y branche,
 il ne le redéfinit pas.
 
+## Ressources liées
+
+Le nommage des conteneurs et réseaux sur lequel s'appuie le proxy
+suit le modèle de référence maison
+`skills/infrastructure/docker/project-layout/SKILL.md`
+(`projet__environnement__service`). Les secrets (certificats,
+basic-auth) suivent `policies/security/secrets-hygiene.md`.
+
 ## Entrées
 
 Selon le projet :

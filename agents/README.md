@@ -54,6 +54,24 @@ agents/
 | `security/` | Sécurité applicative, analyse des risques et audits |
 | `testing/` | Conception, exécution et validation des tests |
 
+## Ressources disponibles
+
+Trois agents sont définis, tous dans `development/` :
+
+| Agent | Mission |
+|---|---|
+| `development/angular-builder.md` | Construire une application Angular dans l'architecture en six répertoires (`configs`, `core`, `features`, `pages`, `shared`, `shell`) : initialiser le squelette, puis ajouter les domaines métier un par un, chacun comme une feature autonome branchée au routage central |
+| `development/project-initializer.md` | Concevoir et exécuter de manière autonome l'initialisation technique d'un projet logiciel, indépendamment des langages et frameworks utilisés |
+| `development/resource-bootstrap.md` | Identifier, sélectionner et installer dans un projet les ressources agentiques pertinentes de ce référentiel |
+
+Les douze autres catégories (`analysis/`, `architecture/`,
+`database/`, `debugging/`, `devops/`, `documentation/`,
+`maintenance/`, `monitoring/`, `planning/`, `review/`, `security/`,
+`testing/`) sont vides : c'est un plan à remplir au fil des besoins,
+pas un périmètre abandonné. Chaque catégorie accueillera les agents
+de son domaine lorsqu'une responsabilité récurrente le justifiera,
+éventuellement par transposition d'un agent existant.
+
 ## Définition d'un agent
 
 Chaque agent est décrit dans un fichier Markdown.
@@ -63,7 +81,9 @@ Exemple :
 ```text
 agents/
 └── development/
-    └── project-initializer.md
+    ├── angular-builder.md
+    ├── project-initializer.md
+    └── resource-bootstrap.md
 ```
 
 Une définition d'agent doit préciser :

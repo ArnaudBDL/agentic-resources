@@ -1,0 +1,55 @@
+version: "1.0"
+
+resources:
+  - id: checkpoint-schema
+    name: Project Execution Checkpoint
+    description: >
+      JSON Schema contract for a project execution checkpoint: project and
+      workflow state, operations, and resume information.
+    path: schemas/checkpoints/checkpoint.schema.json
+    tags:
+      - checkpoint
+      - resume
+      - continuity
+    technologies: []
+    capabilities:
+      - checkpoint-validation
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: decision-schema
+    name: Project Decision Record
+    description: >
+      JSON Schema common contract for recording project and architecture
+      decisions: mode, status, context, rationale, consequences and
+      approval.
+    path: schemas/decisions/decision.schema.json
+    tags:
+      - decisions
+      - documentation
+      - governance
+    technologies: []
+    capabilities:
+      - decision-validation
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: project-context-schema
+    name: Project Context
+    description: >
+      JSON Schema contract for the project context file: project,
+      technology, architecture, requirements, governance, resources,
+      progress and delivery.
+    path: schemas/projects/context.schema.json
+    tags:
+      - project
+      - context
+      - discovery
+    technologies: []
+    capabilities:
+      - project-context-validation
+    dependencies: []
+    status: draft
+    maturity: experimental

@@ -14,9 +14,12 @@ mécanismes du framework :
 - Symfony : `conventions/frameworks/symfony.md`
 - PHP sans framework : `conventions/languages/php.md`
 
-En cas d'écart entre cette convention et une déclinaison, la
-déclinaison fait foi pour sa stack, à condition que l'écart soit
-un choix du framework et non une confusion de responsabilités.
+Préséance : ce socle fait foi sur les règles communes
+(responsabilités à séparer), chaque déclinaison fait foi sur leur
+traduction dans sa stack (répertoires, mécanismes). En cas d'écart
+entre cette convention et une déclinaison, la déclinaison fait foi
+pour sa stack, à condition que l'écart soit un choix du framework
+et non une confusion de responsabilités.
 
 ## Périmètre
 

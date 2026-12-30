@@ -13,6 +13,20 @@ services communs sont séparés des différences propres à chaque environnement
 Ce skill guide la configuration et sa validation. Il ne choisit pas à lui seul
 les technologies du projet et ne déclenche pas un déploiement sans autorisation.
 
+## Arbitrage et préséance (défaut maison adaptable)
+
+Le modèle de référence maison pour une application web
+multi-environnements déployée via SSH/nginx est celui de
+`skills/infrastructure/docker/project-layout/SKILL.md`
+(un `compose.yml` complet par environnement, nommage systématique
+`projet__environnement__service`) : c'est le modèle que suppose
+le déploiement SSH. Le présent skill générique porte les principes
+Compose et le cas simple ou partagé (fichier commun + overrides)
+quand le layout complet ne s'applique pas. En cas de conflit sur
+l'arborescence ou le nommage, `docker-project-layout` fait foi ;
+le présent skill fait foi sur les principes Compose non couverts
+par le layout.
+
 ## Entrées
 
 Selon le projet :

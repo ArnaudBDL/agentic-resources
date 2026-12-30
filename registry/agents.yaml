@@ -18,6 +18,54 @@ resources:
     capabilities:
       - application-initialization
       - feature-creation
-    dependencies: []
+    dependencies:
+      - angular-convention
+      - angular-feature-skill
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+
+  - id: project-initializer-agent
+    name: Project Initializer
+    description: >
+      Designs and autonomously executes the technical initialization of a
+      software project, whatever the language, framework or architecture,
+      from need analysis to a working, structured, development-ready
+      project.
+    path: agents/development/project-initializer.md
+    tags:
+      - initialization
+      - project
+      - development
+    technologies: []
+    capabilities:
+      - project-initialization
+      - resource-selection
+    dependencies:
+      - human-in-the-loop-policy
+      - project-discovery-convention
+      - resource-validation-policy
+    status: draft
+    maturity: experimental
+
+  - id: resource-bootstrap-agent
+    name: Resource Bootstrap
+    description: >
+      Identifies, selects and installs the agentic resources a project
+      needs from the agentic-resources library, preserving the target
+      project customizations.
+    path: agents/development/resource-bootstrap.md
+    tags:
+      - bootstrap
+      - resources
+      - initialization
+    technologies: []
+    capabilities:
+      - resource-selection
+      - resource-installation
+    dependencies:
+      - resource-installer-skill
+      - human-in-the-loop-policy
+      - project-initializer-agent
     status: draft
     maturity: experimental

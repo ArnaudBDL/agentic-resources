@@ -5,8 +5,8 @@ resources:
     name: Secrets Hygiene
     description: >
       Mandatory rules preventing real secrets from entering Git
-      repositories, documentation or tool output, and defining
-      rotation when exposure happens.
+      repositories, documentation or tool output, and defining rotation
+      when exposure happens.
     path: policies/security/secrets-hygiene.md
     tags:
       - security
@@ -15,6 +15,42 @@ resources:
     technologies: []
     capabilities:
       - secret-protection
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: human-in-the-loop-policy
+    name: Human-in-the-Loop
+    description: >
+      Defines which decisions an AI agent may take autonomously and which
+      situations require human confirmation or arbitration, preserving
+      human control without interrupting routine work.
+    path: policies/human-in-the-loop.md
+    tags:
+      - governance
+      - autonomy
+      - validation
+    technologies: []
+    capabilities:
+      - decision-governance
+    dependencies: []
+    status: draft
+    maturity: experimental
+
+  - id: resource-validation-policy
+    name: Resource Validation
+    description: >
+      Validation and control rules for resources used by AI agents:
+      coherence, reliability, compatibility and maintainability, with
+      anomalies reported rather than silently fixed.
+    path: policies/resource-validation.md
+    tags:
+      - governance
+      - validation
+      - resources
+    technologies: []
+    capabilities:
+      - resource-validation
     dependencies: []
     status: draft
     maturity: experimental
