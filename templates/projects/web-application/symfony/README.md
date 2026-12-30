@@ -15,7 +15,7 @@ reste inchangée, aucune nouvelle entrée pour cette réécriture.
 ```text
 README.md (ce fichier, réécrit aligné)
 src/Controller/HomeController.php
-templates/layouts/base.html.twig
+templates/layout/site/base.html.twig
 assets/styles/app.scss
 ```
 
@@ -25,13 +25,24 @@ assets/styles/app.scss
   `docs/` ; l'application Symfony vit dans `apps/<nom-application>/`.
 - Contrôleurs fins : valider l'entrée, appeler un service, rendre un
   template. Aucune règle métier, aucune requête Doctrine dedans.
-- Templates Twig : `templates/layouts/` (base, header, top bar, sidebar,
-  footer, breadcrumb, drawer, loader selon besoin) séparés des
-  composants partagés `templates/components/` (modal, toast, alerte,
-  accordéon, carousel). Une responsabilité par fichier.
+- Templates Twig, découpage imposé : `templates/layout/site/` et
+  `templates/layout/admin/` (base, header, top bar, sidebar, footer,
+  breadcrumb, drawer, loader selon besoin), composants partagés
+  `templates/components/<composant>/` (modal, toast, alerte,
+  accordéon, carousel), pages `templates/pages/site/<page>/` (dont
+  `homepage/`), `templates/pages/admin/<page>/`,
+  `templates/pages/errors/`. Pas de `partials/`. Admin par défaut :
+  évaluer et demander à l'initialisation si elle est nécessaire.
+  Une responsabilité par fichier.
 - Messages flash rendus en toast par le composant dédié.
-- SCSS par défaut dans `assets/styles/`, compilé par l'outil retenu à
-  l'interview ; CSS simple seulement pour un petit statique validé.
+- Assets sources dans `assets/` (`scss/`, `images/`, `fonts/`,
+  `video/`, `audio/`, `scripts/` si nécessaire), compilés/copiés
+  vers `public/` par Vite ou Webpack (choix à l'initialisation) ;
+  écart documenté si l'outil du framework impose `assets/styles/`.
+  CSS simple seulement pour un petit statique validé. Migrations
+  hors `src/` (emplacement du framework documenté) ; projet généré
+  complet : CI/CD GitHub Actions présent, `docker/` rempli ou écart
+  explicite ; jamais de message d'infrastructure au visiteur.
 - User : login = adresse e-mail unique, mot de passe haché par le
   composant Security, mémo anti-phishing (champ User, terme connu du
   seul utilisateur, retranscrit dans les e-mails de l'application,

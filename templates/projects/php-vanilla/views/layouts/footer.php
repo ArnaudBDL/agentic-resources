@@ -1,4 +1,2 @@
-<?php /** @var \App\View\View $view */ ?>
-<footer class="layout-footer">
-    <p>&copy; <?= $view->e(date('Y')) ?> &lt;nom-du-projet&gt;</p>
-</footer>
+<?php
+// TODO: supprimer le fichier (déplacé vers views/layout/site/footer.php)

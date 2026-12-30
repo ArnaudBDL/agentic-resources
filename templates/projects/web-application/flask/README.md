@@ -16,7 +16,7 @@ Petite application web Python rendue côté serveur, assemblée à la main : blu
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
 apps/     applications du projet (ou packages/ pour une bibliothèque)
-docker/   environnements conteneurisés du projet créé, si retenus à l'interview
+docker/   environnements conteneurisés, rempli (base de données démarrable, compose par environnement) ou écart explicite signalé
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
 - Ne pas ajouter de dossier racine sans décision tracée dans docs/.
@@ -25,14 +25,14 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ## Architecture imposée
 - apps/web/app/ : fabrique d'application, extensions, enregistrement des blueprints
 - apps/web/app/<domaine>/ : blueprint par domaine (routes, formulaires, services)
-- apps/web/app/templates/ : layouts et composants partagés
+- apps/web/app/templates/ : découpage imposé layout/site/, layout/admin/, components/<composant>/, pages/site/<page>/ (dont homepage/), pages/admin/<page>/, pages/errors/ ; pas de partials/
 - apps/web/app/static/ : SCSS compilé et scripts
 - apps/web/tests/ : tests par blueprint et transverses
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 
 ## Layouts et composants partagés
-- Layouts (coquille) : header, top bar, sidebar, footer, breadcrumb, drawer, loader — dans le dossier shell/layouts, jamais dans une feature.
+- Layouts (coquille) : header, top bar, sidebar, footer, breadcrumb, drawer, loader — dans layout/site/ et layout/admin/, jamais dans une feature. Admin par défaut : évaluer et demander à l'initialisation si elle est nécessaire.
 - Composants partagés : modal, toast, alerte, accordéon, carousel — dans shared/, réutilisés tels quels par toutes les features.
 - Une feature ne redéfinit ni un layout ni un composant partagé ; elle compose.
 - Chaque composant a une responsabilité, un fichier principal, ses styles SCSS associés.
@@ -88,3 +88,8 @@ flask --app app run --debug
 - Squelette minimal : pas d'authentification, de persistance ni de CI fonctionnels fournis.
 - Non testé de bout en bout ; les commandes sont des points de départ, pas des garanties.
 - Toute divergence avec l'architecture imposée se décide à l'interview et se trace, elle ne se glisse pas en silence.
+
+## Projet généré complet
+- Workflow CI/CD GitHub Actions présent dès la génération, ou écart explicite signalé.
+- Assets sources dans assets/ (scss/, images/, fonts/, video/, audio/, scripts/ si nécessaire), compilés/copiés vers le répertoire servi par Vite ou Webpack (choix à l'initialisation) ; migrations hors du code applicatif (emplacement du framework documenté).
+- Code aéré et commenté simplement ; jamais de message d'infrastructure au visiteur, même en démo.

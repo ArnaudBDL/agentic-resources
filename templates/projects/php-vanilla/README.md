@@ -62,14 +62,26 @@ moment de la création, puis les verrouiller dans le projet créé
   et contrôleur d'exemple `HomeController`.
 - `src/View/View.php` — rendu de vues avec layout, échappement
   `e()`, génération d'URL `url()` depuis les routes nommées.
-- `views/layouts/` — `main.php` assemble `header.php` et
+- `views/layout/site/` — `main.php` assemble `header.php` et
   `footer.php` (top bar, sidebar, breadcrumb, drawer, loader :
-  ajouter ici, jamais dans les pages).
-- `views/components/` — composants partagés : `alert.php`,
-  `toast.php` (modal, accordéon, carousel : même endroit).
-- `views/errors/` — pages 404 et 405.
-- `assets/scss/` — `main.scss` importe variables, layouts et
-  composants ; compilé vers `public/css/main.css`.
+  ajouter ici, jamais dans les pages) ; `views/layout/admin/` pour
+  l'administration (singulier `layout/` en vues serveur).
+- `views/pages/site/<page>/` — un répertoire par page publique,
+  accueil dans `pages/site/homepage/` ; `views/pages/admin/<page>/`
+  pour l'administration ; `views/pages/errors/` — pages 404 et 405.
+- `views/components/<composant>/` — un répertoire par composant
+  partagé : `alert/`, `toast/` (modal, accordéon, carousel : même
+  endroit). Pas de `partials/`.
+- **Admin par défaut** : on part du principe qu'il en faut une,
+  l'agent évalue et demande à l'initialisation si elle est
+  nécessaire ; ne créer `pages/admin/` + `layout/admin/` que si oui.
+- `assets/` — sources (`scss/`, `images/`, `fonts/`, `video/`,
+  `audio/`, `scripts/` si nécessaire), au même niveau que `public/`
+  et `src/`, compilées/copiées vers `public/` par Vite ou Webpack
+  (choix à l'initialisation).
+- `database/migrations/` — migrations SQL hors de `src/`
+  (`database/seeds/` si besoin), nommage générique provisoire en
+  attendant la syntaxe maison du mainteneur.
 - `config/` — `config.php` (lecture de l'environnement) et
   `routes.php` (déclaration des routes nommées).
 - `.env.example` — clés **vides** uniquement ; le vrai `.env`
@@ -99,9 +111,16 @@ servir `public/`.
 
 ## Décisions d'interview à enregistrer
 
-Version PHP, outil SCSS (ou CSS simple), base de données éventuelle,
-hébergement (Docker sous `docker/`), compte utilisateur ou non
-(voir le template compagnon `user-account/`), langue(s) des vues.
+Version PHP, outil SCSS (ou CSS simple), Vite ou Webpack, base de
+données éventuelle, hébergement (Docker sous `docker/`, rempli avec
+base de données démarrable, compose par environnement, ou écart
+explicite signalé ; workflow CI/CD GitHub Actions présent), admin
+nécessaire ou non, compte utilisateur ou non et champs du formulaire
+de création de compte (voir le template compagnon `user-account/`),
+version API publique/admin avec documentation OpenAPI (upload
+multipart si fichiers), langue(s) des vues. Code aéré et commenté
+simplement ; jamais de message d'infrastructure au visiteur, même
+en démo.
 Chaque arbitrage structurant donne lieu à un ADR (format MADR).
 
 ## Limites

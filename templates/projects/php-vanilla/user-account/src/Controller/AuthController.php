@@ -28,20 +28,20 @@ final class AuthController extends Controller
 
     public function showRegister(Request $request, array $params): Response
     {
-        return $this->render('auth/register', ['title' => 'Créer un compte', 'error' => null]);
+        return $this->render('pages/site/auth/register', ['title' => 'Créer un compte', 'error' => null]);
     }
 
     public function register(Request $request, array $params): Response
     {
         if (!Csrf::isValid($request->body)) {
-            return $this->render('auth/register', ['title' => 'Créer un compte', 'error' => 'Formulaire expiré, réessayez.'], 419);
+            return $this->render('pages/site/auth/register', ['title' => 'Créer un compte', 'error' => 'Formulaire expiré, réessayez.'], 419);
         }
         $result = $this->auth->register(
             (string) $request->input('email', ''),
             (string) $request->input('password', ''),
         );
         if ($result['user'] === null) {
-            return $this->render('auth/register', ['title' => 'Créer un compte', 'error' => $result['error']], 422);
+            return $this->render('pages/site/auth/register', ['title' => 'Créer un compte', 'error' => $result['error']], 422);
         }
         Session::login((int) $result['user']->id);
         Csrf::rotate();
@@ -51,20 +51,20 @@ final class AuthController extends Controller
 
     public function showLogin(Request $request, array $params): Response
     {
-        return $this->render('auth/login', ['title' => 'Connexion', 'error' => null]);
+        return $this->render('pages/site/auth/login', ['title' => 'Connexion', 'error' => null]);
     }
 
     public function login(Request $request, array $params): Response
     {
         if (!Csrf::isValid($request->body)) {
-            return $this->render('auth/login', ['title' => 'Connexion', 'error' => 'Formulaire expiré, réessayez.'], 419);
+            return $this->render('pages/site/auth/login', ['title' => 'Connexion', 'error' => 'Formulaire expiré, réessayez.'], 419);
         }
         $user = $this->auth->authenticate(
             (string) $request->input('email', ''),
             (string) $request->input('password', ''),
         );
         if ($user === null) {
-            return $this->render('auth/login', ['title' => 'Connexion', 'error' => 'Adresse e-mail ou mot de passe incorrect.'], 401);
+            return $this->render('pages/site/auth/login', ['title' => 'Connexion', 'error' => 'Adresse e-mail ou mot de passe incorrect.'], 401);
         }
         Session::login((int) $user->id);
         Csrf::rotate();
@@ -81,7 +81,7 @@ final class AuthController extends Controller
 
     public function showForgot(Request $request, array $params): Response
     {
-        return $this->render('auth/forgot', ['title' => 'Mot de passe oublié', 'sent' => false]);
+        return $this->render('pages/site/auth/forgot', ['title' => 'Mot de passe oublié', 'sent' => false]);
     }
 
     public function forgot(Request $request, array $params): Response
@@ -99,22 +99,22 @@ final class AuthController extends Controller
             );
         }
         // Toujours le même écran, compte existant ou non.
-        return $this->render('auth/forgot', ['title' => 'Mot de passe oublié', 'sent' => true]);
+        return $this->render('pages/site/auth/forgot', ['title' => 'Mot de passe oublié', 'sent' => true]);
     }
 
     public function showReset(Request $request, array $params): Response
     {
-        return $this->render('auth/reset', ['title' => 'Nouveau mot de passe', 'token' => $params['token'], 'error' => null]);
+        return $this->render('pages/site/auth/reset', ['title' => 'Nouveau mot de passe', 'token' => $params['token'], 'error' => null]);
     }
 
     public function reset(Request $request, array $params): Response
     {
         if (!Csrf::isValid($request->body)) {
-            return $this->render('auth/reset', ['title' => 'Nouveau mot de passe', 'token' => $params['token'], 'error' => 'Formulaire expiré, réessayez.'], 419);
+            return $this->render('pages/site/auth/reset', ['title' => 'Nouveau mot de passe', 'token' => $params['token'], 'error' => 'Formulaire expiré, réessayez.'], 419);
         }
         $error = $this->resets->reset((string) $params['token'], (string) $request->input('password', ''));
         if ($error !== null) {
-            return $this->render('auth/reset', ['title' => 'Nouveau mot de passe', 'token' => $params['token'], 'error' => $error], 422);
+            return $this->render('pages/site/auth/reset', ['title' => 'Nouveau mot de passe', 'token' => $params['token'], 'error' => $error], 422);
         }
         Session::logout();
         return $this->redirectToRoute('auth.login');

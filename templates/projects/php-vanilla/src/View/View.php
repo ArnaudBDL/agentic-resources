@@ -13,8 +13,9 @@ use App\Router;
  *   <?= $view->url('home') ?>          URL par nom de route
  *   <?= $view->component('alert', ['type' => 'info', 'message' => '…']) ?>
  *
- * Les layouts vivent dans views/layouts/, les composants partagés
- * dans views/components/, les pages dans views/<domaine>/.
+ * Les layouts vivent dans views/layout/site/ et views/layout/admin/, les composants partagés
+ * dans views/components/<composant>/, les pages dans
+ * views/pages/site/<page>/ et views/pages/admin/<page>/.
  */
 final class View
 {
@@ -38,13 +39,13 @@ final class View
     }
 
     /**
-     * Rend une page dans un layout (défaut : layouts/main).
+     * Rend une page dans un layout (défaut : layout/site/main).
      * La vue reçoit $data extrait + $view ; le layout reçoit en
      * plus $content (HTML de la page déjà rendu).
      *
      * @param array<string,mixed> $data
      */
-    public function render(string $template, array $data = [], string $layout = 'layouts/main'): string
+    public function render(string $template, array $data = [], string $layout = 'layout/site/main'): string
     {
         $content = $this->renderPartial($template, $data);
         return $this->renderPartial($layout, $data + ['content' => $content]);
@@ -57,7 +58,7 @@ final class View
      */
     public function component(string $name, array $data = []): string
     {
-        return $this->renderPartial('components/' . $name, $data);
+        return $this->renderPartial('components/' . $name . '/' . $name, $data);
     }
 
     /** @param array<string,mixed> $data */

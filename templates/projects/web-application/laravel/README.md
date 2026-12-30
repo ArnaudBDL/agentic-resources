@@ -16,7 +16,7 @@ composer.json  .env.example
 routes/web.php
 app/Models/User.php
 database/migrations/<date>_add_user_identity_fields.php
-resources/views/{layouts,partials,components,pages}/
+resources/views/{layout/site,layout/admin,components/<composant>,pages/site/<page>,pages/admin/<page>,pages/errors}/
 resources/scss/app.scss
 ```
 
@@ -24,11 +24,22 @@ resources/scss/app.scss
 
 - Contrôleurs fins : valider (Form Requests), appeler un service,
   retourner une vue ou une redirection. Aucune règle métier dedans.
-- Vues Blade : `resources/views/layouts/` (layout principal),
-  `resources/views/partials/` (header, footer), composants Blade pour
-  les partagés (toast fourni, modal, alerte, accordéon, carousel).
+- Vues Blade, découpage imposé : `resources/views/layout/site/` et
+  `layout/admin/` (header/footer appartiennent au layout, pas de
+  `partials/`), `components/<composant>/` pour les partagés (toast
+  fourni, modal, alerte, accordéon, carousel),
+  `pages/site/<page>/` (dont `homepage/`), `pages/admin/<page>/`,
+  `pages/errors/`. Admin par défaut : évaluer et demander à
+  l'initialisation si elle est nécessaire.
 - Messages flash de session rendus en toast par le composant dédié.
-- SCSS dans `resources/scss/`, compilé par l'outil retenu à l'interview.
+- Assets sources dans `assets/` (`scss/`, `images/`, `fonts/`,
+  `video/`, `audio/`, `scripts/` si nécessaire) compilés/copiés vers
+  `public/` par Vite ou Webpack (choix à l'initialisation) ; écart
+  documenté si l'outillage du framework impose `resources/`.
+- Migrations dans `database/migrations/` (hors `src/`/`app/`),
+  nommage du framework ; projet généré complet : CI/CD GitHub
+  Actions présent, `docker/` rempli ou écart explicite signalé ;
+  jamais de message d'infrastructure au visiteur, même en démo.
 - User : `email` unique = login, mot de passe haché par le framework,
   `anti_phishing_memo` nullable (terme connu du seul utilisateur,
   retranscrit dans les e-mails de l'application, emplacement début/fin

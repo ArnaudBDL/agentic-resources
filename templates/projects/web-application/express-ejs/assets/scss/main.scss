@@ -1,0 +1,5 @@
+// Source SCSS : vit dans assets/scss/, compilée vers public/css/
+// par Vite ou Webpack (choix à l'initialisation).
+$color-text: #1a1a1a;
+body { margin: 0; font-family: system-ui, sans-serif; color: $color-text; }
+.toast { position: fixed; right: 1rem; bottom: 1rem; padding: .75rem 1rem; }

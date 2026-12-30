@@ -4,26 +4,58 @@
 > projet réel avant de le considérer comme fiable. Aucune version n'est
 > figée : tous les `<version>` se remplacent à l'interview de cadrage.
 
-Starter serveur Express avec vues EJS rendues côté serveur : layouts,
-partials header/footer, messages flash affichés en toast, sessions.
-Adapté aux applications simples où un framework front serait excessif.
+Starter serveur Express avec vues rendues côté serveur (**EJS ou HTML :
+question à l'initialisation**, ce squelette montre EJS) : layout site
+et admin séparés, composants partagés, messages flash affichés en
+toast, sessions. Adapté aux applications simples où un framework
+front serait excessif.
 
 ## Arborescence du squelette
 
 ```text
 package.json  .env.example
-src/{app.js,server.js,routes/,middleware/}
-views/{layouts/main.ejs,partials/,pages/home.ejs}
-public/scss/main.scss
+config/{config.js,routes.js}
+database/migrations/          (hors src/)
+assets/scss/main.scss         (sources, compilées vers public/)
+src/{app.js,server.js}
+views/components/<composant>/
+views/pages/site/<page>/      (dont homepage/)
+views/pages/admin/<page>/     views/pages/errors/
+views/layout/site/            views/layout/admin/
+public/                       (servi/compilé uniquement)
 ```
 
 ## Architecture imposée
 
-- `src/app.js` construit l'application (middlewares, routes, vues),
+- `src/app.js` construit l'application (middlewares, vues),
   `src/server.js` ne fait que démarrer l'écoute : testable sans port.
-- Vues : `views/layouts/` (layout principal), `views/partials/`
-  (header, footer, toast), `views/pages/` (une page = un fichier).
-  Aucune logique métier dans les templates EJS.
+  **Aucune configuration dans le fichier de démarrage** : elle vit
+  dans `config/` (valeurs sensibles via `.env` + module `dotenv`).
+- Routage dans **`config/routes.js`**, lisible pour vérifier toute la
+  navigation ; chaque fonctionnalité porte le même nom de domaine
+  d'une couche à l'autre pour rester localisable.
+- Vues, découpage imposé : `views/components/<composant>/`,
+  `views/pages/site/<page>/` (accueil dans `pages/site/homepage/`),
+  `views/pages/admin/<page>/`, `views/pages/errors/`,
+  `views/layout/site/`, `views/layout/admin/`. Pas de `partials/` :
+  header/footer appartiennent au layout. Aucune logique métier dans
+  les templates.
+- **Admin par défaut** : on part du principe qu'il en faut une,
+  l'agent évalue et demande à l'initialisation si elle est
+  nécessaire ; le squelette montre les deux espaces, retirer l'admin
+  si la réponse est non (décision tracée).
+- Migrations SQL dans `database/migrations/` (hors `src/`,
+  `database/seeds/` si besoin), nommage générique provisoire en
+  attendant la syntaxe maison du mainteneur.
+- Code aéré et commenté simplement : sections séparées, commentaire
+  court en tête de bloc logique, pas de paraphrase.
+- Jamais de message d'infrastructure au visiteur, même en démo
+  (SMTP non configuré…) : message public neutre, détail dans les
+  logs et ce README. E-mails : SMTP configurable sans donnée d'accès
+  dans le projet, transport simulé pour les tests.
+- Projet généré complet : workflow CI/CD GitHub Actions présent,
+  `docker/` rempli (base de données démarrable, compose par
+  environnement), ou écart explicite signalé.
 - Messages flash en session, rendus en toast par le partial dédié,
   consommés une seule fois puis effacés.
 - Sessions : cookie `httpOnly`, `sameSite=lax`, `secure` en production,
@@ -32,7 +64,10 @@ public/scss/main.scss
   protection CSRF sur tous les formulaires POST/PUT/DELETE (jeton par
   session vérifié par middleware) et ajouter le champ caché dans chaque
   formulaire. Le squelette ne l'implémente pas : ne pas déployer sans.
-- SCSS compilé vers `public/css/` ; aucun CSS inline dans les vues.
+- Assets sources dans `assets/` (`scss/`, `images/`, `fonts/`,
+  `video/`, `audio/`, `scripts/` si nécessaire), au même niveau que
+  `public/` et `src/`, compilés/copiés vers `public/` par **Vite ou
+  Webpack (choix à l'initialisation)** ; aucun CSS inline dans les vues.
 - Erreurs : page d'erreur générique, détail journalisé côté serveur
   seulement, jamais de stack trace dans la réponse.
 - Validation des entrées côté serveur systématique, échappement EJS
@@ -75,6 +110,10 @@ npm run build:css  # compilation SCSS
 ## Décisions à trancher à l'interview
 
 - Versions Node / Express / EJS : `<version>` à remplacer.
+- Admin nécessaire ? EJS ou HTML ? Vite ou Webpack ?
+- Champs du formulaire de création de compte (si comptes).
+- Version API de la partie publique et de l'admin, documentation
+  OpenAPI (upload multipart si fichiers) ?
 - Stockage de session (mémoire en dev seulement, magasin partagé en prod).
 - Base de données éventuelle et ORM/query builder.
 - Protection CSRF : bibliothèque retenue, à brancher avant production.

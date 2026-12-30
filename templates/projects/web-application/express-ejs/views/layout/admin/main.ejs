@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <%# Habillage de l'administration : distinct de celui du site %>
+  <header class="admin-header"><a href="/admin">Administration</a></header>
+  <main><%- body %></main>
+  <%- include('../../components/toast/toast') %>
+</body>
+</html>

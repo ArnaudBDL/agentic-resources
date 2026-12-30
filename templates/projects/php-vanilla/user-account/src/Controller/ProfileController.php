@@ -32,7 +32,7 @@ final class ProfileController extends Controller
         if ($user === null) {
             return $this->redirectToRoute('auth.login');
         }
-        return $this->render('profile/index', [
+        return $this->render('pages/site/profile/index', [
             'title' => 'Mon profil',
             'user' => $user,
             'genderEnabled' => (bool) ($this->config['gender_enabled'] ?? false),
@@ -67,7 +67,7 @@ final class ProfileController extends Controller
         }
 
         $this->users->update($user);
-        return $this->render('profile/index', [
+        return $this->render('pages/site/profile/index', [
             'title' => 'Mon profil',
             'user' => $user,
             'genderEnabled' => (bool) ($this->config['gender_enabled'] ?? false),
@@ -85,7 +85,7 @@ final class ProfileController extends Controller
 
     private function renderProfile(User $user, string $error, int $status): Response
     {
-        return $this->render('profile/index', [
+        return $this->render('pages/site/profile/index', [
             'title' => 'Mon profil',
             'user' => $user,
             'genderEnabled' => (bool) ($this->config['gender_enabled'] ?? false),

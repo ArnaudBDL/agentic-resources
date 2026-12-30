@@ -30,9 +30,9 @@ apps/web/
   src/Security/Session.php
   src/Controller/AuthController.php
   src/Controller/ProfileController.php
-  views/auth/…  views/profile/…  views/emails/…
-  views/components/memo-alert-bar.php
-  migrations/001_create_users.sql
+  views/pages/site/auth/…  views/pages/site/profile/…  views/emails/…
+  views/components/memo-alert-bar/memo-alert-bar.php
+  database/migrations/001_create_users.sql
 ```
 
 Branchement : dans `config/routes.php`, inclure le fichier de
@@ -73,7 +73,7 @@ d'alerte mémo pour l'utilisateur connecté (voir plus bas).
 
 ## Base de données
 
-`migrations/001_create_users.sql` est un SQL **générique**
+`database/migrations/001_create_users.sql` est un SQL **générique**
 (table `users`, index unique sur l'e-mail, table des jetons de
 reset) : adapter les types au moteur choisi à l'interview
 (PostgreSQL, MySQL/MariaDB, SQLite) sans changer les noms de
@@ -87,7 +87,12 @@ configurée (`memo_position` : `start` ou `end`). Si le mémo est
 vide, l'e-mail le signale explicitement (« vous n'avez pas encore
 défini votre mémo ») plutôt que de laisser un blanc imitable.
 L'envoi passe par l'interface `Mailer` : le projet branche son
-transport (SMTP, API), aucun identifiant dans ce template.
+transport (**SMTP configurable** par l'environnement, **aucune
+donnée d'accès dans le projet**) et un **transport simulé** pour les
+tests. Mode démo/fictif : comptes signalés fictifs dans le README et
+les logs, jamais de message technique public (« SMTP non configuré »
+ne s'affiche pas au visiteur, même en démo) : message public neutre,
+détail dans les logs et le README.
 
 ## Décisions d'interview à enregistrer
 

@@ -149,7 +149,7 @@ final class Router
     {
         // Vue d'erreur si elle existe, sinon texte simple.
         // Le rendu complet passe par le contrôleur de base en usage normal.
-        $file = dirname(__DIR__) . "/views/errors/{$status}.php";
+        $file = dirname(__DIR__) . "/views/pages/errors/{$status}.php";
         if (is_file($file)) {
             ob_start();
             $path = $request->path;
