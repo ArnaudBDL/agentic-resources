@@ -1,0 +1,13 @@
+# Gabarit pre-commit épinglé — adapter les versions (rev) au projet,
+# choisies et validées, jamais devinées. Installer : pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: TODO-version-epinglee
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+  # Ajouter ici le scan de secrets et le formateur/linter de la stack,
+  # épinglés de la même façon. La CI rejoue les mêmes contrôles en --check.

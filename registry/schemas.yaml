@@ -85,3 +85,19 @@ resources:
     dependencies: []
     status: draft
     maturity: experimental
+  - id: registry-index-schema
+    name: Registry Index
+    description: >
+      JSON Schema validating registry/index.yaml; only families holding at
+      least one resource are announced.
+    path: schemas/registry/index.schema.json
+    tags:
+      - registry
+      - validation
+    technologies: []
+    capabilities:
+      - registry-validation
+    dependencies:
+      - registry-schema
+    status: draft
+    maturity: experimental

@@ -79,7 +79,7 @@ resources:
     description: >
       Exposes Docker applications behind a shared nginx reverse proxy with
       TLS certificates and staging basic-auth.
-    path: skills/infrastructure/nginx/reverse-proxy/SKILL.md
+    path: skills/infrastructure/nginx/nginx-reverse-proxy/SKILL.md
     tags:
       - infrastructure
       - nginx
@@ -100,7 +100,7 @@ resources:
     description: >
       Structures a project's Docker infrastructure into containers and
       per-environment Compose files with stable naming and entrypoints.
-    path: skills/infrastructure/docker/project-layout/SKILL.md
+    path: skills/infrastructure/docker/docker-project-layout/SKILL.md
     tags:
       - infrastructure
       - docker
@@ -120,7 +120,7 @@ resources:
       Creates a complete CRUD domain in a Symfony application: entity,
       repository, form type, controller and templates, following the
       Symfony convention.
-    path: skills/backend/symfony/crud/SKILL.md
+    path: skills/backend/symfony/symfony-crud/SKILL.md
     tags:
       - backend
       - symfony
@@ -163,7 +163,7 @@ resources:
       Designs and runs SQLite schema migrations, adding, changing or
       removing tables, columns, constraints and indexes while preserving
       existing data.
-    path: skills/databases/sqlite/migrations/SKILL.md
+    path: skills/databases/sqlite/sqlite-migrations/SKILL.md
     tags:
       - database
       - sqlite
@@ -182,7 +182,7 @@ resources:
     description: >
       Designs, creates and organizes SQLite database schemas: tables,
       columns, constraints, relations, indexes and SQL files.
-    path: skills/databases/sqlite/schema-design/SKILL.md
+    path: skills/databases/sqlite/sqlite-schema-design/SKILL.md
     tags:
       - database
       - sqlite
@@ -202,7 +202,7 @@ resources:
       Organizes and configures shared Docker Compose environments and
       their per-environment variants, separating common services from
       environment differences.
-    path: skills/infrastructure/docker/SKILL.md
+    path: skills/infrastructure/docker/docker-compose-environments/SKILL.md
     tags:
       - infrastructure
       - docker
@@ -221,7 +221,7 @@ resources:
     description: >
       Analyzes, creates and validates GitHub Actions workflows matching a
       project's actual build, test, release and deployment requirements.
-    path: skills/infrastructure/github-actions/SKILL.md
+    path: skills/infrastructure/github-actions/github-actions-workflow-setup/SKILL.md
     tags:
       - devops
       - ci-cd

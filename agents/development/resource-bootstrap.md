@@ -1,6 +1,8 @@
 ---
 name: resource-bootstrap
 description: Initialise les ressources agentiques d'un projet à partir du dépôt agentic-resources.
+tools: ['read', 'search', 'edit', 'execute', 'todo']
+user-invocable: true
 ---
 
 # Resource Bootstrap

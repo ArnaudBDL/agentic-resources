@@ -17,18 +17,10 @@ Le dépôt comprend:
 
 - **Agents** : rôles spécialisés avec des responsabilités, une autonomie et des limites d’intervention.
 - **Skills** : compétences techniques ou méthodologiques réutilisables.
-- **Prompts** : instructions système et modèles de prompts.
 - **Workflows** : processus spécialisés et mécanismes d’orchestration.
-- **Tools** : utilitaires exécutables.
-- **MCP** : serveurs et configurations du Model Context Protocol.
-- **Integrations** : connecteurs vers des plateformes externes.
-- **Orchestration** : mécanismes de coordination, délégation et reprise.
-- **Memory** : gestion du contexte, des décisions et de la persistance.
 - **Templates** : structures réutilisables de projets et de code.
 - **Schemas** : structures de données et contrats de validation.
-- **Examples** : implémentations de référence.
 - **Policies** : règles de sécurité, permissions et arbitrage humain.
-- **Evaluations** : tests, benchmarks et contrôles de qualité.
 - **Registry** : métadonnées permettant la découverte des ressources.
 - **Conventions** : règles communes de conception et de développement.
 
@@ -134,7 +126,7 @@ Chaque projet conserve ses propres informations :
 - Informations sensibles, conservées dans des systèmes appropriés.
 
 Les contrats définissant la structure de ces informations peuvent être partagés dans `schemas/`.
-Les mécanismes généraux de continuité peuvent être définis dans `memory/` et `orchestration/`.
+Seules les familles contenant au moins une ressource sont annoncées ici et dans le registry ; les autres rejoindront le catalogue quand elles seront remplies.
 
 ### Reprise du travail
 

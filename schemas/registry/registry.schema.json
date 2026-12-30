@@ -105,6 +105,41 @@
           },
           "type": "array",
           "uniqueItems": true
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "description": "Version SemVer de la ressource elle-même, facultative tant que draft."
+        },
+        "license": {
+          "type": "string",
+          "description": "Licence ou origine si la ressource en a une distincte."
+        },
+        "origin": {
+          "type": "string",
+          "description": "Provenance générique, jamais un projet réel cité."
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-(agent|skill|convention|policy|workflow|schema|template)$",
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "description": "Identifiants remplacés par cette ressource."
+        },
+        "clients": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "github-copilot",
+              "vscode",
+              "generic"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Compatibilité client déclarée."
         }
       },
       "required": [

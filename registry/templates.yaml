@@ -440,3 +440,21 @@ resources:
       - naming-convention
     status: draft
     maturity: experimental
+  - id: pre-commit-template
+    name: Pre-commit Template
+    description: >
+      Pinned pre-commit configuration template: whitespace, YAML and JSON
+      checks, plus stack secret scan and formatter hooks to pin per project.
+    path: templates/code/pre-commit/README.md
+    tags:
+      - template
+      - quality
+      - pre-commit
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - formatting-convention
+      - pre-commit-secret-scan-skill
+    status: draft
+    maturity: experimental
