@@ -70,14 +70,14 @@ agentic-resources, dont le clone local se trouve à :
 ## Questions d'initialisation obligatoires
 
 Si le brief est muet, demander (questions courtes regroupées, puis
-enchaîner) : admin nécessaire ? (défaut : oui présumé, évaluer et
+enchaîner) : admin nécessaire ? admin seule ou admin + manager ? (défaut : oui présumé, évaluer et
 demander) ; interview des métiers à démarrer ou non (ne pas
 l'imposer à chaque projet, brief complet = enchaîner) ; EJS ou HTML
-(vues serveur Node) ; Vite ou Webpack pour compiler `assets/` vers
+(vues serveur Node) ; Vite ou Webpack pour compiler `app/assets/` vers
 `public/` ; champs du formulaire de création de compte si comptes
 (SMTP configurable sans donnée d'accès dans le projet, transport
 simulé pour les tests, démo signalée sans message technique public) ;
-version API de la partie publique et de l'admin, avec documentation
+API publique et/ou API admin, avec documentation
 OpenAPI (upload multipart si fichiers) ; navigation mobile si
 interface web (offcanvas par défaut ; barre de navigation basse
 selon l'application, en plus ou à la place ; les deux peuvent
@@ -92,7 +92,21 @@ texte ni aria-label ; interface web + SCSS compilé =
 compilateur front et package.json, librairie en dépendance
 installée, jamais note README ni CDN production sans décision ;
 vérification bloquante icônes installées avant de terminer ;
-brief qui tranche = ne pas reposer).
+brief qui tranche = ne pas reposer) ; SEO/GEO si pages publiques
+(base par défaut ; robots IA recherche vs entraînement, décision
+client explicite ; publicité Meta/TikTok/Google, mesure GA4,
+consentement UE avant tout pixel ; sans préférence, base sans
+mesure ni publicité) ; projet e-commerce ? (si oui : stock propre
+ou dropshipping, fournisseurs/API, paiement — prestataires
+retenus, plusieurs en parallèle, choix utilisateur/client ;
+plusieurs fois oui/non ; crypto oui/non et règlement —,
+livraison, TVA/pays) ; mono-application ou multi-applications ?
+(mono par défaut, code dans `app/` direct, jamais `apps/` en
+mono ; multi seulement justifié au cadrage, `apps/<nom>/`) ;
+architecture de rendu (SSR seul / SSR + API défaut si API
+demandée, front SSR ne consommant pas l'API / SPA + API / API
+seule) ; langue par défaut de l'application multilingue FR/EN
+imposée. Liste canonique numérotée 1 à 14 : `BOOTSTRAP.md`.
 Référence graphique fournie
 = contrainte vérifiable (structure, couleurs, typographie relevées,
 écarts signalés). Projet généré complet : CI/CD GitHub Actions

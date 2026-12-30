@@ -126,7 +126,7 @@ autorisée, reste en rapport sans modification.
 Questions d'initialisation obligatoires (détail dans
 `BOOTSTRAP.md`) : admin nécessaire ? admin seule ou admin + manager ? (défaut oui présumé, évaluer et demander ; un seul espace deux niveaux — manager quotidien limité, admin complet — les deux dès utilisateurs métier non techniques, admin seule mono-utilisateur), interview des métiers à démarrer ou non, EJS ou HTML,
 Vite ou Webpack, champs du formulaire de création de compte si
-comptes, version API publique/admin avec documentation OpenAPI,
+comptes, API publique et/ou API admin avec documentation OpenAPI (le front SSR ne consomme pas l'API), référence graphique fournie ou non, architecture de rendu (SSR seul / SSR + API défaut si API demandée / SPA + API / API seule), langue par défaut de l'application multilingue FR/EN imposée,
 navigation mobile si interface web (offcanvas par défaut, barre de
 navigation basse selon l'application, en plus ou à la place,
 coexistence possible), librairie d'icônes si interface (Tabler
@@ -136,11 +136,11 @@ principale par projet ; interface web + SCSS compilé =
 compilateur front et `package.json`, librairie en dépendance
 installée — jamais note README ni CDN production sans décision —
 et vérification bloquante icônes installées avant de déclarer
-l'initialisation terminée)., SEO/GEO si pages publiques
+l'initialisation terminée), SEO/GEO si pages publiques
 (niveau base par défaut ; robots IA recherche vs entraînement,
 décision client explicite ; publicité Meta/TikTok/Google, mesure
 GA4, consentement UE avant tout pixel ; sans préférence, base sans
-mesure ni publicité ; détail `conventions/general/seo-geo.md`)., mono-application ou multi-applications ? (mono par défaut, code dans `app/` direct, jamais `apps/` en mono ; multi seulement justifié au cadrage, `apps/<nom>/` : `apps/web/`, `apps/api/`, `apps/mobile/`…), projet e-commerce ? (si oui : stock
+mesure ni publicité ; détail `conventions/general/seo-geo.md`), mono-application ou multi-applications ? (mono par défaut, code dans `app/` direct, jamais `apps/` en mono ; multi seulement justifié au cadrage, `apps/<nom>/` : `apps/web/`, `apps/api/`, `apps/mobile/`…), projet e-commerce ? (si oui : stock
 propre ou dropshipping, fournisseurs/API, paiement
 (prestataires retenus, plusieurs en parallèle, choix
 utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et
@@ -344,6 +344,7 @@ Conventions : `project-base-structure`,
 
 Ces points sont des défauts maison imposés : ils ne se redemandent
 pas et ne bloquent pas l'exécution d'un brief complet. Seules les
-questions 3 (rendu), 12 (EJS/HTML, défaut HTML) et 14 (langue par
-défaut) se posent si le brief est muet, regroupées avec les autres
+questions 3 (EJS/HTML, défaut HTML), 13 (architecture de rendu)
+et 14 (langue par défaut) de la liste canonique de `BOOTSTRAP.md`
+se posent si le brief est muet, regroupées avec les autres
 questions d'initialisation, puis l'exécution enchaîne.

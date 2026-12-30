@@ -169,7 +169,7 @@ Convention : `conventions/general/seo-geo.md`.
 - **Config et routes** : configuration dans `config/` (pas dans le
   fichier de démarrage), fichier de routage lisible couvrant toute
   la navigation, `.env.example` à clés vides, `.env` réel hors dépôt.
-- **Vues** : découpage layouts / composants partagés / pages
+- **Vues** : découpage `layout/site|admin/` / composants partagés partagés / pages
   (site, admin, erreurs) conforme à la convention d'organisation
   des vues, aucune logique métier dans les templates.
 - **E-mails** si comptes : SMTP configurable sans donnée d'accès

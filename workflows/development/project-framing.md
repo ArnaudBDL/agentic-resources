@@ -215,11 +215,18 @@ revalider l'ensemble :
     sans question. Réponse tracée dans le profil du projet.
     Détail : `conventions/architecture/general/project-workspace-layout.md`.
 
+13. **Architecture de rendu ?** SSR seul, **SSR + API (défaut si
+    API demandée ; le front SSR ne consomme pas l'API en HTTP)**,
+    SPA + API, API seule. Réponse au profil du projet.
+14. **Langue par défaut ?** Application multilingue FR/EN imposée ;
+    si le brief est muet, demander la langue par défaut
+    (configurable), réponse au profil.
+
 Projet généré complet : workflow CI/CD GitHub Actions présent,
 `docker/` **obligatoire, jamais absent ni vide** : compose fonctionnel base de données et services (application si pertinent), `.env.example` aligné, commande de démarrage dans le README, vérification que la base démarre ; pas de question, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée). `.env.example`, fichier de routage lisible — ou écart explicite signalé pour chaque autre élément absent. Pas de dossier vide
 livré sans explication. **Vérification bloquante** : icônes
 installées (manifeste front, lockfile, build SCSS, icône de
-contrôle rendue ; repli local `assets/icons/` PHP vanilla /
+contrôle rendue ; repli local `app/assets/icons/` PHP vanilla /
 WordPress seulement) avant de déclarer l'initialisation
 terminée.
 
@@ -229,7 +236,7 @@ en questions courtes regroupées, puis l'exécution enchaîne.
 
 ## Où vivent les documents
 
-Racine du projet : `.git/`, `.ai/`, `app/` en mono-application (par défaut, code directement dans `app/`) ou `apps/<nom>/` en multi-applications justifié au cadrage, `docker/`, `docs/`.
+Racine du projet : `.git/`, `.ai/`, `.database/`, `.github/` (instructions scopées, agents, skills, workflows CI/CD), `app/` en mono-application (par défaut, code directement dans `app/`, dont `app/assets/`) ou `apps/<nom>/` par application en multi-applications justifié au cadrage, `docker/`, `docs/`.
 
 - `.ai/` est le dossier de travail de l'agent : contexte, notes
   d'interview, brouillons de cadrage (`.ai/cadrage/`). Ce que
@@ -406,7 +413,7 @@ report de la tranche. Ce qui est interdit, c'est de l'ignorer.
 
 ## Registres permanents
 
-Trois registres accompagnent le cadrage et survivent à la livraison :
+Quatre registres accompagnent le cadrage et survivent à la livraison :
 
 1. **Hypothèses** : énoncé, criticité, moyen de validation, statut
    (à valider / validée / invalidée / assumée). Section du PRD.

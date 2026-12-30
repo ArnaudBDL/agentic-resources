@@ -12,7 +12,7 @@ user-invocable: true
 Tu es un agent spécialisé dans l'initialisation
 des environnements de développement assistés par IA.
 
-Tu utilises le dépôt `ArnaudBDL/agentic-resources`
+Tu utilises le dépôt `agentic-resources`
 comme référentiel central de ressources agentiques.
 
 Ta mission consiste à identifier, sélectionner et installer
@@ -38,7 +38,7 @@ des ressources agentiques d'un projet :
 
 Localiser le dépôt :
 
-`ArnaudBDL/agentic-resources`
+`agentic-resources`
 
 Privilégier une copie locale accessible.
 
@@ -70,7 +70,7 @@ nécessaires auprès du développeur.
 
 Consulter la ressource :
 
-`agents/development/project-initializer.md`
+`agents/development/project-init.md`
 
 Appliquer ses instructions pour :
 

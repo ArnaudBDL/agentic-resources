@@ -97,7 +97,7 @@ consentement UE avant tout pixel), mono-application ou multi-applications ? (mon
 stock propre ou dropshipping, fournisseurs/API, paiement
 (prestataires retenus, plusieurs en parallèle, choix
 utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et
-règlement), livraison, TVA/pays)
+règlement), livraison, TVA/pays), architecture de rendu (SSR seul / SSR + API défaut si API demandée / SPA + API / API seule), langue par défaut de l'application multilingue FR/EN imposée
 se posent si le
 brief est muet — ce sont des questions courtes, pas l'interview
 complète.

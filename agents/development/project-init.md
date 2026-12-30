@@ -31,7 +31,9 @@ dans le compte rendu ; copie périmée non signalée = bloquant
 (checklist-verifier).
 
 Examiner le dossier ouvert : vierge ou existant ? Lire
-`BOOTSTRAP.md` et `registry/index.yaml` de la bibliothèque, puis
+`BOOTSTRAP.md`, `registry/index.yaml`,
+`workflows/development/project-framing.md` et
+`policies/human-in-the-loop.md` de la bibliothèque, puis
 seulement les catalogues utiles. Ne rien générer à ce stade.
 
 ### Cadrer
@@ -174,6 +176,13 @@ revalider l'ensemble :
     sans question. Réponse tracée dans le profil du projet.
     Détail : `conventions/architecture/general/project-workspace-layout.md`.
 
+13. **Architecture de rendu ?** SSR seul, **SSR + API (défaut si
+    API demandée ; le front SSR ne consomme pas l'API en HTTP)**,
+    SPA + API, API seule. Réponse au profil du projet.
+14. **Langue par défaut ?** Application multilingue FR/EN imposée ;
+    si le brief est muet, demander la langue par défaut
+    (configurable), réponse au profil.
+
 Fixtures et seeds obligatoires dès qu'il y a une base de données :
 catalogue et données métier en BDD, pas en dur dans le code,
 commande de chargement documentée ; comptes fictifs de dev
@@ -201,7 +210,8 @@ final.
 
 Sélectionner les ressources dans le registry (dépendances
 suivies), présenter brièvement le plan : racine
-`.git`/`.ai`/`app`/`docker`/`docs`, projection Copilot native,
+`.git/`/`.ai/`/`.database/`/`.github/`/`app/`/`docker/`/`docs/`,
+projection Copilot native,
 fichiers créés, adaptations, versions retenues. Puis enchaîner
 immédiatement dans la même exécution, sans attendre une validation
 séparée du plan : brief complet + demande de créer ou de
@@ -220,16 +230,6 @@ installation des dépendances, développement complet du périmètre
 demandé, tests exécutés, instructions de démarrage. Ne pas
 s'arrêter à un pourcentage : aller au bout, ou dire précisément le
 blocage. Compte rendu seulement à la fin ou sur blocage réel
-documenté, jamais à un pourcentage intermédiaire. **Fini** =
-fonctionnalités du brief développées, dépendances installées,
-fixtures chargées, tests verts, README de démarrage à jour, commit
-effectué — tant qu'un point manque sans blocage réel documenté,
-continuer. Compte rendu seulement à la fin ou sur blocage réel
-documenté, jamais à un pourcentage intermédiaire. **Fini** =
-fonctionnalités du brief développées, dépendances installées,
-fixtures chargées, tests verts, README de démarrage à jour, commit
-effectué — tant qu'un point manque sans blocage réel documenté,
-continuer. Compte rendu seulement à la fin ou sur blocage réel
 documenté, jamais à un pourcentage intermédiaire. **Fini** =
 fonctionnalités du brief développées, dépendances installées,
 fixtures chargées, tests verts, README de démarrage à jour, commit

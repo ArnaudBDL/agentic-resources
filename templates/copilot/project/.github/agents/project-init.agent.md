@@ -12,6 +12,13 @@ agentic-resources, dont le clone local se trouve à :
 
 ## D'abord, regarder
 
+0. Vérifier automatiquement les copies locales utilisées (clone
+   local de la bibliothèque et projet cible) : branche et tête,
+   retard/avance sur le distant, modifications locales non
+   commitées, fichiers non suivis. Synchroniser sans risque ou
+   signaler l'écart avant d'écrire ; jamais de travail sur une
+   copie périmée en silence. Écart bloquant : arrêt documenté et
+   question courte.
 1. Examiner le dossier ouvert : vierge, ou déjà des fichiers ?
 2. Lire dans la bibliothèque, et seulement cela d'abord :
    `BOOTSTRAP.md`, `registry/index.yaml`, puis les catalogues des
@@ -34,9 +41,9 @@ agentic-resources, dont le clone local se trouve à :
 3. Versions : celles du brief, ou choisies parmi les versions
    supportées, annoncées dans le plan et épinglées ; question
    seulement si le choix est structurant. Jamais en silence.
-4. Racine du projet créé : `.git`, `.ai`, `apps`, `docker`,
-   `docs` — plus les fichiers natifs (AGENTS.md court,
-   `.github/instructions/`, `.github/agents/`, `.github/skills/`).
+4. Racine du projet créé : `.git/`, `.ai/`, `.database/`, `.github/` (instructions scopées, agents, skills, workflows CI/CD), `app/` en mono-application (par défaut, code directement dans `app/`, dont `app/assets/`) ou `apps/<nom>/` par application en multi-applications justifié au cadrage, `docker/`, `docs/` — plus les fichiers natifs
+   (AGENTS.md court, `.github/instructions/`, `.github/agents/`,
+   `.github/skills/`, `.github/workflows/`).
    `.ai/` = dossier de travail de l'agent (contexte, cadrage,
    notes). Ce que Copilot charge vit aux endroits natifs.
 5. Présenter brièvement le plan (fichiers, ressources du registry
@@ -60,14 +67,14 @@ agentic-resources, dont le clone local se trouve à :
 ## Questions d'initialisation obligatoires
 
 Si le brief est muet, demander (questions courtes regroupées, puis
-enchaîner) : admin nécessaire ? (défaut : oui présumé, évaluer et
+enchaîner) : admin nécessaire ? admin seule ou admin + manager ? (défaut : oui présumé, évaluer et
 demander) ; interview des métiers à démarrer ou non (ne pas
 l'imposer à chaque projet, brief complet = enchaîner) ; EJS ou HTML
-(vues serveur Node) ; Vite ou Webpack pour compiler `assets/` vers
+(vues serveur Node) ; Vite ou Webpack pour compiler `app/assets/` vers
 `public/` ; champs du formulaire de création de compte si comptes
 (SMTP configurable sans donnée d'accès dans le projet, transport
 simulé pour les tests, démo signalée sans message technique public) ;
-version API de la partie publique et de l'admin, avec documentation
+API publique et/ou API admin, avec documentation
 OpenAPI (upload multipart si fichiers) ; navigation mobile si
 interface web (offcanvas par défaut ; barre de navigation basse
 selon l'application, en plus ou à la place ; les deux peuvent
@@ -93,7 +100,13 @@ paiement (prestataires retenus, plusieurs en parallèle, choix
 utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et
 règlement), livraison zones/transporteurs/frais,
 TVA et pays de vente ; socle convention e-commerce)
-Référence graphique fournie
+mono-application ou multi-applications ? (mono par défaut, code
+dans `app/` direct, jamais `apps/` en mono ; multi seulement
+justifié au cadrage, `apps/<nom>/`) ; architecture de rendu
+(SSR seul / SSR + API défaut si API demandée, front SSR ne
+consommant pas l'API / SPA + API / API seule) ; langue par
+défaut de l'application multilingue FR/EN imposée. Liste
+canonique numérotée 1 à 14 : `BOOTSTRAP.md`. Référence graphique fournie
 = contrainte vérifiable (structure, couleurs, typographie relevées,
 écarts signalés). Projet généré complet : CI/CD GitHub Actions
 présent, `docker/` rempli (base de données démarrable, compose par
@@ -131,3 +144,56 @@ dire précisément le blocage.
   confirmer » plutôt qu'une invention.
 - Statuts honnêtes : préparé ≠ publié, codé ≠ terminé, stub
   déclaré comme stub.
+
+## Corrections bloquantes — structure et complétude (retour de test)
+
+Chacun de ces points est **bloquant à la checklist verifier** :
+présent et conforme, ou écart documenté et justifié tracé au
+profil ; sinon l'initialisation n'est pas terminée.
+
+1. **Aucune bannière ni message de démonstration ou
+   d'infrastructure dans l'interface**, même en démo, sur aucune
+   page. Le caractère fictif se dit dans le README et les logs.
+2. **Maquette/référence graphique fournie = contrainte vérifiable
+   renforcée** : structure, mise en page, composants repris ;
+   écart documenté et justifié ; jamais ressemblance de loin.
+3. **Architecture de rendu demandée à l'initialisation** : SSR
+   seul, **SSR + API (défaut si API demandée ; le front SSR ne
+   consomme pas l'API)**, SPA + API, API seule. Réponse au profil.
+4. **`.github/workflows/` CI/CD obligatoire dès la génération**,
+   jamais absent.
+5. **SCSS en partials découpés** (tokens, base, layouts,
+   composants, pages), jamais un seul `styles.scss` monolithique.
+6. **Routes uniquement dans `config/routes`**, jamais
+   `src/Routes` ni équivalent.
+7. **`config/` déclaratif uniquement, aucune exécution** : pas de
+   connexion BDD, pas d'effet de bord ; exécution dans `src/`
+   (bootstrap/services).
+8. **`src/` structuré** controllers/services/models (ou équivalent
+   stack) obligatoires, jamais plat ni vidé de ses couches.
+9. **Agents et skills Copilot copiés en local** dans le projet
+   généré (`.github/agents/`, `.github/skills/` ou emplacements
+   natifs), vérification bloquante.
+10. **Tests découpés par domaine/fonctionnalité**, miroir du code,
+    jamais tous en un seul fichier.
+11. **Vues découpées** header/footer/sidebar/topbar/offcanvas/
+    bottom-nav dans `layout/site/` et `layout/admin/`, jamais
+    `views/layout/page.*` unique ; `pages/site/<page>/`,
+    `pages/admin/<page>/`, `pages/errors/` exactement, aucun
+    écart de nommage.
+12. **EJS ou HTML** : question d'initialisation, réponse respectée
+    et vérifiée ; **défaut HTML** si brief muet et aucune décision
+    contraire tracée.
+13. **Builds base de données à la racine `.database/`** (au niveau
+    de `app/`, `.github/`, `.ai/`), jamais buildée dans le fichier
+    de démarrage ni dans `app/`. Racine de base : `docs/`,
+    `docker/`, `.database/`, `.github/`, `.ai/`, `app/` différent
+    à chaque projet, `app/assets/` pour tous.
+14. **Multilingue FR/EN imposé** : langue par défaut configurable
+    (question si brief muet), textes externalisés, aucun texte en
+    dur dans les vues, sélecteur de langue, `hreflang`/SEO aligné.
+
+Conventions : `project-base-structure`,
+`rendering-and-api-architecture`, `multilingual-application`,
+`scss-architecture`, `declarative-config-and-routing`,
+`graphic-reference-fidelity`, organisation des vues.

@@ -31,13 +31,10 @@ L'agent regarde d'abord ce qui existe.
 **Projet vierge** : interview adaptative (les questions dépendent
 des réponses et ne portent que sur ce que le brief et les défauts
 imposés de la bibliothèque ne tranchent pas déjà), cadrage
-multi-points de vue, plan présenté brièvement, puis génération non
+multi-points de vue seulement s'il est accepté ou si un point
+structurant reste ouvert (question 2), plan présenté brièvement, puis génération non
 destructive et développement dans la même exécution (voir
-« Règle d'exécution »). Racine créée : `.git`, `.ai`, `app`
-(mono-application par défaut : code directement dans `app/` ;
-`apps/<nom>/` par application seulement si multi-applications
-justifié au cadrage),
-`docker`, `docs`, plus `AGENTS.md` court, `.github/` (instructions
+« Règle d'exécution »). Racine créée : `.git/`, `.ai/`, `.database/`, `.github/` (instructions scopées, agents, skills, workflows CI/CD), `app/` en mono-application (par défaut, code directement dans `app/`, dont `app/assets/`) ou `apps/<nom>/` par application en multi-applications justifié au cadrage, `docker/`, `docs/`, plus `AGENTS.md` court, `.github/` (instructions
 scopées, agents, skills, workflows), `.vscode/`, `.gitignore` de
 référence avant le premier commit.
 
@@ -100,6 +97,19 @@ ensuite rendre la main. Détail et autorité :
 
 ## Questions d'initialisation obligatoires
 
+**Liste canonique** : c'est ici, et nulle part ailleurs, que les
+questions sont définies. Les autres ressources (AGENTS.md,
+project-init, project-framing, human-in-the-loop, framing-interview,
+gabarits Copilot) renvoient à cette liste par ses numéros, sans la
+recopier. Tous les chemins de structure sont donnés depuis la racine
+du projet : en mono-application `app/assets/`, `app/config/routes`,
+`app/src/`, `app/public/`, `app/views/layout/site|admin/`,
+`app/views/pages/site|admin/<page>/`, `app/views/pages/errors/`,
+`app/views/components/<composant>/` ; en multi, remplacer `app/` par
+`apps/<nom>/`. `.database/`, `docker/`, `docs/`, `.ai/`, `.github/`
+sont toujours à la racine. Réponses enregistrées dans le profil du
+projet (`.ai/stack.yml`).
+
 Si le brief y répond déjà, ne pas reposer la question. S'il est muet,
 ces points se demandent — regroupés en questions courtes — avant de
 générer, car ce sont des décisions structurantes non couvertes par
@@ -126,20 +136,30 @@ revalider l'ensemble :
    projet. Brief complet : elle ne se lance que si elle est demandée
    ou si un point structurant reste ouvert.
 3. **Vues serveur : EJS ou HTML ?** (projets Node rendus côté
-   serveur) Question posée, réponse respectée et vérifiée au
-   profil ; **défaut HTML** si le brief est muet et qu'aucune
-   décision contraire n'est tracée.
+   serveur) Question posée si le brief est muet ; **défaut HTML**
+   si aucune préférence n'est exprimée et qu'aucune décision
+   contraire n'est tracée. Réponse enregistrée au profil et vérifiée.
 4. **Bundler assets : Vite ou Webpack ?** Pour compiler/copier
-   `assets/` (scss, images, fonts, video, audio, scripts si
-   nécessaire) vers `public/`.
+   `app/assets/` (scss, images, fonts, video, audio, scripts si
+   nécessaire) vers `app/public/`.
 5. **Comptes : quels champs au formulaire de création de compte ?**
    Question obligatoire dès qu'il y a des comptes ; inscription
-   légère par défaut. Et l'envoi d'e-mails : SMTP configurable sans
-   donnée d'accès dans le projet, transport simulé pour les tests,
-   mode démo/fictif signalé sans message technique public.
-6. **API ?** Pour chaque projet, demander si une version API de la
-   partie publique et de l'admin est voulue, avec documentation API
-   (OpenAPI) ; upload multipart si des fichiers sont envoyés.
+   légère par défaut : e-mail (login unique) et mot de passe, plus
+   seulement si besoin nom/prénom, date de naissance, genre
+   (optionnel ; femme / homme / non-binaire / autre / je préfère
+   ne pas répondre), adresse, téléphone. Mémo anti-phishing :
+   champ du profil (pas à l'inscription sauf cas particulier),
+   barre d'alerte tant qu'il est vide, retranscrit dans tous les
+   e-mails ; emplacement dans l'e-mail (début ou fin) configurable
+   par projet, à demander. Envoi d'e-mails : SMTP configurable
+   sans donnée d'accès dans le projet, transport simulé pour les
+   tests, mode démo/fictif signalé sans message technique public.
+6. **API publique et/ou API admin ?** En plus du rendu retenu
+   (question 13) : faut-il exposer une API de la partie publique,
+   une API de l'admin, les deux, ou aucune ? Si oui, documentation
+   API (OpenAPI) obligatoire ; upload multipart si des fichiers
+   sont envoyés. Le front SSR ne consomme pas l'API en HTTP
+   (défaut SSR + API).
 7. **Référence graphique fournie ?** Contrainte vérifiable
    renforcée : structure, mise en page, composants, couleurs,
    typographie repris ; écart documenté et justifié, jamais
@@ -165,7 +185,7 @@ revalider l'ensemble :
    Interface web + SCSS compilé = compilateur front (Vite ou
    Webpack) et `package.json` : la librairie y est une
    dépendance **installée**, jamais une note README ni un CDN
-   en production sans décision (repli local `assets/icons/`
+   en production sans décision (repli local `app/assets/icons/`
    seulement PHP vanilla / WordPress si build refusé).
    Réponse enregistrée dans le profil du projet. Brief complet
    qui tranche déjà : ne pas reposer, enchaîner. Détail :
@@ -227,6 +247,13 @@ revalider l'ensemble :
     sans question. Réponse tracée dans le profil du projet.
     Détail : `conventions/architecture/general/project-workspace-layout.md`.
 
+13. **Architecture de rendu ?** SSR seul, **SSR + API (défaut si
+    API demandée ; le front SSR ne consomme pas l'API en HTTP)**,
+    SPA + API, API seule. Réponse au profil du projet.
+14. **Langue par défaut ?** Application multilingue FR/EN imposée ;
+    si le brief est muet, demander la langue par défaut
+    (configurable), réponse au profil.
+
 Fixtures et seeds obligatoires dès qu'il y a une base de données :
 catalogue et données métier en BDD, pas en dur dans le code,
 commande de chargement documentée ; comptes fictifs de dev
@@ -235,10 +262,10 @@ commande de chargement documentée ; comptes fictifs de dev
 production. Projet généré complet : workflow CI/CD GitHub Actions présent,
 `docker/` **obligatoire, jamais absent ni vide** : compose fonctionnel base de données et services (application si pertinent), `.env.example` aligné, commande de démarrage dans le README, vérification que la base démarre ; pas de question, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée). `.env.example`, fichier de routage lisible — ou écart explicite signalé pour chaque autre élément absent. Pas de dossier vide
 livré sans explication. **Vérification bloquante avant de
-terminer** : SCSS source présent (`assets/scss/main.scss`), script `build:css` fonctionnel et exécuté, aucun CSS manuscrit dans `public/` (compilé = artefact, `.gitignore` par défaut ; exception petit projet statique décidé à l'initialisation) ; icônes installées — librairie présente dans le
-manifeste front, lockfile généré, build SCSS `assets/` →
+terminer** : SCSS source présent (`app/assets/scss/main.scss`), script `build:css` fonctionnel et exécuté, aucun CSS manuscrit dans `app/public/` (compilé = artefact, `.gitignore` par défaut ; exception petit projet statique décidé à l'initialisation) ; icônes installées — librairie présente dans le
+manifeste front, lockfile généré, build SCSS `app/assets/` →
 répertoire servi qui passe, icône de contrôle rendue (ou repli
-local `assets/icons/` vérifié, PHP vanilla / WordPress
+local `app/assets/icons/` vérifié, PHP vanilla / WordPress
 seulement). Sinon l'initialisation n'est pas terminée.
 
 ## Rôles
@@ -338,11 +365,3 @@ Conventions : `project-base-structure`,
 `scss-architecture`, `declarative-config-and-routing`,
 `graphic-reference-fidelity`, organisation des vues.
 
-Questions ajoutées à la liste d'initialisation ci-dessus :
-
-13. **Architecture de rendu ?** SSR seul, **SSR + API (défaut si
-    API demandée ; le front SSR ne consomme pas l'API)**, SPA +
-    API, API seule. Réponse au profil du projet.
-14. **Langue par défaut ?** Application multilingue FR/EN imposée ;
-    si le brief est muet, demander la langue par défaut
-    (configurable), réponse au profil.

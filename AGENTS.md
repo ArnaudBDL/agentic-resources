@@ -51,8 +51,7 @@ N'annoncer une famille que si elle contient au moins une ressource.
 
 ## Règles que la bibliothèque impose aux projets
 
-- Racine d'un projet créé : `.git`, `.ai`, `app` (mono) ou
-  `apps` (multi), `docker`, `docs`. Mono-application par défaut :
+- Racine d'un projet créé : `.git/`, `.ai/`, `.database/`, `.github/` (instructions scopées, agents, skills, workflows CI/CD), `app/` en mono-application (par défaut, code directement dans `app/`, dont `app/assets/`) ou `apps/<nom>/` par application en multi-applications justifié au cadrage, `docker/`, `docs/`. Mono-application par défaut :
   `app/` au singulier, code directement dedans (`app/src`,
   `app/public`, `app/config`, `app/assets` selon
   la stack) — en mono, jamais `apps/` ni `apps/web/`, jamais un
@@ -90,28 +89,14 @@ N'annoncer une famille que si elle contient au moins une ressource.
   de démarrage à jour, commit effectué. Boucle checklist en fin
   d'exécution : verifier, corrections des bloquants du périmètre,
   revérification, jusqu'à checklist verte ou blocage réel
-  documenté, puis seulement rendre la main. Compte rendu seulement à la
-  fin ou sur blocage réel documenté, jamais à un pourcentage
-  intermédiaire. Fini = fonctionnalités du brief développées,
-  dépendances installées, fixtures chargées, tests verts, README
-  de démarrage à jour, commit effectué. Boucle checklist en fin
-  d'exécution : verifier, corrections des bloquants du périmètre,
-  revérification, jusqu'à checklist verte ou blocage réel
-  documenté, puis seulement rendre la main. Compte rendu seulement à la
-  fin ou sur blocage réel documenté, jamais à un pourcentage
-  intermédiaire. Fini = fonctionnalités du brief développées,
-  dépendances installées, fixtures chargées, tests verts, README
-  de démarrage à jour, commit effectué. Boucle checklist en fin
-  d'exécution : verifier, corrections des bloquants du périmètre,
-  revérification, jusqu'à checklist verte ou blocage réel
   documenté, puis seulement rendre la main.
 - Login User = adresse e-mail unique, quelle que soit la stack.
 - Principes de code, tous projets : **SOLID** décliné par stack
   sans dogme, **DRY** sans abstraction prématurée (règle de
   trois, source unique de vérité), **SCSS source obligatoire**
-  dans `assets/scss/` (`main.scss`), compilé vers `public/css/`
+  dans `app/assets/scss/` (`main.scss`), compilé vers `app/public/css/`
   (`build:css` exécuté), jamais de CSS écrit à la main dans
-  `public/` ; compilé = artefact en `.gitignore` par défaut,
+  `app/public/` ; compilé = artefact en `.gitignore` par défaut,
   commité avec en-tête « généré » seulement si hébergement sans
   build (décision tracée) ; exception petit projet statique décidé
   à l'initialisation. **Bonnes pratiques SCSS**
@@ -125,13 +110,14 @@ N'annoncer une famille que si elle contient au moins une ressource.
   question à l'interview seulement si le choix est structurant.
   Jamais en silence.
 
-- Questions d'initialisation obligatoires si le brief est muet :
+- Questions d'initialisation obligatoires si le brief est muet
+  (liste canonique numérotée 1 à 14 dans `BOOTSTRAP.md`, qui fait
+  foi ; résumé ci-dessous) :
   admin nécessaire ? admin seule ou admin + manager ? (défaut : admin présumée, évaluer et demander ; un seul espace deux niveaux de rôles — manager métier quotidien limité, admin CRUD complets/workflows/configurations — menus filtrés par permission, contrôle serveur, jamais deux applications ; les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur ; détail `conventions/general/admin-manager.md`),
   interview des métiers à démarrer ou non, EJS ou HTML (vues serveur
   Node), Vite ou Webpack pour `assets/` → `public/`, champs du
-  formulaire de création de compte (si comptes), version API de la
-  partie publique et de l'admin avec documentation OpenAPI (upload
-  multipart si fichiers), navigation mobile si interface web
+  formulaire de création de compte (si comptes), API publique et/ou API admin, avec documentation OpenAPI (upload
+  multipart si fichiers) ; le front SSR ne consomme pas l'API, navigation mobile si interface web
   (offcanvas par défaut ; barre de navigation basse selon
   l'application, en plus ou à la place ; coexistence possible —
   barre = principal, offcanvas = reste), librairie d'icônes si
@@ -143,7 +129,7 @@ N'annoncer une famille que si elle contient au moins une ressource.
   dépendance installée, jamais note README ni CDN production
   sans décision). Brief complet qui tranche : ne pas reposer,
   enchaîner. Détail : `BOOTSTRAP.md` et
-  `conventions/general/icon-library.md`., SEO/GEO si pages publiques
+  `conventions/general/icon-library.md`), référence graphique fournie ou non, architecture de rendu (SSR seul / SSR + API défaut si API demandée, front SSR ne consommant pas l'API / SPA + API / API seule), langue par défaut de l'application multilingue FR/EN imposée, SEO/GEO si pages publiques
   (niveau : base par défaut ; robots IA recherche vs entraînement,
   choix explicite du client ; publicité Meta/TikTok/Google, mesure
   GA4, consentement UE avant tout pixel — sans préférence, base

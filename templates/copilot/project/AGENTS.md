@@ -19,7 +19,9 @@ TODO commande build
 - `docs/` — documentation humaine, ADR dans `docs/adr/`.
 - `.ai/` — dossier de travail de l'agent : contexte, cadrage,
   notes, arbitrages ouverts. Pas un emplacement de chargement.
+- `.database/` — migrations, fixtures et seeds (sources versionnées) et builds base de données (ignorés par Git), à la racine, jamais dans `app/` ni dans le fichier de démarrage.
 - `.github/instructions/` — règles scopées par chemin (`applyTo`).
+- `.github/agents/` — agents du projet. `.github/workflows/` — CI/CD obligatoire dès la génération.
 - `.github/skills/` — procédures rejouables du projet.
 
 ## Règles non négociables
@@ -55,19 +57,22 @@ TODO commande build
 - Login User = adresse e-mail unique, quelle que soit la stack.
 - Aucun fait ni version inventés : « à confirmer ».
 
-- Vues serveur : `views/components/<composant>/`,
-  `views/pages/site/<page>/` (dont `homepage/`),
-  `views/pages/admin/<page>/`, `views/pages/errors/`,
-  `views/layout/site/`, `views/layout/admin/` ; pas de `partials/`.
-  Assets sources dans `assets/`, compilés vers `public/` (Vite ou
-  Webpack, choix à l'initialisation). SCSS source obligatoire dans
-  `assets/scss/main.scss`, compilé vers `public/css/` (`build:css`
-  exécuté), jamais de CSS écrit à la main dans `public/` ; compilé =
+- Vues serveur : `app/views/components/<composant>/`,
+  `app/views/pages/site/<page>/` (dont `homepage/`),
+  `app/views/pages/admin/<page>/`, `app/views/pages/errors/`,
+  `app/views/layout/site/`, `app/views/layout/admin/` ; pas de
+  `partials/`. Assets sources dans `app/assets/`, compilés vers
+  `app/public/` (Vite ou Webpack, choix à l'initialisation). SCSS
+  source obligatoire dans `app/assets/scss/main.scss` en partials
+  découpés, compilé vers `app/public/css/` (`build:css` exécuté),
+  jamais de CSS écrit à la main dans `app/public/` ; compilé =
   artefact en `.gitignore` par défaut (committé avec en-tête généré
   seulement si hébergement sans build, décision tracée) ; exception
-  petit projet statique décidé à l'initialisation. Migrations SQL dans
-  `database/migrations/`, hors `src/`. Configuration dans `config/`
-  (routage lisible), `.env` + `dotenv` côté Node, fichier de
+  petit projet statique décidé à l'initialisation. Migrations SQL
+  dans `.database/migrations/` à la racine, hors `app/src/`.
+  Configuration déclarative dans `app/config/` (aucune exécution,
+  aucune connexion BDD), routes uniquement dans
+  `app/config/routes`, `.env` + `dotenv` côté Node, fichier de
   démarrage = démarrage seul. Code aéré, commentaire court en tête
   de bloc logique. Jamais de message d'infrastructure au visiteur,
   même en démo. Responsive obligatoire ; navigation mobile :
@@ -89,6 +94,7 @@ TODO commande build
   règlement), livraison, TVA/pays selon la convention e-commerce,
   clés API en `.env` jamais commitées.
 
+- Rendu : TODO architecture retenue (SSR seul / SSR + API / SPA + API / API seule) ; vues TODO EJS ou HTML (défaut HTML). Langue par défaut : TODO fr ou en (multilingue FR/EN imposé). API : TODO publique et/ou admin, documentation OpenAPI TODO. Champs d'inscription : TODO liste retenue.
 - Administration : TODO admin seule ou admin + manager (un seul espace, deux niveaux de rôles ; manager quotidien limité, admin complet ; menus filtrés par permission, contrôle serveur, jamais deux applications séparées).
 - Avant livraison ou mise en production : agent
   `checklist-verifier` (`.github/agents/checklist-verifier.agent.md`)
@@ -98,7 +104,7 @@ TODO commande build
   checklist verte ou blocage réel documenté ; invoqué seul,
   corrections seulement après feu vert.
 
-## Pointeurs## Pointeurs
+## Pointeurs
 
 - Cadrage et contexte : `.ai/` (lire l'état courant avant de
   reposer une question déjà tranchée).

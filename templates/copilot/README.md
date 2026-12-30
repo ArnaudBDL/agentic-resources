@@ -14,8 +14,7 @@ Copier, en adaptant le chemin du clone local de la bibliothèque :
   (le dossier entier ; `name: project-init` = nom du dossier)
 
 L'agent est le déclencheur principal ; le skill offre la même
-procédure en slash-command `/project-init`. Installer les deux est
-possible, ils ne se contredisent pas.
+procédure en slash-command `/project-init`. Installer les deux est possible ; les deux portent la même liste de questions (liste canonique de `BOOTSTRAP.md`) : toute évolution de l'une se reporte dans l'autre dans le même changement.
 
 ## 2. Test dans VS Code (première chose à vérifier)
 
@@ -61,7 +60,7 @@ retenues, `applyTo` réels) :
 - `project/.github/agents/` → agents du projet ; (dont `project-init` et
   `checklist-verifier`, vérification de checklist avant livraison
   ou mise en production, rapport bloquant / non bloquant, aucune
-  modification sans feu vert) ;
+  modification sans feu vert ; dans la boucle de fin d'exécution autorisée par le brief, les bloquants du périmètre sont corrigés et revérifiés sans feu vert séparé) ;
 - `project/.github/skills/` → skills du projet (`name` = dossier) ;
 - `project/.vscode/` → réglages et extensions recommandées.
 
