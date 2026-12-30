@@ -74,6 +74,53 @@ le registry fait foi pour la découverte des ressources, et la
 policy `policies/human-in-the-loop.md` fait foi pour les
 validations humaines.
 
+## Point d'entrée interview / ordre de lecture
+
+Quand le développeur demande à son assistant, dans son éditeur
+(par exemple le chat de VS Code / Copilot), d'initialiser ou de
+cadrer un projet — « initialise ce projet », « cadre ce projet » —
+l'assistant n'a pas à indexer toute la bibliothèque. Il lit, dans
+cet ordre, et seulement cela d'abord :
+
+1. `BOOTSTRAP.md` (ce document) : le processus et les rôles.
+2. `registry/index.yaml` : le catalogue des familles de
+   ressources ; les catalogues par famille ne sont ouverts qu'au
+   moment de sélectionner.
+3. Le workflow de cadrage
+   (`workflows/development/project-framing.md`) : les phases et
+   les gates, dont la Definition of Ready.
+4. `agents/development/project-interview.md` : l'agent qui conduit
+   l'interview d'initialisation.
+
+Cet agent conduit d'abord l'interview de cadrage multi-points de
+vue (skill `framing-interview`), puis l'interview technique
+conditionnelle de `project-initializer`, écrit le contexte du
+projet au fur et à mesure (`00-META/context/`, gabarits
+`templates/projects/_shared/context/`) et le profil technique
+`00-META/context/stack.yml`, conforme au schéma
+`schemas/projects/project-profile.schema.json`. Le profil est le
+contrat machine du projet : s'il existe déjà, l'interview n'est
+pas relancée et le projet est complété sans réinterview.
+
+Aucune génération de code avant la Definition of Ready du
+cadrage. Une fois celle-ci atteinte, l'agent d'interview passe la
+main à `resource-bootstrap` / `resource-installer` pour
+l'installation des ressources, puis à `project-initializer` pour
+l'initialisation technique, selon la convention de workspace
+`conventions/architecture/general/project-workspace-layout.md`
+(sections numérotées, défaut maison adaptable, tout conditionnel)
+et la policy `policies/non-destructive-generation.md` (jamais
+d'écrasement, rapport créés/préservés).
+
+Les formats natifs de l'assistant (pour Copilot :
+`.github/agents/*.agent.md`, `.github/skills/*/SKILL.md`,
+`.github/prompts/*.prompt.md`, `.github/muse-instructions.md`)
+sont générés par l'installation à partir des ressources
+canoniques neutres de la bibliothèque, selon la règle déjà posée
+par ce document : format natif de l'assistant d'abord, `.ai/`
+ensuite, `AGENTS.md` point d'entrée commun. L'indépendance
+d'assistant et le `.gitignore` de référence restent inchangés.
+
 ## Ressources d'initialisation
 
 ### Agent d'initialisation

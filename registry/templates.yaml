@@ -216,3 +216,23 @@ resources:
       - specifications-convention
     status: draft
     maturity: experimental
+  - id: project-context-template
+    name: Project Context Templates
+    description: >
+      Templates for the project context documents: identity, vision,
+      framing, open arbitrations, risks, architecture, stack profile and
+      project AGENTS.md.
+    path: templates/projects/_shared/context/README.md
+    tags:
+      - template
+      - context
+      - initialization
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - project-profile-schema
+      - project-workspace-layout-convention
+      - non-destructive-generation-policy
+    status: draft
+    maturity: experimental

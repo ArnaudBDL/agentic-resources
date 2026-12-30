@@ -318,3 +318,22 @@ resources:
       - human-in-the-loop-policy
     status: draft
     maturity: experimental
+  - id: project-workspace-layout-convention
+    name: Project Workspace Layout
+    description: >
+      Reference numbered workspace layout for initialized projects,
+      conditional by profile, with a monorepo variant; adaptable house
+      default.
+    path: conventions/architecture/general/project-workspace-layout.md
+    tags:
+      - architecture
+      - workspace
+      - initialization
+    technologies: []
+    capabilities:
+      - workspace-layout
+    dependencies:
+      - project-root-organization-convention
+      - project-profile-schema
+    status: draft
+    maturity: experimental

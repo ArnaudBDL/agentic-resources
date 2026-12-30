@@ -54,3 +54,20 @@ resources:
     dependencies: []
     status: draft
     maturity: experimental
+  - id: non-destructive-generation-policy
+    name: Non-Destructive Generation
+    description: >
+      Generation and completion never overwrite existing files; created and
+      preserved files are reported, and only what is needed is generated.
+    path: policies/non-destructive-generation.md
+    tags:
+      - governance
+      - generation
+      - initialization
+    technologies: []
+    capabilities:
+      - non-destructive-generation
+    dependencies:
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental

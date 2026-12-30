@@ -53,3 +53,20 @@ resources:
     dependencies: []
     status: draft
     maturity: experimental
+  - id: project-profile-schema
+    name: Project Profile
+    description: >
+      JSON Schema contract for the machine-readable technical project
+      profile: identity, surfaces, server, data, shells, legacy and pinned
+      versions.
+    path: schemas/projects/project-profile.schema.json
+    tags:
+      - project
+      - profile
+      - initialization
+    technologies: []
+    capabilities:
+      - project-profile-validation
+    dependencies: []
+    status: draft
+    maturity: experimental
