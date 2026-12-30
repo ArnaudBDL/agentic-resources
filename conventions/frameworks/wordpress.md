@@ -21,8 +21,10 @@ les exclusions propres à WordPress ci-dessous.
 > - **Versions choisies à l'interview de cadrage, épinglées ensuite**
 >   (§3) : aucun gabarit n'impose une version figée en silence.
 > - **Génération non destructive** : appliquer cette convention à un
->   projet existant ne réécrit ni n'écrase rien sans plan validé
->   (`non-destructive-generation-policy`).
+>   projet existant ne réécrit ni n'écrase rien sans validation
+>   explicite de l'écrasement (`non-destructive-generation-policy`) ;
+>   le plan présenté n'est pas un point d'arrêt pour ce qui crée
+>   sans détruire.
 > - **Niveau d'exigence ASVS/NIST selon le projet** (§10) : on ne
 >   colle pas un régime L2/L3 sur un site vitrine statique.
 

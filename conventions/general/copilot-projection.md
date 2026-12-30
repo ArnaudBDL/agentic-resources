@@ -76,7 +76,10 @@ documentation VS Code « Agent Skills », « Agent Skills reference »,
 8. **Non-écrasement.** La projection ne remplace jamais un fichier
    existant sans montrer le diff et obtenir validation ; rapport
    créés / préservés / non générés (voir la policy de génération
-   non destructive).
+   non destructive). Pour des fichiers nouveaux, présenter le plan
+   n'est pas attendre une validation : brief complet + demande de
+   développer = présentation brève puis exécution enchaînée
+   (installation, génération, développement, tests).
 9. **Provenance.** Le projet conserve la trace de ce qui a été
    installé (ressource, version ou commit de la bibliothèque, date,
    adaptations locales) dans `.ai/` — par exemple
@@ -94,9 +97,10 @@ copier : `templates/copilot/`.
 
 À l'ouverture d'un projet, l'agent regarde d'abord ce qui existe :
 
-- **Projet vierge** : interview adaptative, cadrage, choix des
-  versions des stacks pendant l'interview, plan de génération
-  montré avant application.
+- **Projet vierge** : interview adaptative limitée aux points non
+  tranchés par le brief et les défauts maison, cadrage, plan
+  présenté brièvement avant application, puis exécution enchaînée
+  dans la même session si le développement est demandé.
 - **Projet existant** : recadrage si le cadrage n'a pas été fait,
   consolidation de l'existant, relecture des sources si besoin ;
   jamais de régénération par-dessus.

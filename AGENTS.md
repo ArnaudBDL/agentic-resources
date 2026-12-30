@@ -55,13 +55,24 @@ N'annoncer une famille que si elle contient au moins une ressource.
   `docs`. `.ai/` = dossier de travail de l'agent ; ce que Copilot
   charge vit aux endroits natifs (`AGENTS.md` court, instructions
   scopées `applyTo`, skills/agents natifs).
-- Génération non destructive : jamais d'écrasement, plan et diff
-  avant application, rapport créés / préservés / non générés.
+- Génération non destructive : jamais d'écrasement sans validation
+  explicite, plan et diff présentés avant application, rapport
+  créés / préservés / non générés.
+- Exécution : brief complet + demande de créer/développer = plan
+  présenté brièvement puis enchaînement immédiat dans la même
+  exécution (installation, génération, développement, tests,
+  instructions de démarrage), sans validation séparée du plan.
+  Blocage seulement si brief incomplet/ambigu sur un point
+  structurant, décision structurante non couverte, action
+  sensible/irréversible, écrasement, secret ou paiement réel
+  (`policies/human-in-the-loop.md`).
 - Login User = adresse e-mail unique, quelle que soit la stack.
 - `.gitignore` de référence avant le premier commit ; ajout Git
   sélectif ; contrôle secrets avant commit.
-- Versions des stacks choisies pendant l'interview
-  d'initialisation, jamais en silence.
+- Versions des stacks : précisées par le brief ou choisies parmi
+  les versions supportées, annoncées dans le plan et épinglées ;
+  question à l'interview seulement si le choix est structurant.
+  Jamais en silence.
 
 ## Validation
 

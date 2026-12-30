@@ -32,6 +32,49 @@ Les agents doivent :
 Une confirmation humaine ne permet pas de contourner une restriction
 de l'environnement ou une policy obligatoire.
 
+## Brief complet et demande d'exécution
+
+Quand l'utilisateur fournit un brief complet — objectif,
+fonctionnalités, périmètre et contraintes —
+et demande de créer ou de développer le projet, cette demande vaut
+autorisation d'exécution. L'agent présente brièvement le plan,
+puis enchaîne **dans la même exécution**, sans attendre une
+validation séparée du plan : initialisation, installation des
+dépendances, génération, développement complet du périmètre demandé,
+tests, et instructions de démarrage. « Présenter le plan avant de
+développer » signifie présenter puis développer, pas s'arrêter —
+sauf si l'utilisateur demande explicitement d'attendre ou de ne
+produire que le plan.
+
+L'interview ne pose que les questions dont la réponse n'est ni dans
+le brief, ni dans les défauts imposés de la bibliothèque : les
+architectures et conventions maison s'appliquent sans être
+redemandées, et une version non précisée dans le brief est choisie
+parmi les versions supportées (LTS ou stable courante, vérifiée au
+moment de l'exécution), annoncée dans le plan et épinglée par les
+lockfiles — elle ne devient une question que si une contrainte de
+compatibilité ou d'hébergement rend le choix structurant.
+
+L'agent ne bloque et ne demande une validation que si :
+
+- le brief est incomplet ou ambigu sur un point structurant ;
+- une décision structurante n'est couverte ni par le brief ni par
+  les défauts de la bibliothèque ;
+- l'action est sensible ou irréversible (production, suppression,
+  publication, déploiement) ;
+- elle écraserait ou supprimerait de l'existant ;
+- elle exige un secret ou un paiement réel.
+
+Dans ces cas : question courte et ciblée, puis reprise de
+l'exécution dès la réponse, sans revalider l'ensemble du plan. Un
+périmètre explicitement limité par le brief est respecté tel quel :
+il ne déclenche pas de question, il borne l'exécution.
+
+Avancement : l'agent ne s'arrête pas à un pourcentage ni à une
+étape intermédiaire présentée comme un résultat. Il va au bout du
+périmètre demandé, ou dit précisément ce qui bloque, ce qui a été
+fait, et ce qui reste.
+
 ## Niveaux de décision
 
 ### Décisions imposées

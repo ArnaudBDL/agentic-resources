@@ -10,7 +10,7 @@ Les ressources sont indépendantes des projets, réutilisables entre différente
 
 ## Par où commencer
 
-- **Créer ou reprendre un projet** : [`BOOTSTRAP.md`](BOOTSTRAP.md) donne l'ordre de lecture et le déroulement de l'initialisation — projet vierge (interview de cadrage, plan validé, génération non destructive) ou projet existant (recadrage, consolidation).
+- **Créer ou reprendre un projet** : [`BOOTSTRAP.md`](BOOTSTRAP.md) donne l'ordre de lecture et le déroulement de l'initialisation — projet vierge (interview de cadrage limitée aux points non tranchés par le brief et les défauts maison, plan présenté brièvement puis exécution enchaînée : installation, génération non destructive, développement, tests) ou projet existant (recadrage, consolidation).
 - **Travailler dans ce dépôt** : [`AGENTS.md`](AGENTS.md) donne la carte des familles et les règles de contribution.
 - **Découvrir les ressources** : [`registry/index.yaml`](registry/index.yaml), puis un catalogue par famille. Une ressource qui n'y est pas n'est pas sélectionnable.
 

@@ -26,6 +26,14 @@ TODO commande build
 
 - Ne jamais écraser un fichier existant sans diff montré et
   validation ; rapporter créés / préservés / non générés.
+- Brief complet + demande de développer : présenter brièvement le
+  plan puis enchaîner dans la même exécution (installation,
+  génération, développement, tests, instructions de démarrage),
+  sans validation séparée du plan. Blocage seulement si point
+  structurant incomplet/ambigu, décision non couverte, action
+  sensible/irréversible, écrasement, secret ou paiement réel.
+  Ne pas s'arrêter à un pourcentage : aller au bout ou dire
+  précisément le blocage.
 - Ajout Git sélectif, jamais d'ajout global aveugle ; contrôle
   secrets avant commit ; aucun secret dans le dépôt.
 - Branches : une branche par feature, merge dans `dev` une fois

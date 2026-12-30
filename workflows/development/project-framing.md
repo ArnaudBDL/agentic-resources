@@ -18,6 +18,19 @@ spécifiées une à une. Le cadrage produit des décisions et des
 documents, pas du code — sauf prototype explicitement décidé pour
 tester une hypothèse.
 
+Proportionnalité face à un brief complet : quand le brief donne
+objectif, fonctionnalités, périmètre et contraintes, et que le
+développement est demandé, les cinq temps se compressent dans la
+même exécution — cadrage bref, plan présenté, puis installation,
+génération, développement et tests enchaînés sans validation
+séparée du plan (`policies/human-in-the-loop.md`). Les gates
+ci-dessous sont alors des contrôles internes à l'agent, pas des
+points d'arrêt : on ne bloque que sur un point structurant
+incomplet ou ambigu, une décision non couverte, une action
+sensible ou irréversible, un écrasement, un secret ou un paiement
+réel. L'interview ne pose que les questions dont la réponse n'est
+ni dans le brief ni dans les défauts imposés de la bibliothèque.
+
 Ce workflow orchestre des capacités spécialisées, il ne les remplace
 pas :
 
@@ -42,11 +55,15 @@ c'est une décision tracée en ADR, pas un défaut de la bibliothèque.
 
 À l'ouverture d'un projet, l'agent regarde d'abord ce qui existe :
 
-- **Projet vierge** : lancer l'interview (`framing-interview`), puis
-  dérouler les cinq temps ci-dessous. Le cadrage technique — stacks
-  **et leurs versions** — se décide pendant l'interview, jamais en
-  défaut silencieux de l'agent ni en valeur figée dans la
-  bibliothèque. Les versions retenues sont écrites dans le PRD/RFC,
+- **Projet vierge** : lancer l'interview (`framing-interview`) sur
+  les seuls points non tranchés, puis dérouler les cinq temps
+  ci-dessous, compressés dans la même exécution si le brief est
+  complet et le développement demandé. Les stacks viennent du brief
+  ou des défauts maison ; une version non précisée est choisie
+  parmi les versions supportées, annoncée dans le plan, jamais en
+  silence ni en valeur figée dans la bibliothèque, et ne devient
+  une question que si le choix est structurant (compatibilité,
+  hébergement). Les versions retenues sont écrites dans le PRD/RFC,
   justifiées en ADR si le choix est structurant, et matérialisées par
   les lockfiles et fichiers de version du projet.
 - **Projet existant** : si le cadrage n'a pas été fait, le refaire
@@ -83,7 +100,9 @@ Racine du projet : `.git/`, `.ai/`, `apps/`, `docker/`, `docs/`.
 
 Génération non destructive : on ne crée que ce qui manque, on
 n'écrase jamais un fichier existant sans accord explicite ; toute
-génération est précédée d'un plan et d'un diff prévisualisé.
+génération est précédée d'un plan présenté brièvement et d'un diff
+prévisualisé, puis appliquée dans la même exécution pour ce qui ne
+détruit rien.
 
 ## Principes
 
@@ -102,8 +121,10 @@ génération est précédée d'un plan et d'un diff prévisualisé.
 5. **Readiness par tranche.** On ne fige pas un dossier complet en
    big-bang : chaque tranche/feature passe sa propre Definition of
    Ready (ci-dessous) quand son tour vient.
-6. **Validation humaine.** L'agent propose, le porteur tranche. Les
-   arbitrages structurants deviennent des ADR.
+6. **Validation humaine.** L'agent propose, le porteur tranche les
+   arbitrages structurants, qui deviennent des ADR. Un brief
+   complet assorti d'une demande de développer est déjà une
+   décision du porteur : pas de validation séparée du plan.
 
 ## Les cinq temps
 
@@ -274,8 +295,11 @@ capitalisés.
 - Si le porteur veut sauter le cadrage et exécuter directement,
   l'agent signale les risques, trace la décision, et ne prétend pas
   que le cadrage a eu lieu.
-- Génération de fichiers : plan d'abord, diff prévisualisé,
-  application ensuite, jamais d'écrasement silencieux.
+- Génération de fichiers : plan présenté brièvement, diff
+  prévisualisé, application ensuite dans la même exécution,
+  jamais d'écrasement silencieux. Ne pas s'arrêter à un
+  pourcentage : aller au bout du périmètre demandé, ou dire
+  précisément le blocage.
 
 ## Annexe — Checklist des 13 phases, mappée sur les cinq temps
 

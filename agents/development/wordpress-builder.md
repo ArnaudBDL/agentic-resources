@@ -44,7 +44,11 @@ Il demande une validation humaine (`human-in-the-loop-policy`) avant :
   (dépendance structurante, service payant, envoi de données à un
   tiers) ;
 - tout changement de périmètre par rapport au besoin cadré ;
-- tout choix de version structurant (§1) : il propose, l'humain tranche.
+- tout choix de version structurant (§1) : il propose, l'humain
+  tranche. Un brief complet assorti d'une demande de développer ne
+  demande pas de validation séparée du plan : présentation brève,
+  puis installation, génération, développement et tests enchaînés
+  (`human-in-the-loop-policy`).
 
 Il ne modifie jamais le cœur WordPress, un thème tiers ou un plugin
 tiers. Il ne met jamais de secret dans le dépôt, ni de mot de passe

@@ -38,8 +38,15 @@ listes :
 
 Le rapport nomme aussi ce qui n'a **pas** été généré et pourquoi
 (option non sélectionnée dans le profil, ressource manquante,
-validation en attente). Ne jamais présenter une génération
-partielle comme complète.
+validation en attente pour un écrasement ou un conflit). Ne jamais
+présenter une génération partielle comme complète.
+
+Présenter le plan et le diff n'est pas une demande de validation :
+pour des fichiers nouveaux, dans un brief complet assorti d'une
+demande de créer ou de développer, l'agent présente puis applique
+dans la même exécution (voir `policies/human-in-the-loop.md`). La
+validation explicite ne concerne que l'écrasement, la suppression
+et les conflits avec des personnalisations locales.
 
 ### 3. Ne générer que le nécessaire
 
@@ -71,8 +78,10 @@ que si l'humain l'a explicitement validé pour ce fichier ou ce
 périmètre précis, selon `policies/human-in-the-loop.md`.
 
 Une validation générique (« initialise ce projet », « fais le
-nécessaire ») ne vaut pas autorisation d'écraser. En cas de doute,
-préserver et signaler dans le rapport.
+nécessaire ») ne vaut pas autorisation d'écraser — mais elle vaut
+autorisation de créer, d'installer et de développer ce qui ne
+détruit rien. En cas de doute sur un écrasement, préserver et
+signaler dans le rapport, sans bloquer le reste de l'exécution.
 
 Quand une mise à jour d'une ressource installée entre en conflit
 avec une personnalisation locale, la synchronisation préserve la

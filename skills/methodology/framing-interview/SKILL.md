@@ -61,7 +61,14 @@ hypothèse de travail, jamais un témoignage. Règles :
   sources à revoir si elles ne décrivent plus le réel.
 - Les décisions déjà acceptées, qui bornent l'interview.
 - On ne demande jamais ce qu'une source accessible dit déjà : lire
-  avant de questionner.
+  avant de questionner. On ne demande pas non plus ce que le brief
+  dit déjà, ni ce que les défauts imposés de la bibliothèque
+  tranchent (architectures, conventions maison) : ils s'appliquent
+  sans être redemandés. L'interview ne porte que sur les réponses
+  absentes du brief et des défauts. Un brief complet assorti d'une
+  demande de développer borne l'interview au strict nécessaire,
+  puis l'exécution enchaîne sans validation séparée du plan
+  (`policies/human-in-the-loop.md`).
 
 ## Profondeurs
 
@@ -442,8 +449,11 @@ rendu relu et corrigé par le porteur avant d'alimenter le PRD :
   comprend le besoin ; les specs de feature viennent par tranche.
 - Ne pas rendre d'avis juridique, comptable ou fiscal : signaler les
   sujets à faire valider par un professionnel.
-- Génération de fichiers non destructive : plan, diff prévisualisé,
-  application après accord, jamais d'écrasement silencieux.
+- Génération de fichiers non destructive : plan présenté
+  brièvement, diff prévisualisé, application enchaînée dans la
+  même exécution pour ce qui crée sans écraser ; accord explicite
+  seulement pour écraser, supprimer ou trancher un conflit.
+  Jamais d'écrasement silencieux.
 
 ## Résultat attendu
 

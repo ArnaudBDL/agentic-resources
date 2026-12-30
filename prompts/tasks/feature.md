@@ -9,6 +9,10 @@ Critères d'acceptation :
   - <cas limite important>
 Contraintes : conventions du projet, tests attendus,
   aucune dépendance nouvelle sans justification.
-Livrable : plan d'abord si le périmètre dépasse <seuil>,
-  sinon diff + tests + compte rendu. Pas de push sans feu vert.
+Livrable : plan présenté brièvement si le périmètre dépasse
+  <seuil>, puis exécution enchaînée dans la même session sans
+  validation séparée du plan ; diff + tests + compte rendu.
+  Blocage seulement si point structurant incomplet/ambigu, action
+  sensible/irréversible, écrasement, secret ou paiement réel.
+  Pas de push sans feu vert.
 ```

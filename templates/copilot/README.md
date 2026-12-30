@@ -23,9 +23,14 @@ possible, ils ne se contredisent pas.
 2. Ouvrir le chat Copilot, vérifier que l'agent `project-init`
    apparaît dans le sélecteur d'agents (et/ou taper `/project-init`
    pour voir le skill).
-3. Le lancer : il doit d'abord regarder le dossier (vierge ou
-   existant), puis mener l'interview adaptative — pas générer de
-   fichiers avant le plan validé.
+3. Le lancer avec un brief : il doit d'abord regarder le dossier
+   (vierge ou existant), ne poser que les questions non tranchées
+   par le brief et les défauts maison, présenter brièvement le
+   plan, puis enchaîner dans la même exécution — installation des
+   dépendances, génération, développement, tests — sans attendre
+   une validation séparée du plan. Il ne bloque que sur un point
+   structurant incomplet/ambigu, une action sensible, un
+   écrasement, un secret ou un paiement réel.
 4. Vérifier qu'il lit bien le clone local de la bibliothèque
    (BOOTSTRAP, registry) au chemin indiqué dans le fichier copié.
 
@@ -47,5 +52,7 @@ retenues, `applyTo` réels) :
 - `project/.github/skills/` → skills du projet (`name` = dossier) ;
 - `project/.vscode/` → réglages et extensions recommandées.
 
-Ne jamais écraser un fichier existant : montrer le diff, valider,
-rapporter créés / préservés / non générés.
+Ne jamais écraser un fichier existant sans validation : montrer le
+diff, rapporter créés / préservés / non générés. Créer des fichiers
+nouveaux après présentation brève du plan ne demande pas de
+validation séparée.

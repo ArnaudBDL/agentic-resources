@@ -140,6 +140,10 @@ si elle n'a pas réellement été effectuée.
 ## Validation humaine
 
 Les décisions qui engagent le projet, les actions irréversibles
-et les choix que les informations disponibles ne tranchent pas
-suivent la policy `policies/human-in-the-loop.md` : signaler,
-proposer, attendre la validation explicite de l'humain.
+et les choix structurants non tranchés par le brief ni par les
+défauts de la bibliothèque suivent la policy
+`human-in-the-loop-policy` : signaler, proposer, attendre la
+validation explicite de l'humain. À l'inverse, un brief complet
+assorti d'une demande de développer ne demande pas de validation
+séparée du plan : présenter brièvement, puis exécuter jusqu'au
+bout dans la même exécution.

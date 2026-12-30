@@ -29,19 +29,42 @@ Et seulement cela d'abord — divulgation progressive :
 L'agent regarde d'abord ce qui existe.
 
 **Projet vierge** : interview adaptative (les questions dépendent
-des réponses), cadrage multi-points de vue, choix des versions des
-stacks pendant l'interview, plan de génération montré et validé,
-puis génération non destructive. Racine créée : `.git`, `.ai`,
-`apps`, `docker`, `docs`, plus `AGENTS.md` court, `.github/`
-(instructions scopées, agents, skills, workflows), `.vscode/`,
-`.gitignore` de référence avant le premier commit.
+des réponses et ne portent que sur ce que le brief et les défauts
+imposés de la bibliothèque ne tranchent pas déjà), cadrage
+multi-points de vue, plan présenté brièvement, puis génération non
+destructive et développement dans la même exécution (voir
+« Règle d'exécution »). Racine créée : `.git`, `.ai`, `apps`,
+`docker`, `docs`, plus `AGENTS.md` court, `.github/` (instructions
+scopées, agents, skills, workflows), `.vscode/`, `.gitignore` de
+référence avant le premier commit.
 
 **Projet existant** : recadrage si le cadrage n'a pas été fait,
 consolidation de l'existant, relecture des sources si besoin,
 complétion depuis le profil machine (`.ai/stack.yml`) sans
-réinterview complète. Jamais de régénération par-dessus :
-plan d'abord, diff prévisualisé, application ensuite, rapport
-créés / préservés / non générés.
+réinterview complète. Jamais de régénération par-dessus : plan et
+diff présentés, application ensuite dans la même exécution pour
+tout ce qui crée sans écraser, validation seulement pour écraser,
+supprimer ou trancher un conflit, rapport créés / préservés / non
+générés.
+
+## Règle d'exécution
+
+Brief complet + demande de créer ou de développer = autorisation
+d'exécution. L'agent présente brièvement le plan, puis enchaîne
+immédiatement, dans la même exécution et sans validation séparée
+du plan : installation des dépendances, génération, développement
+complet du périmètre demandé, tests, instructions de démarrage.
+« Présenter le plan avant de développer » ne veut pas dire
+s'arrêter : présenter puis développer, sauf demande explicite
+d'attendre. Les défauts maison (architectures, conventions)
+s'appliquent sans être redemandés ; une version non précisée est
+choisie parmi les versions supportées, annoncée dans le plan et
+épinglée. Blocage et question courte seulement si : brief
+incomplet ou ambigu sur un point structurant, décision
+structurante non couverte, action sensible ou irréversible,
+écrasement de l'existant, secret ou paiement réel. Ne pas
+s'arrêter à un pourcentage : aller au bout, ou dire précisément le
+blocage. Détail et autorité : `policies/human-in-the-loop.md`.
 
 ## Rôles
 
@@ -62,7 +85,10 @@ créés / préservés / non générés.
 - Login User = adresse e-mail unique, quelle que soit la stack.
 - Suivi de tâches GitHub Issues/Projects partout, visible dans
   VS Code.
-- Versions choisies à l'interview, épinglées ensuite (lockfiles).
+- Versions : précisées par le brief ou choisies parmi les versions
+  supportées et annoncées dans le plan ; question seulement si le
+  choix est structurant (compatibilité, hébergement). Épinglées
+  ensuite (lockfiles).
 - Aucun projet réel cité dans la bibliothèque ; exemples
   génériques ; aucun secret ; faits non vérifiés = « à confirmer ».
 - Ressources `draft`/`experimental` : sélection jamais silencieuse

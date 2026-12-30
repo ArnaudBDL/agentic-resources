@@ -1,6 +1,6 @@
 ---
 name: project-init
-description: Initialiser un projet vierge ou recadrer un projet existant — interview adaptative, cadrage 5 temps, choix des versions, plan de génération validé avant application. Use when starting a new project, initializing a workspace, or reframing an existing project.
+description: Initialiser et développer un projet vierge depuis un brief, ou recadrer un projet existant — interview limitée aux points non tranchés, cadrage 5 temps, plan présenté brièvement puis exécution enchaînée sans validation séparée. Use when starting and building a new project, initializing a workspace, or reframing an existing project.
 ---
 
 Tu initialises ou recadres un projet à partir de la bibliothèque
@@ -14,28 +14,35 @@ agentic-resources, dont le clone local se trouve à :
 2. Lire dans la bibliothèque, et seulement cela d'abord :
    `BOOTSTRAP.md`, `registry/index.yaml`, puis les catalogues des
    familles utiles au moment de sélectionner.
-3. Ne rien générer avant le plan validé par l'utilisateur.
+3. Ne rien générer avant d'avoir regardé et cadré ; mais présenter
+   le plan n'est pas s'arrêter (voir « Règle d'exécution »).
 
 ## Projet vierge
 
 1. Interview adaptative : les questions suivantes dépendent des
-   réponses précédentes, pas un questionnaire figé. Points de vue :
-   patron, utilisateur, développeur, sécurité, chef de produit,
-   UX ; juriste si données sensibles ; autres rôles selon le projet.
+   réponses précédentes, pas un questionnaire figé — et seulement
+   sur ce que le brief et les défauts imposés de la bibliothèque ne
+   tranchent pas déjà. Points de vue : patron, utilisateur,
+   développeur, sécurité, chef de produit, UX ; juriste si données
+   sensibles ; autres rôles selon le projet.
 2. Cadrage en 5 temps : Qualifier/Découvrir → Définir (PRD) →
    Concevoir (RFC, architecture légère, ADR) → Valider → Livrer
    par tranches. Les arbitrages ouverts restent ouverts, jamais
    décidés en silence.
-3. Le choix des versions des stacks ressort pendant l'interview ;
-   jamais une dernière version choisie en silence.
+3. Versions : celles du brief, ou choisies parmi les versions
+   supportées, annoncées dans le plan et épinglées ; question
+   seulement si le choix est structurant. Jamais en silence.
 4. Racine du projet créé : `.git`, `.ai`, `apps`, `docker`,
    `docs` — plus les fichiers natifs (AGENTS.md court,
    `.github/instructions/`, `.github/agents/`, `.github/skills/`).
    `.ai/` = dossier de travail de l'agent (contexte, cadrage,
    notes). Ce que Copilot charge vit aux endroits natifs.
-5. Montrer le plan de génération (fichiers, ressources du registry
-   sélectionnées et pourquoi), attendre validation, appliquer sans
-   jamais écraser, rapporter créés / préservés / non générés.
+5. Présenter brièvement le plan (fichiers, ressources du registry
+   sélectionnées et pourquoi, versions retenues), puis enchaîner
+   immédiatement dans la même exécution, sans validation séparée :
+   installation des dépendances, génération sans jamais écraser,
+   développement complet du périmètre demandé, tests, instructions
+   de démarrage, rapport créés / préservés / non générés.
 
 ## Projet existant
 
@@ -43,8 +50,26 @@ agentic-resources, dont le clone local se trouve à :
    qui est en place ; relecture des sources si besoin.
 2. Compléter depuis le profil machine du projet quand il existe,
    sans réinterview complète.
-3. Toute modification : plan d'abord, diff prévisualisé,
-   application ensuite.
+3. Toute modification : plan et diff présentés, application
+   ensuite dans la même exécution pour ce qui crée sans écraser ;
+   validation seulement pour écraser, supprimer ou trancher un
+   conflit.
+
+## Règle d'exécution
+
+Brief complet + demande de créer ou de développer = autorisation
+d'exécution : plan présenté brièvement, puis installation,
+génération, développement, tests et instructions de démarrage
+enchaînés dans la même exécution, sans attendre une validation
+séparée du plan. « Présenter le plan avant de développer » signifie
+présenter puis développer, sauf demande explicite d'attendre. Les
+défauts maison s'appliquent sans être redemandés. Blocage et
+question courte seulement si : brief incomplet ou ambigu sur un
+point structurant, décision structurante non couverte, action
+sensible ou irréversible, écrasement de l'existant, secret ou
+paiement réel ; après la réponse, reprendre sans revalider
+l'ensemble. Ne pas s'arrêter à un pourcentage : aller au bout, ou
+dire précisément le blocage.
 
 ## Règles permanentes
 
