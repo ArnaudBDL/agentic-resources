@@ -26,7 +26,9 @@ Tout compte utilisateur doit posséder :
 - Un identifiant technique unique et stable.
 - Une adresse email obligatoire et unique.
 - Un champ anti-phishing.
-- Un champ représentant le genre de l'utilisateur.
+- Un champ représentant le genre de l'utilisateur, optionnel
+  et nullable selon l'application (voir section 6) : il n'est
+  pas obligatoire dans le modèle.
 - Un statut de compte.
 - Des informations de création et de modification.
 
@@ -219,6 +221,12 @@ La collecte est optionnelle et selon l'application : ne pas se
 limiter au classique homme / femme / ne renseigne pas, proposer
 la liste de référence ci-dessus quand le champ est présent.
 
+Quand le champ est présent dans le modèle, il est explicitement
+**nullable** : l'absence de réponse vaut `null`, ce qui est
+distinct de la valeur `prefer_not_to_say` (réponse explicite de
+l'utilisateur). Aucune valeur par défaut ne doit être attribuée
+à la création du compte.
+
 La collecte d'une déclaration personnelle ne doit pas
 être imposée sans justification fonctionnelle ou légale.
 
@@ -297,7 +305,7 @@ Le modèle logique minimal comprend :
 | `id` | Oui | Identifiant technique unique |
 | `email` | Oui | Identifiant de connexion unique |
 | `anti_phishing_memo` | Oui | Valeur initialement vide autorisée |
-| `gender` | Oui | Déclaration contrôlée |
+| `gender` | Non | Optionnel et nullable selon l'application ; déclaration contrôlée quand il est présent |
 | `status` | Oui | Statut contrôlé |
 | `created_at` | Oui | Date de création |
 | `updated_at` | Oui | Date de modification |
@@ -341,7 +349,10 @@ les relations métier existantes.
 Les règles détaillées d'authentification vivent dans
 `conventions/identity/authentication.md` et, pour le mémo,
 `conventions/identity/anti-phishing-memo.md`. Le login est
-l'adresse e-mail unique, quelle que soit la stack.
+l'adresse e-mail unique, quelle que soit la stack. La
+déclinaison concrète du modèle en Symfony et en Node est
+décrite dans
+`conventions/identity/user-entity-symfony-node.md`.
 
 Le modèle utilisateur ne doit pas imposer directement
 une méthode particulière de stockage des credentials.

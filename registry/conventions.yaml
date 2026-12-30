@@ -529,3 +529,34 @@ resources:
       - specifications-convention
     status: draft
     maturity: experimental
+
+  - id: user-entity-symfony-node-convention
+    name: User Entity Symfony and Node
+    description: >
+      Concrete Symfony and Node implementations of the transverse User
+      entity: unique email login, optional nullable gender with the
+      widened list, encrypted anti-phishing memo field, light
+      registration versus rich profile, and password reset by hashed
+      single-use expiring token without account enumeration.
+    path: conventions/identity/user-entity-symfony-node.md
+    tags:
+      - identity
+      - user
+      - symfony
+      - nodejs
+      - security
+    technologies:
+      - symfony
+      - php
+      - nodejs
+      - expressjs
+    capabilities:
+      - user-entity-implementation
+    dependencies:
+      - user-identity-convention
+      - anti-phishing-memo-convention
+      - authentication-convention
+      - symfony-convention
+      - expressjs-convention
+    status: draft
+    maturity: experimental
