@@ -102,6 +102,31 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: docker-convention
+    name: Docker
+    description: >
+      Imposed docker/ structure: containers by role and technology
+      (server, proxy, builder, database; Dockerfile, config/,
+      scripts/), environments/compose.yml with per-environment
+      overlays, numbered bootstrap scripts, .database/ root volume
+      for database data (Git-ignored), root .env.dist model;
+      mandatory and filled from project generation.
+    path: conventions/devops/docker.md
+    tags:
+      - devops
+      - docker
+      - containers
+    technologies:
+      - docker
+      - docker-compose
+    capabilities:
+      - containerization
+      - local-development
+    dependencies:
+      - project-base-structure-convention
+    status: draft
+    maturity: experimental
+
   - id: angular-convention
     name: Angular
     description: >
@@ -946,7 +971,7 @@ resources:
   - id: project-base-structure-convention
     name: Project Base Structure
     description: >
-      Imposed root structure for every project: docs/, docker/, .database/ (database builds at root, never in the startup file nor in app/), .github/ (mandatory CI/CD workflows, Copilot agents/skills copied locally), .ai/, app/ different per project with app/assets/ for all; no demo/infrastructure banner in the interface.
+      Imposed root structure for every project: docs/, docker/ (containers/environments/scripts), .database/ (database data at root, Git-ignored volume, no versioned source inside; migrations/fixtures at the stack-native location or database/ root), .github/ (mandatory CI/CD workflows, Copilot agents/skills copied locally), .ai/, app/ different per project with app/assets/ for all; no demo/infrastructure banner in the interface.
     path: conventions/architecture/general/project-base-structure.md
     tags:
       - architecture
@@ -997,7 +1022,7 @@ resources:
   - id: scss-architecture-convention
     name: SCSS Architecture
     description: >
-      Imposed SCSS architecture split into partials (tokens, base, layouts, components, pages), never a single monolithic styles.scss.
+      Imposed SCSS architecture split into partials (tokens/variables, base, layouts, components, ui layer, themes, pages, shames), entries per zone, never a single monolithic styles.scss.
     path: conventions/general/scss-architecture.md
     tags:
       - scss

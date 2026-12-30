@@ -15,7 +15,7 @@ front serait excessif.
 ```text
 package.json  .env.example
 config/{config.js,routes.js}
-.database/migrations/          (hors src/)
+database/migrations/          (hors src/)
 assets/scss/main.scss         (sources, compilées vers public/)
 src/{app.js,server.js}
 views/components/<composant>/
@@ -56,8 +56,8 @@ public/                       (servi/compilé uniquement)
   l'agent évalue et demande à l'initialisation si elle est
   nécessaire ; le squelette montre les deux espaces, retirer l'admin
   si la réponse est non (décision tracée).
-- Migrations SQL dans `.database/migrations/` (hors `src/`,
-  `.database/seeds/` si besoin), nommage générique provisoire en
+- Migrations SQL dans `database/migrations/` (hors `src/`,
+  `database/seeds/` si besoin), nommage générique provisoire en
   attendant la syntaxe maison du mainteneur.
 - Code aéré et commenté simplement : sections séparées, commentaire
   court en tête de bloc logique, pas de paraphrase.
@@ -66,7 +66,7 @@ public/                       (servi/compilé uniquement)
   logs et ce README. E-mails : SMTP configurable sans donnée d'accès
   dans le projet, transport simulé pour les tests.
 - Fixtures/seeds obligatoires si base de données
-  (`.database/fixtures/`, `.database/seeds/`) : catalogue et données
+  (`database/fixtures/`, `database/seeds/`) : catalogue et données
   métier en BDD, pas en dur dans le code ; commande documentée
   `npm run fixtures:load` ; comptes fictifs de dev `john@doe.com`
   (admin), `bob@doe.com` (user), `jane@doe.com` (contributrice),
@@ -177,17 +177,16 @@ npm run build:css  # compilation SCSS
 ## Structure de base et corrections bloquantes (projection)
 
 Ce starter se projette dans la racine imposée : `docs/`,
-`docker/` (rempli), `.database/` (builds base de données à la
-racine, au niveau de `app/`, `.github/`, `.ai/` ; jamais buildée
-dans le fichier de démarrage ni dans `app/` — le dossier
-`database/` du gabarit est la matière migrations/fixtures à
-projeter hors `src/`, ses artefacts construits vont en
-`.database/`), `.github/` (`workflows/` CI/CD obligatoire dès la
+`docker/` (rempli), `.database/` (données de la base à la
+racine, volume ignoré par Git, au niveau de `app/`, `.github/`,
+`.ai/` ; aucune source versionnée dedans, jamais buildée dans le
+fichier de démarrage ni dans `app/` — migrations/fixtures/seeds
+à l'emplacement natif de la stack ou dans `database/` racine), `.github/` (`workflows/` CI/CD obligatoire dès la
 génération, agents et skills Copilot copiés en local dans
 `.github/agents/` et `.github/skills/`), `.ai/`, `app/` (ce
 starter, différent à chaque projet) avec `app/assets/` (scss en
 partials découpés tokens/base/layouts/composants/pages, jamais un
-seul `styles.scss` monolithique ; images, fonts, video, audio,
+seul `styles.scss` monolithique ; entries par zone, images, fonts, videos, audios,
 scripts).
 
 Bloquant à la checklist verifier : aucune bannière ni message de

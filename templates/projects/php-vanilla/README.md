@@ -96,14 +96,14 @@ moment de la création, puis les verrouiller dans le projet créé
   (`assets/scss/main.scss` → `public/css/main.css`, base sass
   fonctionnelle ; le compilateur retenu s'ajoute en
   devDependency et prend le relais des scripts).
-- `.database/fixtures/` et `.database/seeds/` — fixtures/seeds
+- `database/fixtures/` et `database/seeds/` — fixtures/seeds
   obligatoires si base de données : catalogue et données métier en
   BDD, pas en dur dans le code, commande de chargement documentée ;
   comptes fictifs de dev `john@doe.com` (admin), `bob@doe.com`
   (user), `jane@doe.com` (contributrice), mot de passe de dev
   documenté, jamais en production.
-- `.database/migrations/` — migrations SQL hors de `src/`
-  (`.database/seeds/` si besoin), nommage générique provisoire en
+- `database/migrations/` — migrations SQL hors de `src/`
+  (`database/seeds/` si besoin), nommage générique provisoire en
   attendant la syntaxe maison du mainteneur.
 - `config/` — `config.php` (lecture de l'environnement) et
   `routes.php` (déclaration des routes nommées).
@@ -197,17 +197,16 @@ ne jamais écraser un `app/` existant sans feu vert humain.
 ## Structure de base et corrections bloquantes (projection)
 
 Ce starter se projette dans la racine imposée : `docs/`,
-`docker/` (rempli), `.database/` (builds base de données à la
-racine, au niveau de `app/`, `.github/`, `.ai/` ; jamais buildée
-dans le fichier de démarrage ni dans `app/` — le dossier
-`database/` du gabarit est la matière migrations/fixtures à
-projeter hors `src/`, ses artefacts construits vont en
-`.database/`), `.github/` (`workflows/` CI/CD obligatoire dès la
+`docker/` (rempli), `.database/` (données de la base à la
+racine, volume ignoré par Git, au niveau de `app/`, `.github/`,
+`.ai/` ; aucune source versionnée dedans, jamais buildée dans le
+fichier de démarrage ni dans `app/` — migrations/fixtures/seeds
+à l'emplacement natif de la stack ou dans `database/` racine), `.github/` (`workflows/` CI/CD obligatoire dès la
 génération, agents et skills Copilot copiés en local dans
 `.github/agents/` et `.github/skills/`), `.ai/`, `app/` (ce
 starter, différent à chaque projet) avec `app/assets/` (scss en
 partials découpés tokens/base/layouts/composants/pages, jamais un
-seul `styles.scss` monolithique ; images, fonts, video, audio,
+seul `styles.scss` monolithique ; entries par zone, images, fonts, videos, audios,
 scripts).
 
 Bloquant à la checklist verifier : aucune bannière ni message de

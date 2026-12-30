@@ -32,7 +32,7 @@ app/
   src/Controller/ProfileController.php
   views/pages/site/auth/…  views/pages/site/profile/…  views/emails/…
   views/components/memo-alert-bar/memo-alert-bar.php
-  .database/migrations/001_create_users.sql
+  database/migrations/001_create_users.sql
 ```
 
 Branchement : dans `config/routes.php`, inclure le fichier de
@@ -73,7 +73,7 @@ d'alerte mémo pour l'utilisateur connecté (voir plus bas).
 
 ## Base de données
 
-`.database/migrations/001_create_users.sql` est un SQL **générique**
+`database/migrations/001_create_users.sql` est un SQL **générique**
 (table `users`, index unique sur l'e-mail, table des jetons de
 reset) : adapter les types au moteur choisi à l'interview
 (PostgreSQL, MySQL/MariaDB, SQLite) sans changer les noms de

@@ -15,7 +15,7 @@ Le registre référence notamment :
 - La mémoire, les outils, les intégrations, MCP, les prompts, les
   exemples, l'orchestration et les évaluations
 
-Seules les familles contenant au moins une ressource sont annoncées dans `index.yaml` ; une famille vide rejoint le catalogue quand elle est remplie. À ce jour, les quinze familles sont remplies et annoncées (222 ressources au total, toutes `draft` / `experimental`) ; le détail fait foi dans chaque catalogue, pas ici.
+Seules les familles contenant au moins une ressource sont annoncées dans `index.yaml` ; une famille vide rejoint le catalogue quand elle est remplie. À ce jour, les quinze familles sont remplies et annoncées (223 ressources au total, toutes `draft` / `experimental`) ; le détail fait foi dans chaque catalogue, pas ici.
 
 Le registre ne contient pas les ressources elles-mêmes.
 Il fournit uniquement les métadonnées nécessaires à leur découverte.

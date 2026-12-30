@@ -772,7 +772,7 @@ resources:
       asked at initialization) with the imposed view split
       (components/<component>/, pages/site/<page>/, pages/admin/<page>/,
       pages/errors/, layout/site/, layout/admin/, no partials/), config/
-      with readable routing, .env + dotenv, .database/migrations/ at project root, outside
+      with readable routing, .env + dotenv, database/migrations/ at project root (outside .database/, database data volume), outside
       src/, assets/ sources compiled to public/, mandatory responsive
       design with an offcanvas mobile menu by default (site and admin)
       and a bottom navigation bar depending on the application, flash
