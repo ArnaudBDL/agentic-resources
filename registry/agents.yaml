@@ -25,29 +25,6 @@ resources:
     status: draft
     maturity: experimental
 
-  - id: project-initializer-agent
-    name: Project Initializer
-    description: >
-      Designs and autonomously executes the technical initialization of a
-      software project, whatever the language, framework or architecture,
-      from need analysis to a working, structured, development-ready
-      project.
-    path: agents/development/project-initializer.md
-    tags:
-      - initialization
-      - project
-      - development
-    technologies: []
-    capabilities:
-      - project-initialization
-      - resource-selection
-    dependencies:
-      - human-in-the-loop-policy
-      - project-discovery-convention
-      - resource-validation-policy
-    status: draft
-    maturity: experimental
-
   - id: resource-bootstrap-agent
     name: Resource Bootstrap
     description: >
@@ -66,30 +43,7 @@ resources:
     dependencies:
       - resource-installer-skill
       - human-in-the-loop-policy
-      - project-initializer-agent
-    status: draft
-    maturity: experimental
-  - id: project-interview-agent
-    name: Project Interview
-    description: >
-      Conducts the initialization interview in a code assistant: framing
-      first, then technical choices, writing context and profile as it goes,
-      before any code generation.
-    path: agents/development/project-interview.md
-    tags:
-      - initialization
-      - interview
-      - framing
-    technologies: []
-    capabilities:
-      - project-interview
-      - project-framing
-    dependencies:
-      - project-framing-workflow
-      - framing-interview-skill
-      - project-profile-schema
-      - project-workspace-layout-convention
-      - human-in-the-loop-policy
+      - project-init-agent
     status: draft
     maturity: experimental
   - id: wordpress-builder-agent
@@ -112,6 +66,34 @@ resources:
       - wordpress-theme-development-skill
       - wordpress-plugin-development-skill
       - wordpress-security-maintenance-skill
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+  - id: project-init-agent
+    name: Project Init
+    description: >
+      Initializes a blank project (adaptive interview, 5-step framing, stack
+      versions chosen in the interview, validated generation plan) or
+      reframes and consolidates an existing one; plan and diff before
+      applying, never overwrites.
+    path: agents/development/project-init.md
+    tags:
+      - initialization
+      - interview
+      - framing
+      - copilot
+    technologies:
+      - github-copilot
+    capabilities:
+      - project-initialization
+      - project-framing
+    dependencies:
+      - project-framing-workflow
+      - framing-interview-skill
+      - project-profile-schema
+      - project-workspace-layout-convention
+      - copilot-projection-convention
+      - non-destructive-generation-policy
       - human-in-the-loop-policy
     status: draft
     maturity: experimental

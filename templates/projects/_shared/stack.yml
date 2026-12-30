@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://agentic-resources/schemas/projects/project-profile.schema.json
+# Profil machine du projet, à installer en .ai/stack.yml.
+# Versions choisies pendant l'interview d'initialisation.
+schema_version: "2.0"
+project:
+  name: TODO-nom-du-projet
+  type: web-application
+layout:
+  root: [.ai, apps, docker, docs]
+  apps: [web]
+  adaptations: []
+assistant:
+  target: github-copilot
+  projection: [agents-md, scoped-instructions, agents, skills, vscode-settings]
+stacks:
+  - name: TODO-stack
+    version: "TODO version choisie à l'interview"
+    package_manager: TODO
+    app: web
+data:
+  databases: []
+identity:
+  anti_phishing_memo:
+    enabled: true
+    email_placement: top
+  registration_fields: [email, password]
+security:
+  asvs_level: L1
+delivery:
+  git_flow: gitflow-dev-main
+  task_tracking: github-issues-projects
+  versioning: semver

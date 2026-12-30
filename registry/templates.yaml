@@ -222,7 +222,7 @@ resources:
       Templates for the project context documents: identity, vision,
       framing, open arbitrations, risks, architecture, stack profile and
       project AGENTS.md.
-    path: templates/projects/_shared/context/README.md
+    path: templates/projects/_shared/ai/README.md
     tags:
       - template
       - context

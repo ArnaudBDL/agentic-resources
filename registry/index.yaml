@@ -3,19 +3,12 @@ version: "1.0"
 name: agentic-resources
 description: Centralized registry of reusable agentic resources.
 
+# Seules les familles contenant au moins une ressource sont annoncées.
 registries:
   agents: agents.yaml
   conventions: conventions.yaml
   skills: skills.yaml
   workflows: workflows.yaml
   templates: templates.yaml
-  tools: tools.yaml
-  prompts: prompts.yaml
   schemas: schemas.yaml
-  examples: examples.yaml
   policies: policies.yaml
-  evaluations: evaluations.yaml
-  mcp: mcp.yaml
-  integrations: integrations.yaml
-  orchestration: orchestration.yaml
-  memory: memory.yaml
