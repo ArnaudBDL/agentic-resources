@@ -1,6 +1,6 @@
 # Tools
 
-Le répertoire `tools/` contiendra les outils techniques
+Le répertoire `tools/` contient les outils techniques
 réutilisables mis à disposition des agents IA dans les projets
 utilisateurs : exécuter une opération concrète sur un système, un
 environnement de développement ou une ressource. Frontière
@@ -11,25 +11,19 @@ demande explicite du mainteneur (voir [AGENTS.md](../AGENTS.md)).
 
 ## État actuel
 
-Aucune ressource pour l'instant : c'est un plan à remplir, pas un
-contenu disponible. Le catalogue
-[registry/tools.yaml](../registry/tools.yaml) existe mais déclare
-`resources: []` et n'est pas annoncé dans
-[registry/index.yaml](../registry/index.yaml), conformément à la
-règle : n'annoncer une famille que si elle contient au moins une
-ressource. Un agent ne doit pas présenter un répertoire vide de
-cette famille comme une ressource existante.
+4 ressources au catalogue [registry/tools.yaml](../registry/tools.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
-Plan à remplir, par nature d'opération :
-
-- `api/`, `code-analysis/`, `database/`, `filesystem/`, `git/`,
-  `http/`, `process/`, `security/`, `testing/`, `validation/`.
-
-Le détail (structure d'un outil, principes de conception, gestion
-des erreurs) sera écrit avec la première ressource de la famille, à
-partir d'un cas réel plutôt qu'en avance.
+- `validation/`, `testing/`, `code-analysis/`, `security/` :
+  remplis (1 chacun).
+- `api/`, `database/`, `filesystem/`, `git/`, `http/`, `process/` :
+  encore vides, plan à remplir.
 
 ## Format d'une ressource
 

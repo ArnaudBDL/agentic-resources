@@ -8,22 +8,24 @@ ou interdit relève de `policies/`.
 
 ## État actuel
 
-28 ressources au catalogue [registry/conventions.yaml](../registry/conventions.yaml),
-toutes en statut `draft` / maturité `experimental`. La liste des
-ressources fait foi au catalogue, pas ici : une ressource absente du
-catalogue n'est pas sélectionnable.
+33 ressources au catalogue [registry/conventions.yaml](../registry/conventions.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
 - `architecture/` — structure des applications et des projets : rempli (4).
-- `databases/` — règles par base de données : rempli (1).
+- `databases/` — règles par base de données : rempli (3).
 - `devops/` — intégration et déploiement : rempli (1).
 - `frameworks/` — règles par framework : rempli (4).
 - `general/` — règles transversales (nommage, formatage, Git,
   documentation, projection Copilot…) : rempli (13).
 - `identity/` — entité User, authentification, mémo anti-phishing :
   rempli (4).
-- `languages/` — règles par langage : rempli (1).
+- `languages/` — règles par langage : rempli (4).
 
 Les comptes sont ceux du catalogue ; le détail par domaine y fait foi.
 

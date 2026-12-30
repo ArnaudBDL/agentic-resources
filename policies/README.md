@@ -9,19 +9,21 @@ respecté ou interdit.
 
 ## État actuel
 
-5 ressources au catalogue [registry/policies.yaml](../registry/policies.yaml),
-toutes en statut `draft` / maturité `experimental`. La liste des
-ressources fait foi au catalogue, pas ici : une ressource absente du
-catalogue n'est pas sélectionnable.
+8 ressources au catalogue [registry/policies.yaml](../registry/policies.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
 - À la racine de la famille — policies transversales (validation
-  humaine, génération non destructive, validation des ressources) :
-  rempli (3).
+  humaine et règle d'exécution, génération non destructive,
+  validation des ressources) : rempli (3).
 - `security/` — hygiène des secrets et baseline de sécurité
   applicative : rempli (2).
-- `git/`, `permissions/`, `quality/` — plan à remplir.
+- `quality/`, `permissions/`, `git/` : remplis (1 chacun).
 
 ## Format d'une ressource
 

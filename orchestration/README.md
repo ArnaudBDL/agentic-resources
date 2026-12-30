@@ -1,6 +1,6 @@
 # Orchestration
 
-Le répertoire `orchestration/` contiendra les stratégies et
+Le répertoire `orchestration/` contient les stratégies et
 mécanismes permettant de coordonner plusieurs agents IA :
 répartition des responsabilités, délégation des tâches, échanges
 entre agents. Frontière : les workflows définissent les étapes du
@@ -9,23 +9,20 @@ comment les agents collaborent entre eux.
 
 ## État actuel
 
-Aucune ressource pour l'instant : c'est un plan à remplir, pas un
-contenu disponible. Le catalogue
-[registry/orchestration.yaml](../registry/orchestration.yaml) existe mais déclare
-`resources: []` et n'est pas annoncé dans
-[registry/index.yaml](../registry/index.yaml), conformément à la
-règle : n'annoncer une famille que si elle contient au moins une
-ressource. Un agent ne doit pas présenter un répertoire vide de
-cette famille comme une ressource existante.
+2 ressources au catalogue [registry/orchestration.yaml](../registry/orchestration.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
-Plan à remplir :
-
-- `strategies/` — stratégies de coordination entre agents.
-- `coordination/` — mécanismes de synchronisation et de suivi.
-- `delegation/` — règles de délégation et de reprise de tâche.
-- `communication/` — formats et canaux d'échange entre agents.
+- `delegation/` — règles de délégation et de reprise de tâche :
+  rempli (1).
+- `coordination/` — mécanismes de synchronisation et de suivi :
+  rempli (1).
+- `strategies/`, `communication/` : encore vides, plan à remplir.
 
 ## Format d'une ressource
 

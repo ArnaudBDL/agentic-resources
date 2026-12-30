@@ -10,23 +10,23 @@ chaque étape vit dans `skills/`, la collaboration entre agents dans
 
 ## État actuel
 
-10 ressources au catalogue [registry/workflows.yaml](../registry/workflows.yaml),
-toutes en statut `draft` / maturité `experimental`. La liste des
-ressources fait foi au catalogue, pas ici : une ressource absente du
-catalogue n'est pas sélectionnable.
+16 ressources au catalogue [registry/workflows.yaml](../registry/workflows.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
 - `development/` — processus de développement, dont le cadrage et le
-  recadrage de projet au cœur de
-  [BOOTSTRAP.md](../BOOTSTRAP.md), la livraison de fonctionnalité, la
-  correction de bug, la release et la revue de code : rempli (8).
-- `devops/` — initialisation CI/CD : rempli (1).
-- `maintenance/` — reprise d'un projet existant : rempli (1).
+  recadrage de projet au cœur de [BOOTSTRAP.md](../BOOTSTRAP.md), la
+  livraison de fonctionnalité, la correction de bug, la release et
+  la revue de code : rempli (8).
 - `analysis/`, `architecture/`, `debugging/`, `documentation/`,
-  `release/`, `review/`, `testing/` — plan à remplir (les workflows
-  de release et de revue existants vivent pour l'instant dans
-  `development/`).
+  `review/`, `testing/`, `devops/`, `maintenance/` : remplis
+  (1 chacun).
+- `release/` : encore vide (la release vit dans `development/`).
 
 ## Format d'une ressource
 

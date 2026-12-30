@@ -1,6 +1,6 @@
 # Model Context Protocol
 
-Le répertoire `mcp/` contiendra les ressources liées au Model
+Le répertoire `mcp/` contient les ressources liées au Model
 Context Protocol (MCP), le protocole permettant aux applications IA
 d'accéder à des outils, ressources et fonctionnalités exposés par des
 serveurs compatibles. Il regroupe les configurations et définitions
@@ -9,23 +9,19 @@ propres à MCP ; les intégrations non-MCP vivent dans
 
 ## État actuel
 
-Aucune ressource pour l'instant : c'est un plan à remplir, pas un
-contenu disponible. Le catalogue
-[registry/mcp.yaml](../registry/mcp.yaml) existe mais déclare
-`resources: []` et n'est pas annoncé dans
-[registry/index.yaml](../registry/index.yaml), conformément à la
-règle : n'annoncer une famille que si elle contient au moins une
-ressource. Un agent ne doit pas présenter un répertoire vide de
-cette famille comme une ressource existante.
+2 ressources au catalogue [registry/mcp.yaml](../registry/mcp.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
-Plan à remplir :
-
-- `servers/` — définitions de serveurs MCP utilisables.
-- `clients/` — configurations côté client.
 - `configurations/` — configurations partagées et exemples de
-  branchement, sans secret.
+  branchement, sans secret : rempli (1).
+- `servers/` — définitions de serveurs MCP utilisables : rempli (1).
+- `clients/` — configurations côté client : encore vide.
 
 ## Format d'une ressource
 

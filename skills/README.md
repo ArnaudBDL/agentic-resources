@@ -10,26 +10,26 @@ processus (`workflows/`), ni les règles de conception générales
 
 ## État actuel
 
-22 ressources au catalogue [registry/skills.yaml](../registry/skills.yaml),
-toutes en statut `draft` / maturité `experimental`. La liste des
-ressources fait foi au catalogue, pas ici : une ressource absente du
-catalogue n'est pas sélectionnable.
+44 ressources au catalogue [registry/skills.yaml](../registry/skills.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
-- `backend/` — skills backend par framework : rempli (2).
-- `cms/` — skills CMS : rempli (3).
-- `databases/` — skills bases de données : rempli (2).
-- `frontend/` — skills frontend par framework : rempli (2).
-- `infrastructure/` — déploiement, reverse-proxy, conteneurs, CI :
-  rempli (5).
-- `methodology/` — cadrage, analyse, documentation, suivi de
-  tâches : rempli (6).
+- `methodology/` — cadrage, analyse, documentation, suivi : rempli (6).
+- `languages/` — skills par langage : rempli (7).
+- `infrastructure/` — déploiement, conteneurs, CI : rempli (5).
+- `backend/`, `databases/` : remplis (4 chacun).
+- `frontend/`, `cms/`, `tooling/`, `testing/`, `integrations/` :
+  remplis (3 chacun).
+- `desktop/` : rempli (2).
 - `resource-installer/` — installation des ressources sélectionnées
   dans un projet : rempli (1).
-- `tooling/` — outillage de développement : rempli (1).
-- `desktop/`, `integrations/`, `languages/`, `testing/` — plan à
-  remplir.
+- `backend/expressjs/` : emplacement encore vide (doublon à
+  arbitrer), pas un skill disponible.
 
 Les skills sont sélectionnables selon la tâche et la stack du
 projet, et transposables d'une technologie à l'autre en adaptant les

@@ -9,19 +9,21 @@ l'enchaînement des workflows.
 
 ## État actuel
 
-6 ressources au catalogue [registry/schemas.yaml](../registry/schemas.yaml),
-toutes en statut `draft` / maturité `experimental`. La liste des
-ressources fait foi au catalogue, pas ici : une ressource absente du
-catalogue n'est pas sélectionnable.
+9 ressources au catalogue [registry/schemas.yaml](../registry/schemas.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
 - `checkpoints/` — points de reprise : rempli (1).
 - `decisions/` — enregistrement des décisions : rempli (1).
 - `projects/` — contexte et profil de projet : rempli (2).
-- `registry/` — schémas qui valident le registry lui-même
-  (catalogues et index) : rempli (2).
-- `agents/`, `skills/`, `tasks/`, `workflows/` — plan à remplir.
+- `registry/` — schémas qui valident le registry lui-même : rempli (2).
+- `agents/`, `skills/`, `workflows/` : remplis (1 chacun).
+- `tasks/` : encore vide.
 
 ## Format d'une ressource
 

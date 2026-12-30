@@ -1,30 +1,27 @@
 # Integrations
 
-Le répertoire `integrations/` contiendra les ressources permettant
+Le répertoire `integrations/` contient les ressources permettant
 aux systèmes agentiques d'interagir avec des services, plateformes et
 applications externes : comment accéder à un service, utiliser ses
 fonctionnalités et gérer les échanges de données. Frontière à tenir
-quand la famille se remplira : les accès via le Model Context
+dans cette famille : les accès via le Model Context
 Protocol vivent dans `mcp/`, les procédures d'usage dans `skills/`,
 les capacités d'exécution dans `tools/`.
 
 ## État actuel
 
-Aucune ressource pour l'instant : c'est un plan à remplir, pas un
-contenu disponible. Le catalogue
-[registry/integrations.yaml](../registry/integrations.yaml) existe mais déclare
-`resources: []` et n'est pas annoncé dans
-[registry/index.yaml](../registry/index.yaml), conformément à la
-règle : n'annoncer une famille que si elle contient au moins une
-ressource. Un agent ne doit pas présenter un répertoire vide de
-cette famille comme une ressource existante.
+4 ressources au catalogue [registry/integrations.yaml](../registry/integrations.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
-Plan à remplir, un répertoire par service ou plateforme :
-
-- `docker/`, `github/`, `gitlab/`, `jira/`, `mongodb/`,
-  `postgresql/`, `slack/`.
+- `github/`, `docker/`, `postgresql/`, `mongodb/` : remplis
+  (1 chacun).
+- `gitlab/`, `jira/`, `slack/` : encore vides, plan à remplir.
 
 ## Format d'une ressource
 

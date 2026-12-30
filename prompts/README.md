@@ -1,6 +1,6 @@
 # Prompts
 
-Le répertoire `prompts/` contiendra les instructions et modèles de
+Le répertoire `prompts/` contient les instructions et modèles de
 prompts réutilisables par les agents IA : formuler des demandes,
 structurer des interactions, guider des opérations spécifiques.
 Frontière : un prompt est une instruction réutilisable, pas un rôle
@@ -10,22 +10,18 @@ assistants vivent dans `templates/`.
 
 ## État actuel
 
-Aucune ressource pour l'instant : c'est un plan à remplir, pas un
-contenu disponible. Le catalogue
-[registry/prompts.yaml](../registry/prompts.yaml) existe mais déclare
-`resources: []` et n'est pas annoncé dans
-[registry/index.yaml](../registry/index.yaml), conformément à la
-règle : n'annoncer une famille que si elle contient au moins une
-ressource. Un agent ne doit pas présenter un répertoire vide de
-cette famille comme une ressource existante.
+2 ressources au catalogue [registry/prompts.yaml](../registry/prompts.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
-Plan à remplir :
-
-- `system/` — prompts système.
-- `tasks/` — prompts de tâches précises.
-- `templates/` — modèles de prompts à variables.
+- `tasks/` — prompts de tâches précises : rempli (1).
+- `templates/` — modèles de prompts à variables : rempli (1).
+- `system/` — prompts système : encore vide.
 
 ## Format d'une ressource
 

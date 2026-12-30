@@ -9,27 +9,27 @@ résultat fini relève d'`examples/`.
 
 ## État actuel
 
-27 ressources au catalogue [registry/templates.yaml](../registry/templates.yaml),
-toutes en statut `draft` / maturité `experimental`. La liste des
-ressources fait foi au catalogue, pas ici : une ressource absente du
-catalogue n'est pas sélectionnable.
+61 ressources au catalogue [registry/templates.yaml](../registry/templates.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
+- `projects/` — structures de départ par type d'application et par
+  stack : rempli (34) ; quelques emplacements du plan restent vides
+  (dont les bibliothèques Angular/Symfony), à remplir au fil des
+  besoins par transposition.
+- `documentation/` — gabarits de documentation : rempli (13).
+- `code/` — gabarits de code et de configuration de dépôt : rempli (7).
 - `agents/`, `skills/`, `workflows/`, `conventions/` — gabarits de
   ressources agentiques : rempli (1 chacun).
-- `code/` — gabarits de code et de configuration de dépôt : rempli (4).
 - `copilot/` — projection aux formats natifs Copilot, déclencheur
   d'initialisation décrit dans [BOOTSTRAP.md](../BOOTSTRAP.md) :
   rempli (1).
-- `documentation/` — gabarits de documentation (spécifications,
-  architecture, produit, domaine, commandes, reprise…) : rempli (12).
-- `frontend/` — gabarits frontend : rempli (1).
-- `github/` — gabarits GitHub : rempli (1).
-- `projects/` — structures de départ par type d'application et par
-  stack : rempli (4), le reste du plan des stacks à remplir au fil
-  des besoins, notamment par transposition d'un template existant
-  adapté au contexte de la technologie concernée.
+- `github/`, `frontend/` : remplis (1 chacun).
 
 Un emplacement vide est un plan à remplir, pas un modèle disponible :
 un agent s'appuie alors sur les conventions et skills correspondants

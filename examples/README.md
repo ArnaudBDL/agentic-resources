@@ -1,6 +1,6 @@
 # Examples
 
-Le répertoire `examples/` contiendra les implémentations de
+Le répertoire `examples/` contient les implémentations de
 référence qui illustrent, sur une stack donnée, l'application des
 conventions, skills et templates de ce référentiel : à quoi ressemble
 le résultat concret lorsque les règles associées sont correctement
@@ -9,31 +9,22 @@ adapter vit dans `templates/`.
 
 ## État actuel
 
-Aucune ressource pour l'instant : c'est un plan à remplir, pas un
-contenu disponible. Le catalogue
-[registry/examples.yaml](../registry/examples.yaml) existe mais déclare
-`resources: []` et n'est pas annoncé dans
-[registry/index.yaml](../registry/index.yaml), conformément à la
-règle : n'annoncer une famille que si elle contient au moins une
-ressource. Un agent ne doit pas présenter un répertoire vide de
-cette famille comme une ressource existante.
+6 ressources au catalogue [registry/examples.yaml](../registry/examples.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
-Plan à remplir : un répertoire par stack, 36 stacks prévues —
-`angular/`, `apache/`, `capacitor/`, `django/`, `docker/`,
-`electron/`, `expressjs/`, `fastapi/`, `flutter/`, `github-actions/`,
-`gitlab-ci/`, `go/`, `ionic/`, `java/`, `javascript/`, `jenkins/`,
-`laravel/`, `mongodb/`, `nestjs/`, `nextjs/`, `nginx/`, `nodejs/`,
-`php/`, `postgresql/`, `python/`, `react/`, `spring-boot/`,
-`sqlite/`, `svelte/`, `sveltekit/`, `symfony/`, `tauri/`,
-`typescript/`, `vite/`, `webpack/`, `wordpress/`.
-
-Les exemples viennent après les conventions, skills et templates
-qu'ils illustrent, et seront rédigés au fil des besoins, lorsqu'une
-stack sera mise en œuvre ou transposée depuis une stack déjà
-couverte. En attendant, un agent s'appuie sur la convention, le
-skill ou le template correspondant et signale l'absence d'exemple.
+- Remplis (1 chacun) : `angular/`, `symfony/`, `expressjs/`,
+  `wordpress/`, `docker/`, `github-actions/`.
+- Les autres emplacements par stack prévus au plan restent vides :
+  ils se remplissent au fil des besoins, par transposition depuis
+  une stack déjà couverte. En attendant, un agent s'appuie sur la
+  convention, le skill ou le template correspondant et signale
+  l'absence d'exemple.
 
 ## Format d'une ressource
 

@@ -1,6 +1,6 @@
 # Evaluations
 
-Le répertoire `evaluations/` contiendra les ressources permettant
+Le répertoire `evaluations/` contient les ressources permettant
 d'évaluer la qualité, la fiabilité et l'efficacité des composants de
 cette bibliothèque : vérifier qu'un agent, un skill, un workflow ou un
 template produit le résultat attendu, et détecter les régressions.
@@ -9,29 +9,18 @@ disent ce qui doit être respecté, les évaluations le mesurent.
 
 ## État actuel
 
-Aucune ressource pour l'instant : c'est un plan à remplir, pas un
-contenu disponible. Le catalogue
-[registry/evaluations.yaml](../registry/evaluations.yaml) existe mais déclare
-`resources: []` et n'est pas annoncé dans
-[registry/index.yaml](../registry/index.yaml), conformément à la
-règle : n'annoncer une famille que si elle contient au moins une
-ressource. Un agent ne doit pas présenter un répertoire vide de
-cette famille comme une ressource existante.
+2 ressources au catalogue [registry/evaluations.yaml](../registry/evaluations.yaml),
+toutes en statut `draft` / maturité `experimental`, et la famille est
+annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
+des ressources fait foi au catalogue, pas ici : une ressource absente
+du catalogue n'est pas sélectionnable, et un emplacement encore vide
+n'est pas une ressource existante.
 
 ## Organisation
 
-Plan à remplir, par type de ressource évaluée et par nature de
-contrôle :
-
-- `agents/`, `skills/`, `workflows/`, `tools/`, `templates/` —
-  évaluations des ressources de chaque famille.
-- `benchmarks/` — mesures comparatives reproductibles.
-- `datasets/` — jeux de données d'évaluation.
-- `reports/` — rapports de résultats.
-
-Le détail (types d'évaluation, méthode, gestion des échecs) sera
-écrit avec la première ressource de la famille, à partir d'un cas
-réel plutôt qu'en avance.
+- `skills/`, `agents/` : remplis (1 chacun).
+- `workflows/`, `tools/`, `templates/`, `benchmarks/`, `datasets/`,
+  `reports/` : encore vides, plan à remplir au fil des besoins.
 
 ## Format d'une ressource
 

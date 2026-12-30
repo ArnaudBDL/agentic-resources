@@ -10,15 +10,12 @@ identifier, sélectionner et localiser les ressources disponibles.
 
 Le registre référence notamment :
 
-- Les agents
-- Les conventions
-- Les skills
-- Les workflows
-- Les templates
-- Les schémas
-- Les politiques
+- Les agents, conventions, skills, workflows, templates, schémas
+  et policies
+- La mémoire, les outils, les intégrations, MCP, les prompts, les
+  exemples, l'orchestration et les évaluations
 
-Seules les familles contenant au moins une ressource sont annoncées dans `index.yaml` ; une famille vide rejoint le catalogue quand elle est remplie.
+Seules les familles contenant au moins une ressource sont annoncées dans `index.yaml` ; une famille vide rejoint le catalogue quand elle est remplie. À ce jour, les quinze familles sont remplies et annoncées (210 ressources au total, toutes `draft` / `experimental`) ; le détail fait foi dans chaque catalogue, pas ici.
 
 Le registre ne contient pas les ressources elles-mêmes.
 Il fournit uniquement les métadonnées nécessaires à leur découverte.
@@ -42,14 +39,14 @@ registry/
 ├── templates.yaml
 ├── schemas.yaml
 ├── policies.yaml
-├── evaluations.yaml   (vide, non annoncé dans index.yaml)
-├── examples.yaml      (vide, non annoncé dans index.yaml)
-├── integrations.yaml  (vide, non annoncé dans index.yaml)
-├── mcp.yaml           (vide, non annoncé dans index.yaml)
-├── memory.yaml        (vide, non annoncé dans index.yaml)
-├── orchestration.yaml (vide, non annoncé dans index.yaml)
-├── prompts.yaml       (vide, non annoncé dans index.yaml)
-└── tools.yaml         (vide, non annoncé dans index.yaml)
+├── evaluations.yaml
+├── examples.yaml
+├── integrations.yaml
+├── mcp.yaml
+├── memory.yaml
+├── orchestration.yaml
+├── prompts.yaml
+└── tools.yaml
 ```
 
 ### Index principal
@@ -72,6 +69,14 @@ registries:
   templates: templates.yaml
   schemas: schemas.yaml
   policies: policies.yaml
+  memory: memory.yaml
+  tools: tools.yaml
+  integrations: integrations.yaml
+  mcp: mcp.yaml
+  prompts: prompts.yaml
+  examples: examples.yaml
+  orchestration: orchestration.yaml
+  evaluations: evaluations.yaml
 ```
 
 Les chemins déclarés dans `registries` sont relatifs au répertoire
