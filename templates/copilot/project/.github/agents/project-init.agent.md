@@ -89,7 +89,9 @@ client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE
 avant tout pixel, refus mémorisé ; sans préférence, base sans
 mesure ni publicité); projet e-commerce ? (si oui :
 stock propre ou dropshipping, fournisseurs/API fournisseur,
-prestataire de paiement, livraison zones/transporteurs/frais,
+paiement (prestataires retenus, plusieurs en parallèle, choix
+utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et
+règlement), livraison zones/transporteurs/frais,
 TVA et pays de vente ; socle convention e-commerce)
 Référence graphique fournie
 = contrainte vérifiable (structure, couleurs, typographie relevées,

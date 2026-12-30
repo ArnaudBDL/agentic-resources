@@ -104,8 +104,11 @@ N'annoncer une famille que si elle contient au moins une ressource.
   GA4, consentement UE avant tout pixel — sans préférence, base
   sans mesure ni publicité ; détail
   `conventions/general/seo-geo.md`), projet e-commerce ? (si oui :
-  stock propre ou dropshipping, fournisseurs/API, paiement,
-  livraison, TVA/pays ; socle `conventions/general/ecommerce.md`)
+  stock propre ou dropshipping, fournisseurs/API, paiement
+  (prestataires retenus, plusieurs en parallèle, choix
+  utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et
+  règlement), livraison, TVA/pays ; socle
+  `conventions/general/ecommerce.md`)
 - Fixtures et seeds obligatoires si base de données : catalogue et
   données métier en BDD, pas en dur dans le code, commande de
   chargement documentée ; comptes fictifs de dev `john@doe.com`

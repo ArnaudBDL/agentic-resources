@@ -265,8 +265,10 @@ resources:
       and icon library (Tabler Icons main by default), SEO/GEO when
       public pages (base level by default, AI search versus training
       robots, advertising, GA4, consent) and e-commerce or not
-      (stock or dropshipping, suppliers/API, payment, delivery,
-      VAT/countries).
+      (stock or dropshipping, suppliers/API, payment providers
+      retained, several in parallel, user/client choice,
+      instalments yes/no, cryptocurrency yes/no and settlement,
+      delivery, VAT/countries).
     path: skills/methodology/framing-interview/SKILL.md
     tags:
       - methodology

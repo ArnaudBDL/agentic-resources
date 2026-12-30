@@ -148,8 +148,12 @@ revalider l'ensemble :
     propre ou dropshipping** (ou mixte, produit par produit),
     **fournisseurs et API fournisseur** (import catalogue,
     synchronisation stock/prix, envoi de commandes, suivi de colis,
-    webhooks ; clés API en `.env`, jamais commitées), **prestataire
-    de paiement** (3D Secure, jamais de carte stockée),
+    webhooks ; clés API en `.env`, jamais commitées), **paiement** (prestataires retenus, plusieurs
+    intégrations possibles en parallèle — cartes/wallets, PayPal, plusieurs
+    fois, SEPA, cryptomonnaie — choix laissé à
+    l'utilisateur/client ; plusieurs fois oui/non ; crypto oui/non
+    et règlement fiat ou conservation ; 3D Secure, jamais de carte
+    stockée, adaptateur par prestataire),
     **livraison** (zones, transporteurs, frais, retours et
     rétractation UE), **TVA et pays de vente**. Le socle
     e-commerce s'applique alors en entier : catalogue/variantes/

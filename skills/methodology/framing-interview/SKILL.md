@@ -90,8 +90,10 @@ icônes installées avant de terminer), SEO/GEO si pages publiques
 (base par défaut, robots IA recherche vs entraînement en décision
 client explicite, publicité Meta/TikTok/Google, mesure GA4,
 consentement UE avant tout pixel), projet e-commerce ? (si oui :
-stock propre ou dropshipping, fournisseurs/API, paiement,
-livraison, TVA/pays)
+stock propre ou dropshipping, fournisseurs/API, paiement
+(prestataires retenus, plusieurs en parallèle, choix
+utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et
+règlement), livraison, TVA/pays)
 se posent si le
 brief est muet — ce sont des questions courtes, pas l'interview
 complète.

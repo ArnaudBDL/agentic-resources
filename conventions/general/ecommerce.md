@@ -14,8 +14,11 @@ découvrir après le lancement.
 **Déclenchement** : question d'initialisation « projet e-commerce ? »
 si le brief est muet. Si oui, questions de cadrage e-commerce avant
 de générer : **stock propre ou dropshipping** (ou mixte),
-**fournisseurs et API fournisseur** éventuelles, **prestataire de
-paiement**, **livraison** (zones, transporteurs, frais), **TVA et
+**fournisseurs et API fournisseur** éventuelles, **paiement**
+(prestataires retenus — plusieurs intégrations possibles en
+parallèle, choix laissé à l'utilisateur/client ; paiement en
+plusieurs fois oui/non ; cryptomonnaie oui/non et mode de
+règlement), **livraison** (zones, transporteurs, frais), **TVA et
 pays de vente**. Brief complet qui tranche déjà : ne pas reposer,
 enchaîner. Réponses tracées dans le profil du projet. Un projet non
 e-commerce ne charge pas cette convention ; un projet qui vend sans
@@ -131,24 +134,116 @@ SOLID/DRY/SCSS, code aéré et commenté simplement.
 
 ## Paiement
 
-- **Prestataire de paiement** choisi au cadrage, intégré via son
-  SDK/API officiel, en **mode test** d'abord (cartes de test du
-  prestataire, jamais de vraie carte en développement).
+### Principe : plusieurs intégrations, choix au cadrage
+
+- **Plusieurs intégrations de paiement possibles**, activables en
+  parallèle sur la même boutique : le choix des prestataires est
+  laissé à l'utilisateur/client à l'initialisation (question de
+  cadrage e-commerce), jamais imposé par la bibliothèque ni figé
+  dans le code. Une boutique peut par exemple proposer carte via un
+  prestataire, PayPal en complément et paiement en plusieurs fois,
+  chacun activable ou désactivable par configuration.
+- **Architecture adaptateur par prestataire** (SOLID) : une interface
+  commune de paiement côté boutique (créer un paiement, confirmer,
+  rembourser, recevoir un webhook, réconcilier un règlement) et un
+  adaptateur par prestataire derrière cette interface. La boutique
+  (commandes, statuts, facturation) ne dépend que de l'interface,
+  jamais du SDK d'un prestataire en particulier : ajouter, retirer
+  ou remplacer un prestataire ne touche ni le checkout ni les
+  commandes. Chaque adaptateur traduit les statuts et erreurs de son
+  prestataire vers le vocabulaire commun de la boutique.
+- Chaque prestataire retenu est intégré via son SDK/API officiel, en
+  **mode test** d'abord (cartes et comptes de test du prestataire,
+  jamais de vraie carte ni de vrai argent en développement).
+- **Tarifs indicatifs et datés, à revérifier** : les commissions
+  (pourcentage + fixe par transaction, selon prestataire, moyen de
+  paiement, pays et volume) évoluent ; les relever datés au cadrage
+  dans le profil du projet, les revérifier avant lancement et à
+  chaque renégociation, ne jamais les figer dans le code ni les
+  présenter au client final comme un prix garanti.
+
+### Familles d'intégration
+
+- **Cartes et wallets via prestataire** (le socle par défaut) :
+  - **Stripe** : défaut développeur, cartes CB/Visa/Mastercard,
+    Apple Pay / Google Pay, documentation et mode test de référence.
+  - **Mollie** : prestataire européen, CB, SEPA, Klarna, PayPal et
+    moyens de paiement locaux européens.
+  - **PayPlug** : prestataire français orienté PME.
+  - **Adyen** : gros volumes, tarification négociée.
+  - **Solution bancaire du client** : passerelle de sa banque si le
+    client l'impose (contrat existant), intégrée comme un adaptateur
+    de plus derrière l'interface commune.
+  Un seul prestataire carte suffit en général ; en brancher deux se
+  justifie (secours, pays, négociation), pas par défaut.
+- **PayPal en complément**, pas en remplacement de la passerelle
+  carte : confiance consommateur, compte PayPal et paiement en
+  4 fois PayPal. Proposé à côté de la carte au checkout.
+- **Paiement en plusieurs fois** : Alma (français), Klarna,
+  PayPal 4X, Oney, Scalapay, selon pays et panier moyen. Points de
+  vigilance : cadre du crédit à la consommation applicable depuis
+  novembre 2026 (à vérifier au cadrage, mentions légales et
+  informations précontractuelles affichées au checkout), coût
+  marchand supérieur à la carte comptant (commission plus élevée,
+  à intégrer au calcul de marge), seuils de panier et refus
+  possibles gérés avec repli propre vers un autre moyen.
+- **Virement SEPA** (commande en attente jusqu'à réception des
+  fonds, référence de commande obligatoire, délai annoncé) et
+  **prélèvement SEPA** pour le récurrent (mandat signé, conservé,
+  révocable) ; **Wero** si disponible pour la boutique et ses pays
+  de vente.
+- **Cryptomonnaie**, seulement si le client la demande au cadrage :
+  - **BTCPay Server** auto-hébergé : 0 % de commission, non-custodial
+    (les fonds vont au portefeuille du marchand), Bitcoin et
+    Lightning ; pas de règlement fiat — le marchand reçoit et gère
+    de la crypto.
+  - **CoinGate** : prestataire UE sous licence MiCA, règlement en
+    euros par SEPA possible.
+  - **Stripe stablecoins** si disponible pour le compte et le pays.
+  - Avertissements à tracer au cadrage : NOWPayments exclut l'UE
+    selon ses conditions fin 2026 ; Coinbase Commerce est fermé
+    hors US/Singapour depuis mars 2026 — revérifier la disponibilité
+    réelle de tout prestataire crypto avant de le proposer.
+  - Volatilité : **conversion immédiate ou conservation** est une
+    décision du client, tracée dans le profil du projet ; fenêtre de
+    paiement et taux figés à la création du paiement, sous-paiement
+    et paiement tardif gérés explicitement.
+  - **Comptabilité et TVA** : la vente reste facturée en devise de
+    la boutique (montant TTC, TVA comme les autres moyens) ; la
+    réception crypto et sa conversion éventuelle sont tracées pour
+    le comptable.
+  - **Remboursement** en crypto ou en fiat : procédure écrite avant
+    lancement (moyen d'origine par défaut, taux et frais précisés),
+    jamais improvisée au cas par cas.
+  - **Jamais de clé privée** dans le projet ni dans le dépôt :
+    portefeuilles et clés restent hors application (matériel ou
+    service du client), l'application ne détient que ce qu'il faut
+    pour créer des demandes de paiement et vérifier les réceptions.
+
+### Règles communes, tous prestataires
+
 - **Jamais de carte stockée** ni transitant par le serveur de la
   boutique : page hébergée ou champs hébergés du prestataire,
   jetons seulement. La boutique ne voit pas le numéro de carte.
 - **3D Secure** activé selon les règles du prestataire et de la
   réglementation (authentification forte UE), échecs gérés avec
   message clair et reprise possible.
-- **Webhooks de paiement** vérifiés (signature), idempotents : la
-  commande passe payée sur confirmation du prestataire, pas sur le
-  retour navigateur du client.
+- **Webhooks de paiement** vérifiés (signature), idempotents, un
+  par prestataire derrière l'interface commune : la commande passe
+  payée sur confirmation du prestataire, pas sur le retour
+  navigateur du client.
 - **Remboursements** totaux et partiels depuis l'admin, tracés,
-  reliés à la commande et à l'avoir ; **litiges** (chargebacks)
-  suivis avec les pièces demandées par le prestataire, délais
-  surveillés.
-- Clés du prestataire dans `.env`, jamais commitées ; montants en
-  centimes et devise explicites dans chaque appel.
+  reliés à la commande et à l'avoir, par le prestataire d'origine ;
+  **litiges** (chargebacks) suivis avec les pièces demandées par le
+  prestataire, délais surveillés.
+- Clés de chaque prestataire dans `.env`, jamais commitées ;
+  montants en centimes et devise explicites dans chaque appel ;
+  prestataires activés par configuration, pas par code en dur.
+- **Réconciliation des règlements** : chaque règlement reçu
+  (virement du prestataire, SEPA, crypto convertie) est rapproché
+  des commandes payées et des commissions prélevées, écarts
+  signalés ; c'est la preuve comptable que le paiement en ligne
+  correspond à l'argent reçu.
 
 ## Commandes et statuts
 
@@ -341,18 +436,23 @@ public. Parcours couverts :
   admin du starter, fixtures catalogue et comptes de dev, aucun
   catalogue en dur.
 - L'agent **checklist-verifier** étend sa checklist au e-commerce
-  (catalogue en BDD, paiement test et 3D Secure, aucune carte
-  stockée, webhooks vérifiés, facturation et avoirs, livraison et
+  (catalogue en BDD, paiement multi-intégrations en mode test et
+  3D Secure, aucune carte stockée, webhooks vérifiés par
+  prestataire, facturation et avoirs, livraison et
   rétractation, e-mails transactionnels avec mémo anti-phishing,
   SEO produit et catalogues publicitaires, clés API en `.env`)
   avant livraison ou mise en production.
 
 ## Critères de validation
 
-- Parcours complet testé en mode test : catalogue → panier →
-  checkout → paiement test (3D Secure) → commande payée par webhook
-  → facture → expédition simulée → e-mails reçus avec mémo
-  anti-phishing.
+- Parcours complet testé en mode test pour **chaque** prestataire
+  activé : catalogue → panier → checkout → paiement test
+  (3D Secure si carte) → commande payée par webhook → facture →
+  expédition simulée → e-mails reçus avec mémo anti-phishing.
+- Prestataires retenus tracés au cadrage (plusieurs fois et crypto
+  oui/non, règlement crypto fiat ou conservation) ; adaptateur par
+  prestataire derrière l'interface commune, aucun couplage direct
+  de la boutique à un SDK.
 - Aucun prix, stock, total ou code promo décidé par le navigateur ;
   réservation de stock et libération après échec vérifiées.
 - Remboursement et avoir testés, retour et rétractation documentés.

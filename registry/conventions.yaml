@@ -354,8 +354,10 @@ resources:
       Complete e-commerce foundations for any stack, triggered by the
       initialization question "is this an e-commerce project?" and,
       when yes, e-commerce framing questions (own stock or
-      dropshipping, suppliers and supplier APIs, payment provider,
-      delivery zones/carriers/fees, VAT and countries of sale; a
+      dropshipping, suppliers and supplier APIs, payment providers
+      retained (several integrations possible in parallel, user/
+      client choice; instalments yes/no; cryptocurrency yes/no and
+      settlement), delivery zones/carriers/fees, VAT and countries of sale; a
       complete brief chains without re-asking): product catalogue
       with variants, prices in cents and VAT-inclusive display, VAT
       rules, promotions and promo codes validated server-side; stock
@@ -366,8 +368,21 @@ resources:
       parcel tracking and verified webhooks, API keys in .env never
       committed) with dropshipping as a supplier mode; cart and
       checkout (guest purchase, server-recalculated totals); payment
-      (provider chosen at framing, 3D Secure, never a stored card,
-      verified idempotent webhooks, refunds and disputes); orders
+      (several integrations possible in parallel, choice left to the
+      user/client at initialization, one adapter per provider behind
+      a common interface so the shop is never coupled to a single
+      provider: cards and wallets via Stripe/Mollie/PayPlug/Adyen or
+      the client's bank solution, PayPal as a complement, instalments
+      Alma/Klarna/PayPal 4X/Oney/Scalapay with consumer-credit legal
+      notices, SEPA transfer and direct debit, Wero when available,
+      cryptocurrency via self-hosted BTCPay Server, CoinGate or
+      Stripe stablecoins with dated availability warnings, traced
+      conversion-or-hold decision, accounting/VAT and written refund
+      procedure, never a private key in the project; dated
+      indicative pricing rechecked, never frozen; 3D Secure, never a
+      stored card, verified idempotent webhooks per provider,
+      refunds and disputes per provider, settlement
+      reconciliation); orders
       and explicit statuses with line snapshots; invoicing and
       credit notes, electronic invoicing when applicable; delivery,
       returns and EU withdrawal right; customer accounts and address
@@ -387,6 +402,9 @@ resources:
       - ecommerce
       - catalogue
       - payment
+      - paypal
+      - instalments
+      - cryptocurrency
       - orders
       - dropshipping
       - suppliers

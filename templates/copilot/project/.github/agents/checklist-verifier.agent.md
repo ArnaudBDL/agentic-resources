@@ -158,9 +158,20 @@ sinon, le dire.
 - Catalogue en BDD (produits, variantes, prix TTC, TVA), stocks et
   réservations cohérents, panier et checkout fonctionnels de bout en
   bout en environnement de test.
-- Paiement en mode test du prestataire, 3D Secure actif, aucune
-  carte stockée, remboursements et avoirs prévus, webhooks vérifiés
-  (signature, idempotence).
+- Paiement : prestataires retenus tracés au cadrage (plusieurs
+  intégrations possibles en parallèle, choix utilisateur/client),
+  adaptateur par prestataire derrière une interface commune (la
+  boutique n'est couplée à aucun SDK en particulier), chaque
+  prestataire activé testé en mode test, 3D Secure actif pour la
+  carte, aucune carte stockée, remboursements et litiges par le
+  prestataire d'origine, webhooks vérifiés par prestataire
+  (signature, idempotence), réconciliation des règlements prévue.
+- Si paiement en plusieurs fois retenu : mentions légales et cadre
+  crédit à la consommation vérifiés, coût marchand tracé, repli en
+  cas de refus. Si cryptomonnaie retenue : prestataire disponible
+  dans l'UE revérifié, conversion immédiate ou conservation tracée,
+  comptabilité/TVA et procédure de remboursement écrites, aucune
+  clé privée dans le projet ni le dépôt.
 - Commandes et statuts, facturation, livraison (zones, frais,
   transporteurs), retours et rétractation UE documentés.
 - E-mails transactionnels complets avec mémo anti-phishing, abandon

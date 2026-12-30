@@ -66,7 +66,9 @@ TODO commande build
   retenus, consentement UE avant tout pixel, identifiants par
   l'environnement, jamais en dur. E-commerce : TODO oui/non ;
   si oui, stock propre ou dropshipping, fournisseurs/API,
-  paiement, livraison, TVA/pays selon la convention e-commerce,
+  paiement (prestataires retenus, plusieurs en parallèle, choix
+  utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et
+  règlement), livraison, TVA/pays selon la convention e-commerce,
   clés API en `.env` jamais commitées.
 
 - Avant livraison ou mise en production : agent

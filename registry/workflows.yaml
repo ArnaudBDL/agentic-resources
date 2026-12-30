@@ -82,7 +82,9 @@ resources:
       and SEO/GEO when public pages (base by default, AI search
       versus training robots, advertising, GA4, EU consent) and
       e-commerce or not (stock or dropshipping, suppliers/API,
-      payment, delivery, VAT/countries).
+      payment providers retained, several in parallel, user/client
+      choice, instalments yes/no, cryptocurrency yes/no and
+      settlement, delivery, VAT/countries).
     path: workflows/development/project-framing.md
     tags:
       - project

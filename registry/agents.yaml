@@ -84,8 +84,11 @@ resources:
       default, AI search versus training robots as an explicit
       client decision, Meta/TikTok/Google advertising, GA4
       measurement, EU consent before any pixel), e-commerce or not
-      (when yes: own stock or dropshipping, suppliers/API, payment,
-      delivery, VAT/countries);
+      (when yes: own stock or dropshipping, suppliers/API, payment
+      providers retained with several integrations possible in
+      parallel and user/client choice, instalments yes/no,
+      cryptocurrency yes/no and settlement, delivery,
+      VAT/countries);
       brief plan presentation then execution chained in the
       same run without separate plan validation) or reframes and
       consolidates an existing one; never overwrites without explicit
@@ -197,7 +200,9 @@ resources:
       docker filled, fixtures and seeds, admin, mobile navigation,
       config and readable routing, airy simply-commented code,
       SOLID/DRY/SCSS, no public technical message, no secret, plus
-      the e-commerce extension when the project is an e-commerce;
+      the e-commerce extension (including multi-provider payment
+      adapters, instalments and cryptocurrency checks) when the
+      project is an e-commerce;
       blocking versus non-blocking report with proposed corrections,
       modifies nothing without explicit green light. Wired into
       project initialization, the review workflows and the testing
