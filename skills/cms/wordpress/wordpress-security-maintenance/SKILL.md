@@ -1,6 +1,6 @@
 ---
 name: wordpress-security-maintenance
-description: sécuriser et maintenir un site WordPress dans la durée. utiliser pour les mises à jour du cœur, des thèmes et des plugins, la gestion des comptes et rôles, le durcissement, les sauvegardes testées, la surveillance et la réponse à incident.
+description: "Sécuriser et maintenir un site WordPress dans la durée : veille vulnérabilités, mises à jour Composer ou automatiques arbitrées, Plugin Check, comptes (login e-mail unique, 2FA Two Factor, Application Passwords), sauvegardes RPO/RTO 3-2-1 restaurées et testées, surveillance, réponse à incident. / Secure and maintain a WordPress site over time: vulnerability watch, arbitrated Composer or automatic updates, Plugin Check, accounts (unique e-mail login, Two Factor 2FA, Application Passwords), RPO/RTO 3-2-1 backups with tested restores, monitoring, incident response."
 ---
 
 # Sécurité et maintenance WordPress
@@ -9,202 +9,193 @@ description: sécuriser et maintenir un site WordPress dans la durée. utiliser 
 
 Garder un site WordPress à jour, durci, sauvegardé et surveillé,
 selon la convention WordPress de la bibliothèque
-(`wordpress-convention`) et le socle de sécurité applicative
-(`application-security-baseline-policy`).
+(`wordpress-convention`) et le socle transverse
+(`application-security-baseline-policy`, niveau ASVS selon le projet).
 
-Un WordPress non maintenu finit compromis : ce n'est pas une
-hypothèse, c'est le mode de défaillance par défaut de la plateforme.
-La maintenance est une responsabilité nommée, pas une tâche
+Un WordPress non maintenu finit compromis : c'est le mode de
+défaillance par défaut de la plateforme. La maintenance est une
+responsabilité **nommée**, avec un rythme écrit, pas une tâche
 occasionnelle.
 
 ## Entrées
 
-Selon leur disponibilité :
-
-- l'inventaire du site : versions du cœur, du thème, des plugins,
-  de PHP et de la base ; hébergement et ses contraintes ;
-- la liste des comptes administrateurs et des rôles utilisés ;
-- l'état des sauvegardes et la date de la dernière restauration
-  testée ;
-- l'historique des incidents et des mises à jour.
+- Inventaire : versions du cœur, du thème, des plugins, de PHP et de
+  la base ; profil d'installation (Bedrock/Composer ou classique) ;
+  hébergement et contraintes.
+- Comptes administrateurs et rôles utilisés ; état des sauvegardes
+  et date de la dernière restauration testée ; RPO/RTO du projet.
+- Historique des incidents et des mises à jour ; niveau ASVS cible.
 
 ## Instructions
 
-### 1. Mises à jour
+### 1. Veille vulnérabilités
 
-- **Cœur** : mises à jour de sécurité automatiques activées, ou
-  appliquées sous 48 h. Mises à jour majeures : préproduction
-  d'abord, sauvegarde avant, vérifications après.
-- **Plugins et thème** : revue hebdomadaire des mises à jour
-  disponibles ; appliquer par lots testés en préproduction, pas
-  tout d'un coup en production un vendredi soir.
-- Avant chaque lot : sauvegarde immédiate vérifiée. Après : pages
-  types, connexion, formulaires critiques, journal d'erreurs.
-- Plugin ou thème abandonné (pas de mise à jour depuis plus d'un an,
-  incompatible avec la version courante, faille connue non corrigée) :
-  remplacer ou retirer. Le conserver « parce qu'il marche encore »
-  est une décision de risque à écrire et à faire valider.
-- Supprimer les thèmes et plugins **inactifs** : du code présent sur
-  le serveur est du code attaquable, même désactivé.
-- Tenir le journal : quoi, quand, par qui, résultat, retour arrière
-  éventuel. WP-CLI (`wp plugin list`, `wp core version`…) pour
-  l'inventaire reproductible.
+- Suivre les annonces de sécurité du cœur et de **chaque plugin et
+  thème installé** (flux officiels, base de vulnérabilités choisie et
+  documentée, alertes de l'hébergeur). La veille a un responsable
+  nommé et un canal d'alerte qui aboutit à une personne.
+- Une faille critique ou activement exploitée sur un composant
+  installé déclenche la procédure d'urgence (§2) immédiatement, pas
+  à la prochaine revue hebdomadaire. Délais de correction alignés sur
+  la baseline (CVSS/KEV, § baseline délais) et écrits dans
+  `docs/maintenance.md`.
+- Inventaire reproductible par WP-CLI (`wp core version`,
+  `wp plugin list`, `wp theme list`) ou `composer.lock` selon le
+  profil ; tout composant présent sur le serveur est dans
+  l'inventaire, actif ou non.
 
-### 2. Comptes, rôles et authentification
+### 2. Mises à jour — un seul mécanisme, arbitré
 
-- **Login = adresse e-mail unique**, en cohérence avec la convention
-  d'authentification de la bibliothèque
-  (`authentication-convention`) : chaque compte est créé avec une
-  adresse e-mail réelle et unique, qui sert d'identifiant de
-  connexion ; pas de compte générique partagé (« admin », « webmaster »
-  utilisés par plusieurs personnes). WordPress accepte nativement
-  l'e-mail comme identifiant ; le nom d'utilisateur technique créé à
-  l'installation ne doit pas être un identifiant prévisible, et le
-  compte d'installation initial est remplacé par des comptes nominatifs.
+- **Profil Bedrock/Composer (défaut)** : mises à jour par Composer +
+  déploiement, `DISALLOW_FILE_MODS=true` en production, auto-updates
+  du cœur désactivées au profit du pipeline — à condition que le
+  délai de correction soit tenu (sécurité du cœur sous 48 h, plus
+  vite si exploitée). Sans pipeline réactif, ce profil est un risque,
+  pas un durcissement.
+- **Profil hébergement contraint sans pipeline** : mises à jour de
+  sécurité automatiques du cœur **activées**, pas de
+  `DISALLOW_FILE_MODS` qui les bloquerait.
+- Dans les deux cas : majeures et plugins testés en préproduction
+  d'abord, sauvegarde immédiate vérifiée avant, vérifications après
+  (pages types, connexion, formulaires critiques, journal d'erreurs).
+  Revue hebdomadaire des mises à jour disponibles ; lots testés,
+  pas tout d'un coup en production un vendredi soir.
+- Plugin/thème abandonné (pas de mise à jour depuis plus d'un an,
+  incompatible, faille non corrigée) : remplacer ou retirer. Le
+  conserver est une décision de risque écrite et validée.
+- Supprimer les thèmes et plugins **inactifs** : du code présent est
+  du code attaquable, même désactivé.
+- **Plugin Check** avant livraison du code maison et après toute
+  montée de version majeure ; avertissements traités ou assumés.
+- Journal des mises à jour tenu : quoi, quand, par qui, résultat,
+  retour arrière éventuel.
+
+### 3. Comptes, rôles et authentification
+
+- **Login = adresse e-mail unique** (`authentication-convention`) :
+  comptes nominatifs créés avec une adresse e-mail réelle et unique
+  servant d'identifiant ; pas de compte générique partagé ;
+  l'identifiant d'installation prévisible, s'il existe, est remplacé.
 - **Moindre privilège** : administrateur uniquement pour qui en a
-  réellement besoin ; éditeur, auteur, contributeur ou rôles maison
-  pour les autres. Revue des comptes à chaque départ d'équipe et au
-  moins trimestrielle : désactiver ou supprimer les comptes orphelins,
-  réattribuer leurs contenus.
-- **Mots de passe** : longs, uniques, gérés par un gestionnaire de
-  mots de passe ; politique de robustesse imposée si l'outil le
-  permet. Jamais de mot de passe transmis en clair par e-mail ou chat.
-- **Double authentification (2FA)** pour tous les comptes
-  administrateurs, et pour les éditeurs si le site est sensible.
-- Limiter les tentatives de connexion (mécanisme d'hébergeur ou
-  plugin dédié choisi et documenté) ; journaliser les connexions
-  administrateur.
-- Sessions : en cas de doute sur un compte, forcer la déconnexion de
-  toutes ses sessions et régénérer les salts si le doute est large.
+  besoin ; revue des comptes à chaque départ et au moins
+  trimestrielle ; comptes orphelins désactivés/supprimés, contenus
+  réattribués.
+- **2FA** pour tous les administrateurs (éditeurs si site sensible)
+  via le plugin **Two Factor** ; passkeys/WebAuthn quand
+  l'écosystème le permet. Mots de passe longs, uniques, gestionnaire
+  de mots de passe ; jamais transmis en clair.
+- **Application Passwords** : inventoriés, un par service, révoqués
+  dès qu'un usage cesse ; désactivés si aucun usage ne les justifie.
+- Limitation des tentatives de connexion, journal des connexions
+  administrateur ; en cas de doute : déconnexion forcée des sessions,
+  régénération des salts si le doute est large.
+- Si l'inscription publique est ouverte : formulaire léger, champs
+  selon l'application ; champ **genre optionnel** seulement si la
+  finalité le justifie (femme / homme / non-binaire / autre / je
+  préfère ne pas répondre). Les e-mails du site portent le **mémo
+  anti-phishing** du champ User selon la convention dédiée —
+  administrateurs en premier (référencé ici, détaillé là-bas).
 
-### 3. Durcissement
+### 4. Durcissement
 
-- `DISALLOW_FILE_EDIT` activé : pas d'éditeur de fichiers dans
-  l'administration. Selon le contexte, `DISALLOW_FILE_MODS` en
-  production si les mises à jour passent par le déploiement.
-- Permissions fichiers minimales : fichiers en lecture seule pour le
-  serveur web sauf `wp-content/uploads/` et les dossiers de cache ;
-  jamais de `777`.
-- `wp-config.php` hors dépôt, permissions restreintes, idéalement
-  un niveau au-dessus de la racine web si l'hébergement le permet.
-- Désactiver l'exécution PHP dans `wp-content/uploads/`.
-- HTTPS partout, redirection forcée, en-têtes de sécurité au niveau
-  serveur ou reverse-proxy (HSTS, `X-Content-Type-Options`,
-  politique de référent…) sans casser l'éditeur de blocs.
-- XML-RPC : désactivé ou restreint s'il n'est pas utilisé ; REST API
-  : les routes publiques sont assumées et documentées, l'énumération
-  des utilisateurs (`/wp-json/wp/v2/users`, `?author=1`) est limitée
-  si elle expose des identifiants.
-- Ne pas afficher la version de WordPress publiquement quand c'est
-  évitable — hygiène de base, pas une protection en soi : la vraie
-  protection reste la mise à jour.
-- Formulaires publics : anti-spam et limitation de débit ; tout
-  téléversement public est un risque à justifier.
+- `DISALLOW_FILE_EDIT=true` partout ; `DISALLOW_FILE_MODS` selon
+  l'arbitrage du §2. Permissions fichiers minimales, jamais de `777` ;
+  `wp-config.php`/`.env` hors dépôt et, si possible, hors racine web.
+- Exécution PHP désactivée dans `uploads/` ; HTTPS partout avec
+  redirection forcée ; en-têtes de sécurité au niveau serveur/
+  reverse-proxy sans casser l'éditeur de blocs.
+- XML-RPC désactivé ou restreint s'il n'est pas utilisé ; routes REST
+  publiques assumées et documentées ; énumération des utilisateurs
+  limitée si elle expose des identifiants.
+- Préproduction en **`noindex`** (et accès restreint si données
+  réelles), revérifié après chaque synchronisation de base.
+- Production : `DISABLE_WP_CRON=true` + cron système WP-CLI ;
+  options autoloadées et cache objet surveillés (performance =
+  disponibilité).
+- Ne pas afficher la version publiquement quand c'est évitable —
+  hygiène de base, pas une protection : la vraie protection est la
+  mise à jour.
 
-### 4. Sauvegardes testées
+### 5. Sauvegardes testées, en contrat RPO/RTO
 
-- Automatiques, base **et** médias, stockées **hors** de
-  l'hébergement de production, chiffrées si elles contiennent des
-  données personnelles.
-- Rétention définie selon l'activité du site (quotidiennes sur
-  2 à 4 semaines, hebdomadaires sur 2 à 3 mois, par exemple) et
-  écrite dans la documentation.
-- **Restauration testée** sur un environnement vierge au moins une
-  fois par trimestre : procédure suivie telle qu'écrite, durée
-  mesurée, écarts corrigés dans la procédure.
-- Sauvegarde manuelle immédiate avant toute opération risquée
-  (mise à jour majeure, migration, changement d'hébergement).
+- **RPO/RTO chiffrés par projet** (perte de données max, délai de
+  remise en service) écrits dans `docs/maintenance.md` ; la fréquence
+  des sauvegardes découle du RPO.
+- Règle **3-2-1** : 3 copies, 2 emplacements/supports, 1 hors site.
+  Base **et** médias, chiffrées si données personnelles, rétention
+  définie selon l'activité.
+- **Restauration testée** sur environnement vierge au moins une fois
+  par trimestre : procédure suivie telle qu'écrite, durée mesurée et
+  comparée au RTO, écarts corrigés dans la procédure.
+- Sauvegarde manuelle immédiate et vérifiée avant toute opération
+  risquée. Une sauvegarde non testée n'existe pas.
 
-### 5. Surveillance
+### 6. Surveillance
 
-- Disponibilité : contrôle externe de la page d'accueil et d'une
-  page applicative, alerte à une personne nommée.
-- Intégrité : surveillance des fichiers du cœur, du thème et des
-  plugins (modifications inattendues = signal d'incident), journal
-  des connexions et des actions d'administration.
-- Erreurs : journal PHP relu régulièrement ; une erreur répétée est
-  un bug ou une tentative, pas du bruit à ignorer.
-- Veille : annonces de sécurité WordPress et des plugins installés
-  suivies par le responsable de maintenance ; une faille critique
-  sur un plugin installé déclenche la procédure de mise à jour
-  d'urgence, pas la prochaine revue hebdomadaire.
+- Disponibilité : contrôle externe de la page d'accueil et d'une page
+  applicative, alerte à une personne nommée.
+- Intégrité : modifications inattendues des fichiers du cœur, du
+  thème, des plugins = signal d'incident ; journal des connexions et
+  actions d'administration relu.
+- Erreurs PHP relues régulièrement : une erreur répétée est un bug
+  ou une tentative, pas du bruit.
+- Veille vulnérabilités (§1) branchée sur la même alerte.
 
-### 6. Réponse à incident
+### 7. Réponse à incident
 
 En cas de compromission suspectée (contenu injecté, redirections,
 compte inconnu, fichiers modifiés, alerte d'hébergeur) :
 
-1. **Contenir** : passer le site en maintenance ou restreindre
-   l'accès, changer les mots de passe administrateurs, régénérer les
-   salts (invalide les sessions), révoquer les clés d'API exposées.
-2. **Préserver** : copier journaux et fichiers suspects avant de
-   nettoyer ; noter dates, heures et constats.
-3. **Éradiquer** : réinstaller le cœur, le thème et les plugins
-   depuis des sources propres aux versions connues ; ne pas
+1. **Contenir** : maintenance ou accès restreint, mots de passe
+   administrateurs changés, salts régénérés, Application Passwords
+   et clés d'API exposées révoqués.
+2. **Préserver** : journaux et fichiers suspects copiés avant
+   nettoyage ; dates, heures, constats notés.
+3. **Éradiquer** : réinstaller cœur, thème et plugins depuis des
+   sources propres aux versions connues (Composer/WP-CLI) ; ne pas
    « nettoyer » un fichier compromis ligne à ligne en production.
-   La restauration d'une sauvegarde antérieure saine est souvent le
-   chemin le plus sûr — d'où les sauvegardes testées.
+   Restaurer une sauvegarde antérieure saine est souvent le chemin
+   le plus sûr.
 4. **Vérifier** : comptes, rôles, tâches planifiées, options
    autoloadées suspectes, fichiers dans `uploads/`, utilisateurs de
-   base de données, autres sites du même hébergement.
-5. **Informer** : responsable du site, et si des données personnelles
-   sont concernées, suivre les obligations légales applicables
-   (notification dans les délais requis) — décision humaine, pas
-   automatique.
-6. **Apprendre** : cause racine écrite (plugin non mis à jour, mot de
-   passe faible, hébergement partagé…), mesures correctives datées.
+   base, autres sites du même hébergement.
+5. **Informer** : responsable du site ; données personnelles
+   concernées → obligations légales applicables (délais RGPD),
+   décision humaine, pas automatique.
+6. **Apprendre** : cause racine écrite, mesures correctives datées,
+   mémo anti-phishing et veille ajustés si les utilisateurs ont été
+   ciblés.
 
 Aucune suppression de données ni restauration destructive sans
 validation humaine (`human-in-the-loop-policy`).
-
-### 7. Mémo anti-phishing pour les utilisateurs et administrateurs
-
-Chaque utilisateur du site — administrateurs en premier — reçoit le
-mémo anti-phishing de la bibliothèque
-(`anti-phishing-memo-template`), adapté au site : adresse officielle
-de connexion, ce que l'équipe ne demandera jamais (mot de passe,
-code 2FA), comment vérifier un e-mail prétendument envoyé par le
-site, et à qui signaler un message suspect.
-
-Points propres à WordPress à y faire figurer :
-
-- les e-mails légitimes du site (réinitialisation de mot de passe,
-  notifications) viennent de l'adresse d'expéditeur documentée, et
-  leurs liens pointent vers le domaine officiel du site ;
-- ni WordPress, ni l'hébergeur, ni l'équipe ne demandent un mot de
-  passe par e-mail ; toute demande de « vérification de compte »
-  urgente est suspecte par défaut ;
-- en cas de doute : ne pas cliquer, aller sur le site par son adresse
-  habituelle, et signaler.
-
-Le mémo est remis à la création du compte et rappelé lors des revues
-de comptes.
 
 ## Rythme de maintenance de référence
 
 | Fréquence | Actions |
 |---|---|
-| Continue | Mises à jour de sécurité du cœur, surveillance de disponibilité |
+| Continue | Veille vulnérabilités, surveillance de disponibilité, mises à jour de sécurité selon le mécanisme arbitré |
 | Hebdomadaire | Revue et application des mises à jour plugins/thème, relecture du journal d'erreurs |
-| Mensuelle | Inventaire versions et comptes, vérification des sauvegardes |
-| Trimestrielle | Restauration testée, revue des rôles, revue des plugins abandonnés |
-| Annuelle | Revue d'hébergement, PHP et base ; plan de montée de version |
+| Mensuelle | Inventaire versions et comptes, vérification des sauvegardes, Application Passwords |
+| Trimestrielle | Restauration testée (durée vs RTO), revue des rôles, plugins abandonnés, Plugin Check |
+| Annuelle | Revue d'hébergement, PHP et base ; plan de montée de version ; RPO/RTO réexaminés |
 
 Le rythme réel est adapté au site et écrit dans sa documentation ;
 l'important est qu'il existe et qu'un responsable est nommé.
 
 ## Critères de fin
 
-- Aucune mise à jour de sécurité en attente, aucun plugin abandonné
-  non assumé par écrit, aucun compte administrateur orphelin.
-- Sauvegarde récente existante et restauration testée datée.
-- 2FA actif sur les comptes administrateurs, login par e-mail unique
-  appliqué, mémo anti-phishing remis.
-- Journal de maintenance à jour et responsable nommé.
+- Aucune mise à jour de sécurité en attente au-delà du délai écrit,
+  aucun plugin abandonné non assumé, aucun compte orphelin.
+- Sauvegarde récente conforme au RPO et restauration testée datée,
+  durée compatible avec le RTO.
+- 2FA actif sur les administrateurs, login e-mail unique appliqué,
+  mémo anti-phishing référencé et effectif dans les e-mails.
+- Journal de maintenance à jour, responsable nommé, mécanisme de
+  mise à jour arbitré et écrit.
 
 ## Limites
 
-Ce skill ne remplace ni un audit de sécurité complet, ni les
-obligations légales en cas de violation de données. Il ne décide pas
-seul d'une restauration destructive ou d'une notification externe :
-validation humaine requise.
+Ne remplace ni un audit de sécurité complet, ni les obligations
+légales en cas de violation de données. Ne décide seul ni d'une
+restauration destructive, ni d'une notification externe : validation
+humaine requise.

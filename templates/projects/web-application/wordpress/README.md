@@ -1,257 +1,225 @@
-# Gabarit de projet WordPress
+# Starter WordPress — Composer + Bedrock (défaut), layout classique (repli)
 
-Architecture de référence pour démarrer un projet WordPress selon la
-convention WordPress de la bibliothèque (`wordpress-convention`) :
-thème maison (block theme), plugin maison pour la logique métier,
-configuration par environnement, cœur et médias hors du dépôt.
+Starter minimal qui **démarre**, selon la convention WordPress de la
+bibliothèque (`wordpress-convention`) : **Composer + Bedrock par
+défaut**, layout classique seulement si l'hébergement l'impose,
+block theme maison, plugin maison namespacé, configuration par
+environnement (`.env`), versions choisies à l'interview puis épinglées.
 
-**Ce n'est pas un projet prêt à lancer.** C'est une arborescence et
-une checklist à adapter : aucun WordPress n'est inclus, aucune
-dépendance n'est installée, aucun secret réel ne figure ici — les
-exemples de configuration contiennent uniquement des placeholders à
-remplacer dans chaque environnement, hors du dépôt.
+Aucun secret réel ne figure ici : `.env.example` ne contient que des
+placeholders évidents. Aucune version précise n'est inventée : les
+contraintes sont larges et marquées `TODO`, à resserrer à l'interview
+de cadrage puis à épingler par les lockfiles.
 
-## Arborescence recommandée
+## Où va chaque fichier de ce gabarit
+
+| Fichier du gabarit | Destination dans le projet | Rôle |
+|---|---|---|
+| `README.md` (celui-ci) | racine, adapté en README du projet | démarrage, décisions, commandes |
+| `composer.json` | racine | cœur, plugins, thèmes, autoload PSR-4 — versions `TODO` à épingler |
+| `.wp-env.json` | racine | environnement local wp-env, versions `TODO` à épingler |
+| `phpcs.xml.dist` | racine | WordPress Coding Standards (WPCS) |
+| `.env.example` | racine, copié en `.env` par environnement (hors Git) | placeholders évidents uniquement |
+
+À créer dans le projet (non fournis tels quels, ils dépendent du
+cadrage) : le thème maison, le plugin maison, `config/` Bedrock,
+`docs/decisions.md`, `docs/plugins.md`, `docs/deploiement.md`,
+`docs/maintenance.md`, `.gitignore` (gabarit de référence + exclusions
+WordPress), `.github/agents/wordpress-builder.agent.md` (copie de
+l'agent `wordpress-builder`), CI du projet.
+
+## Arborescence par défaut — Bedrock
 
 ```text
-mon-projet-wordpress/
-├── wp-content/
-│   ├── themes/
-│   │   └── mon-theme/               # block theme maison (versionné)
-│   │       ├── style.css
-│   │       ├── theme.json
-│   │       ├── functions.php
-│   │       ├── templates/
-│   │       ├── parts/
-│   │       ├── patterns/
-│   │       ├── assets/
-│   │       └── languages/
-│   ├── plugins/
-│   │   └── mon-plugin-metier/       # logique métier (versionnée)
-│   │       ├── mon-plugin-metier.php
-│   │       ├── includes/
-│   │       ├── blocks/
-│   │       ├── languages/
-│   │       ├── tests/
-│   │       └── uninstall.php
-│   ├── mu-plugins/                  # must-use plugins éventuels (versionnés)
-│   └── languages/                   # traductions maison (versionnées)
+projet/
+├── composer.json / composer.lock   # épinglé après interview
+├── package.json / package-lock.json # build blocs/assets, si JS maison
+├── .env                            # hors Git, par environnement
+├── .env.example                    # placeholders, versionné
+├── .wp-env.json                    # local wp-env
+├── phpcs.xml.dist                  # WPCS
 ├── config/
-│   ├── wp-config-local.php.example
-│   ├── wp-config-staging.php.example
-│   └── wp-config-production.php.example
-├── docs/
-│   ├── decisions.md                 # choix d'architecture et leurs raisons
-│   ├── plugins.md                   # plugins tiers : rôle, version, justification
-│   ├── deploiement.md               # procédure de déploiement et retour arrière
-│   └── maintenance.md               # rythme, responsable, sauvegardes
-├── .gitignore                       # gabarit de référence + exclusions WordPress
+│   ├── application.php
+│   └── environments/{development,staging,production}.php
+├── web/                            # seule racine exposée
+│   ├── index.php
+│   ├── wp-config.php               # charge config/ + .env
+│   ├── wp/                         # cœur, installé par Composer, hors Git
+│   └── app/                        # wp-content renommé
+│       ├── themes/mon-theme/       # block theme maison, versionné
+│       │   ├── style.css           # en-tête complet
+│       │   ├── theme.json          # version 3
+│       │   ├── functions.php
+│       │   ├── templates/  parts/  patterns/
+│       │   ├── assets/  languages/
+│       ├── plugins/mon-plugin-metier/  # versionné, namespace PSR-4
+│       │   ├── mon-plugin-metier.php
+│       │   ├── src/                # classes namespacées
+│       │   ├── blocks/             # src/ → build/ (create-block)
+│       │   ├── languages/  tests/  uninstall.php
+│       ├── mu-plugins/             # versionnés
+│       └── uploads/                # médias, hors Git
+├── docs/{decisions,plugins,deploiement,maintenance}.md
+├── .github/agents/wordpress-builder.agent.md
+├── .gitignore
 └── README.md
 ```
 
-## Ce qui est versionné, ce qui ne l'est pas
+## Repli — hébergement contraint (layout classique)
 
-Versionné : le thème maison, le plugin maison, les mu-plugins, les
-traductions maison, les exemples de configuration, la documentation.
+Si l'hébergement impose la racine web = racine du projet :
 
-Hors Git, toujours :
-
-- le cœur WordPress (`wp-admin/`, `wp-includes/`, fichiers racine du
-  cœur) — installé par WP-CLI à la version épinglée dans
-  `docs/decisions.md` ;
-- `wp-config.php` réel de chaque environnement ;
-- `wp-content/uploads/` — les médias se synchronisent entre
-  environnements, ils ne se versionnent pas ;
-- les thèmes et plugins tiers — listés et épinglés dans
-  `docs/plugins.md` (ou par Composer si le projet l'a choisi) ;
-- caches, journaux, sauvegardes, fichiers temporaires de mise à jour.
-
-Le `.gitignore` part du gabarit de référence de la bibliothèque
-(`gitignore-template`) ; y ajouter au minimum :
-
-```gitignore
-# Cœur WordPress (installé par WP-CLI, jamais versionné)
-/wp-admin/
-/wp-includes/
-/index.php
-/wp-*.php
-!/wp-content/
-xmlrpc.php
-license.txt
-readme.html
-
-# Configuration réelle et secrets
-/wp-config.php
-.env
-
-# Médias et données d'exécution
-/wp-content/uploads/
-/wp-content/cache/
-/wp-content/upgrade/
-/wp-content/debug.log
-
-# Thèmes et plugins tiers (épinglés dans docs/plugins.md)
-/wp-content/themes/*
-!/wp-content/themes/mon-theme/
-/wp-content/plugins/*
-!/wp-content/plugins/mon-plugin-metier/
+```text
+projet/
+├── composer.json / composer.lock   # quand même, si possible
+├── wp-admin/  wp-includes/         # cœur installé, hors Git
+├── wp-content/{themes/mon-theme,plugins/mon-plugin-metier,mu-plugins,uploads/}
+├── wp-config.php                   # hors Git, permissions restreintes,
+│                                   # un niveau au-dessus de la racine web si possible
+├── .env.example                    # si .env utilisable ; sinon wp-config par env.
+├── .wp-env.json  phpcs.xml.dist  docs/  README.md
 ```
 
-Adapter les noms `mon-theme` et `mon-plugin-metier` au projet.
+Le repli, ses contraintes et ce qui changerait avec un meilleur
+hébergement sont écrits dans `docs/decisions.md`. Sans Composer
+possible : versions épinglées dans `docs/plugins.md`, installation
+par WP-CLI — exception documentée, pas un défaut.
+
+## Versions : contraintes larges, épinglage à l'interview
+
+Le `composer.json` et le `.wp-env.json` de ce gabarit portent des
+contraintes **larges marquées `TODO`** (par exemple une plage majeure
+de PHP ou de WordPress), **pas** de fausse version précise inventée.
+À l'interview de cadrage :
+
+1. Choisir WordPress, PHP, MySQL/MariaDB, Node selon l'hébergement et
+   le support en cours ; consigner le choix dans `docs/decisions.md`.
+2. Resserrer les contraintes `TODO` du `composer.json` et du
+   `.wp-env.json` sur les versions choisies, et y ajouter les paquets
+   du cœur WordPress, de l'ossature Bedrock et des plugins tiers
+   retenus (dont Two Factor pour la 2FA) : le gabarit ne les fige pas,
+   car leurs noms et leur source de distribution doivent être
+   vérifiés au moment du cadrage (point 4 ci-dessous) plutôt
+   qu'inventés ici.
+3. `composer update` une fois, puis **versionner `composer.lock`**
+   (et `package-lock.json`) : ensuite, `composer install` partout,
+   aucune version flottante en production.
+4. Vérifier la source des plugins Composer au moment de figer le
+   gabarit : le mécanisme de distribution des plugins/thèmes via
+   Composer a déjà changé par le passé ; confirmer le dépôt et les
+   noms de paquets en vigueur avant le premier `composer update`,
+   et consigner la source retenue dans `docs/decisions.md`.
+
+## Démarrage local (wp-env)
+
+Prérequis : Docker, Node, Composer, PHP de la version choisie.
+
+```bash
+# 1. Configuration locale (placeholders à remplacer, hors Git)
+cp .env.example .env
+#    Éditer .env : valeurs locales uniquement, jamais de secret réel partagé.
+
+# 2. Dépendances (après épinglage des versions, voir ci-dessus)
+composer install
+
+# 3. Environnement local
+npx @wordpress/env start
+#    Site local sur le port défini dans .wp-env.json.
+#    Identifiants wp-env par défaut : les changer dès qu'un
+#    environnement est partagé ; en local jetable, les documenter ici.
+
+# 4. Qualité
+vendor/bin/phpcs            # WPCS selon phpcs.xml.dist
+#    Plugin Check sur le plugin maison, PHPUnit/Brain Monkey,
+#    Playwright sur les parcours critiques : voir docs/maintenance.md
+```
+
+Compte administrateur du projet : nominatif, **login = adresse
+e-mail unique**, 2FA (plugin Two Factor) dès la préproduction. Jamais
+de mot de passe en clair dans une commande versionnée : variable
+d'environnement ou saisie interactive.
 
 ## Configuration par environnement
 
-Un `wp-config.php` par environnement, créé à partir de l'exemple
-correspondant dans `config/`, jamais commité. Exemple de structure
-(placeholders uniquement — aucune valeur réelle dans le dépôt) :
+Un `.env` par environnement (local, préproduction, production),
+jamais versionné ; `.env.example` versionné ne contient que des
+placeholders évidents. Constantes attendues : base de données, clés
+et salts propres à chaque environnement, `WP_ENVIRONMENT_TYPE`,
+`WP_DEBUG` (local uniquement), `DISALLOW_FILE_EDIT=true`, préfixe de
+tables propre au projet, secrets d'intégrations. Arbitrages écrits
+dans `docs/maintenance.md` : `DISALLOW_FILE_MODS` + déploiement
+Composer **ou** mises à jour automatiques du cœur (pas les deux en
+aveugle) ; `DISABLE_WP_CRON=true` + cron système en production ;
+préproduction en `noindex`.
 
-```php
-<?php
-// wp-config.php — environnement : LOCAL (exemple, à adapter hors dépôt)
+## Ce qui est versionné, ce qui ne l'est pas
 
-define( 'DB_NAME', 'NOM_DE_LA_BASE' );
-define( 'DB_USER', 'UTILISATEUR_BASE' );
-define( 'DB_PASSWORD', 'MOT_DE_PASSE_A_REMPLACER' );
-define( 'DB_HOST', 'localhost' );
-define( 'DB_CHARSET', 'utf8mb4' );
-define( 'DB_COLLATE', '' );
+Versionné : thème et plugin maison, mu-plugins, traductions maison,
+`composer.json` + `composer.lock`, `.env.example`, `.wp-env.json`,
+`phpcs.xml.dist`, documentation, ressources agentiques installées.
 
-$table_prefix = 'wp_';
+Hors Git, toujours : `.env` réel, `wp-config.php` réel, cœur
+installé, `uploads/`, code des thèmes/plugins tiers (leur version est
+épinglée par Composer), caches, journaux, sauvegardes.
 
-// Clés et salts : générer des valeurs uniques par environnement
-// (https://api.wordpress.org/secret-key/1.1/salt/) — jamais celles-ci.
-define( 'AUTH_KEY',         'A_REMPLACER' );
-define( 'SECURE_AUTH_KEY',  'A_REMPLACER' );
-define( 'LOGGED_IN_KEY',    'A_REMPLACER' );
-define( 'NONCE_KEY',        'A_REMPLACER' );
-define( 'AUTH_SALT',        'A_REMPLACER' );
-define( 'SECURE_AUTH_SALT', 'A_REMPLACER' );
-define( 'LOGGED_IN_SALT',   'A_REMPLACER' );
-define( 'NONCE_SALT',       'A_REMPLACER' );
-
-define( 'WP_ENVIRONMENT_TYPE', 'local' ); // local | staging | production
-define( 'WP_DEBUG', true );              // true en local uniquement
-define( 'WP_DEBUG_LOG', true );
-define( 'WP_DEBUG_DISPLAY', false );
-define( 'DISALLOW_FILE_EDIT', true );
-
-// Secrets des intégrations externes : constantes d'environnement,
-// jamais dans le dépôt.
-define( 'MONPROJET_API_KEY', 'A_REMPLACER' );
-
-if ( ! defined( 'ABSPATH' ) ) {
-	define( 'ABSPATH', __DIR__ . '/' );
-}
-require_once ABSPATH . 'wp-settings.php';
-```
-
-Différences par environnement :
-
-| Constante | Local | Préproduction | Production |
-|---|---|---|---|
-| `WP_ENVIRONMENT_TYPE` | `local` | `staging` | `production` |
-| `WP_DEBUG` | `true` | `false` | `false` |
-| `WP_DEBUG_DISPLAY` | `false` | `false` | `false` |
-| `DISALLOW_FILE_EDIT` | `true` | `true` | `true` |
-| Clés et salts | propres | propres | propres |
-| Identifiants base | propres | propres | propres |
-
-## Commandes WP-CLI de base
-
-```bash
-# Installer le cœur à la version épinglée
-wp core download --version=X.Y.Z --locale=fr_FR
-
-# Installer le site (compte admin nominatif, login = e-mail unique)
-wp core install --url="https://exemple.test" --title="Mon site" \
-  --admin_user="prenom.nom@exemple.fr" --admin_email="prenom.nom@exemple.fr" \
-  --admin_password="A_DEFINIR_HORS_DEPOT"
-
-# Réglages de base
-wp option update timezone_string "Europe/Paris"
-wp rewrite structure "/%postname%/" --hard
-
-# Activer thème et plugin maison
-wp theme activate mon-theme
-wp plugin activate mon-plugin-metier
-
-# Installer les plugins tiers épinglés (voir docs/plugins.md)
-wp plugin install nom-du-plugin --version=X.Y.Z --activate
-
-# Inventaire et mises à jour
-wp core version
-wp plugin list
-wp theme list
-wp core update
-wp plugin update --all --dry-run   # d'abord regarder, ensuite appliquer
-
-# Base de données : export, import, remplacement d'URLs
-wp db export sauvegarde.sql
-wp db import sauvegarde.sql
-wp search-replace "https://ancien.exemple" "https://nouveau.exemple" --dry-run
-wp search-replace "https://ancien.exemple" "https://nouveau.exemple"
-
-# Caches et tâches planifiées
-wp cache flush
-wp cron event list
-```
+Le `.gitignore` part du gabarit de référence de la bibliothèque,
+complété des exclusions WordPress du profil retenu, et vérifié par
+`git check-ignore` sur un fichier de chaque catégorie exclue.
 
 ## Checklist de démarrage
 
 Cadrage et décisions :
 
-- [ ] Besoin cadré ; WordPress confirmé comme bon choix (voir la
-      convention, « quand éviter WordPress »)
-- [ ] Décisions consignées dans `docs/decisions.md` : thème, plugin
-      maison, plugins tiers, hébergement, versions épinglées,
-      multilingue ou non, WP-CLI seul ou Composer
+- [ ] Besoin cadré ; WordPress confirmé comme bon choix (convention,
+      « quand éviter WordPress »)
+- [ ] Profil tranché : Bedrock par défaut, classique seulement si
+      hébergement contraint — raisons dans `docs/decisions.md`
+- [ ] Versions choisies à l'interview (WordPress, PHP, base, Node),
+      contraintes `TODO` resserrées, lockfiles générés et versionnés
+- [ ] Niveau ASVS cible selon le projet, RPO/RTO chiffrés,
+      responsable de maintenance nommé
 
 Dépôt et environnements :
 
-- [ ] Dépôt créé depuis cette arborescence, `.gitignore` de
-      référence installé et complété
-- [ ] Environnements local et préproduction fonctionnels ;
-      production préparée
-- [ ] `wp-config.php` de chaque environnement créé hors dépôt,
-      secrets propres à chaque environnement
-- [ ] Sauvegardes automatiques en place et première restauration
-      testée
+- [ ] Dépôt créé depuis ce starter, `.gitignore` vérifié
+- [ ] Local wp-env qui démarre depuis zéro ; préproduction `noindex`
+      fonctionnelle ; production préparée
+- [ ] `.env` de chaque environnement créé hors Git, secrets propres
+- [ ] Sauvegardes 3-2-1 en place, première restauration testée,
+      durée comparée au RTO
 
 Site :
 
-- [ ] WordPress installé à la version épinglée, base `utf8mb4`,
-      permalinks lisibles, langue et fuseau horaire réglés
-- [ ] Thème maison activé (block theme, `theme.json`), templates
-      principaux présents
-- [ ] Plugin maison activé, activation/désinstallation propres
-      vérifiées
-- [ ] Plugins tiers minimaux, justifiés et épinglés dans
-      `docs/plugins.md` ; thèmes et plugins inactifs supprimés
-- [ ] Comptes nominatifs, login = adresse e-mail unique, rôles au
-      moindre privilège, 2FA pour les administrateurs
-- [ ] Mémo anti-phishing adapté au site et remis aux utilisateurs
-- [ ] HTTPS actif, `DISALLOW_FILE_EDIT`, permissions fichiers
-      minimales, exécution PHP désactivée dans `uploads/`
+- [ ] Thème maison activé (block theme `theme.json` v3 en nouveau ;
+      hybride ou enfant en reprise), templates principaux présents
+- [ ] Plugin maison activé (namespace PSR-4), activation/
+      désinstallation propres vérifiées, Plugin Check passé
+- [ ] Plugins tiers minimaux, justifiés, épinglés ; inactifs supprimés
+- [ ] Comptes nominatifs, login e-mail unique, moindre privilège,
+      2FA administrateurs, Application Passwords inventoriés
+- [ ] Inscription (si ouverte) légère ; genre optionnel seulement si
+      finalité (femme / homme / non-binaire / autre / je préfère ne
+      pas répondre) ; mémo anti-phishing du champ User référencé
+      dans les e-mails du site
+- [ ] HTTPS, `DISALLOW_FILE_EDIT`, arbitrage mises à jour écrit,
+      permissions minimales, PHP désactivé dans `uploads/`
 
-Vérifications avant production :
+Avant production :
 
-- [ ] Templates testés (mobile, tablette, desktop), clavier,
-      contrastes, cas limites de contenu
-- [ ] Parcours critiques testés de bout en bout, par rôle
-- [ ] Performance de base mesurée, cache configuré
-- [ ] Procédure de déploiement écrite dans `docs/deploiement.md`,
-      retour arrière possible
-- [ ] Rythme de maintenance et responsable nommés dans
-      `docs/maintenance.md`
+- [ ] PHPCS, PHPUnit/Brain Monkey, Playwright parcours critiques en CI
+- [ ] Templates testés (mobile/tablette/desktop), clavier WCAG 2.2 AA,
+      cas limites de contenu
+- [ ] Procédure de déploiement écrite, retour arrière possible,
+      cron système en place
 - [ ] Validation humaine de la mise en production obtenue
 
 ## Ressources liées
 
 - `wordpress-convention` — la convention complète
-- `wordpress-theme-development-skill` — créer le thème
-- `wordpress-plugin-development-skill` — créer le plugin maison
-- `wordpress-security-maintenance-skill` — exploiter dans la durée
-- `wordpress-builder-agent` — l'agent qui initialise et fait évoluer
-- `gitignore-template`, `secrets-hygiene-policy`,
-  `human-in-the-loop-policy`, `authentication-convention`,
-  `anti-phishing-memo-template`
+- `wordpress-theme-development`, `wordpress-plugin-development`,
+  `wordpress-security-maintenance` — les skills
+- `wordpress-builder` — l'agent (à installer en
+  `.github/agents/wordpress-builder.agent.md`)
+- `application-security-baseline-policy`, `authentication-convention`,
+  `secrets-hygiene-policy`, `human-in-the-loop-policy`,
+  `non-destructive-generation-policy`, convention et gabarit gitignore

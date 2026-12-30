@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!--
+  PHPCS — WordPress Coding Standards (WPCS), gabarit de référence.
+  À adapter au projet : préfixe, text domain, chemins du profil
+  retenu (Bedrock : web/app/... ; classique : wp-content/...).
+  Les écarts WPCS / PSR-12 sont listés dans le skill
+  wordpress-plugin-development, § standards : ne pas les ré-arbitrer ici
+  en silence. Toute exclusion ci dessous doit être justifiée en commentaire.
+-->
+<ruleset name="MonProjet">
+	<description>Standards WordPress du projet (TODO : renommer, préfixe, text domain).</description>
+
+	<!-- Fichiers analysés : code maison uniquement : jamais le cœur ni les tiers. -->
+	<file>web/app/themes/mon-theme</file>
+	<file>web/app/plugins/mon-plugin-metier</file>
+	<file>web/app/mu-plugins</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<exclude-pattern>*/languages/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+	<arg value="s"/><!-- afficher le nom des sniffs -->
+
+	<!-- Standard WordPress complet (core, docs, i18n, sécurité, DB). -->
+	<rule ref="WordPress">
+		<!-- Exemple d'exclusion à ne garder que justifiée par écrit :
+		<exclude name="WordPress.Files.FileName"/>
+		Justification : classes PSR-4 dans src/ (voir skill plugin, § standards).
+		-->
+	</rule>
+
+	<!-- Classes PSR-4 du plugin maison : nom de fichier = nom de classe. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>*/src/*</exclude-pattern>
+	</rule>
+
+	<!-- Préfixe global du projet : TODO remplacer monprojet par le préfixe réel. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="monprojet"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Text domain unique par composant : TODO aligner thème et plugin. -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="mon-theme"/>
+				<element value="mon-plugin-metier"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Version PHP minimale : TODO aligner sur la version choisie à l'interview. -->
+	<config name="testVersion" value="8.1-"/>
+</ruleset>

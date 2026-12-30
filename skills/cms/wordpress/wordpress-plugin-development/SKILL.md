@@ -1,6 +1,6 @@
 ---
 name: wordpress-plugin-development
-description: créer un plugin WordPress maison portant la logique métier d'un projet. utiliser pour les types de contenu et taxonomies, réglages, blocs Gutenberg, endpoints REST, tâches planifiées et intégrations, avec les exigences de sécurité WordPress.
+description: "Créer un plugin WordPress maison portant la logique métier : namespace PSR-4 via Composer, types de contenu, réglages, blocs, REST, tâches planifiées, sécurité (nonces, capabilities, wp_unslash, validation, échappement tardif, requêtes préparées). / Build a custom WordPress plugin carrying the business logic: PSR-4 namespace via Composer, post types, settings, blocks, REST, scheduled tasks, security (nonces, capabilities, wp_unslash, validation, late escaping, prepared queries)."
 ---
 
 # Développement de plugin WordPress
@@ -8,212 +8,233 @@ description: créer un plugin WordPress maison portant la logique métier d'un p
 ## Objectif
 
 Créer ou faire évoluer un plugin maison : l'endroit où vit toute la
-logique métier d'un projet WordPress, indépendamment du thème, en
-respectant la convention WordPress de la bibliothèque
-(`wordpress-convention`).
-
-Un plugin par domaine fonctionnel cohérent. Si le plugin fait deux
-métiers sans rapport, c'est deux plugins.
+logique métier d'un projet WordPress, indépendamment du thème, selon
+la convention WordPress de la bibliothèque (`wordpress-convention`).
+Un plugin par domaine fonctionnel cohérent ; s'il fait deux métiers
+sans rapport, c'est deux plugins.
 
 ## Entrées
 
-Selon leur disponibilité :
-
-- la convention WordPress et la convention PHP de la bibliothèque ;
-- le besoin métier : données, règles, écrans d'administration,
-  affichages, intégrations ;
-- les plugins tiers déjà présents et leurs hooks d'extension ;
-- les exigences de sécurité, de performance et d'internationalisation.
+- Convention WordPress et convention PHP de la bibliothèque.
+- Besoin métier : données, règles, écrans d'administration,
+  affichages, intégrations ; plugins tiers présents et leurs hooks.
+- Profil d'installation (Bedrock par défaut, classique en repli),
+  versions épinglées à l'interview, niveau ASVS cible du projet.
 
 ## Instructions
 
-### 1. Structure du plugin
+### 1. Structure moderne : namespace + PSR-4 via Composer
 
 ```text
 mon-plugin-metier/
-├── mon-plugin-metier.php   # en-tête du plugin + amorçage
-├── includes/               # classes du domaine (une responsabilité par fichier)
-│   ├── class-post-types.php
-│   ├── class-settings.php
-│   ├── class-rest-controller.php
-│   └── class-activator.php
-├── blocks/                 # blocs Gutenberg maison (un dossier par bloc)
-├── assets/                 # CSS/JS d'administration et de front, si nécessaire
-├── languages/              # .pot et traductions
-├── tests/
+├── mon-plugin-metier.php   # en-tête complet + amorçage uniquement
+├── composer.json           # autoload PSR-4 du plugin (ou du projet)
+├── src/                    # classes namespacées, une responsabilité par fichier
+│   ├── PostTypes.php
+│   ├── Settings.php
+│   ├── RestController.php
+│   └── Activator.php
+├── blocks/                 # blocs maison : src/ → build/ (create-block)
+├── assets/                 # CSS/JS admin et front si nécessaire
+├── languages/              # .pot, traductions, .l10n.php si supporté
+├── tests/                  # PHPUnit / Brain Monkey
 ├── uninstall.php           # nettoyage à la désinstallation
-└── readme.txt              # si publication ou documentation interne
+└── readme.txt              # si documentation interne ou publication
 ```
 
-- En-tête complet dans le fichier principal : nom, description,
-  version, auteur, text domain, versions minimales de WordPress et
-  PHP (`Requires at least`, `Requires PHP`).
-- Garde d'accès direct en tête de chaque fichier PHP :
-  `defined( 'ABSPATH' ) || exit;`
-- Préfixe unique du projet sur tout ce qui est global : fonctions,
-  classes (ou namespace PHP dédié), hooks, options, constantes,
-  types de contenu, slugs de blocs.
-- Chargement par autoload (Composer ou autoloader maison simple) ;
-  pas de `require` en cascade non maîtrisé.
-- Le fichier principal ne contient que l'amorçage : constantes,
-  enregistrement des hooks d'activation/désactivation, instanciation.
+- En-tête complet : nom, description, version, auteur, text domain,
+  `Requires at least`, `Requires PHP`, licence.
+- Garde d'accès direct en tête de chaque fichier PHP hors classes
+  autoloadées : `defined( 'ABSPATH' ) || exit;`
+- **Namespace PHP dédié** (`MonProjet\MonPlugin\…`) et **autoload
+  PSR-4 déclaré dans Composer** : pas de `require` en cascade, pas de
+  classes `class-*.php` à l'ancienne dans du code neuf. Le fichier
+  principal ne contient que constantes, hooks d'activation/
+  désactivation et instanciation.
+- Préfixe unique du projet sur tout ce qui reste global : hooks,
+  options, constantes, types de contenu, slugs de blocs, tables.
+- Sur un plugin existant en structure classique : génération **non
+  destructive**, migration progressive validée, pas de réécriture
+  silencieuse (`non-destructive-generation-policy`).
 
-### 2. Hooks : le mécanisme d'extension
+### 2. Standards de code : écarts WPCS / PSR-12 listés une fois
 
-- Tout passe par `add_action()` / `add_filter()` avec des callbacks
-  nommées et des priorités explicites quand l'ordre compte.
-- Choisir le hook le plus tardif qui convienne (`init` pour les
-  types de contenu, `rest_api_init` pour les routes,
-  `admin_init` pour les réglages) : ni trop tôt, ni à chaque requête
-  ce qui peut être fait une fois.
-- Exposer des hooks maison (`do_action( 'monprojet_…' )`,
-  `apply_filters( 'monprojet_…' )`) aux points d'extension plausibles :
-  le prochain développeur étendra sans forker.
+Dans le code WordPress, **WPCS prime** (vérifié par PHPCS avec le
+`phpcs.xml.dist` du gabarit). Les écarts connus avec PSR-12 / la
+convention PHP de la bibliothèque sont tranchés ici, pas par chaque
+agent à chaque fichier :
+
+| Sujet | Règle retenue dans le code WordPress |
+|---|---|
+| Nommage des fonctions/hooks/options | `snake_case` préfixé (WPCS), pas de camelCase |
+| Nommage des classes/méthodes maison | `PascalCase` / camelCase PSR-4 dans `src/` ; les callbacks de hooks peuvent rester des méthodes nommées explicites |
+| Fichiers de classes | PSR-4 (`src/PostTypes.php`), pas `class-post-types.php` en code neuf |
+| Espaces dans les parenthèses | Style WPCS `fonction( $arg )` dans le code qui appelle le cœur ; cohérence interne au fichier |
+| Indentation | Onglets (WPCS) dans les fichiers WordPress ; ne pas mélanger dans un même fichier |
+| Accolades / structures | Style WPCS pour les templates et callbacks ; PSR-12 toléré dans `src/` pur si PHPCS du projet l'autorise explicitement |
+| Comparaisons | Strictes (`===`) dès que les types sont connus ; Yoda conditions WPCS non imposées au code maison typé |
+| Texte / i18n | Fonctions de traduction WPCS obligatoires, text domain constant |
+
+Tout écart supplémentaire est ajouté à cette table (dans le projet,
+`docs/decisions.md`) plutôt qu'improvisé. PHPCS en CI fait foi :
+si la CI et ce tableau se contredisent, on corrige l'un des deux,
+on ne désactive pas le contrôle en silence.
+
+### 3. Hooks : le mécanisme d'extension
+
+- `add_action()` / `add_filter()`, callbacks nommées, priorités
+  explicites quand l'ordre compte ; pas de fermetures anonymes pour
+  ce qui doit pouvoir être retiré par `remove_action()`.
+- Hook le plus tardif qui convienne (`init` pour les types de
+  contenu, `rest_api_init` pour les routes, `admin_init` pour les
+  réglages).
+- Hooks maison exposés (`do_action( 'monprojet_…' )`,
+  `apply_filters( 'monprojet_…' )`) aux points d'extension plausibles.
 - Ne jamais retirer un hook du cœur ou d'un tiers sans raison écrite
   et test de non-régression.
 
-### 3. Types de contenu et taxonomies
+### 4. Types de contenu, taxonomies, meta
 
 - `register_post_type()` / `register_taxonomy()` sur `init`, slugs
-  préfixés et courts (20 caractères maximum pour un type de contenu).
-- Déclarer explicitement : `public`, `show_in_rest` (indispensable
-  pour l'éditeur de blocs), `supports`, `capability_type` et
-  capabilities dédiées si les rôles doivent être fins, `rewrite`
-  et ses slugs traduisibles.
-- Métadonnées : `register_post_meta()` avec `show_in_rest`,
+  préfixés et courts (20 caractères max pour un type de contenu).
+- Déclarer explicitement : `public`, `show_in_rest` (éditeur de
+  blocs), `supports`, `capability_type` et capabilities dédiées si
+  les rôles doivent être fins, `rewrite` et ses slugs.
+- Meta : `register_post_meta()` avec `show_in_rest`,
   `sanitize_callback` et `auth_callback` ; jamais de meta lue/écrite
-  sans assainissement.
-- Après tout changement de règles de réécriture : régénérer les
-  permalinks (`flush_rewrite_rules()` à l'activation uniquement,
-  jamais à chaque requête).
-- Penser le cycle de vie : que deviennent les contenus si le plugin
-  est désactivé ? Ils doivent rester en base, invisibles mais pas
-  détruits ; la destruction relève de la désinstallation, pas de la
-  désactivation.
+  sans assainissement ni contrôle d'autorisation.
+- `flush_rewrite_rules()` à l'activation uniquement, jamais à chaque
+  requête. Cycle de vie pensé : désactiver le plugin rend les
+  contenus invisibles, ne les détruit pas.
 
-### 4. Réglages et écrans d'administration
+### 5. Réglages et écrans d'administration
 
-- Réglages via la Settings API (`register_setting`, sections,
-  champs) avec `sanitize_callback` strict : listes blanches pour les
-  choix, types vérifiés, valeurs par défaut saines.
-- Une seule option tableau préfixée plutôt qu'une multitude
-  d'options éparses, sauf besoin contraire documenté.
-- Écrans d'administration : capability requise explicite
-  (`manage_options` par défaut, plus fine si le métier l'exige),
-  labels et aide en langage clair, messages de succès/erreur.
-- Pas de réglage qui duplique ce que le cœur ou un plugin présent
-  fait déjà.
+- Settings API (`register_setting`, sections, champs) avec
+  `sanitize_callback` strict : listes blanches, types vérifiés,
+  valeurs par défaut saines et **fermées** en cas de doute.
+- Une option tableau préfixée plutôt qu'une multitude d'options
+  éparses ; attention à l'**autoload** : une option volumineuse ou
+  rarement lue passe en `autoload = no`.
+- Écrans : capability explicite (`manage_options` par défaut, plus
+  fine si le métier l'exige), labels et aide en langage clair,
+  messages de succès/erreur. Pas de réglage qui duplique le cœur.
 
-### 5. Blocs Gutenberg
+### 6. Blocs Gutenberg
 
-- Blocs dynamiques ou statiques selon le besoin ; un bloc qui
-  affiche des données vivantes est rendu côté serveur
-  (`render_callback` ou `render.php` avec `block.json`).
-- `block.json` comme source de vérité du bloc (attributs, supports,
-  assets) ; enregistrement par `register_block_type()` sur le
-  dossier du bloc.
-- Attributs typés et assainis côté serveur avant tout usage ;
-  l'échappement à l'affichage suit les mêmes règles que le reste.
-- Le bloc fonctionne dans l'éditeur comme en front, est accessible
-  au clavier, et dégrade proprement si ses données disparaissent.
-- Build JS (si nécessaire) reproductible et documenté ; les fichiers
-  compilés livrés sont ceux du dépôt ou générés au déploiement, pas
-  un mélange des deux.
+- `block.json` source de vérité, `apiVersion: 3`, enregistrement par
+  `register_block_type()` sur le dossier du bloc ; bloc dynamique
+  rendu côté serveur (`render.php` / `render_callback`) quand les
+  données sont vivantes.
+- Scaffolding `@wordpress/create-block`, `src/` → `build/` via
+  `@wordpress/scripts`, **un seul choix** documenté (build versionné
+  ou généré au déploiement). **Dépréciations** déclarées dès qu'un
+  attribut ou un markup change.
+- Attributs typés, validés et assainis côté serveur avant usage ;
+  échappement tardif à l'affichage. **Interactivity API** pour
+  l'interactivité front déclarative plutôt qu'un framework embarqué.
+- Le bloc fonctionne dans l'éditeur comme en front, est accessible au
+  clavier, dégrade proprement si ses données disparaissent.
 
-### 6. REST API et AJAX
+### 7. REST API, AJAX, intégrations
 
-- Routes maison sous un namespace versionné
-  (`monprojet/v1/…`), enregistrées sur `rest_api_init`.
-- Chaque route déclare son `permission_callback` : jamais
-  `__return_true` sur une route qui expose ou modifie des données
-  non publiques. Vérifier la capability de l'utilisateur courant,
-  pas seulement qu'il est connecté.
-- Arguments déclarés avec `validate_callback` et
-  `sanitize_callback` ; réponses structurées, codes d'erreur
-  explicites (`WP_Error` avec statut HTTP).
-- AJAX d'administration (`admin-ajax.php`) seulement si la REST API
-  ne convient pas ; mêmes exigences : nonce + capability.
-- Toute intégration externe (API tierce) : clés hors dépôt
-  (constantes d'environnement), délais d'attente bornés, erreurs
-  journalisées sans secrets, cache des réponses quand c'est permis.
+- Routes sous namespace versionné (`monprojet/v1/…`) sur
+  `rest_api_init` ; **`permission_callback` explicite sur chaque
+  route**, jamais `__return_true` sur des données non publiques ;
+  vérifier la capability, pas seulement la connexion.
+- Arguments déclarés avec `validate_callback` **et**
+  `sanitize_callback` ; erreurs `WP_Error` avec statut HTTP explicite.
+- AJAX (`admin-ajax.php`) seulement si REST ne convient pas ; mêmes
+  exigences : nonce + capability.
+- Intégrations externes : secrets en variables d'environnement,
+  délais bornés, erreurs journalisées sans secrets, validation des
+  réponses reçues (ne jamais faire confiance à un payload tiers),
+  cache quand c'est permis. **Application Passwords** pour les accès
+  API non interactifs d'un compte, révocables, jamais le mot de passe
+  principal partagé.
 
-### 7. Sécurité — non négociable
+### 8. Sécurité — non négociable
 
 - **Nonces** sur tout formulaire et toute action qui modifie des
-  données (`wp_nonce_field` / `check_admin_referer`, ou nonce REST
-  `X-WP-Nonce` côté JS connecté).
-- **Capabilities** vérifiées avant chaque action sensible :
-  `current_user_can( '…' )` avec la capability la plus précise.
-  Être connecté ne suffit jamais.
-- **Assainissement à l'entrée** : `sanitize_text_field()`,
-  `sanitize_email()`, `absint()`, listes blanches ; ne jamais faire
-  confiance à `$_GET`, `$_POST`, `$_REQUEST`, `$_COOKIE`.
-- **Échappement à la sortie** : `esc_html()`, `esc_attr()`,
-  `esc_url()`, `wp_kses_post()` selon le contexte, y compris pour
-  les données « de confiance » venant de la base.
-- **SQL** : `$wpdb->prepare()` pour toute requête directe, sans
-  exception ; préférer les API du cœur (`WP_Query`, meta, options)
-  quand elles suffisent.
-- **Fichiers** : uploads validés (type, taille) par les mécanismes du
-  cœur ; jamais d'exécution de code depuis un contenu téléversé ou
-  saisi.
-- **Redirections** : `wp_safe_redirect()` pour les destinations
-  internes ; valider toute URL de retour fournie par l'utilisateur.
-- Aucun secret dans le code ni dans le dépôt
-  (`secrets-hygiene-policy`) ; les journaux ne contiennent ni
-  secrets ni données personnelles superflues.
+  données. Un nonce prouve l'intention, pas l'autorisation.
+- **Capabilities** avant chaque action sensible, y compris
+  **meta-capabilities** quand l'autorisation dépend de l'objet
+  (`current_user_can( 'edit_post', $post_id )`).
+- **Entrées** : `wp_unslash()` d'abord sur toute superglobale, puis
+  **valider** (format, liste blanche, plage — rejeter si non conforme)
+  et **assainir** (`sanitize_text_field()`, `sanitize_email()`,
+  `absint()`). Valider ≠ assainir ; les deux selon le champ.
+- **Sorties** : échappement **tardif**, au moment de l'affichage,
+  selon le contexte (`esc_html`, `esc_attr`, `esc_url`,
+  `wp_kses_post`), y compris pour les données de la base.
+- **SQL** : `$wpdb->prepare()` systématique, placeholders `%d/%f/%s`
+  et **`%i` pour les identifiants** si la version épinglée le
+  supporte ; aucune interpolation. API du cœur d'abord.
+- **Fichiers et redirections** : uploads validés par le cœur, jamais
+  d'exécution depuis un contenu téléversé ; `wp_safe_redirect()` et
+  validation de toute URL de retour fournie par l'utilisateur.
+- Aucun secret dans le code ni le dépôt ; journaux sans secrets ni
+  données personnelles superflues. **Plugin Check** passé avant
+  livraison / en CI.
 
-### 8. Activation, désactivation, désinstallation
+### 9. Comptes touchés par le plugin
 
-- Activation (`register_activation_hook`) : création des tables
-  maison (`dbDelta()` + version de schéma en option), valeurs par
-  défaut, rôles/capabilities, régénération des permalinks.
-  Idempotente : réactiver ne casse ni ne duplique rien.
-- Désactivation : nettoyage léger seulement (tâches planifiées
-  retirées) ; les données restent.
+Si le plugin crée ou gère des comptes : **login = adresse e-mail
+unique** (`authentication-convention`), inscription légère, champs
+selon l'application ; champ **genre optionnel** seulement si la
+finalité le justifie, valeurs **femme / homme / non-binaire / autre /
+je préfère ne pas répondre**. Les e-mails envoyés par le plugin
+portent le **mémo anti-phishing** du champ User selon la convention
+dédiée (référencée, non redéfinie ici).
+
+### 10. Activation, désactivation, désinstallation
+
+- Activation idempotente : tables maison (`dbDelta()` + version de
+  schéma en option), valeurs par défaut, rôles/capabilities,
+  permalinks régénérés. Réactiver ne casse ni ne duplique rien.
+- Désactivation : nettoyage léger (tâches planifiées retirées), les
+  données restent.
 - Désinstallation (`uninstall.php`, garde `WP_UNINSTALL_PLUGIN`) :
-  suppression des options, tables et métadonnées du plugin, selon la
-  politique documentée du projet — et seulement là. Une suppression
-  de données irréversible demande validation humaine
-  (`human-in-the-loop-policy`).
-- Migrations de schéma ou de données : versionnées, exécutées une
-  fois, journalisées, testées sur une copie de données réelles.
+  suppression des options, tables et meta selon la politique écrite
+  du projet — et seulement là. Suppression irréversible = validation
+  humaine (`human-in-the-loop-policy`).
+- Migrations versionnées, exécutées une fois, journalisées, testées
+  sur une copie de données réelles.
 
-### 9. Tâches planifiées et performance
+### 11. Tâches planifiées et performance
 
-- WP-Cron pour les tâches récurrentes, avec conscience de ses limites
-  (déclenché par les visites) ; pour les tâches critiques, cron
-  système appelant WP-CLI, documenté.
-- Pas de requête coûteuse à chaque chargement de page : cache objet,
-  transients avec expiration, précalcul par tâche planifiée.
-- Assets mis en file uniquement sur les écrans et pages concernés.
+- WP-Cron pour le récurrent non critique ; en production
+  `DISABLE_WP_CRON=true` + cron système appelant WP-CLI (voir
+  convention §12). Tâches critiques jamais dépendantes des visites.
+- Pas de requête coûteuse à chaque chargement : cache objet
+  persistant, transients expirés, précalcul planifié, options
+  autoloadées surveillées. Assets mis en file uniquement sur les
+  écrans/pages concernés.
 
-### 10. Internationalisation et tests
+### 12. Internationalisation et tests
 
-- Text domain unique, chaînes traduisibles partout, `.pot` régénéré
-  avant livraison.
-- Tests : unitaires pour la logique pure, tests d'intégration sur
-  une installation WordPress de test pour les hooks, routes REST et
-  capabilities ; au minimum, une checklist de vérification manuelle
-  rejouée à chaque livraison.
-- Standards de code WordPress vérifiés par PHPCS ; analyse statique
-  si le projet l'a adoptée.
-- Tester les rôles : ce qu'un abonné, un éditeur et un administrateur
-  voient et peuvent faire doit correspondre exactement à l'intention.
+- Text domain unique, chaînes traduisibles partout, `.pot` par
+  `wp i18n make-pot`, `.l10n.php` si supporté.
+- **PHPUnit + suite WordPress** pour l'intégration (hooks, REST,
+  capabilities, meta) ; **Brain Monkey** pour l'unitaire pur ;
+  **Playwright** pour les parcours critiques traversant le plugin ;
+  PHPCS/WPCS et Plugin Check en CI.
+- Tester les rôles : abonné, éditeur, administrateur voient et
+  peuvent exactement ce qui est prévu — y compris les refus.
 
 ## Critères de fin
 
-- Le plugin s'active, se désactive et se désinstalle proprement sur
-  une installation vierge.
+- Activation, désactivation et désinstallation propres sur une
+  installation vierge (wp-env).
 - Aucune fonctionnalité métier ne dépend du thème actif.
-- Nonces, capabilities, assainissement, échappement et requêtes
-  préparées vérifiés sur chaque point d'entrée.
-- Documentation : rôle du plugin, réglages, hooks exposés, procédure
-  de désinstallation et ses effets sur les données.
+- Nonces, capabilities (dont meta), `wp_unslash`, validation,
+  assainissement, échappement tardif et requêtes préparées vérifiés
+  sur chaque point d'entrée.
+- Documentation : rôle, réglages, hooks exposés, désinstallation et
+  ses effets sur les données.
 
 ## Limites
 
-Ce skill ne traite ni de la présentation (skill thème), ni de
-l'exploitation courante du site (skill sécurité et maintenance).
-Publier un plugin sur le répertoire officiel WordPress.org est hors
-périmètre : le plugin maison reste un livrable du projet.
+Ni présentation (skill thème), ni exploitation courante (skill
+sécurité et maintenance). Publier sur le répertoire WordPress.org est
+hors périmètre : le plugin maison reste un livrable du projet, sauf
+décision contraire écrite.
