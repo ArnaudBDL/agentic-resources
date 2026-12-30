@@ -1,0 +1,175 @@
+// Source SCSS du thème, compilée par le projet créé vers
+// assets/css/main.css. SCSS par défaut ; la question du CSS simple
+// pour un petit statique se pose à l'interview, pas ici.
+// Organisation : layouts d'abord, composants partagés ensuite.
+
+$breakpoint: 60rem;
+$gap: 1.5rem;
+$color-text: #1a1a1a;
+$color-muted: #5a5a5a;
+$color-border: #d9d9d9;
+$color-focus: #005fcc;
+
+body {
+  margin: 0;
+  color: $color-text;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+
+  &:focus {
+    position: static;
+    outline: 3px solid $color-focus;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid $color-focus;
+  outline-offset: 2px;
+}
+
+// --- Layouts -----------------------------------------------------------
+
+.layout-top-bar {
+  border-bottom: 1px solid $color-border;
+  font-size: 0.9rem;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $gap;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 0.5rem 1rem;
+  }
+}
+
+.layout-header {
+  border-bottom: 1px solid $color-border;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $gap;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 1rem;
+  }
+
+  &__menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.layout-breadcrumb {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 0.5rem 1rem;
+  color: $color-muted;
+  font-size: 0.9rem;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li::before {
+    margin-right: 0.5rem;
+    content: '/';
+  }
+}
+
+.layout-body {
+  display: grid;
+  gap: $gap;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 1rem;
+
+  @media (min-width: $breakpoint) {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+}
+
+.layout-main {
+  min-width: 0;
+
+  &--full {
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: 1rem;
+  }
+}
+
+.layout-sidebar {
+  .widget {
+    margin-bottom: $gap;
+  }
+}
+
+.layout-footer {
+  margin-top: 3rem;
+  border-top: 1px solid $color-border;
+
+  &__inner {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 1rem;
+  }
+
+  &__menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+// --- Composants partagés -------------------------------------------------
+
+.article-list {
+  display: grid;
+  gap: $gap;
+}
+
+.article-card {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: $gap;
+  border-bottom: 1px solid $color-border;
+
+  @media (min-width: $breakpoint) {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+
+  &__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__meta {
+    color: $color-muted;
+    font-size: 0.9rem;
+  }
+}

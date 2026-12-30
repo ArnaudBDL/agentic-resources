@@ -1,0 +1,23 @@
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else if (item(); as current) {
+  <article class="item-detail">
+    <h1>{{ current.name }}</h1>
+    <p>Statut : {{ statusLabels[current.status] }}</p>
+    @if (current.description) {
+      <p>{{ current.description }}</p>
+    }
+    <p>
+      Mis à jour le
+      <time [attr.datetime]="current.updatedAt">
+        {{ current.updatedAt | date: 'short' }}
+      </time>
+    </p>
+    <nav>
+      <a routerLink="..">Retour à la liste</a>
+      <a [routerLink]="['..', current.id, 'edit']">Modifier</a>
+    </nav>
+  </article>
+} @else {
+  <p role="status">Chargement…</p>
+}

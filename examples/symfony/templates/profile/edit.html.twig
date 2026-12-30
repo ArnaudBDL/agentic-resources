@@ -1,0 +1,21 @@
+{% extends 'layout/base.html.twig' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block body %}
+    <h1>Mon profil</h1>
+    <p>Adresse e-mail (identifiant de connexion) : {{ user.email }}</p>
+
+    {% if not user.hasAntiPhishingMemo %}
+        <p role="alert">
+            Vous n'avez pas encore de mémo anti-phishing : nos e-mails ne
+            portent donc aucun signe de reconnaissance personnel.
+        </p>
+    {% endif %}
+
+    {{ form_start(form) }}
+        {{ form_row(form.antiPhishingMemo) }}
+        {{ form_row(form.gender) }}
+        <button type="submit">Enregistrer</button>
+    {{ form_end(form) }}
+{% endblock %}

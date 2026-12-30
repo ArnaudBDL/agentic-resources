@@ -1,0 +1,31 @@
+{% extends 'layout/base.html.twig' %}
+
+{% block title %}Items{% endblock %}
+
+{% block body %}
+    <h1>Items</h1>
+    <p><a href="{{ path('item_new') }}">Nouvel item</a> — {{ total }} item(s)</p>
+
+    {% if items is empty %}
+        <p>Aucun item pour le moment.</p>
+    {% else %}
+        <ul>
+            {% for item in items %}
+                <li>
+                    <a href="{{ path('item_show', {id: item.id}) }}">{{ item.name }}</a>
+                    — {{ item.status.label }}
+                    — mis à jour le {{ item.updatedAt|date('d/m/Y') }}
+                </li>
+            {% endfor %}
+        </ul>
+        <nav aria-label="Pagination">
+            {% if page > 1 %}
+                <a href="{{ path('item_index', {page: page - 1, perPage: perPage}) }}">Précédent</a>
+            {% endif %}
+            <span>Page {{ page }}</span>
+            {% if page * perPage < total %}
+                <a href="{{ path('item_index', {page: page + 1, perPage: perPage}) }}">Suivant</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}

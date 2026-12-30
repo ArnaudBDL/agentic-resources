@@ -1,0 +1,27 @@
+<section class="item-list">
+  <header class="item-list__header">
+    <h1>Items</h1>
+    <a class="item-list__create" routerLink="new">Nouvel item</a>
+  </header>
+
+  @if (loading()) {
+    <p role="status">Chargement…</p>
+  } @else if (error()) {
+    <p class="item-list__error" role="alert">{{ error() }}</p>
+  } @else if (items().length === 0) {
+    <p>Aucun item pour le moment.</p>
+  } @else {
+    <p>{{ total() }} item(s)</p>
+    <ul class="item-list__items">
+      @for (item of items(); track item.id) {
+        <li>
+          <a [routerLink]="[item.id]">{{ item.name }}</a>
+          <span>{{ statusLabels[item.status] }}</span>
+          <time [attr.datetime]="item.updatedAt">
+            {{ item.updatedAt | date: 'shortDate' }}
+          </time>
+        </li>
+      }
+    </ul>
+  }
+</section>

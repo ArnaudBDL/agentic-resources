@@ -1,0 +1,33 @@
+{# Base des e-mails de l'application.
+   Le mémo anti-phishing de l'utilisateur y est retranscrit pour qu'il
+   reconnaisse les vrais e-mails. Emplacement (début ou fin) configurable
+   par projet : variable memo_position = 'top' | 'bottom' (défaut bottom).
+   Ne jamais demander le mémo à l'utilisateur, ne jamais le journaliser. #}
+{% set memo_position = memo_position|default('bottom') %}
+
+{% macro memo_block(user) %}
+    {% if user and user.antiPhishingMemo %}
+        <p style="border:1px solid #999; padding:8px;">
+            Votre mémo personnel : <strong>{{ user.antiPhishingMemo }}</strong><br>
+            Si ce mémo est absent ou différent, méfiez-vous : ce message
+            ne vient probablement pas de nous.
+        </p>
+    {% endif %}
+{% endmacro %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<body>
+    {% if memo_position == 'top' %}
+        {{ _self.memo_block(user|default(null)) }}
+    {% endif %}
+
+    {% block body %}{% endblock %}
+
+    {% if memo_position != 'top' %}
+        {{ _self.memo_block(user|default(null)) }}
+    {% endif %}
+
+    <p>Message automatique, merci de ne pas y répondre.</p>
+</body>
+</html>

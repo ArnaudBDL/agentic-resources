@@ -1,0 +1,87 @@
+# Release du projet créé : tag SemVer depuis main, image publiée,
+# déploiement en production derrière un feu vert humain.
+# Secrets référencés par nom uniquement (voir README de l'exemple).
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+# Deux releases ne se déploient jamais en parallèle, et on n'annule
+# pas un déploiement en cours.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-image:
+    name: Construire et publier l'image
+    runs-on: ubuntu-<version>
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+    steps:
+      - name: Récupérer le code du tag (historique complet)
+        uses: actions/checkout@<version>
+        with:
+          fetch-depth: 0
+
+      - name: Vérifier que le tag est sur main
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
+            || { echo "Tag hors de main : release refusée."; exit 1; }
+
+      - name: Préparer le nom d'image versionné
+        id: meta
+        run: |
+          echo "image=<registre>/<nom-du-projet>:${GITHUB_REF_NAME}" \
+            >> "$GITHUB_OUTPUT"
+
+      - name: Se connecter au registre (secrets par nom)
+        run: |
+          echo "${{ secrets.REGISTRY_PASSWORD }}" \
+            | docker login <registre> \
+                --username "${{ secrets.REGISTRY_USERNAME }}" \
+                --password-stdin
+
+      - name: Construire et pousser l'image
+        run: |
+          docker build \
+            --file docker/app/Dockerfile \
+            --tag "${{ steps.meta.outputs.image }}" \
+            apps/app
+          docker push "${{ steps.meta.outputs.image }}"
+
+  deploy:
+    name: Déployer en production (feu vert humain)
+    needs: build-image
+    runs-on: ubuntu-<version>
+    # Environnement protégé : approbation manuelle requise dans GitHub
+    # avant l'exécution de ce job. Jamais de déploiement silencieux.
+    environment:
+      name: production
+      url: <url-de-production>
+    steps:
+      - name: Déployer par SSH (secrets par nom)
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          IMAGE: ${{ needs.build-image.outputs.image }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh -i ~/.ssh/deploy_key \
+            -o StrictHostKeyChecking=accept-new \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "IMAGE='$IMAGE' <commande-de-deploiement-du-projet>"
+          rm -f ~/.ssh/deploy_key
+
+      # Après déploiement : vérifier la santé, puis annoncer.
+      # La commande exacte (curl /health, journal) relève du projet créé.

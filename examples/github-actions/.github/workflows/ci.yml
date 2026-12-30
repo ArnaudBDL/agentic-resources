@@ -1,0 +1,83 @@
+# CI du projet créé — flux GitFlow maison :
+# branche par feature -> pull request vers dev -> main = publication.
+# Commandes génériques à adapter à la stack retenue à l'interview.
+# Actions épinglées par version <version> (idéalement par SHA complet).
+
+name: CI
+
+on:
+  push:
+    branches:
+      - "feature/**"
+      - "fix/**"
+      - dev
+  pull_request:
+    branches:
+      - dev
+      - main
+
+# Un nouveau push sur la même branche annule le run dépassé.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Permissions minimales : lire le code, rien d'autre.
+permissions:
+  contents: read
+
+jobs:
+  commits:
+    name: Messages de commit (Conventional Commits)
+    runs-on: ubuntu-<version>
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Récupérer l'historique de la pull request
+        uses: actions/checkout@<version>
+        with:
+          fetch-depth: 0
+
+      - name: Vérifier le format des commits
+        # Outil et configuration du projet créé (<commande-commits>).
+        run: |
+          git log --format=%s \
+            "origin/${{ github.base_ref }}..HEAD" \
+            | grep -Ev '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?!?: .+' \
+            && { echo "Messages hors Conventional Commits ci-dessus."; exit 1; } \
+            || echo "Messages de commit conformes."
+
+  quality:
+    name: Lint, typage, tests, build
+    runs-on: ubuntu-<version>
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@<version>
+
+      - name: Installer l'environnement d'exécution
+        uses: actions/setup-node@<version>
+        with:
+          node-version: "<version>"
+          cache: npm
+          cache-dependency-path: apps/app/package-lock.json
+
+      - name: Installer les dépendances (versions du lockfile)
+        working-directory: apps/app
+        run: npm ci
+
+      - name: Lint
+        working-directory: apps/app
+        run: npm run lint
+
+      - name: Vérification de types
+        working-directory: apps/app
+        run: npm run typecheck
+
+      - name: Tests
+        working-directory: apps/app
+        run: npm test
+
+      - name: Build
+        working-directory: apps/app
+        run: npm run build
+
+      # Aucun secret n'est nécessaire à la CI : si un test en réclame
+      # un, c'est un test d'intégration, à isoler dans un job dédié.

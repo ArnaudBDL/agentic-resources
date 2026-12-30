@@ -1,0 +1,38 @@
+<section class="item-form">
+  <h1>{{ id() ? 'Modifier l’item' : 'Nouvel item' }}</h1>
+
+  @if (error()) {
+    <p class="item-form__error" role="alert">{{ error() }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label>
+      Nom *
+      <input type="text" formControlName="name" maxlength="120" required />
+    </label>
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <p class="item-form__error">Le nom est requis (120 caractères max).</p>
+    }
+
+    <label>
+      Description
+      <textarea formControlName="description" rows="4"></textarea>
+    </label>
+
+    <label>
+      Statut
+      <select formControlName="status">
+        @for (option of statusOptions; track option[0]) {
+          <option [value]="option[0]">{{ option[1] }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="item-form__actions">
+      <a routerLink="..">Annuler</a>
+      <button type="submit" [disabled]="saving()">
+        {{ saving() ? 'Enregistrement…' : 'Enregistrer' }}
+      </button>
+    </div>
+  </form>
+</section>

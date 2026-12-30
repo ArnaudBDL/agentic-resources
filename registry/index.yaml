@@ -17,3 +17,4 @@ registries:
   integrations: integrations.yaml
   mcp: mcp.yaml
   prompts: prompts.yaml
+  examples: examples.yaml

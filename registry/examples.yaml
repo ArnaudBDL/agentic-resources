@@ -1,3 +1,186 @@
 version: "1.0"
 
-resources: []
+resources:
+
+  - id: angular-example-template
+    name: 'Angular feature example'
+    description: >
+      Complete generic Angular feature example: standalone components,
+      signals, typed form, lazy routes, SCSS and a unit test, following the
+      imposed features architecture. Draft, not tested.
+    path: examples/angular/README.md
+    tags:
+      - example
+      - angular
+      - feature
+      - frontend
+    technologies:
+      - angular
+      - typescript
+      - scss
+    capabilities:
+      - feature-structure
+      - standalone-components
+      - typed-forms
+      - lazy-routes
+    dependencies:
+      - angular-convention
+      - angular-feature-skill
+      - angular-web-application-template
+    status: draft
+    maturity: experimental
+
+
+  - id: symfony-example-template
+    name: 'Symfony CRUD and User example'
+    description: >
+      Complete generic Symfony example: layered CRUD with forms, Twig layouts,
+      pagination and CSRF, plus the imposed User entity with unique email
+      login, anti-phishing memo and optional gender. Draft, not tested.
+    path: examples/symfony/README.md
+    tags:
+      - example
+      - symfony
+      - crud
+      - user-entity
+      - backend
+    technologies:
+      - symfony
+      - php
+      - doctrine
+      - twig
+    capabilities:
+      - crud
+      - user-identity
+      - anti-phishing-memo
+      - pagination
+      - csrf-protection
+    dependencies:
+      - symfony-convention
+      - symfony-crud-skill
+      - user-entity-symfony-node-convention
+    status: draft
+    maturity: experimental
+
+
+  - id: expressjs-example-template
+    name: 'Express authenticated API example'
+    description: >
+      Complete generic Express API example in layers: bearer token
+      authentication middleware, bounded pagination and a uniform typed error
+      format, with HTTP tests. Draft, not tested.
+    path: examples/expressjs/README.md
+    tags:
+      - example
+      - express
+      - api
+      - authentication
+      - backend
+    technologies:
+      - expressjs
+      - nodejs
+      - typescript
+    capabilities:
+      - rest-api
+      - authentication
+      - pagination
+      - error-handling
+    dependencies:
+      - expressjs-convention
+      - express-api-skill
+      - rest-api-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: wordpress-example-template
+    name: 'WordPress Bedrock theme example'
+    description: >
+      Generic WordPress theme example for a Bedrock project: header, top bar,
+      sidebar, footer and breadcrumb layouts, shared article card component,
+      escaping, i18n and SCSS source. Draft, not tested.
+    path: examples/wordpress/README.md
+    tags:
+      - example
+      - wordpress
+      - bedrock
+      - theme
+      - layouts
+    technologies:
+      - wordpress
+      - bedrock
+      - php
+      - scss
+    capabilities:
+      - theme-structure
+      - layouts
+      - shared-components
+      - accessibility
+    dependencies:
+      - wordpress-convention
+      - wordpress-theme-development-skill
+      - wordpress-web-application-template
+    status: draft
+    maturity: experimental
+
+
+  - id: docker-example-template
+    name: 'Docker compose environments example'
+    description: >
+      Generic Docker example for a created project: shared compose base,
+      development override, production file, nginx reverse proxy, separated
+      networks and real healthchecks. Draft, not tested.
+    path: examples/docker/README.md
+    tags:
+      - example
+      - docker
+      - compose
+      - reverse-proxy
+      - devops
+    technologies:
+      - docker
+      - docker-compose
+      - nginx
+      - postgresql
+    capabilities:
+      - compose-environments
+      - reverse-proxy
+      - healthchecks
+      - network-isolation
+    dependencies:
+      - docker-project-layout-skill
+      - docker-compose-environments-skill
+      - nginx-reverse-proxy-skill
+    status: draft
+    maturity: experimental
+
+
+  - id: github-actions-example-template
+    name: 'GitHub Actions GitFlow CI example'
+    description: >
+      Generic GitHub Actions example for a created project: CI on feature
+      branches and pull requests to dev and main, Conventional Commits check,
+      SemVer release with human approval before production deployment, secrets
+      referenced by name only. Draft, not tested.
+    path: examples/github-actions/README.md
+    tags:
+      - example
+      - github-actions
+      - ci
+      - gitflow
+      - release
+    technologies:
+      - github-actions
+      - git
+    capabilities:
+      - continuous-integration
+      - gitflow
+      - release-automation
+      - secret-references
+    dependencies:
+      - github-actions-convention
+      - github-actions-workflow-setup-skill
+      - git-workflow-convention
+    status: draft
+    maturity: experimental
+
