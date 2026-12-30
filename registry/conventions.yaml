@@ -337,3 +337,24 @@ resources:
       - project-profile-schema
     status: draft
     maturity: experimental
+  - id: authentication-convention
+    name: Authentication
+    description: >
+      Authentication and authorization conventions; house rule: a user
+      entity login is the unique email address, whatever the stack. Includes
+      RBAC, sessions, OAuth2/OIDC/JWT and the mandatory anti-phishing memo.
+    path: conventions/identity/authentication.md
+    tags:
+      - identity
+      - authentication
+      - security
+    technologies: []
+    capabilities:
+      - authentication
+      - authorization
+    dependencies:
+      - user-identity-convention
+      - anti-phishing-memo-template
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental
