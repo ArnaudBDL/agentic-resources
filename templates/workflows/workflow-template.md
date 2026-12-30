@@ -3,19 +3,47 @@
 > **Mode d'emploi du gabarit** (à supprimer dans le fichier produit) :
 > copier le bloc ci-dessous dans `workflows/<domaine>/<nom>.md`,
 > remplacer chaque passage entre chevrons et supprimer ce mode
-> d'emploi. Un workflow orchestre des phases, des gates et des
-> ressources spécialisées ; il ne recopie pas leurs procédures
-> internes. Une procédure unique réutilisable est un skill, un rôle
-> durable est un agent.
+> d'emploi.
+>
+> Un workflow orchestre des phases, des gates et des ressources
+> spécialisées ; il ne recopie pas leurs procédures internes. Une
+> procédure unique réutilisable est un skill, un rôle durable est un
+> agent, une règle permanente est une convention ou une policy.
 
 ## Règles d'identité
 
-- Les workflows n'ont pas de frontmatter : seul l'identifiant
-  registry, suffixe `-workflow` compris, les désigne (exemple :
-  `feature-delivery-workflow`).
+- **Frontmatter minimal obligatoire** : `name` et `description`,
+  pour l'indexation par les outils. `name` est le nom de base du
+  fichier en kebab-case, sans suffixe ; l'identifiant registry ajoute
+  `-workflow` (fichier `feature-delivery.md`, frontmatter
+  `feature-delivery`, registry `feature-delivery-workflow`).
+- `description` : une ou deux phrases, quoi + déclencheurs, mots-clés
+  FR et EN ; elle ne promet pas des phases que le workflow ne contient
+  pas.
 - Le titre `#` est le nom lisible suivi de « Workflow ».
-- Le nom de fichier est le nom de base en kebab-case
-  (`feature-delivery.md`).
+
+## Workflow stub honnête
+
+Un emplacement du plan peut exister avant son contenu. Dans ce cas,
+le workflow se déclare en attente plutôt que de simuler des phases :
+
+```md
+---
+name: <nom-kebab-case>
+description: <Ce qu'il orchestrera, en une phrase.> Stub déclaré, pas encore applicable. Declared stub, not yet applicable.
+---
+
+# <Nom Lisible> Workflow
+
+> Workflow à venir : <ce qu'il orchestrera, en une phrase>.
+> Cet emplacement fait partie du plan de la bibliothèque ;
+> il sera rempli lorsqu'un projet ou une transposition le demandera.
+```
+
+Un stub n'est pas un workflow applicable : au registry, il reste en
+`status: draft`, `maturity: experimental`, description à l'appui.
+Même honnêteté pour une phase dont la ressource spécialisée n'existe
+pas encore : elle se dit manquante, elle ne se simule pas.
 
 ## Sections obligatoires
 
@@ -28,6 +56,11 @@ qu'il y en a plus de deux.
 ## Workflow à copier
 
 ```md
+---
+name: <nom-kebab-case-sans-suffixe>
+description: <Ce que le workflow orchestre et quand il démarre, en une ou deux phrases.> <Same in English, keywords.>
+---
+
 # <Nom Lisible> Workflow
 
 ## Objectif
@@ -104,7 +137,8 @@ non sélectionnable :
 
 - <Résultat vérifiable de chaque phase nécessaire.>
 - <État final communiqué, blocages restants signalés.>
-- <Traces : tâches mises à jour, décisions documentées.>
+- <Traces : issues GitHub mises à jour, décisions documentées (ADR
+  si structurantes), documentation mise à jour dans le même cycle.>
 ```
 
 ## Règles de rédaction
@@ -119,21 +153,35 @@ non sélectionnable :
   ressource.
 - **États honnêtes** : distinguer préparé / validé / publié,
   codé / revu / terminé. Le workflow ne déclare jamais un résultat
-  non vérifié.
+  non vérifié, et un stub se déclare stub.
+- **Suivi** : les tâches et blocages du workflow vivent dans GitHub
+  Issues/Projects, pas dans un fichier de suivi parallèle.
 - **Commits** : quand le workflow en prévoit, ajout sélectif des
-  fichiers concernés et contrôle secrets avant commit ; jamais
-  d'ajout global aveugle comme règle.
+  fichiers concernés, messages Conventional Commits, contrôle secrets
+  avant commit ; jamais d'ajout global aveugle comme règle.
+  Génération non destructive : inventaire et accord avant tout
+  écrasement.
 
-## Critères de qualité avant inscription au registry
+## Critères de qualité
 
-- [ ] Déclencheurs bornés, voisins distingués ; entrées et sorties
+- [ ] Frontmatter `name`/`description` présent et honnête ;
+      déclencheurs bornés, voisins distingués ; entrées et sorties
       explicites.
 - [ ] Chaque phase a un résultat attendu ; chaque gate a une
       condition et un échec traité.
 - [ ] Aucun nom de projet réel, aucun secret, exemples génériques.
-- [ ] Entrée registry créée : `id` avec suffixe `-workflow`,
-      description anglaise d'une ligne, `path` existant, tags,
-      technologies normalisées, capabilities, dependencies existantes
-      (au minimum `human-in-the-loop-policy` si des arbitrages sont
-      prévus), `status: draft`, `maturity: experimental` tant que le
-      workflow n'est pas éprouvé.
+
+## Checklist registry (commune à toutes les ressources)
+
+- [ ] `id` conforme à la famille (suffixe `-agent`, `-skill`,
+      `-convention`, `-workflow`, `-template`…), `path` existant.
+- [ ] Description registry d'une ligne, honnête sur l'état : stub,
+      générique non spécialisé ou non éprouvé se dit.
+- [ ] Tags, technologies normalisées (liste vide si transversal ou
+      générique), capabilities en kebab-case, dependencies
+      existantes.
+- [ ] `status: draft`, `maturity: experimental` tant que la ressource
+      n'est pas éprouvée ; passer en `active` est une décision
+      humaine explicite.
+- [ ] Commits focalisés en ajout sélectif, contrôle secrets avant
+      commit ; jamais d'ajout global aveugle comme règle.

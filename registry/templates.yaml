@@ -364,3 +364,79 @@ resources:
       - specifications-convention
     status: draft
     maturity: experimental
+  - id: commands-cheatsheet-template
+    name: Commands Cheatsheet Template
+    description: >
+      Everyday commands aide-memoire template: command, when to use it,
+      prerequisites, effect and pitfalls, per stack.
+    path: templates/documentation/commands/commands-cheatsheet-template.md
+    tags:
+      - template
+      - documentation
+      - commands
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+  - id: symfony-commands-template
+    name: Symfony Commands Aide-Memoire
+    description: >
+      Symfony console commands aide-memoire: which command at which moment
+      (cache, Doctrine migrations, make, debug, lint, tests).
+    path: templates/documentation/commands/symfony-commands.md
+    tags:
+      - template
+      - documentation
+      - commands
+      - symfony
+    technologies:
+      - symfony
+      - php
+    capabilities:
+      - project-template
+    dependencies:
+      - documentation-convention
+      - symfony-convention
+    status: draft
+    maturity: experimental
+  - id: reprise-documentation-template
+    name: Reprise Documentation Profile
+    description: >
+      Optional numbered handover and operations documentation profile 00-19
+      plus 99, with arc42 and Diataxis correspondence; everyday
+      documentation stays light.
+    path: templates/documentation/reprise/README.md
+    tags:
+      - template
+      - documentation
+      - handover
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - documentation-convention
+      - project-documentation-template
+    status: draft
+    maturity: experimental
+  - id: gitattributes-template
+    name: Reference .gitattributes
+    description: >
+      Reference .gitattributes to install at project root: text
+      normalization, binary marking and generated files.
+    path: templates/code/gitattributes/README.md
+    tags:
+      - template
+      - git
+      - formatting
+    technologies:
+      - git
+    capabilities:
+      - project-template
+    dependencies:
+      - formatting-convention
+      - naming-convention
+    status: draft
+    maturity: experimental

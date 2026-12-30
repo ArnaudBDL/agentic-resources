@@ -1,207 +1,277 @@
+---
+name: documentation
+description: Documentation légère du quotidien — README racine, docs/ typé Diátaxis à la demande, aide-mémoire commandes par stack, architecture arc42/C4 allégée, ADR MADR, runbooks, CHANGELOG ; profil reprise numéroté optionnel pour la passation. Lightweight everyday project documentation, command cheatsheets, ADR, runbooks and an optional numbered handover profile.
+---
+
 # Documentation de projet
 
-## Objet
+## Objet et périmètre
 
-Cette convention définit la documentation technique d'un projet : un plan
-numéroté canonique, le rôle de chaque chapitre, la structure type d'un
-chapitre et les règles qui gardent cette documentation vivante, exacte et
-sans danger.
+Cette convention définit la documentation d'un projet au quotidien :
+légère, utile le jour même, tenue dans le dépôt, à jour dans le même
+cycle que le code. Elle s'applique à tout projet applicatif, quelle
+que soit la stack.
 
-Elle s'applique à tout projet applicatif, quelle que soit la stack :
-application web, API, service, outil interne ou produit livré à un client.
-Elle ne remplace ni la documentation utilisateur, ni les spécifications
-fonctionnelles, ni les décisions d'architecture (ADR) : elle organise la
-documentation technique du projet et renvoie vers ces supports quand ils
-existent.
+Le besoin premier qu'elle sert est concret : **se retrouver**. Quelle
+commande lancer, à quel moment ; où vit quoi ; comment démarrer,
+déployer, diagnostiquer. La documentation exhaustive de passation
+existe aussi, mais comme **profil optionnel** (voir « Profil reprise »),
+pas comme défaut imposé à chaque projet.
 
-Arbitrage : le plan canonique est celui des chapitres 00 à 19 plus 99
-ci-dessous ; toute numérotation divergente rencontrée dans un prompt ou un
-ancien gabarit est abandonnée au profit de ce plan.
+Elle ne remplace ni les spécifications fonctionnelles, ni le suivi de
+tâches (GitHub Issues/Projects, partout, y compris pour les tâches de
+documentation), ni les décisions d'architecture — elle organise leur
+place et renvoie vers eux.
 
-## Principes
+## Racine du projet
 
-- **Une place pour chaque sujet.** Chaque question technique récurrente a
-  un chapitre d'accueil ; on ne duplique pas l'information entre chapitres,
-  on renvoie par lien relatif.
-- **La documentation décrit le projet réel.** Elle est écrite depuis le
-  code, la configuration versionnée et le contexte validé, jamais depuis
-  une intention ou une habitude supposée.
-- **Ce qui n'est pas vérifié est marqué.** Une information non confirmée
-  porte la mention « à confirmer », avec la question ouverte associée ;
-  elle n'est jamais présentée comme un fait.
-- **Documentation vivante.** Un changement de comportement, d'architecture,
-  d'environnement ou de procédure met à jour le chapitre concerné dans le
-  même cycle que le code (voir « Règles de mise à jour »).
-- **Aucun secret, jamais.** Voir « Ce qui ne va jamais dans la
-  documentation ».
+La racine de référence d'un projet créé est :
 
-## Plan numéroté canonique
+```text
+<projet>/
+├── .git/        versionnement
+├── .ai/         travail de l'agent : contexte, cadrage, notes
+├── apps/        applications du projet
+├── docker/      conteneurisation
+├── docs/        documentation du projet (cette convention)
+├── README.md    point d'entrée humain
+├── AGENTS.md    point d'entrée agent, court, commandes et pointeurs
+└── .github/     ce que Copilot et GitHub chargent nativement
+```
 
-La documentation vit dans le dépôt du projet, dans un dossier dédié
-(par exemple `docs/`), un fichier Markdown par chapitre.
+- `.ai/` garde le travail de l'agent (contexte, cadrage, notes de
+  session). Ce qu'un outil doit charger automatiquement vit à son
+  emplacement natif : `AGENTS.md` à la racine, instructions scopées
+  et agents dans `.github/`, jamais une copie dans `.ai/`.
+- `docs/` est la documentation durable, relue et versionnée comme du
+  code. Une note de travail d'agent n'est pas de la documentation ;
+  quand elle devient un fait durable, elle est promue dans `docs/`
+  (ou en ADR) et la note peut disparaître.
 
-| Chapitre | Rôle |
+## Cœur léger : ce qui existe toujours
+
+### README racine
+
+Le `README.md` racine est la porte d'entrée, pas un sommaire de tout.
+Il tient en une page et répond, dans l'ordre :
+
+1. ce qu'est le projet, en deux ou trois lignes ;
+2. prérequis et démarrage local, avec les vraies commandes ;
+3. commandes du quotidien les plus fréquentes, ou renvoi vers
+   l'aide-mémoire commandes ;
+4. liens vers `docs/`, le `CHANGELOG.md` et les fichiers de santé
+   communautaire présents (`CONTRIBUTING.md`, `SECURITY.md`…).
+
+Un README qui décrit un démarrage qui ne fonctionne plus est un bug :
+il se corrige dans le même cycle que le changement qui l'a périmé.
+
+### Aide-mémoire commandes
+
+Chaque stack du projet a son aide-mémoire commandes :
+`docs/commands/<stack>.md` (ou `docs/commands.md` si une seule stack).
+C'est la pièce centrale de la documentation du quotidien : pour chaque
+commande, **quand** l'utiliser, ses prérequis, son effet, ses pièges.
+Exemple type : les commandes d'un framework, nombreuses et pas
+toujours en tête — l'aide-mémoire dit quelle commande à quel moment
+du travail (démarrer, générer, migrer, vider un cache, diagnostiquer,
+tester).
+
+- Gabarit : `templates/documentation/commands/commands-cheatsheet-template.md` ;
+  exemple rempli : `templates/documentation/commands/symfony-commands.md`.
+- On y met les commandes réellement utilisées dans le projet, pas le
+  catalogue complet de l'outil ; une commande jamais lancée n'y a pas
+  sa place.
+- Les commandes destructrices ou d'environnement partagé portent leur
+  avertissement dans la ligne même, pas en note de bas de page.
+
+### CHANGELOG
+
+`CHANGELOG.md` à la racine, au format **Keep a Changelog** : section
+`Unreleased` en tête, puis une section par version datée, rubriques
+`Added` / `Changed` / `Deprecated` / `Removed` / `Fixed` / `Security`.
+Le numéro de version suit **SemVer** ; les messages de commit suivent
+**Conventional Commits**, ce qui rend le bump et les notes de version
+dérivables plutôt que devinés. Le changelog s'écrit pour le lecteur
+(utilisateur, client, repreneur), pas comme un journal de commits.
+
+## `docs/` typé à la demande (Diátaxis)
+
+Au-delà du cœur léger, `docs/` grandit par besoin, typé selon
+**Diátaxis** — quatre types de documents, quatre intentions, jamais
+mélangées dans un même texte :
+
+| Type | Intention | Dossier | Quand le créer |
+|---|---|---|---|
+| Tutoriel | apprendre en faisant | `docs/tutorials/` | un parcours d'apprentissage guidé existe |
+| Guide pratique (how-to) | accomplir une tâche | `docs/how-to/` | une procédure récurrente mérite d'être écrite |
+| Référence | consulter un fait | `docs/reference/` | API, configuration, aide-mémoire commandes |
+| Explication | comprendre pourquoi | `docs/explanation/` | un choix ou un concept demande du recul |
+
+Règles :
+
+- **À la demande** : on ne crée un dossier que lorsqu'un premier
+  document de ce type existe. Pas d'arborescence vide « au cas où »,
+  pas de chapitre rempli de texte d'attente.
+- Un document a un seul type. Un how-to qui explique longuement le
+  pourquoi renvoie vers l'explication ; une référence ne raconte pas
+  un parcours.
+- `docs/README.md` est l'index : il liste ce qui existe, par type, et
+  signale ce qui est volontairement absent. C'est lui qu'on lit pour
+  savoir où chercher.
+
+## Architecture légère (arc42 / C4)
+
+Quand le projet dépasse ce qu'un README peut porter, `docs/architecture/`
+accueille une description d'architecture **allégée**, inspirée d'arc42
+et de C4, limitée à ce qui sert :
+
+- contexte et périmètre : à qui le système sert, ses voisins externes ;
+- vue conteneurs (C4 niveau 2) : applications, bases, services, flux —
+  en diagramme Mermaid versionné, pas en image figée ;
+- décisions structurantes : renvoi vers les ADR, pas de duplication ;
+- qualité et risques connus, quand ils sont réels et nommés.
+
+Les niveaux C4 3 (composants) et 4 (code) ne se documentent que si un
+lecteur en a démontré le besoin ; le code reste la référence du détail.
+Un diagramme qui ne correspond plus au réel est corrigé ou retiré dans
+le même cycle que le changement qui l'a périmé.
+
+## Décisions : ADR au format MADR
+
+Toute décision structurante et coûteuse à défaire (technologie,
+frontière de service, modèle de données, authentification,
+hébergement, contrat public) est enregistrée en ADR dans `docs/adr/`,
+au format **MADR**, un fichier par décision :
+`docs/adr/NNNN-titre-en-kebab-case.md`, numéro jamais réutilisé.
+Gabarit : `templates/documentation/architecture/adr-template.md`.
+
+- Un ADR accepté est **immuable** : on ne le réécrit pas pour changer
+  la décision, on en écrit un nouveau qui le remplace (supersession),
+  et l'ancien pointe vers lui.
+- `docs/adr/README.md` est l'index, généré ou tenu à la main, une
+  ligne par ADR : numéro, titre, statut.
+- Un choix courant et réversible se documente dans le code, la tâche
+  ou le message de commit, pas en ADR : un journal noyé sous le
+  trivial ne protège plus l'essentiel.
+
+## Runbooks d'exploitation
+
+`docs/runbooks/` accueille les procédures d'exploitation : déployer,
+restaurer, diagnostiquer un incident, renouveler un certificat. Un
+runbook s'écrit pour être suivi sous pression, par quelqu'un qui ne
+connaît pas le système par cœur : symptôme, diagnostic, résolution,
+prévention, et la date de dernière vérification.
+
+- **Dans un dépôt privé, un runbook contient les vraies commandes**,
+  avec les vrais noms de services et d'environnements du projet :
+  un runbook sur-assaini, plein de placeholders, est inutilisable au
+  moment où on en a besoin. Les placeholders ne servent que dans les
+  gabarits de la bibliothèque et les exemples génériques.
+- **Les secrets, eux, ne s'écrivent jamais**, même en dépôt privé :
+  ni mot de passe, ni clé, ni jeton, ni valeur de variable sensible.
+  On documente le nom, le rôle et le canal d'obtention (gestionnaire
+  de secrets), jamais la valeur. Même règle pour les comptes réels et
+  les données personnelles ou client.
+- Après chaque incident, on ajoute ou corrige la fiche qui aurait
+  fait gagner du temps, dans le même cycle que la résolution.
+
+## Profil reprise (optionnel)
+
+Pour la **reprise et la passation de projet** — reprendre un projet
+existant, le livrer à un client ou à un autre développeur, documenter
+une exploitation — le plan numéroté `00` à `19` plus `99` reste
+disponible comme profil : accès, environnements, déploiement,
+monitoring, dépannage, glossaire, numéros stables identiques d'un
+projet à l'autre, absences tracées.
+
+- Il se choisit explicitement (reprise, passation, exigence client),
+  il ne s'impose pas au quotidien.
+- Présentation, conditionnalité et correspondance avec arc42/Diátaxis :
+  `templates/documentation/reprise/README.md`.
+- Le cœur léger continue d'exister à côté : README racine,
+  aide-mémoire commandes, ADR et CHANGELOG ne sont pas remplacés par
+  le profil, ils sont référencés par lui.
+
+### Correspondance profil reprise ↔ arc42 / Diátaxis
+
+| Chapitres du profil | Équivalent cœur léger |
 |---|---|
-| `00-introduction.md` | Problème métier, objectifs, périmètre de la documentation, public cible, liens utiles. Le point d'entrée pour qui découvre le projet. |
-| `01-app-access.md` | Comment on accède à l'application : environnements, adresses publiques, authentification, comptes de démonstration éventuels, restrictions d'accès. |
-| `02-repository.md` | Dépôts de code, branches principales, stratégie de branching, convention de commits, politique de versions et de tags. |
-| `03-architecture.md` | Vue d'ensemble, composants, schéma logique, flux principaux, découpage interne, contraintes et choix structurants. Le chapitre central. |
-| `04-frontend.md` | Stack frontend, organisation des fichiers, build, tests, règles propres à l'interface. |
-| `05-backend.md` | Stack backend, services et API, journaux et erreurs, tests backend. |
-| `06-database.md` | Type de base, schéma et structure, données de test, sauvegarde et restauration, accès. |
-| `07-environment.md` | Environnements existants (développement, recette, production…), leurs différences et la gestion des configurations par environnement. |
-| `08-docker.md` | Rôle des conteneurs, services conteneurisés, volumes, réseaux, commandes usuelles. |
-| `09-reverse-proxy.md` | Outil de reverse proxy, routage par domaine, HTTPS, durcissement, journaux. |
-| `10-configuration.md` | Principes de configuration applicative, emplacement, variables d'environnement (noms et rôles, jamais les valeurs sensibles), surcharges par environnement. |
-| `11-build-assets.md` | Compilation des assets : outil, environnements de build, commandes, résultat, intégration à la CI/CD. |
-| `12-security.md` | Sécurité applicative et infrastructure, communications, en-têtes, gestion des secrets (principes, pas de valeurs), journaux sensibles. |
-| `13-ci-cd.md` | Outil d'intégration et de déploiement continus, déclencheurs, pipelines, versioning, rollback. |
-| `14-deployment.md` | Mode de déploiement, étapes par environnement, migrations, vérifications post-déploiement, rollback. |
-| `15-monitoring.md` | Outils de supervision, métriques suivies, journaux, alertes, accès aux tableaux de bord. |
-| `16-troubleshooting.md` | Problèmes fréquents, journaux à consulter, procédures de reprise ; renvoie au runbook d'exploitation quand il existe. |
-| `17-contributing.md` | Qui peut contribuer, workflow de contribution, tests requis, standards attendus. |
-| `18-conventions.md` | Conventions du projet : code, nommage, commits, versioning, et renvois vers les conventions de la bibliothèque appliquées. |
-| `19-glossary.md` | Termes métier, termes techniques, acronymes et concepts internes, définis une fois pour tout le projet. |
-| `99-appendix.md` | Annexes : décisions techniques (ADR), liens externes, notes légales, historique du document. |
+| 00 introduction, 03 architecture | `docs/architecture/` (arc42 contexte + C4), explication |
+| 01 accès, 07 environnements, 10 configuration | référence (`docs/reference/`), sans secrets |
+| 02 dépôt, 17 contribution, 18 conventions | README racine, `CONTRIBUTING.md`, conventions appliquées |
+| 04 frontend, 05 backend, 06 base de données, 11 build | référence + aide-mémoire commandes de la stack |
+| 08 Docker, 09 reverse-proxy | référence d'exploitation, `docker/` du projet |
+| 12 sécurité | `SECURITY.md` + explication ; principes, jamais de valeurs |
+| 13 CI/CD, 14 déploiement, 15 monitoring, 16 dépannage | `docs/runbooks/` (how-to d'exploitation) |
+| 19 glossaire | référence, un seul glossaire par projet |
+| 99 annexes (dont ADR) | `docs/adr/` MADR + index ; annexes restantes en référence |
 
-Un `README.md` dans le dossier de documentation sert d'index : il liste les
-chapitres présents, signale les chapitres volontairement absents et
-explique comment mettre la documentation à jour.
+## Docs-as-code
 
-## Chapitres conditionnels
+La documentation est du code : versionnée, relue en demande de fusion,
+contrôlée par l'outillage.
 
-Le plan est un maximum, pas une obligation de tout remplir. On ne crée que
-les chapitres qui correspondent à la réalité du projet :
+- **Liens** : relatifs entre documents du dépôt ; un vérificateur de
+  liens tourne en intégration continue quand le projet en a une —
+  un lien mort est un échec de contrôle, pas une coquille tolérée.
+- **Markdown** : markdownlint (ou équivalent) avec la configuration
+  du projet versionnée ; le formatage suit
+  `conventions/general/formatting.md`.
+- **Diagrammes** : en code (Mermaid, C4 en Mermaid) dans le document
+  qui les explique, jamais en image binaire sans source.
+- **Propriétaire** : `CODEOWNERS` désigne un responsable par zone de
+  `docs/` dès que plusieurs personnes écrivent ; la relecture d'un
+  changement de documentation suit les mêmes règles que le code
+  (Conventional Comments en revue).
+- **Génération non destructive** : générer ou régénérer de la
+  documentation ne détruit jamais un contenu humain existant sans
+  inventaire préalable et accord sur le périmètre ; en cas de doute,
+  on propose un diff, on n'écrase pas.
 
-- pas de frontend distinct (API seule, traitement par lots) : pas de
-  chapitre 04 ni 11, ou un chapitre court qui dit pourquoi ;
-- pas de base de données : pas de chapitre 06 ;
-- pas de conteneurs : pas de chapitre 08 ; pas de reverse proxy : pas de
-  chapitre 09 ;
-- pas de CI/CD : le chapitre 13 dit comment l'intégration et la livraison
-  se font sans elle, ou est absent si le sujet est couvert par le 14 ;
-- projet non ouvert aux contributions externes : le chapitre 17 décrit le
-  workflow interne de l'équipe, ou est absent ;
-- un seul environnement : le chapitre 07 le dit explicitement plutôt que
-  d'inventer une recette inexistante.
+## Règles de tenue
 
-Règles de conditionnalité :
+- **Même cycle que le code.** Un changement qui modifie un fait
+  documenté (commande, environnement, architecture, procédure) met à
+  jour le document concerné dans la même livraison ; la revue le
+  vérifie comme elle vérifie les tests. Qui change, documente.
+- **« À confirmer » plutôt qu'invention.** Une information non
+  vérifiée porte la mention « à confirmer » avec la question ouverte
+  associée ; elle n'est jamais présentée comme un fait. Un fait vient
+  du code, de la configuration versionnée ou d'un contexte validé —
+  pas d'une intention, d'une habitude supposée ou d'un projet voisin.
+- **Une place pour chaque sujet.** On ne duplique pas entre documents,
+  on renvoie par lien relatif. Deux copies d'un fait finissent par
+  diverger.
+- **Court et exact plutôt que long et périmé.** Une section sans
+  contenu réel se retire ; les placeholders d'un gabarit ne survivent
+  pas à la première rédaction réelle.
+- **Honnêteté d'état.** Un document en attente se déclare tel (stub
+  assumé, section « à écrire » tracée dans l'index) plutôt que de
+  simuler un contenu. Même règle pour les ressources de la
+  bibliothèque : stub déclaré, skill générique déclaré.
+- **Langue** : celle de l'équipe et du client, choisie une fois,
+  notée dans `docs/README.md`, tenue partout ; les noms de fichiers
+  restent en kebab-case sans accents
+  (`conventions/general/naming.md`).
+- **Fraîcheur** : les documents d'exploitation (runbooks, accès,
+  environnements) portent leur date de dernière vérification ; à
+  chaque jalon (mise en production, reprise, arrivée d'un membre), on
+  les confronte au réel.
 
-- **Ne jamais renuméroter.** Un chapitre absent laisse un trou dans la
-  numérotation ; les numéros restants gardent leur sens d'un projet à
-  l'autre.
-- **Absence assumée et tracée.** L'index (`README.md`) liste les chapitres
-  absents et la raison en une ligne, pour distinguer « sans objet » de
-  « pas encore écrit ».
-- **Chapitre qui devient nécessaire plus tard** : on le crée au numéro
-  prévu, sans déplacer les autres.
-- **Sujet hors plan** (intégration tierce majeure, conformité, accessibilité…) :
-  on l'ajoute soit en section du chapitre le plus proche, soit en annexe
-  99, soit — si le sujet est durable et transverse — en chapitre
-  supplémentaire numéroté après 19, documenté dans l'index. On ne crée pas
-  de numérotation parallèle.
+## Articulation
 
-## Structure type d'un chapitre
-
-Chaque chapitre suit la même ossature, pour qu'un lecteur — humain ou
-agent — sache toujours où chercher :
-
-1. **Titre** : `# NN — Titre du chapitre`.
-2. **Objet** : deux ou trois lignes qui disent ce que le chapitre couvre,
-   ce qu'il ne couvre pas, et à qui il sert.
-3. **Contenu** : les sections propres au sujet, avec des faits vérifiés,
-   des tableaux quand ils clarifient (environnements, variables,
-   composants), et des exemples génériques ou anonymisés.
-4. **Bonnes pratiques** : les règles du projet sur ce sujet, formulées
-   comme des décisions applicables, pas comme des généralités.
-5. **Références** : liens relatifs vers les autres chapitres, les ADR, les
-   conventions et skills de la bibliothèque appliqués, et la documentation
-   officielle des outils utilisés.
-
-Un chapitre court et exact vaut mieux qu'un chapitre long et périmé. Si une
-section n'a pas de contenu réel, on la retire plutôt que de la remplir de
-texte d'attente ; les placeholders du gabarit ne survivent pas à la
-première rédaction réelle.
-
-## Règles de mise à jour
-
-- **Même cycle que le code.** Toute modification qui change un fait
-  documenté (architecture, environnement, variable, procédure, accès)
-  met à jour le chapitre concerné dans la même livraison ; la revue de
-  code vérifie ce point comme elle vérifie les tests.
-- **Qui change, documente.** L'auteur du changement est responsable de la
-  mise à jour ; un relecteur peut la demander, pas la deviner après coup.
-- **Date et fraîcheur.** Chaque chapitre indique sa dernière vérification
-  quand le sujet évolue vite (accès, environnements, exploitation) ; un
-  chapitre non revérifié depuis longtemps est signalé dans l'index.
-- **Historique.** Les changements structurants de la documentation (plan,
-  chapitre ajouté ou retiré) sont notés dans l'annexe 99 ; l'historique
-  fin reste celui du gestionnaire de versions.
-- **Suppression.** Un contenu devenu faux est corrigé ou retiré, jamais
-  laissé « au cas où ». Un chapitre devenu sans objet est retiré et son
-  absence tracée dans l'index.
-- **Relecture périodique.** À chaque jalon majeur (mise en production,
-  reprise de projet, arrivée d'un nouveau membre), on relit au minimum
-  les chapitres 00, 01, 03, 07, 14 et 16 en les confrontant au réel.
-
-## Ce qui ne va jamais dans la documentation
-
-La documentation est versionnée, copiée, partagée et lue par des agents :
-elle doit pouvoir circuler sans créer de risque. N'y figurent jamais :
-
-- **secrets** : mots de passe, clés d'API, jetons, clés privées, phrases
-  de récupération, valeurs de variables sensibles — on documente le nom,
-  le rôle et l'endroit où le secret est géré, jamais sa valeur ;
-- **comptes réels** : identifiants personnels, comptes d'administration,
-  coordonnées privées ; les comptes de démonstration, s'ils existent, sont
-  décrits par leur rôle et leur mode d'obtention, sans mot de passe ;
-- **adresses internes sensibles** : adresses d'administration, hôtes
-  internes, chemins d'accès privilégiés dont la divulgation faciliterait
-  une attaque ; les adresses publiques de l'application, elles, ont leur
-  place au chapitre 01 ;
-- **données personnelles ou client** : exemples réels de données métier,
-  captures contenant des informations identifiantes ;
-- **commandes d'exploitation copiées d'un environnement réel** avec ses
-  noms d'hôtes, d'utilisateurs ou de chemins : on écrit la commande
-  générique avec des placeholders, ou on renvoie au runbook tenu hors
-  documentation partagée si nécessaire.
-
-Ces règles prolongent la policy `secrets-hygiene-policy` de la
-bibliothèque : en cas de doute entre documenter et protéger, on protège,
-et on documente le principe et le canal d'obtention plutôt que la valeur.
-Si un secret a malgré tout été écrit dans la documentation, il est
-considéré comme exposé : rotation d'abord, nettoyage ensuite, selon la
-policy.
-
-## Langue et nommage des fichiers
-
-- **Noms de fichiers** : `NN-slug.md`, slug en anglais, en minuscules,
-  mots séparés par des tirets (`09-reverse-proxy.md`). Le numéro est
-  toujours sur deux chiffres ; 99 est réservé aux annexes. Les noms du
-  plan canonique ne sont ni traduits ni renommés d'un projet à l'autre.
-- **Langue du contenu** : celle de l'équipe et du client du projet,
-  choisie une fois, notée dans l'index, et tenue dans tous les chapitres.
-  Les termes techniques consacrés et les noms d'outils gardent leur forme
-  d'origine ; le glossaire (19) fixe les traductions retenues.
-- **Titres** : le titre du chapitre reprend le numéro et un intitulé dans
-  la langue du contenu ; les titres de sections sont courts, stables, et
-  ne portent pas de numérotation manuelle fragile.
-- **Liens** : relatifs entre chapitres, pour que la documentation reste
-  navigable dans le dépôt comme dans un rendu Markdown.
-
-## Articulation avec la bibliothèque
-
-- Le gabarit complet du plan est le template
-  `project-documentation-template` ; on part de lui, on ne réinvente pas
-  le plan par projet.
-- Le skill `project-documentation-skill` génère et met à jour les
-  chapitres depuis le code et le contexte, sans inventer.
-- Les sujets techniques des chapitres renvoient aux ressources de la
-  bibliothèque plutôt que de les recopier : conteneurs
-  (`docker-project-layout-skill`), reverse proxy
-  (`nginx-reverse-proxy-skill`), déploiement SSH
-  (`ssh-deployment-skill`), CI/CD (`github-actions-convention`), secrets
-  (`secrets-hygiene-policy`). Le chapitre documente le choix et le
-  paramétrage du projet ; la ressource documente la méthode.
-- Le mémo d'exploitation au quotidien relève du gabarit
-  `troubleshooting-runbook-template`, complément du chapitre 16.
+- `skills/methodology/project-documentation/SKILL.md` : la procédure
+  qui produit et met à jour cette documentation, cœur léger et profil
+  reprise, sans inventer.
+- `templates/documentation/commands/` : gabarit d'aide-mémoire et
+  exemple Symfony rempli.
+- `templates/documentation/reprise/README.md` : le profil numéroté de
+  passation et sa correspondance.
+- `templates/documentation/architecture/adr-template.md` : gabarit
+  MADR.
+- `conventions/general/naming.md` et
+  `conventions/general/formatting.md` : noms de fichiers, formatage
+  Markdown.
+- Le suivi des tâches de documentation vit dans GitHub
+  Issues/Projects, comme le reste du travail ; la documentation
+  décrit l'état, l'issue décrit le travail à faire.

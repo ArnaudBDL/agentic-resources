@@ -1,117 +1,134 @@
-# Gabarit d'ADR — enregistrement de décision d'architecture
+# Gabarit d'ADR — format MADR
 
 > **Mode d'emploi du gabarit** (à supprimer dans le fichier produit) :
-> copier le bloc ci-dessous dans le dossier des décisions du projet,
-> nommé `ADR-XXX-<slug>.md` avec un numéro jamais réutilisé, remplacer
+> copier le bloc ci-dessous dans `docs/adr/NNNN-<titre-en-kebab-case>.md`
+> du projet, numéro sur quatre chiffres, jamais réutilisé, remplacer
 > chaque passage entre chevrons et supprimer ce mode d'emploi.
+> Ajouter une ligne à l'index `docs/adr/README.md`.
 >
-> Articulation bibliothèque : **quand** et **comment** enregistrer une
-> décision (modes de décision, états, qui approuve) relève de la
-> convention `decision-recording-convention` ; le **contrat machine**
-> commun des décisions (mode, statut, contexte, justification,
-> conséquences, approbation) est le schéma `decision-schema`
-> (`schemas/decisions/decision.schema.json`). Le présent gabarit est
-> la forme documentaire d'une décision d'architecture : ses sections
-> correspondent aux champs du schéma, sans le remplacer. Si le projet
-> tient aussi un enregistrement machine de la décision, les deux
-> formes disent la même chose ; en cas de divergence, corriger
-> immédiatement plutôt que laisser deux vérités.
+> Format : **MADR** (Markdown Architectural Decision Records), le
+> standard adopté pour les décisions d'architecture. Convention :
+> `conventions/general/documentation.md`.
 
 ## Quand écrire un ADR
 
 Un ADR se justifie quand la décision est structurante et coûteuse à
-revenir : choix de technologie ou de framework, frontière de couche
+défaire : choix de technologie ou de framework, frontière de couche
 ou de service, modèle de données, stratégie d'authentification,
 hébergement, contrat public. Un choix courant et réversible se
-documente dans le code ou la tâche, pas dans un ADR : un journal de
-décisions noyé sous le trivial ne protège plus l'essentiel.
+documente dans le code, l'issue GitHub ou le message de commit, pas
+dans un ADR : un journal noyé sous le trivial ne protège plus
+l'essentiel.
 
-## États
+## Emplacement, nommage, index
 
-`Proposé` → `Accepté` ou `Rejeté` ; un ADR accepté peut ensuite être
-`Remplacé par ADR-YYY` ou `Obsolète`. Un ADR accepté ne se réécrit
-pas pour changer la décision : on en écrit un nouveau qui le remplace,
-et l'ancien pointe vers lui. Seules les corrections factuelles
-(lien, coquille) touchent un ADR accepté, sans changer son sens.
+- `docs/adr/NNNN-titre-en-kebab-case.md` : numéro séquentiel sur
+  quatre chiffres (`0001-…`, `0002-…`), titre qui dit la décision,
+  pas le problème (« choisir-postgresql-pour-les-donnees-metier », pas
+  « base-de-donnees »).
+- Le numéro n'est **jamais réutilisé**, même si l'ADR est rejeté ou
+  remplacé : les références externes pointent dessus.
+- `docs/adr/README.md` est l'index : une ligne par ADR (numéro,
+  titre, statut), généré ou tenu à la main dans le même changement
+  que l'ajout de l'ADR.
+- L'ADR fichier est la source unique de la décision. Si le projet
+  tient aussi un enregistrement machine, les deux disent la même
+  chose ; en cas de divergence, corriger immédiatement plutôt que
+  laisser deux vérités.
+
+## Statuts, immuabilité, supersession
+
+Statuts MADR : `proposed` → `accepted` ou `rejected` ; un ADR accepté
+peut ensuite être `deprecated` ou `superseded by ADR-NNNN`.
+
+- Un ADR **accepté est immuable** : on ne le réécrit pas pour changer
+  la décision. Pour revenir dessus, on écrit un **nouvel ADR** qui le
+  remplace ; le nouveau cite l'ancien dans son contexte, l'ancien
+  passe en `superseded by ADR-NNNN` avec un lien — c'est la seule
+  modification admise sur un ADR accepté, avec les corrections
+  factuelles qui ne changent pas le sens (lien, coquille).
+- Ne pas réécrire l'histoire après coup pour faire paraître la
+  décision évidente : le contexte reste celui du moment de décider.
+- Un ADR `proposed` se discute en demande de fusion comme du code ;
+  les commentaires de revue suivent Conventional Comments.
 
 ## ADR à copier
 
 ```md
-# ADR-XXX — <Titre de la décision>
+---
+status: proposed
+date: YYYY-MM-DD
+decision-makers: [<qui décide>]
+consulted: [<qui a été consulté, optionnel>]
+informed: [<qui est informé, optionnel>]
+---
 
-## Statut
+# <Titre de la décision, à l'infinitif ou en choix énoncé>
 
-Proposé | Accepté | Rejeté | Remplacé par ADR-YYY | Obsolète
-
-## Date
-
-YYYY-MM-DD
-
-## Contexte
+## Contexte et énoncé du problème
 
 <La situation qui exige une décision, factuellement : contraintes
 connues, forces en présence, ce qui se passe si on ne décide pas.
 Ne pas inventer les faits du projet ; une hypothèse est écrite comme
-hypothèse. Ce contexte correspond au champ context du schéma des
-décisions.>
+hypothèse. Deux ou trois paragraphes suffisent.>
 
-## Décision
+## Facteurs de décision (decision drivers)
 
-<La décision prise, énoncée sans ambiguïté : « Nous choisissons… »,
-avec son périmètre exact. Tant qu'elle n'est pas confirmée, le statut
-reste Proposé et cette section décrit la proposition. Mode de
-décision et approbation selon la convention decision-recording.>
+- <Critère 1 qui fera pencher le choix, ex. : coût d'exploitation>
+- <Critère 2, ex. : compétences disponibles dans l'équipe>
+- <Critère 3, ex. : réversibilité, délai, conformité>
 
 ## Options envisagées
 
-### Option A — <nom>
+- <Option A>
+- <Option B>
+- <Ne rien changer, si c'est une option réelle>
+
+## Résultat de la décision
+
+Option choisie : « <Option X> », parce que <justification courte,
+rattachée aux facteurs de décision ci-dessus>.
+
+### Conséquences
+
+- Positif, parce que <ce que la décision rend possible ou plus simple>.
+- Positif, parce que <...>.
+- Négatif, parce que <ce qu'elle coûte, contraint ou rend plus
+  difficile>. <Une décision sans conséquence négative énoncée n'a
+  pas été examinée.>
+- Négatif, parce que <risque assumé et comment il est contenu>.
+
+### Confirmation
+
+<Comment on vérifiera que la décision est bien mise en œuvre et
+tient dans le temps : revue d'architecture, test d'architecture,
+contrôle en intégration continue, métrique, date de réexamen. Si
+aucune confirmation n'est prévue, le dire plutôt que l'inventer.>
+
+## Avantages et inconvénients des options
+
+### <Option A>
 
 <Description courte.>
 
-Avantages :
+- Positif, parce que <...>.
+- Négatif, parce que <...>, parce que <...>.
+- Neutre, parce que <...>.
 
-- <...>
-
-Inconvénients :
-
-- <...>
-
-### Option B — <nom>
+### <Option B>
 
 <Description courte.>
 
-Avantages :
+- Positif, parce que <...>.
+- Négatif, parce que <...>.
 
-- <...>
+## Plus d'informations
 
-Inconvénients :
-
-- <...>
-
-<Inclure l'option « ne rien changer » quand elle est réelle : c'est
-souvent elle qu'on compare implicitement.>
-
-## Conséquences
-
-### Positives
-
-- <Ce que la décision rend possible ou plus simple.>
-
-### Négatives et risques assumés
-
-- <Ce qu'elle coûte, contraint ou rend plus difficile. Une décision
-  sans conséquence négative énoncée n'a pas été examinée.>
-
-### Travaux de suivi
-
-- <Tâches, migrations ou vérifications que la décision déclenche,
-  référencées au kanban quand elles deviennent du travail.>
-
-## Références
-
-- <Spec, tâche, convention ou document de contexte concernés,
-  par chemin relatif au projet.>
-- <ADR lié ou remplacé, le cas échéant.>
+- <Spec, issue GitHub, convention ou document concernés, par lien
+  relatif ou référence d'issue.>
+- <ADR lié ou remplacé, le cas échéant : « Remplace ADR-NNNN ».>
+- <Travaux de suivi déclenchés par la décision, tracés en issues
+  GitHub plutôt qu'en liste morte ici.>
 ```
 
 ## Règles de rédaction
@@ -119,11 +136,9 @@ souvent elle qu'on compare implicitement.>
 - **Concis** : un ADR tient en une à deux pages. Ce n'est ni une
   spécification, ni un tutoriel sur la technologie choisie.
 - **Factuel** : contexte vérifiable, options réellement envisagées,
-  conséquences honnêtes. Ne pas réécrire l'histoire après coup pour
-  faire paraître la décision évidente.
-- **Daté et stable** : numéro et date ne changent pas ; le titre dit
-  la décision, pas le problème (« Choisir PostgreSQL pour les données
-  métier », pas « Base de données »).
+  conséquences honnêtes, facteurs de décision explicites.
+- **Daté et stable** : numéro, date et titre ne changent pas après
+  acceptation.
 - **Aucun secret** : ni identifiant, ni jeton, ni URL interne
   sensible ; référencer le document approprié sans en recopier le
   contenu sensible.
@@ -133,12 +148,14 @@ souvent elle qu'on compare implicitement.>
 
 ## Contrôle avant acceptation
 
-- [ ] Statut, date et numéro corrects ; numéro jamais réutilisé.
-- [ ] Contexte factuel, hypothèses marquées comme telles.
+- [ ] Statut, date, décideurs et numéro corrects ; numéro jamais
+      réutilisé ; index `docs/adr/README.md` à jour.
+- [ ] Contexte factuel, hypothèses marquées comme telles, facteurs
+      de décision énoncés.
 - [ ] Au moins deux options comparées, ou l'absence d'alternative
       réelle explicitement justifiée.
-- [ ] Conséquences négatives énoncées, travaux de suivi référencés.
-- [ ] Approbation obtenue selon le mode de décision applicable
-      (convention decision-recording, policy human-in-the-loop).
-- [ ] Enregistrement machine aligné sur `decision-schema` si le
-      projet en tient un.
+- [ ] Conséquences négatives énoncées ; confirmation prévue ou
+      absence assumée ; travaux de suivi tracés en issues.
+- [ ] Approbation obtenue selon le mode de décision du projet
+      (policy human-in-the-loop) ; si l'ADR en remplace un autre,
+      l'ancien est passé en `superseded by` avec lien.

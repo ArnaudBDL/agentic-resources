@@ -5,12 +5,17 @@
 # de ligne, ligne finale. À installer à la racine du projet.
 # Le style de code reste régi par le formateur de chaque stack ;
 # en cas de contradiction, aligner ce fichier sur le formateur.
+#
+# max_line_length est déclaré PAR TYPE de fichier, jamais dans [*] :
+# Prettier lit .editorconfig et en fait son printWidth — une valeur
+# globale reformaterait tout le JS/TS sans décision explicite.
 
 # Ce fichier fait autorité : ne pas chercher de configuration
 # parente au-dessus de la racine du projet.
 root = true
 
 # Socle transversal, tous fichiers texte.
+# Pas de max_line_length ici, volontairement (voir en-tête).
 [*]
 charset = utf-8
 end_of_line = lf
@@ -18,20 +23,21 @@ indent_style = space
 indent_size = 2
 insert_final_newline = true
 trim_trailing_whitespace = true
-# Repère pour le texte rédigé, pas une limite mécanique ;
-# la longueur des lignes de code relève du formateur de stack.
-max_line_length = 100
 
-# Markdown : les espaces de fin de ligne peuvent porter un saut
-# de ligne forcé ; on les tolère plutôt que de les détruire.
+# Markdown : texte rédigé coupé vers 80 caractères pour des diffs
+# lisibles. Les espaces de fin de ligne peuvent porter un saut
+# forcé ; on les tolère plutôt que de les détruire.
 [*.md]
+max_line_length = 80
 trim_trailing_whitespace = false
 
 # YAML : 2 espaces, tabulations interdites par le format.
 [*.{yml,yaml}]
 indent_size = 2
+max_line_length = 100
 
-# JSON : 2 espaces.
+# JSON : 2 espaces. Pas de max_line_length : les données ne se
+# coupent pas à la main.
 [*.json]
 indent_size = 2
 
@@ -41,16 +47,22 @@ indent_size = 2
 
 # JavaScript, TypeScript et frameworks associés : 2 espaces,
 # alignés sur le formateur de l'écosystème (Prettier ou équivalent).
+# max_line_length = off : la largeur des lignes vit dans la
+# configuration du formateur (printWidth), pas ici.
 [*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue,svelte}]
 indent_size = 2
+max_line_length = off
 
-# PHP : 4 espaces, alignés sur le formateur de l'écosystème.
+# PHP : 4 espaces, alignés sur le formateur de l'écosystème
+# (PHP-CS-Fixer / Pint). 120 caractères, repère usuel de l'écosystème.
 [*.php]
 indent_size = 4
+max_line_length = 120
 
-# Python : 4 espaces, alignés sur le formateur de l'écosystème.
+# Python : 4 espaces. 88 caractères, alignés sur Black / Ruff format.
 [*.py]
 indent_size = 4
+max_line_length = 88
 
 # Rust : 4 espaces, alignés sur rustfmt.
 [*.rs]
@@ -76,3 +88,8 @@ indent_size = 2
 # base de données du projet.
 [*.sql]
 indent_size = 2
+
+# Scripts Windows : CRLF, en cohérence avec .gitattributes.
+# L'encodage et l'indentation restent ceux du socle.
+[*.{bat,cmd,ps1}]
+end_of_line = crlf

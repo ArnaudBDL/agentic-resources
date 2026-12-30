@@ -1,0 +1,75 @@
+# .gitattributes de référence — agentic-resources
+#
+# Matérialise conventions/general/formatting.md (fins de ligne) et
+# conventions/general/naming.md (pièges portables) :
+# le dépôt déclare sa politique, Git normalise à l'entrée, quel que
+# soit le réglage core.autocrlf de chaque poste.
+# À installer à la racine du projet, en même temps que .editorconfig.
+#
+# Après installation sur un dépôt existant, renormaliser une fois,
+# en commit isolé : git add --renormalize . puis vérifier le diff.
+
+# Socle : tout fichier texte est stocké en LF dans le dépôt et
+# ressorti en LF, sur tous les systèmes.
+* text=auto eol=lf
+
+# Scripts Windows : CRLF imposé par leur format.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Scripts shell : LF obligatoire, un CRLF casse l'exécution.
+*.sh text eol=lf
+*.bash text eol=lf
+*.zsh text eol=lf
+
+# Fichiers binaires : jamais de conversion de fins de ligne,
+# jamais de diff texte.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.tar binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+*.mp3 binary
+*.mp4 binary
+*.webm binary
+*.sqlite binary
+*.db binary
+
+# Fichiers générés : marqués comme tels pour GitHub (diffs repliés,
+# statistiques de langage honnêtes). On ne les reformate pas à la main.
+# Décommenter selon les verrous réellement présents dans le projet.
+# package-lock.json linguist-generated=true
+# yarn.lock linguist-generated=true
+# pnpm-lock.yaml linguist-generated=true
+# composer.lock linguist-generated=true
+# Cargo.lock linguist-generated=true
+# poetry.lock linguist-generated=true
+
+# Diff lisible par langage : Git sait découper les hunks selon la
+# syntaxe (pilotes xdiff intégrés). Sans effet sur le contenu.
+*.md diff=markdown
+*.php diff=php
+*.py diff=python
+*.rb diff=ruby
+*.rs diff=rust
+*.go diff=golang
+*.css diff=css
+*.html diff=html
+
+# Exports d'archive (git archive) : la méta du dépôt n'a pas à
+# partir dans l'archive livrée. Décommenter si le projet distribue
+# des archives depuis Git.
+# .github export-ignore
+# .gitattributes export-ignore
+# .gitignore export-ignore
