@@ -8,22 +8,30 @@ Le système couvre l'ensemble du cycle de vie logiciel, depuis l'expression du b
 
 Les ressources sont indépendantes des projets, réutilisables entre différentes technologies et sélectionnables selon le contexte technique et les besoins du projet. Elles peuvent être exploitées par plusieurs environnements agentiques compatibles.
 
+## Par où commencer
 
-## Overview
+- **Créer ou reprendre un projet** : [`BOOTSTRAP.md`](BOOTSTRAP.md) donne l'ordre de lecture et le déroulement de l'initialisation — projet vierge (interview de cadrage, plan validé, génération non destructive) ou projet existant (recadrage, consolidation).
+- **Travailler dans ce dépôt** : [`AGENTS.md`](AGENTS.md) donne la carte des familles et les règles de contribution.
+- **Découvrir les ressources** : [`registry/index.yaml`](registry/index.yaml), puis un catalogue par famille. Une ressource qui n'y est pas n'est pas sélectionnable.
+
+Depuis un projet vide dans VS Code, le déclencheur est l'agent `project-init` installé au niveau utilisateur, qui pointe vers le clone local de cette bibliothèque (gabarits dans `templates/copilot/`, procédure dans `BOOTSTRAP.md`).
+
+## Aperçu
 
 Agentic Resources propose une collection structurée de composants réutilisables destinés à l'ingénierie logicielle assistée par IA et aux workflows agentiques.
 
-Le dépôt comprend:
+Le dépôt comprend :
 
-- **Agents** : rôles spécialisés avec des responsabilités, une autonomie et des limites d’intervention.
+- **Agents** : rôles spécialisés avec des responsabilités, une autonomie et des limites d'intervention.
 - **Skills** : compétences techniques ou méthodologiques réutilisables.
-- **Workflows** : processus spécialisés et mécanismes d’orchestration.
+- **Workflows** : processus spécialisés et mécanismes d'orchestration.
 - **Templates** : structures réutilisables de projets et de code.
 - **Schemas** : structures de données et contrats de validation.
 - **Policies** : règles de sécurité, permissions et arbitrage humain.
 - **Registry** : métadonnées permettant la découverte des ressources.
 - **Conventions** : règles communes de conception et de développement.
 
+Seules les familles contenant au moins une ressource sont annoncées ici et dans le registry ; les autres rejoindront le catalogue quand elles seront remplies.
 
 ## Cycle de vie d'un projet
 
@@ -44,19 +52,13 @@ Agentic Resources vise à accompagner l'ensemble du cycle de développement logi
 | 11. Exploitation et reprise | Reprendre ou maintenir le travail | État courant, décisions et tâches restantes |
 | 12. Maintenance | Corriger et faire évoluer le produit | Correctifs, évolutions et historique |
 
-Ces phases constituent un cadre de référence adaptable.
+Ces phases constituent un cadre de référence adaptable. Elles ne doivent pas nécessairement être exécutées de manière strictement séquentielle. Les projets peuvent utiliser uniquement les phases pertinentes, et les livrables peuvent être ajustés selon leur taille, leurs contraintes et leur niveau de maturité.
 
-Elles ne doivent pas nécessairement être exécutées de manière strictement séquentielle.
-
-Le workflow principal coordonne les workflows spécialisés sans dupliquer leurs responsabilités. Il délègue les procédures techniques aux agents, skills, conventions, policies et ressources adaptées au contexte du projet.
-
-Les projets peuvent utiliser uniquement les phases pertinentes. Les livrables peuvent être ajustés selon leur taille, leurs contraintes et leur niveau de maturité.
-
+Le cadrage et l'initialisation sont décrits dans [`BOOTSTRAP.md`](BOOTSTRAP.md) et `workflows/development/project-framing.md`.
 
 ## Responsabilités et autonomie
 
-Le système repose sur une collaboration entre l'utilisateur, les agents IA
-et les ressources agentiques.
+Le système repose sur une collaboration entre l'utilisateur, les agents IA et les ressources agentiques.
 
 ### Responsabilités humaines
 
@@ -89,74 +91,13 @@ Les agents peuvent, dans les limites de leurs autorisations :
 
 Les décisions sont distinguées selon leur nature :
 
-- **Imposées** : décisions déjà validées par l'utilisateur ou obligatoires
-  dans les conventions et policies applicables ;
-- **Autonomes** : décisions courantes, réversibles et conformes aux règles
-  applicables ;
-- **Soumises à confirmation** : décisions présentant plusieurs alternatives
-  significatives ou des conséquences nécessitant une validation ;
-- **Soumises à arbitrage obligatoire** : décisions structurantes,
-  contradictoires ou présentant des risques importants ;
-- **Interdites** : opérations dépassant les permissions disponibles,
-  violant une politique obligatoire ou nécessitant une autorisation
-  spécifique absente.
+- **Imposées** : décisions déjà validées par l'utilisateur ou obligatoires dans les conventions et policies applicables ;
+- **Autonomes** : décisions courantes, réversibles et conformes aux règles applicables ;
+- **Soumises à confirmation** : décisions présentant plusieurs alternatives significatives ou des conséquences nécessitant une validation ;
+- **Soumises à arbitrage obligatoire** : décisions structurantes, contradictoires ou présentant des risques importants ;
+- **Interdites** : opérations dépassant les permissions disponibles, violant une politique obligatoire ou nécessitant une autorisation spécifique absente.
 
-Les agents doivent limiter les sollicitations humaines aux situations
-nécessitant réellement une intervention.
-
-Les décisions importantes doivent être documentées et traçables, avec
-leur contexte, leurs options, leur justification, leur état de validation
-et les ressources ayant contribué à leur prise.
-
-
-## Contexte et continuité des projets
-
-Agentic Resources contient les ressources communes nécessaires au travail des agents IA.
-
-Chaque projet conserve ses propres informations :
-
-- Vision et objectifs.
-- Exigences fonctionnelles.
-- Architecture et technologies.
-- Conventions spécifiques.
-- Décisions validées.
-- Tâches et état d'avancement.
-- Contraintes et critères de réussite.
-- Versions et livrables.
-- Informations sensibles, conservées dans des systèmes appropriés.
-
-Les contrats définissant la structure de ces informations peuvent être partagés dans `schemas/`.
-Seules les familles contenant au moins une ressource sont annoncées ici et dans le registry ; les autres rejoindront le catalogue quand elles seront remplies.
-
-### Reprise du travail
-
-Le système doit permettre de reprendre une session interrompue sans reconstruire manuellement l'ensemble du contexte.
-
-Les agents doivent pouvoir identifier :
-
-1. L'état actuel du projet.
-2. Les décisions déjà validées.
-3. Les tâches terminées.
-4. Les opérations en cours.
-5. Les blocages éventuels.
-6. La prochaine étape à réaliser.
-
-Une opération déjà accomplie ne doit pas être rejouée inutilement.
-
-La reprise doit distinguer :
-
-- les informations permanentes ;
-- les informations temporaires ;
-- les hypothèses ;
-- les faits vérifiés ;
-- les décisions en attente ;
-- les opérations effectivement terminées.
-
-Les informations persistantes propres au projet restent sous la responsabilité de celui-ci.
-
-Les mécanismes de mémoire de `agentic-resources` fournissent les stratégies et formats réutilisables,
-sans contenir les données réelles des projets.
-
+Les agents doivent limiter les sollicitations humaines aux situations nécessitant réellement une intervention. Les règles applicables sont dans `policies/`, notamment `policies/human-in-the-loop.md`.
 
 ## Structure du dépôt
 
@@ -178,59 +119,25 @@ sans contenir les données réelles des projets.
     ├── tools/
     └── workflows/
 
+La carte détaillée des familles est dans [`AGENTS.md`](AGENTS.md).
 
 ## Technologies prises en charge
 
 Les ressources peuvent cibler différentes technologies, notamment :
 
-- Symfony / PHP
+- Symfony / PHP, y compris PHP sans framework
 - Angular / TypeScript
-- Node.js
+- Node.js / Express
+- WordPress
 - Go
 - SQL et systèmes de bases de données
 - Docker et environnements DevOps
 
-Les ressources spécifiques à une technologie coexistent avec des composants génériques et indépendants des technologies.
+Les ressources spécifiques à une technologie coexistent avec des composants génériques et indépendants des technologies. D'autres stacks sont prévues dans l'arborescence et seront remplies progressivement.
 
 ## Découverte des ressources
 
-Les ressources sont conçues pour être découvertes grâce à des métadonnées structurées.
-
-Un agent IA ou un système d'orchestration peut :
-
-1. Identifier les technologies utilisées par le projet.
-2. Analyser la tâche demandée.
-3. Rechercher les ressources compatibles.
-4. Sélectionner les agents, skills, templates et exemples pertinents.
-5. Charger les ressources sélectionnées.
-6. Exécuter la tâche en respectant les conventions du projet.
-
-La découverte et l'exécution des ressources dépendent des capacités de l'environnement IA connecté.
-
-## Principes de conception
-
-- **Modularité** : Chaque ressource doit pouvoir être maintenue indépendamment.
-- **Réutilisabilité** : Les ressources doivent pouvoir être exploitées dans plusieurs projets.
-- **Extensibilité** : De nouvelles technologies et fonctionnalités peuvent être ajoutées.
-- **Découvrabilité** : Les ressources doivent disposer de métadonnées descriptives.
-- **Interopérabilité** : Éviter les dépendances inutiles envers un fournisseur d'IA particulier.
-- **Gestion des versions** : Suivre les modifications et les évolutions avec Git.
-- **Sécurité** : Appliquer des permissions explicites et des limites opérationnelles.
-
-### Chargement et validation
-
-Le registre constitue le point d'entrée de la découverte des ressources.
-
-Il permet de référencer leurs identifiants, capacités, technologies, dépendances, chemins et états de disponibilité.
-
-La sélection doit tenir compte :
-
-- De la nature de la tâche.
-- Du contexte du projet.
-- Des technologies utilisées.
-- Des conventions et policies applicables.
-- Des dépendances entre ressources.
-- Du statut et de la maturité des ressources.
+Les ressources sont conçues pour être découvertes grâce à des métadonnées structurées. Le registre constitue le point d'entrée : il référence identifiants, capacités, technologies, dépendances, chemins et états de disponibilité.
 
 Le registre distingue notamment :
 
@@ -238,110 +145,30 @@ Le registre distingue notamment :
 - **La maturité** : `experimental`, `validated`, `stable`.
 - **La disponibilité** : possibilité réelle de charger et d'utiliser la ressource dans l'environnement courant.
 
-La découverte ne garantit pas l'exécution.
+La sélection tient compte de la tâche, du contexte du projet, des technologies, des conventions et policies applicables, des dépendances et de la maturité. La découverte ne garantit pas l'exécution : un mécanisme de chargement compatible avec l'environnement IA doit permettre d'accéder effectivement aux ressources sélectionnées. Pour Copilot dans VS Code, voir `conventions/general/copilot-projection.md` et `templates/copilot/`.
 
-Un mécanisme de chargement compatible avec l'environnement IA doit permettre d'accéder effectivement aux ressources sélectionnées.
+## Principes de conception
 
-Les incohérences peuvent être vérifiées par l'environnement agentique
-consommateur ou par les moyens de validation dont il dispose. Le registre
-ne garantit pas à lui seul que les ressources ont été chargées ou validées.
+- **Modularité** : chaque ressource doit pouvoir être maintenue indépendamment.
+- **Réutilisabilité** : les ressources doivent pouvoir être exploitées dans plusieurs projets.
+- **Extensibilité** : de nouvelles technologies et fonctionnalités peuvent être ajoutées.
+- **Découvrabilité** : les ressources doivent disposer de métadonnées descriptives.
+- **Interopérabilité** : éviter les dépendances inutiles envers un fournisseur d'IA particulier.
+- **Gestion des versions** : suivre les modifications et les évolutions avec Git.
+- **Sécurité** : appliquer des permissions explicites et des limites opérationnelles.
 
-Les environnements doivent distinguer :
+## Contexte et continuité des projets
 
-- le contexte stable du projet ;
-- les décisions validées ;
-- l'état d'exécution ;
-- les tâches terminées ;
-- les opérations en cours ;
-- les prochaines actions ;
-- les informations temporaires ;
-- les informations sensibles.
+Agentic Resources contient les ressources communes nécessaires au travail des agents IA. Chaque projet conserve ses propres informations : vision, exigences, architecture, décisions validées, tâches, contraintes, versions et informations sensibles conservées dans des systèmes appropriés.
 
-Le contexte réel appartient au projet. Les schémas, workflows,
-mécanismes de mémoire et règles de reprise restent dans
-`agentic-resources`.
+Le système doit permettre de reprendre une session interrompue sans reconstruire manuellement l'ensemble du contexte : état actuel, décisions validées, tâches terminées, opérations en cours, blocages et prochaine étape. Une opération déjà accomplie ne doit pas être rejouée inutilement.
 
-
-## Exemple d'utilisation
-
-Un utilisateur souhaite créer une application web permettant de consulter un catalogue de missions spatiales.
-
-### 1. Expression du besoin
-
-L'utilisateur présente son idée et ses objectifs.
-
-Un agent d'analyse mène un entretien de cadrage pour identifier les fonctionnalités, utilisateurs, contraintes et priorités.
-
-### 2. Conception
-
-Les agents spécialisés proposent une architecture et les technologies adaptées.
-
-Les décisions structurantes sont soumises à validation humaine.
-
-### 3. Sélection des ressources
-
-Le système consulte le registre et sélectionne les ressources nécessaires :
-
-- Agents d'architecture et de développement.
-- Skills correspondant aux technologies.
-- Conventions de développement.
-- Templates de projet.
-- Workflows de développement et de validation.
-- Policies de sécurité et de qualité.
-
-### 4. Initialisation et développement
-
-Les agents préparent le projet, configurent son environnement et développent les fonctionnalités validées.
-
-Ils appliquent les conventions communes et les éventuelles règles spécifiques au projet.
-
-### 5. Vérification
-
-Les tests, revues et évaluations permettent de vérifier la conformité des résultats.
-
-Les anomalies sont corrigées ou signalées selon leur gravité.
-
-### 6. Livraison
-
-Après les validations nécessaires, les agents préparent la version livrable et sa documentation.
-
-Les opérations de publication ou de déploiement sont réalisées uniquement lorsque l'environnement dispose des permissions appropriées.
-
-### 7. Continuité
-
-Les décisions, tâches et résultats sont conservés dans le contexte du projet.
-
-Une session ultérieure peut reprendre le travail à partir de son dernier état valide.
-
-Cet exemple décrit le fonctionnement cible. Sa réalisation dépend des agents, ressources, mécanismes de chargement et outils effectivement disponibles.
-
+Les mécanismes de mémoire de `agentic-resources` fournissent les stratégies et formats réutilisables, sans contenir les données réelles des projets.
 
 ## État du projet
 
-Agentic Resources est en cours de construction.
-
-Le dépôt constitue actuellement une bibliothèque évolutive de ressources agentiques.
+Agentic Resources est en cours de construction. Le dépôt constitue actuellement une bibliothèque évolutive de ressources agentiques, dont les ressources sont en statut `draft` et maturité `experimental` tant qu'elles n'ont pas été validées en usage réel.
 
 Son objectif à terme est de permettre leur découverte, leur sélection, leur chargement, leur validation et leur utilisation coordonnée dans des processus complets d'ingénierie logicielle.
 
-Les fonctionnalités suivantes seront consolidées progressivement :
-
-- Catalogue central des ressources.
-- Contrats de contexte et de décision.
-- Workflows couvrant le cycle de vie logiciel.
-- Mécanismes de chargement des ressources.
-- Collaboration et arbitrage humain.
-- Gestion de la mémoire et reprise des sessions.
-- Validation automatisée des ressources.
-- Évaluations de bout en bout.
-
 La présence d'une ressource dans le dépôt ne garantit pas qu'elle soit immédiatement exploitable par tous les environnements IA.
-
-Les contrats suivants sont désormais requis pour faire fonctionner le système de bout en bout :
-
-- le contrat du contexte projet ;
-- le contrat des décisions ;
-- le contrat du checkpoint ;
-- le chargement des ressources ;
-- la reprise d'un workflow ;
-- la validation automatique des registres.
