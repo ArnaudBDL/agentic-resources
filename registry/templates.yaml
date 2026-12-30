@@ -1435,6 +1435,14 @@ resources:
       Starter template for a bibliothèque go project: imposed project root and
       architecture, version placeholders chosen at framing interview, minimal
       skeleton with smoke test. Draft, untested.
+      Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
+      Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
+      Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
+      Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
+      Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
+      Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
+      Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
+      Icon component (decorative/action/active, Tabler Icons by default, $icon-* tokens); SOLID/DRY/SCSS best practices.
     path: templates/projects/library/go/README.md
     tags:
       - starter

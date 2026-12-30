@@ -1,0 +1,37 @@
+<!-- Composant partagé : icône (convention librairie d'icônes).
+     Une seule bibliothèque principale par projet, Tabler Icons
+     par défaut ; SVG inline, imports ciblés, jamais de police
+     d'icônes si le build permet le SVG. Remplacer le <svg>
+     d'exemple par l'icône de la librairie choisie, en gardant
+     classes et attributs d'accessibilité.
+     - Décorative (texte voisin présent) : aria-hidden="true",
+       focusable="false".
+     - Action : le bouton/lien porte aria-label ; jamais
+       d'icône seule sans texte ni aria-label.
+     - État actif : variante filled quand la librairie le
+       permet, en plus d'aria-current. -->
+
+<!-- Décorative, à côté d'un libellé visible -->
+<a class="c-icon-link" href="/">
+  <svg class="c-icon" aria-hidden="true" focusable="false"
+       viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round"
+       stroke-linejoin="round"><!-- icône outline --></svg>
+  <span>Accueil</span>
+</a>
+
+<!-- Action seule : libellé accessible sur le contrôle -->
+<button class="c-icon-button" type="button" aria-label="Rechercher">
+  <svg class="c-icon" aria-hidden="true" focusable="false"
+       viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round"
+       stroke-linejoin="round"><!-- icône outline --></svg>
+</button>
+
+<!-- Actif (navigation) : filled + aria-current + libellé -->
+<a class="c-icon-link is-active" href="/" aria-current="page">
+  <svg class="c-icon c-icon--filled" aria-hidden="true"
+       focusable="false" viewBox="0 0 24 24"
+       fill="currentColor"><!-- icône filled --></svg>
+  <span>Accueil</span>
+</a>

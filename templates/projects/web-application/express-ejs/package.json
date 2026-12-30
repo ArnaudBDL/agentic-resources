@@ -13,7 +13,8 @@
     "express": "<version>",
     "ejs": "<version>",
     "express-session": "<version>",
-    "dotenv": "<version>"
+    "dotenv": "<version>",
+    "@tabler/icons": "<version>"
   },
   "devDependencies": { "sass": "<version>" }
 }

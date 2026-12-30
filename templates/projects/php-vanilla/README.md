@@ -104,6 +104,24 @@ moment de la création, puis les verrouiller dans le projet créé
 - `.env.example` — clés **vides** uniquement ; le vrai `.env`
   reste hors dépôt.
 
+- **Icônes** : question à l'initialisation si le brief est muet,
+  **Tabler Icons en principale par défaut** (Remix Icon, Lucide,
+  Phosphor en alternatives selon le style ; note licence Remix :
+  licence propre depuis v4.9, usage logo interdit, ≤ 4.8 Apache
+  2.0). Une seule bibliothèque principale, SVG plutôt que police
+  quand le build le permet, imports ciblés, jetons SCSS
+  `$icon-*`, outline inactif / filled actif, décorative
+  `aria-hidden`, action avec `aria-label`, jamais d'icône seule
+  sans texte. Convention : `conventions/general/icon-library.md`.
+- **Principes de code** : SOLID et DRY sans dogme (règle de
+  trois, source unique de vérité), bonnes pratiques SCSS —
+  `conventions/general/code-principles.md`.
+  Déclinaison : pas de manifeste front imposé — placeholder
+  `"@tabler/icons": "<version>"` dans le `package.json` front
+  créé à l'initialisation si Vite/Webpack est retenu, sinon SVG
+  sources dans `assets/icons/` inclus en inline par un composant
+  `views/components/icon/` ; `composer.json` inchangé.
+
 ## Règles non négociables
 
 1. Toute URL interne est générée par le nom de route
@@ -134,6 +152,8 @@ base de données démarrable, compose par environnement, ou écart
 explicite signalé ; workflow CI/CD GitHub Actions présent), admin
 nécessaire ou non, navigation mobile (offcanvas seul par défaut,
 barre basse seule, ou les deux selon le type d'application),
+librairie d'icônes (Tabler Icons par défaut, Remix Icon / Lucide /
+Phosphor en alternatives selon le style),
 compte utilisateur ou non et champs du formulaire
 de création de compte (voir le template compagnon `user-account/`),
 version API publique/admin avec documentation OpenAPI (upload

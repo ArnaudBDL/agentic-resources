@@ -106,6 +106,25 @@ partie barre basse si offcanvas seul. Styles :
 Administration WordPress : navigation native du cœur, pas de barre
 basse ajoutée.
 
+## Icônes et principes de code
+
+Question à l'initialisation si le brief est muet : **Tabler
+Icons en principale par défaut** (Remix Icon — licence propre
+depuis v4.9, usage logo interdit, ≤ 4.8 Apache 2.0 —, Lucide,
+Phosphor en alternatives selon le style). Une seule
+bibliothèque principale pour le thème, SVG plutôt que police
+quand le build le permet, imports ciblés, jetons SCSS
+`$icon-*`, outline inactif / filled actif, décorative
+`aria-hidden`, action avec `aria-label`, jamais d'icône seule
+sans texte ; logos de marques : droits vérifiés, jamais comme
+logo du produit. Déclinaison : placeholder
+`"@tabler/icons": "<version>"` dans le `package.json` du thème
+créé à l'initialisation, SVG utilisés dans
+`web/app/themes/mon-theme/assets/icons/`, inclus en inline dans
+les parties de thème. Conventions :
+`conventions/general/icon-library.md`, et SOLID/DRY/SCSS sans
+dogme : `conventions/general/code-principles.md`.
+
 ## Versions : contraintes larges, épinglage à l'interview
 
 Le `composer.json` et le `.wp-env.json` de ce gabarit portent des
@@ -231,6 +250,9 @@ Avant production :
 - [ ] Navigation mobile tranchée à l'initialisation (offcanvas
       seul par défaut, barre basse seule, ou les deux) et parties
       de thème incluses en conséquence
+- [ ] Librairie d'icônes tranchée à l'initialisation (Tabler par
+      défaut), dépendance placeholder remplacée par la version
+      choisie, une seule bibliothèque principale
 - [ ] Templates testés (mobile/tablette/desktop), clavier WCAG 2.2 AA,
       cas limites de contenu
 - [ ] Procédure de déploiement écrite, retour arrière possible,

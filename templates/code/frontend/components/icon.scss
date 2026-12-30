@@ -1,0 +1,36 @@
+@use '../styles/variables' as *;
+
+// Icône : taille et trait par jetons, couleur héritée
+// (currentColor) sauf jeton d'état explicite.
+.c-icon {
+  flex: none;
+  width: $icon-size-md;
+  height: $icon-size-md;
+  stroke-width: $icon-stroke;
+
+  &--sm { width: $icon-size-sm; height: $icon-size-sm; }
+  &--lg { width: $icon-size-lg; height: $icon-size-lg; }
+  &--filled { stroke: none; }
+}
+
+.c-icon-link,
+.c-icon-button {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  color: inherit;
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+.c-icon-button {
+  justify-content: center;
+  min-width: $touch-target;
+  min-height: $touch-target;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}

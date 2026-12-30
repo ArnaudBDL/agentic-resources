@@ -36,6 +36,7 @@ frontend/
     alert.html / alert.scss
     modal.html / modal.scss
     accordion.html / accordion.scss
+    icon.html / icon.scss          # icône décorative/action/active
 ```
 
 Breadcrumb, drawer, loader et carousel relèvent de la même
@@ -51,6 +52,20 @@ focus piégé puis rendu au bouton) et, selon l'application,
 safe-area, marge basse du contenu). Choix à l'initialisation ou
 selon le type d'application ; les deux peuvent coexister (barre
 basse = principal, offcanvas = reste).
+
+**Icônes** (convention librairie d'icônes) : une seule
+bibliothèque principale par projet, **Tabler Icons par défaut**
+(Remix Icon, Lucide, Phosphor en alternatives selon le style),
+SVG plutôt que police quand le build le permet, imports ciblés.
+Composant de référence `components/icon.html` / `icon.scss` :
+décorative `aria-hidden`, action avec `aria-label`, jamais
+d'icône seule sans texte, filled pour l'état actif quand la
+librairie le permet, tailles/trait en jetons `$icon-*`.
+
+**Principes de code** : SOLID et DRY sans dogme, bonnes
+pratiques SCSS (jetons, partials, imbrication limitée, nommage
+par rôle, pas de valeurs en dur répétées, ordre des imports) —
+`conventions/general/code-principles.md`.
 
 ## Conventions des snippets
 
@@ -104,6 +119,8 @@ basse = principal, offcanvas = reste).
   que le laisser mort.
 - Navigation mobile : offcanvas seul (défaut), barre basse
   seule, ou les deux, selon le type d'application.
+- Librairie d'icônes : Tabler (défaut), Remix Icon, Lucide ou
+  Phosphor selon le style ; version choisie à l'interview.
 - Identité visuelle : jetons de `_variables.scss`.
 - Niveau d'accessibilité visé dans les exigences non
   fonctionnelles du projet.

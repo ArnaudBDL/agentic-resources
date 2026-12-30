@@ -97,6 +97,24 @@ assets/styles/app.scss  assets/scripts/mobile-nav.js
 - Docker : un fichier compose complet par environnement (dev, test, prod),
   pas de compose de base bricolé par surcharges successives.
 
+- **Icônes** : question à l'initialisation si le brief est muet,
+  **Tabler Icons en principale par défaut** (Remix Icon, Lucide,
+  Phosphor en alternatives selon le style ; note licence Remix :
+  licence propre depuis v4.9, usage logo interdit, ≤ 4.8 Apache
+  2.0). Une seule bibliothèque principale, SVG plutôt que police
+  quand le build le permet, imports ciblés, jetons SCSS
+  `$icon-*`, outline inactif / filled actif, décorative
+  `aria-hidden`, action avec `aria-label`, jamais d'icône seule
+  sans texte. Convention : `conventions/general/icon-library.md`.
+- **Principes de code** : SOLID et DRY sans dogme (règle de
+  trois, source unique de vérité), bonnes pratiques SCSS —
+  `conventions/general/code-principles.md`.
+  Déclinaison : placeholder `"@tabler/icons": "<version>"` dans
+  le manifeste front retenu à l'initialisation (AssetMapper/
+  importmap ou npm selon le bundler choisi) ; SVG utilisés dans
+  `assets/icons/`, inclus en inline depuis
+  `templates/components/icon/`.
+
 ## Commandes (à adapter après choix des versions)
 
 ```bash
@@ -112,6 +130,8 @@ php bin/phpunit        # tests
 - Outil de build front et bibliothèque UI éventuelle.
 - Navigation mobile : offcanvas seul (défaut), barre basse seule,
   ou les deux, selon le type d'application ?
+- Librairie d'icônes : Tabler Icons (défaut), Remix Icon, Lucide
+  ou Phosphor selon le style ? Une seule principale par projet.
 - Genre demandé ou non ; emplacement du mémo dans les e-mails.
 - Envoi d'e-mails, file d'attente et stockage de fichiers selon besoin.
 

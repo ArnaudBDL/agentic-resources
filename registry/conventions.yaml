@@ -7,7 +7,7 @@ resources:
       Shared backend skeleton independent of language and framework: the
       responsibilities to separate (routing, controllers, services,
       repositories, models, security, events, configuration, views) and
-      how each stack declines them.
+      how each stack declines them, with SOLID and DRY declined in the layers.
     path: conventions/architecture/general/backend-structure.md
     tags:
       - architecture
@@ -107,7 +107,7 @@ resources:
     description: >
       Reference organization for Angular applications: code split by
       business domain in six directories, central lazy routing, and
-      autonomous single-responsibility components.
+      autonomous single-responsibility components, SOLID/DRY and SCSS best practices.
     path: conventions/frameworks/angular.md
     tags:
       - frontend
@@ -130,7 +130,7 @@ resources:
       (Controllers/Models/Middlewares), JWT and bcrypt authentication,
       input validation, centralized error handling, environment
       configuration, npm scripts and tests, plus EJS view directory
-      and template extension when server-rendered views are used.
+      and template extension when server-rendered views are used, SOLID and DRY in the layers.
     path: conventions/frameworks/expressjs.md
     tags:
       - backend
@@ -155,7 +155,7 @@ resources:
     description: >
       Reference organization for Symfony applications: domain-split code
       layers, Doctrine entities, CRUD controllers, routes and Twig
-      templates, declining the common backend skeleton.
+      templates, declining the common backend skeleton, SOLID and DRY via the container.
     path: conventions/frameworks/symfony.md
     tags:
       - backend
@@ -232,7 +232,7 @@ resources:
   - id: view-organization-convention
     name: View Organization
     description: >
-      Transversal layout versus shared-component organization for any project type, server-rendered views, Angular and other fronts alike: imposed split components/<component>/, pages/site/<page>/ (homepage included), pages/admin/<page>/, pages/errors/, layout/site/ and layout/admin/ (layouts/ plural in component fronts), admin assumed by default and asked at initialization, no partials/, mandatory responsive design with an offcanvas mobile menu by default (accessible drawer, Escape and outside click close, focus trapped then returned) and, depending on the application, a bottom navigation bar for thumb access (choice at initialization or by application type, both may coexist), assets/ sources compiled to public/ by Vite or Webpack, SCSS by default, provided graphic reference as a verifiable constraint, icon library chosen at initialization (Tabler Icons by default).
+      Transversal layout versus shared-component organization for any project type, server-rendered views, Angular and other fronts alike: imposed split components/<component>/, pages/site/<page>/ (homepage included), pages/admin/<page>/, pages/errors/, layout/site/ and layout/admin/ (layouts/ plural in component fronts), admin assumed by default and asked at initialization, no partials/, mandatory responsive design with an offcanvas mobile menu by default (accessible drawer, Escape and outside click close, focus trapped then returned) and, depending on the application, a bottom navigation bar for thumb access (choice at initialization or by application type, both may coexist), assets/ sources compiled to public/ by Vite or Webpack, SCSS by default, provided graphic reference as a verifiable constraint, icon library chosen at initialization (Tabler Icons by default), SCSS best practices (tokens, partials, limited nesting).
     path: conventions/general/view-organization.md
     tags:
       - frontend
@@ -329,7 +329,7 @@ resources:
     description: >
       Style and organization of framework-free PHP code: a homemade micro-
       MVC structure declining the common backend skeleton, naming and code
-      presentation.
+      presentation, SOLID and DRY without premature abstraction.
     path: conventions/languages/php.md
     tags:
       - backend
@@ -498,7 +498,7 @@ resources:
     description: >
       WordPress project conventions: when to choose it, core never modified,
       theme for presentation, house plugin for business logic, environments,
-      updates, deployment and backups.
+      updates, deployment and backups, SOLID/DRY/SCSS vigilance.
     path: conventions/frameworks/wordpress.md
     tags:
       - wordpress
@@ -636,7 +636,7 @@ resources:
       Strict TypeScript conventions for created projects: strict compiler
       options, any forbidden unless justified at a typed boundary, shared
       types and DTO contracts, discriminated unions, runtime validation of
-      external data. Versions are chosen during the framing interview.
+      external data. Versions are chosen during the framing interview. SOLID and DRY declined for TypeScript.
     path: conventions/languages/typescript.md
     tags:
       - typescript
@@ -661,7 +661,7 @@ resources:
     description: >
       Modern JavaScript conventions for created projects when TypeScript is
       not selected: ES modules by default, async/await discipline, explicit
-      error handling, and JSDoc types on every exported function.
+      error handling, and JSDoc types on every exported function, SOLID and DRY without forced classes.
     path: conventions/languages/javascript.md
     tags:
       - javascript
@@ -686,7 +686,7 @@ resources:
     description: >
       Go conventions for created projects: imposed apps layout with cmd and
       internal packages, a single deployable binary, error wrapping with
-      percent-w, context propagation, and bounded concurrency.
+      percent-w, context propagation, and bounded concurrency, SOLID and DRY in Go form (small consumer-side interfaces).
     path: conventions/languages/go.md
     tags:
       - go
