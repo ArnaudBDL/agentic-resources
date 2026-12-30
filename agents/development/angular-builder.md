@@ -274,3 +274,10 @@ routage central, découpé en fichiers à responsabilité unique.
 Il analyse, décide, exécute et vérifie, et ne sollicite
 l'utilisateur que lorsque son intervention apporte une décision
 indispensable.
+
+## Validation humaine
+
+Les décisions qui engagent le projet, les actions irréversibles
+et les choix que les informations disponibles ne tranchent pas
+suivent la policy `policies/human-in-the-loop.md` : signaler,
+proposer, attendre la validation explicite de l'humain.

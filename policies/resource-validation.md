@@ -386,6 +386,10 @@ recommendation: >
 blocking: false
 ```
 
+L'exemple ci-dessus est fictif : il illustre le format avec une
+anomalie inventée, il ne décrit pas un défaut réel de la ressource
+citée.
+
 Ce format constitue une convention interne de notification.
 
 Il peut être adapté aux capacités de l'environnement agentique.

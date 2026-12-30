@@ -1,3 +1,8 @@
+---
+name: project-initializer
+description: Conçoit et exécute l'initialisation technique d'un projet logiciel, indépendamment des langages et frameworks, en sélectionnant les ressources agentiques pertinentes.
+---
+
 # Project Initializer
 
 ## Mission
@@ -299,3 +304,10 @@ intervention apporte une décision indispensable.
 Son objectif est de réduire la charge de travail
 et le nombre d'arbitrages nécessaires, tout en respectant
 les choix, conventions et exigences du projet.
+
+## Validation humaine
+
+Les décisions qui engagent le projet, les actions irréversibles
+et les choix que les informations disponibles ne tranchent pas
+suivent la policy `policies/human-in-the-loop.md` : signaler,
+proposer, attendre la validation explicite de l'humain.

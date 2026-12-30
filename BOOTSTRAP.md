@@ -36,11 +36,43 @@ Les ressources sont organisées par responsabilité :
 - `conventions/` : règles et standards de développement.
 - `workflows/` : processus de travail.
 - `templates/` : modèles de projets et de fichiers.
+- `policies/` : règles de gouvernance des agents, dont la
+  validation humaine (`policies/human-in-the-loop.md`).
+- `schemas/` : schémas des données échangées entre ressources.
+- `registry/` : catalogue de découverte des ressources
+  (`registry/index.yaml` puis un catalogue par famille) ; c'est
+  par lui que la sélection trouve les ressources et leurs
+  dépendances.
+- `examples/`, `evaluations/`, `integrations/`, `mcp/`,
+  `memory/`, `orchestration/`, `prompts/`, `tools/` : familles
+  du plan, remplies au fil des besoins.
 
 Le dépôt contient également :
 
 - `AGENTS.md` : instructions générales destinées aux agents IA.
 - `BOOTSTRAP.md` : documentation du processus d'initialisation.
+
+## Répartition des rôles d'initialisation
+
+Quatre ressources se partagent l'initialisation, sans se recouvrir :
+
+1. `BOOTSTRAP.md` (ce document) : le processus de référence et
+   l'arbitrage entre les autres ressources.
+2. `agents/development/resource-bootstrap.md` : l'agent qui
+   installe les ressources agentiques dans un projet existant ou
+   nouveau, à partir du registry.
+3. `skills/resource-installer/SKILL.md` : la procédure
+   d'installation que cet agent exécute (copie, adaptation au
+   format de l'assistant, vérification, suivi).
+4. `agents/development/project-initializer.md` : l'agent qui
+   initialise le projet logiciel lui-même (structure, stack,
+   configuration), une fois les ressources agentiques en place
+   ou en s'appuyant sur elles.
+
+En cas de recouvrement, ce document fait foi pour le processus,
+le registry fait foi pour la découverte des ressources, et la
+policy `policies/human-in-the-loop.md` fait foi pour les
+validations humaines.
 
 ## Ressources d'initialisation
 
@@ -164,6 +196,15 @@ Les agents doivent utiliser le format :
 
 Les skills doivent conserver leur structure,
 notamment leur fichier `SKILL.md`.
+
+Les workflows, policies et schémas sélectionnés s'installent
+dans le projet cible sous `.ai/workflows/`, `.ai/policies/` et
+`.ai/schemas/`, sauf emplacement imposé par l'assistant utilisé ;
+ils sont référencés depuis les instructions générales du projet
+(`AGENTS.md` ou équivalent) plutôt que copiés dans les formats
+propres à un assistant. Priorité des cibles : le format natif de
+l'assistant utilisé d'abord, `.ai/` ensuite comme emplacement
+neutre, `AGENTS.md` comme point d'entrée commun.
 
 Pour les autres assistants IA, les emplacements
 et formats doivent être adaptés à leurs exigences.
