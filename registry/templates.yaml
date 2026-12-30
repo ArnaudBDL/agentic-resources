@@ -399,3 +399,38 @@ resources:
       - specifications-convention
     status: draft
     maturity: experimental
+  - id: project-documentation-template
+    name: Project Documentation Templates
+    description: >
+      Chapter templates for the numbered project documentation plan,
+      conditional by project.
+    path: templates/documentation/technical/project-documentation/README.md
+    tags:
+      - template
+      - documentation
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - documentation-convention
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental
+  - id: troubleshooting-runbook-template
+    name: Troubleshooting Runbook Template
+    description: >
+      Operations runbook template: symptom, diagnosis, resolution,
+      prevention and escalation, with generic placeholders.
+    path: templates/documentation/technical/troubleshooting-runbook.md
+    tags:
+      - template
+      - documentation
+      - operations
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - documentation-convention
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental

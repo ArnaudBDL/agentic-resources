@@ -409,3 +409,20 @@ resources:
       - pre-commit-secret-scan-skill
     status: draft
     maturity: experimental
+  - id: documentation-convention
+    name: Documentation
+    description: >
+      Numbered project documentation plan 00 to 19 plus 99: chapter roles,
+      chapter structure, update rules and what never belongs in
+      documentation.
+    path: conventions/general/documentation.md
+    tags:
+      - documentation
+      - general
+    technologies: []
+    capabilities:
+      - documentation
+    dependencies:
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental

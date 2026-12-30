@@ -317,3 +317,22 @@ resources:
       - task-schema
     status: draft
     maturity: experimental
+  - id: project-documentation-skill
+    name: Project Documentation
+    description: >
+      Generates and updates project documentation chapter by chapter from
+      code and context, without inventing facts or exposing secrets.
+    path: skills/methodology/project-documentation/SKILL.md
+    tags:
+      - methodology
+      - documentation
+    technologies: []
+    capabilities:
+      - project-documentation
+    dependencies:
+      - documentation-convention
+      - project-documentation-template
+      - secrets-hygiene-policy
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
