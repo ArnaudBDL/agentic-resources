@@ -422,3 +422,31 @@ resources:
       - view-organization-convention
     status: draft
     maturity: experimental
+
+  - id: express-api-skill
+    name: Express API
+    description: >
+      Creates a Node/Express API in Controllers/Models/Middlewares
+      layers or adds a resource to one: routes, input validation,
+      JWT and bcrypt authentication with unique email login,
+      centralized error handling, environment configuration without
+      committed values, npm scripts and tests.
+    path: skills/backend/nodejs/express-api/SKILL.md
+    tags:
+      - backend
+      - nodejs
+      - expressjs
+      - api
+    technologies:
+      - nodejs
+      - expressjs
+    capabilities:
+      - express-api
+    dependencies:
+      - expressjs-convention
+      - nodejs-backend-structure-convention
+      - authentication-convention
+      - user-identity-convention
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental

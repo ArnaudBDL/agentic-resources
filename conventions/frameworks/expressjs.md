@@ -1,15 +1,263 @@
 # Express.js
 
+Statut : draft / experimental.
+
 ## Périmètre et renvois
 
-Cette note couvre uniquement les vues EJS d'Express (répertoire
-et extension) ; ce n'est pas une convention de framework complète.
-Pour la structure backend Node.js, voir
-`conventions/architecture/nodejs/backend-structure.md` ; pour
-l'organisation des vues en général, voir
-`conventions/general/view-organization.md`.
+Cette convention couvre les applications Express.js, en particulier
+les API HTTP/JSON : couches, authentification, validation, erreurs,
+sécurité de base, configuration, tests et journalisation. La section
+« Vues EJS » en fin de document couvre le rendu de vues côté serveur
+lorsqu'il est utilisé.
 
-## Répertoire des vues
+Renvois (ne pas dupliquer leur contenu ici) :
+
+- structure backend Node.js générique :
+  `conventions/architecture/nodejs/backend-structure.md` ;
+- identité et authentification (login = adresse e-mail unique,
+  cycle de vie du compte) : `conventions/identity/authentication.md`
+  et `conventions/identity/user.md` ;
+- mémo anti-phishing (champ de l'entité User) :
+  `conventions/identity/anti-phishing-memo.md` ;
+- organisation des vues en général :
+  `conventions/general/view-organization.md` ;
+- flux Git (branche par feature, merge dans `dev`, `main` =
+  publication) : `conventions/general/git-workflow.md`.
+
+Les versions de Node.js et des dépendances sont choisies à
+l'interview de cadrage du projet ; cette convention n'en fige aucune.
+
+## Couches et casse des répertoires
+
+Pour un **nouveau projet**, les répertoires de couches sous `src/`
+prennent la forme capitalisée :
+
+```text
+project-root/
+├── server.js
+├── src/
+│   ├── app.js
+│   ├── Routes/
+│   ├── Controllers/
+│   ├── Middlewares/
+│   ├── Validators/
+│   ├── Services/
+│   ├── Models/
+│   └── Utils/
+├── views/        (si rendu de vues)
+└── public/       (si ressources statiques)
+```
+
+Dans un **projet existant**, préserver la casse et l'organisation
+déjà établies (par exemple les formes minuscules `routes/`,
+`controllers/`, `middleware/` de la structure générique) : ne jamais
+renommer les répertoires au passage d'une fonctionnalité.
+
+Ne créer que les couches réellement utilisées. Responsabilités :
+
+- `Routes/` : déclare chemins et méthodes HTTP, branche middlewares
+  et contrôleurs. Transport HTTP uniquement, aucune règle métier.
+- `Controllers/` : lit la requête validée, appelle le service,
+  prépare la réponse (code HTTP, corps). Pas de logique métier ni
+  de requêtes de persistance directes.
+- `Middlewares/` : traitements transversaux du cycle HTTP —
+  authentification, autorisation, validation, limitation de débit,
+  gestion d'erreurs.
+- `Validators/` : schémas de validation et de normalisation des
+  entrées, un par ressource ou par opération.
+- `Services/` : opérations métier et coordination de cas
+  d'utilisation, sans dépendance aux objets `req`/`res` lorsque
+  c'est évitable.
+- `Models/` : modèles de persistance ou du domaine, selon la
+  bibliothèque choisie au cadrage ; préciser dans le projet ce que
+  « model » y désigne et ne pas confondre modèle métier et accès
+  aux données.
+- `Utils/` : uniquement des utilitaires techniques ciblés et
+  nommés par leur rôle (formatage, pagination…). Jamais de
+  fourre-tout métier : une responsabilité identifiable va dans un
+  service.
+
+Une même règle ne vit qu'à un endroit : pas de validation dupliquée
+entre middleware et contrôleur, pas d'autorisation recopiée dans
+chaque service.
+
+## `app.js` exporté, `server.js` qui écoute
+
+- `src/app.js` configure et assemble l'application (middlewares,
+  routes, 404, middleware d'erreur en dernier) et **exporte**
+  l'application sans ouvrir de port.
+- `server.js`, à la racine, charge la configuration, prépare les
+  dépendances (connexion base de données…) et démarre l'écoute HTTP
+  sur le port configuré. Aucune logique métier.
+- Les tests d'intégration HTTP importent l'app exportée et la
+  frappent sans démarrer le serveur réel.
+
+## Authentification et mots de passe
+
+- Le login est l'adresse e-mail, unique (voir
+  `conventions/identity/authentication.md`). Normaliser l'e-mail
+  (minuscules, espaces retirés) avant stockage et avant recherche.
+- Authentification API par JWT :
+  - access token à durée de vie courte, transmis en
+    `Authorization: Bearer <token>` ;
+  - refresh token seulement si le projet en a besoin (durée,
+    rotation, révocation et mode de stockage tranchés au cadrage) ;
+  - secrets de signature hors dépôt, fournis par variables
+    d'environnement, distincts par environnement ;
+  - payload minimal : identifiant utilisateur et claims nécessaires,
+    jamais de données sensibles (mot de passe, mémo anti-phishing…).
+- Mots de passe hachés avec **bcrypt** (coût choisi au cadrage),
+  jamais stockés ni journalisés en clair, jamais renvoyés dans une
+  réponse — le champ de hash est exclu de toute sérialisation.
+- Le mémo anti-phishing est un champ de l'entité User, défini par
+  `conventions/identity/anti-phishing-memo.md` : l'appliquer tel
+  quel, ne pas le redéfinir ici, et ne jamais l'exposer dans une
+  réponse API publique.
+- Réponses d'authentification indiscernables : un login refusé ne
+  dit pas si l'e-mail existe ou si le mot de passe est faux.
+- Les endpoints d'authentification (inscription, login, reset)
+  sont protégés par rate limiting (voir Sécurité).
+
+## Validation des entrées
+
+- Toute entrée externe est validée avant usage : corps JSON,
+  paramètres de chemin, query string. Aucune donnée ne passe du
+  réseau au service sans schéma.
+- Un schéma par opération, dans `Validators/`, décrivant champs
+  attendus, types, bornes et caractère obligatoire. Les champs
+  inconnus sont rejetés ou ignorés explicitement — jamais recopiés
+  tels quels dans un modèle (pas de mass assignment).
+- Échec de validation : rejet `400` structuré, au format d'erreur
+  stable ci-dessous, avec le détail par champ.
+- Le contrôleur ne reçoit que des données validées et normalisées.
+
+## Gestion d'erreurs centralisée
+
+- Un seul middleware d'erreur, branché **en dernier** dans
+  `app.js`. Les contrôleurs et services lèvent ou transmettent
+  (`next(err)`) des erreurs typées portant un code HTTP et un code
+  métier stable ; ils ne formatent pas eux-mêmes les réponses
+  d'erreur.
+- Format d'erreur stable, identique partout :
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Message lisible, sans détail interne.",
+    "details": [{ "field": "email", "message": "..." }]
+  }
+}
+```
+
+  `details` est optionnel (validation). `code` est stable et
+  documenté ; `message` peut évoluer.
+- Aucune stack trace ni détail interne (requête SQL, chemin de
+  fichier, message du driver) dans les réponses, en production
+  comme ailleurs par défaut. Le détail va dans les journaux
+  serveur, corrélé à la requête.
+- Route inconnue : `404` JSON au même format, jamais la page HTML
+  par défaut d'Express pour une API.
+
+## Codes HTTP
+
+- `200` lecture / mise à jour réussie, `201` création (avec la
+  ressource créée), `204` suppression ou action sans corps.
+- `400` validation, `401` non authentifié, `403` authentifié mais
+  non autorisé, `404` ressource ou route introuvable, `409`
+  conflit (unicité, état incompatible), `422` si le projet
+  distingue erreur sémantique et erreur de validation — trancher
+  au cadrage et s'y tenir.
+- `429` rate limiting, `500` erreur interne imprévue (message
+  générique).
+- Ne pas renvoyer `200` avec un corps d'erreur.
+
+## Pagination, tri, filtres
+
+- Toute liste est paginée : paramètres `page`/`limit` (ou curseur
+  si le cadrage le retient), `limit` borné par un maximum côté
+  serveur, valeurs par défaut documentées.
+- Réponse de liste : les éléments plus les métadonnées utiles
+  (total, page, taille) dans une enveloppe stable.
+- Tri et filtres sur liste blanche de champs autorisés uniquement ;
+  jamais de nom de colonne ou d'opérateur repris tel quel de la
+  query string.
+- Les paramètres de pagination/tri/filtres passent par le même
+  schéma de validation que le reste.
+
+## Sécurité de base
+
+- En-têtes de sécurité HTTP activés (bibliothèque dédiée choisie
+  au cadrage, type helmet).
+- CORS explicite : origines autorisées listées par configuration,
+  jamais `*` avec des credentials, méthodes et en-têtes limités au
+  nécessaire.
+- Rate limiting au minimum sur les endpoints d'authentification ;
+  étendre selon le cadrage.
+- Limite de taille du corps JSON configurée explicitement.
+- Aucune donnée sensible dans les réponses (hash de mot de passe,
+  secrets, mémo anti-phishing, champs internes) ni dans les logs
+  (mots de passe, tokens, en-tête `Authorization`).
+- Autorisation vérifiée côté serveur sur chaque ressource, y
+  compris le périmètre propriétaire en multi-tenant : un
+  identifiant deviné ne donne pas accès aux données d'autrui.
+- Dépendances tenues à jour ; audit de vulnérabilités dans le
+  flux de travail du projet.
+
+## Configuration
+
+- Toute configuration passe par variables d'environnement : port,
+  environnement, URL de base de données, secrets et expirations
+  JWT, origine CORS…
+- `.env.example` versionné, **clés seulement, valeurs vides** ;
+  le `.env` réel n'est jamais commité.
+- L'application échoue au démarrage, avec un message clair, si une
+  variable obligatoire manque — pas de valeur par défaut silencieuse
+  pour un secret.
+- Aucun secret dans le code, les tests ou les exemples.
+
+## Scripts npm
+
+`package.json` expose au minimum :
+
+- `start` : démarrage production (`node server.js`) ;
+- `dev` : démarrage développement avec rechargement ;
+- `test` : suite de tests ;
+- `lint` : analyse statique.
+
+Les outils derrière `dev`, `test` et `lint` sont choisis au
+cadrage ; les noms de scripts, eux, sont stables.
+
+## Tests
+
+- Tests unitaires sur les services et validateurs (logique métier
+  sans HTTP).
+- Tests d'intégration HTTP sur l'app exportée par `src/app.js`
+  (requêtes réelles contre l'application, sans port d'écoute
+  manuel), couvrant au minimum : parcours nominal, validation
+  `400`, authentification `401`/`403`, `404`, format d'erreur.
+- Base de données de test isolée (base dédiée ou éphémère), jamais
+  la base de développement ni celle de production ; données de
+  test créées et nettoyées par les tests.
+- Aucun secret réel dans les tests : valeurs de test dédiées,
+  fournies par l'environnement de test.
+
+## Journalisation
+
+- Logs structurés (niveau, horodatage, contexte de requête),
+  bibliothèque choisie au cadrage.
+- Jamais de secret, mot de passe, token ou donnée personnelle
+  superflue dans les logs.
+- Les erreurs `500` sont journalisées avec leur stack côté serveur ;
+  la réponse client reste générique.
+- Niveau de log par environnement, via configuration.
+
+## Vues EJS
+
+Cette section ne concerne que les projets qui rendent des vues côté
+serveur avec EJS ; une API JSON pure l'ignore.
+
+### Répertoire des vues
 
 Pour les vues rendues par Express, utiliser `views/` comme répertoire
 conventionnel. Séparer ces fichiers des ressources statiques, conservées
@@ -19,7 +267,7 @@ Dans un projet existant, préserver le nom et l'organisation déjà établis.
 Si les vues se trouvent dans un autre répertoire, configurer explicitement
 leur chemin avec `app.set('views', ...)`.
 
-## Extension des vues EJS
+### Extension des vues EJS
 
 EJS utilise généralement l'extension `.ejs`. Un projet peut toutefois choisir
 `.html` pour ses templates EJS. Dans ce cas, enregistrer explicitement le

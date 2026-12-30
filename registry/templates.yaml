@@ -482,3 +482,29 @@ resources:
       - angular-layouts-shared-components-skill
     status: draft
     maturity: experimental
+
+  - id: express-api-template
+    name: Express REST API
+    description: >
+      Node/Express REST API starter: layered tree, exported app versus
+      listening server, error and validation middlewares, .env.example
+      without values and npm scripts; dependency versions are chosen
+      at the initialization interview.
+    path: templates/projects/rest-api/expressjs/README.md
+    tags:
+      - template
+      - backend
+      - nodejs
+      - expressjs
+      - api
+    technologies:
+      - nodejs
+      - expressjs
+    capabilities:
+      - project-template
+    dependencies:
+      - expressjs-convention
+      - express-api-skill
+      - gitignore-template
+    status: draft
+    maturity: experimental

@@ -125,9 +125,11 @@ resources:
   - id: expressjs-convention
     name: Express.js
     description: >
-      Express.js view conventions: a views/ directory separate from
-      public/ static assets, and EJS template extension (.ejs or .html)
-      configuration. Current scope is views only.
+      Express.js conventions: layered API structure
+      (Controllers/Models/Middlewares), JWT and bcrypt authentication,
+      input validation, centralized error handling, environment
+      configuration, npm scripts and tests, plus EJS view directory
+      and template extension when server-rendered views are used.
     path: conventions/frameworks/expressjs.md
     tags:
       - backend
@@ -137,10 +139,13 @@ resources:
       - expressjs
       - nodejs
     capabilities:
+      - express-api
       - view-organization
     dependencies:
       - view-organization-convention
       - nodejs-backend-structure-convention
+      - authentication-convention
+      - secrets-hygiene-policy
     status: draft
     maturity: experimental
 

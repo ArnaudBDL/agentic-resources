@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "bcrypt": "VERSION_A_CHOISIR_A_L_INTERVIEW",
+    "cors": "VERSION_A_CHOISIR_A_L_INTERVIEW",
+    "dotenv": "VERSION_A_CHOISIR_A_L_INTERVIEW",
+    "express": "VERSION_A_CHOISIR_A_L_INTERVIEW",
+    "express-rate-limit": "VERSION_A_CHOISIR_A_L_INTERVIEW",
+    "helmet": "VERSION_A_CHOISIR_A_L_INTERVIEW",
+    "jsonwebtoken": "VERSION_A_CHOISIR_A_L_INTERVIEW"
+  },
+  "description": "API REST Express.js \u2014 gabarit, versions \u00e0 choisir \u00e0 l'interview de cadrage.",
+  "devDependencies": {
+    "eslint": "VERSION_A_CHOISIR_A_L_INTERVIEW",
+    "nodemon": "VERSION_A_CHOISIR_A_L_INTERVIEW",
+    "supertest": "VERSION_A_CHOISIR_A_L_INTERVIEW"
+  },
+  "engines": {
+    "node": "VERSION_A_CHOISIR_A_L_INTERVIEW"
+  },
+  "main": "server.js",
+  "name": "NOM_DU_PROJET_A_DEFINIR_A_L_INTERVIEW",
+  "private": true,
+  "scripts": {
+    "dev": "nodemon server.js",
+    "lint": "eslint .",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "version": "0.1.0"
+}
