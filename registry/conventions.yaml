@@ -298,3 +298,23 @@ resources:
       - secrets-hygiene-policy
     status: draft
     maturity: experimental
+  - id: specifications-convention
+    name: Specifications
+    description: >
+      Defines how operational specifications are sequenced, statused,
+      baselined and changed under control, with document precedence and a
+      Definition of Ready per type.
+    path: conventions/general/specifications.md
+    tags:
+      - specifications
+      - documentation
+      - baseline
+      - methodology
+    technologies: []
+    capabilities:
+      - specification-governance
+    dependencies:
+      - decision-recording-convention
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental

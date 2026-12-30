@@ -252,3 +252,47 @@ resources:
     dependencies: []
     status: draft
     maturity: experimental
+  - id: framing-interview-skill
+    name: Framing Interview
+    description: >
+      Conducts a project framing interview, including multi-viewpoint
+      questioning from core and optional roles, without inventing answers
+      and while tracking open questions.
+    path: skills/methodology/framing-interview/SKILL.md
+    tags:
+      - methodology
+      - interview
+      - framing
+      - roles
+    technologies: []
+    capabilities:
+      - framing-interview
+      - multi-viewpoint-interview
+    dependencies:
+      - project-discovery-convention
+      - requirements-analysis-skill
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+  - id: alignment-review-skill
+    name: Alignment Review
+    description: >
+      Reviews a framing or specification dossier for cross-document
+      coherence and from selected role viewpoints, with severity-classified
+      findings and a go or no-go verdict.
+    path: skills/methodology/alignment-review/SKILL.md
+    tags:
+      - methodology
+      - review
+      - alignment
+      - quality
+    technologies: []
+    capabilities:
+      - alignment-review
+      - multi-role-review
+    dependencies:
+      - specifications-convention
+      - alignment-review-template
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental

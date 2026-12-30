@@ -69,3 +69,50 @@ resources:
       - github-actions-convention
     status: draft
     maturity: experimental
+  - id: project-framing-workflow
+    name: Project Framing
+    description: >
+      Coordinates project framing in phases, from qualification and
+      multi-viewpoint interview to problem, value, scope, architecture,
+      risks, multi-role review and a Definition of Ready gate.
+    path: workflows/development/project-framing.md
+    tags:
+      - project
+      - framing
+      - methodology
+      - gates
+    technologies: []
+    capabilities:
+      - project-framing
+    dependencies:
+      - project-discovery-convention
+      - requirements-analysis-skill
+      - framing-interview-skill
+      - alignment-review-skill
+      - specifications-convention
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+  - id: project-reframing-workflow
+    name: Project Reframing
+    description: >
+      Reframes a project already in development by auditing what exists,
+      measuring target-versus-reality gaps, arbitrating them and planning
+      convergence.
+    path: workflows/development/project-reframing.md
+    tags:
+      - project
+      - reframing
+      - audit
+      - methodology
+    technologies: []
+    capabilities:
+      - project-reframing
+    dependencies:
+      - project-discovery-convention
+      - project-framing-workflow
+      - alignment-review-skill
+      - specifications-convention
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental

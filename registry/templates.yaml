@@ -46,3 +46,173 @@ resources:
       - gitignore-convention
     status: draft
     maturity: experimental
+  - id: domain-rules-template
+    name: Domain Rules Template
+    description: >
+      Template for domain rules specifications, with canonical format,
+      generic example, quality criteria, anti-patterns and Definition of
+      Ready.
+    path: templates/documentation/specifications/domain-rules.md
+    tags:
+      - template
+      - specifications
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental
+  - id: operational-workflows-template
+    name: Operational Workflows Template
+    description: >
+      Template for operational workflows specifications, with canonical
+      format, generic example, quality criteria, anti-patterns and
+      Definition of Ready.
+    path: templates/documentation/specifications/operational-workflows.md
+    tags:
+      - template
+      - specifications
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental
+  - id: api-contracts-template
+    name: API Contracts Template
+    description: >
+      Template for api contracts specifications, with canonical format,
+      generic example, quality criteria, anti-patterns and Definition of
+      Ready.
+    path: templates/documentation/specifications/api-contracts.md
+    tags:
+      - template
+      - specifications
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental
+  - id: acceptance-criteria-template
+    name: Acceptance Criteria Template
+    description: >
+      Template for acceptance criteria specifications, with canonical
+      format, generic example, quality criteria, anti-patterns and
+      Definition of Ready.
+    path: templates/documentation/specifications/acceptance-criteria.md
+    tags:
+      - template
+      - specifications
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental
+  - id: migration-rollout-template
+    name: Migration and Rollout Template
+    description: >
+      Template for migration and rollout specifications, with canonical
+      format, generic example, quality criteria, anti-patterns and
+      Definition of Ready.
+    path: templates/documentation/specifications/migration-rollout.md
+    tags:
+      - template
+      - specifications
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental
+  - id: client-architecture-template
+    name: Client Architecture Template
+    description: >
+      Template for client architecture specifications, with canonical
+      format, generic example, quality criteria, anti-patterns and
+      Definition of Ready.
+    path: templates/documentation/specifications/client-architecture.md
+    tags:
+      - template
+      - specifications
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental
+  - id: external-risk-register-template
+    name: External Risk Register Template
+    description: >
+      Template for external risk register specifications, with canonical
+      format, generic example, quality criteria, anti-patterns and
+      Definition of Ready.
+    path: templates/documentation/specifications/external-risk-register.md
+    tags:
+      - template
+      - specifications
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental
+  - id: cross-system-publication-contract-template
+    name: Cross-System Publication Contract Template
+    description: >
+      Template for cross-system publication contract specifications, with
+      canonical format, generic example, quality criteria, anti-patterns and
+      Definition of Ready.
+    path: templates/documentation/specifications/cross-system-publication-contract.md
+    tags:
+      - template
+      - specifications
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental
+  - id: alignment-review-template
+    name: Alignment Review Template
+    description: >
+      Template for alignment review specifications, with canonical format,
+      generic example, quality criteria, anti-patterns and Definition of
+      Ready.
+    path: templates/documentation/specifications/alignment-review.md
+    tags:
+      - template
+      - specifications
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental
+  - id: spec-baseline-governance-template
+    name: Spec Baseline Governance Template
+    description: >
+      Template for spec baseline governance specifications, with canonical
+      format, generic example, quality criteria, anti-patterns and
+      Definition of Ready.
+    path: templates/documentation/specifications/spec-baseline-governance.md
+    tags:
+      - template
+      - specifications
+    technologies: []
+    capabilities:
+      - project-template
+    dependencies:
+      - specifications-convention
+    status: draft
+    maturity: experimental
