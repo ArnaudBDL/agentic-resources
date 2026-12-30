@@ -28,6 +28,10 @@ contenu de la relecture, le présent document pour son cadre.
   pas de commit direct sur `dev` ni sur `main`.
 - La fusion dans `dev` exige : CI du projet verte, relecture
   approuvée, aucun commentaire bloquant ouvert.
+- La publication vers `main` exige en plus un rapport
+  checklist-verifier sans bloquant ouvert (SEO/GEO, icônes, CI,
+  docker, fixtures, admin, navigation mobile, config/routes,
+  aucun message technique public, aucun secret).
 - La publication `dev` → `main` est un geste séparé, avec feu
   vert humain, version SemVer et changelog à jour.
 - L'auteur reste responsable de son code ; le relecteur est un
@@ -42,6 +46,12 @@ contenu de la relecture, le présent document pour son cadre.
 - **Relecteur sécurité** : agent security-reviewer ou humain,
   obligatoire si la PR touche authentification, entité User,
   mémo anti-phishing, configuration ou données sensibles.
+- **Vérificateur de checklist** : agent checklist-verifier
+  (`agents/review/checklist-verifier.md`), avant fusion dans `dev`
+  quand le périmètre touche complétude du projet, SEO/GEO ou
+  configuration, et systématiquement avant publication `dev` →
+  `main` ; rapport bloquant / non bloquant, aucune correction sans
+  feu vert.
 - **Arbitre** : la personne qui tranche en cas de désaccord
   persistant ; désignée au cadrage, par défaut le responsable
   du projet.

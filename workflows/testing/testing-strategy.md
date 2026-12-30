@@ -59,6 +59,16 @@ application avec comptes utilisateurs n'ont pas les mêmes besoins.
 - Vérification d'accessibilité de base sur les layouts et
   composants partagés (focus, libellés, contrastes).
 - Scan de secrets avant commit et en CI du projet créé.
+- **Vérification de checklist** avant publication (et en fin
+  d'initialisation) : agent checklist-verifier
+  (`agents/review/checklist-verifier.md`) contre les checklists de
+  la bibliothèque — SEO/GEO (title/description uniques, image de
+  partage, JSON-LD valide, sitemap, consentement), icônes
+  installées, CI présente, docker rempli, fixtures, admin,
+  navigation mobile, config/routes, code aéré, SOLID/DRY/SCSS,
+  aucun message technique public, aucun secret. Rapport bloquant /
+  non bloquant, corrections proposées, rien modifié sans feu vert.
+  Un bloquant ouvert empêche la publication vers `main`.
 
 ## Choix des outils
 

@@ -48,7 +48,10 @@ retenues, `applyTo` réels) :
 
 - `project/AGENTS.md` → racine du projet, court ;
 - `project/.github/instructions/` → instructions scopées par stack ;
-- `project/.github/agents/` → agents du projet ;
+- `project/.github/agents/` → agents du projet ; (dont `project-init` et
+  `checklist-verifier`, vérification de checklist avant livraison
+  ou mise en production, rapport bloquant / non bloquant, aucune
+  modification sans feu vert) ;
 - `project/.github/skills/` → skills du projet (`name` = dossier) ;
 - `project/.vscode/` → réglages et extensions recommandées.
 

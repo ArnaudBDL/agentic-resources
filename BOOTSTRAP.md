@@ -163,6 +163,14 @@ seulement). Sinon l'initialisation n'est pas terminée.
 
 - `agents/development/project-init.md` : conduit l'initialisation
   (découvrir → cadrer → planifier → appliquer).
+- `agents/review/checklist-verifier.md` : vérifie le projet généré
+  contre les checklists de la bibliothèque avant livraison ou mise
+  en production (SEO/GEO, icônes installées, CI, docker rempli,
+  fixtures, admin, navigation mobile, config/routes, code aéré,
+  SOLID/DRY/SCSS, aucun message technique public, aucun secret),
+  rapport bloquant / non bloquant, corrections proposées, ne
+  modifie rien sans feu vert. Lancé en fin d'initialisation avant
+  de déclarer le projet terminé, et avant publication.
 - `skills/methodology/framing-interview/` : l'interview de cadrage.
 - `skills/resource-installer/` : installe et adapte les ressources
   sélectionnées aux formats natifs, vérifie, trace la provenance

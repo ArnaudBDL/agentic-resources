@@ -140,6 +140,13 @@ vérifié est dit comme tel plutôt que passé sous silence.
 - Performance : requêtes N+1, pagination, taille des réponses,
   travail répété dans une boucle chaude.
 
+### Hygiène### Complétude et SEO/GEO (si le diff touche pages publiques ou configuration)
+
+- Title/description uniques, image de partage, JSON-LD valide et
+  fidèle, sitemap et robots à jour, consentement avant pixel :
+  convention SEO/GEO. En cas de doute, lancer l'agent
+  checklist-verifier plutôt que survoler.
+
 ### Hygiène
 
 - Commits Conventional Commits, PR titrée de même, issue

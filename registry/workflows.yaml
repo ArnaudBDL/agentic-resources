@@ -183,6 +183,9 @@ resources:
     description: >
       Reviews code with severity-classified findings and explicit verdicts
       before merge.
+      Includes the checklist-verifier agent before merge or
+      publication (blocking versus non-blocking report, no
+      correction without green light).
     path: workflows/development/code-review.md
     tags:
       - development
@@ -194,6 +197,7 @@ resources:
     dependencies:
       - secrets-hygiene-policy
       - human-in-the-loop-policy
+      - checklist-verifier-agent
     status: draft
     maturity: experimental
   - id: project-coherence-review-workflow
@@ -220,6 +224,9 @@ resources:
     description: >
       Defines test levels, tooling choices and thresholds for a created
       project, from unit tests to end-to-end checks.
+      Includes the checklist-verifier agent before merge or
+      publication (blocking versus non-blocking report, no
+      correction without green light).
     path: workflows/testing/testing-strategy.md
     tags:
       - testing
@@ -233,6 +240,7 @@ resources:
     dependencies:
       - feature-delivery-workflow
       - bugfix-workflow
+      - checklist-verifier-agent
     status: draft
     maturity: experimental
 
@@ -243,6 +251,9 @@ resources:
       Organizes the pull request review process toward dev in the house
       GitFlow, delegating the review itself to the existing code review
       workflow.
+      Includes the checklist-verifier agent before merge or
+      publication (blocking versus non-blocking report, no
+      correction without green light).
     path: workflows/review/code-review-process.md
     tags:
       - review
@@ -260,6 +271,7 @@ resources:
       - reviewer-agent
       - security-reviewer-agent
       - git-workflow-convention
+      - checklist-verifier-agent
     status: draft
     maturity: experimental
 

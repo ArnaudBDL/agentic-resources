@@ -185,6 +185,44 @@ resources:
     maturity: experimental
 
 
+  - id: checklist-verifier-agent
+    name: 'Checklist Verifier'
+    description: >
+      Verifies a generated project against the library checklists
+      before delivery or production release: SEO/GEO (unique title
+      and description, share image, valid JSON-LD, sitemap, consent
+      before any pixel), icons actually installed, CI present,
+      docker filled, fixtures and seeds, admin, mobile navigation,
+      config and readable routing, airy simply-commented code,
+      SOLID/DRY/SCSS, no public technical message, no secret, plus
+      the e-commerce extension when the project is an e-commerce;
+      blocking versus non-blocking report with proposed corrections,
+      modifies nothing without explicit green light. Wired into
+      project initialization, the review workflows and the testing
+      strategy, with a ready-to-copy Copilot template.
+    path: agents/review/checklist-verifier.md
+    tags:
+      - review
+      - checklist
+      - verification
+      - seo
+      - quality
+    technologies: []
+    capabilities:
+      - checklist-verification
+      - pre-release-verification
+      - seo-geo-checking
+    dependencies:
+      - seo-geo-convention
+      - icon-library-convention
+      - code-principles-convention
+      - view-organization-convention
+      - code-review-process-workflow
+      - testing-strategy-workflow
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+
   - id: security-reviewer-agent
     name: 'Security Reviewer'
     description: >

@@ -8,7 +8,7 @@ vit dans `skills/`, l'enchaînement des processus dans `workflows/`.
 
 ## État actuel
 
-16 ressources au catalogue [registry/agents.yaml](../registry/agents.yaml),
+17 ressources au catalogue [registry/agents.yaml](../registry/agents.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente
@@ -20,7 +20,9 @@ n'est pas une ressource existante.
 - `development/` — développement et initialisation de projet, dont
   l'agent qui conduit l'initialisation décrite dans
   [BOOTSTRAP.md](../BOOTSTRAP.md) : rempli (4).
-- `planning/`, `architecture/`, `review/`, `security/`, `testing/`,
+- `review/` — relecture de PR et vérification de checklist avant
+  livraison ou mise en production : rempli (2).
+- `planning/`, `architecture/`, `security/`, `testing/`,
   `documentation/`, `devops/`, `database/`, `analysis/`,
   `debugging/`, `maintenance/`, `monitoring/` : remplis (1 chacun).
 

@@ -66,7 +66,12 @@ TODO commande build
   retenus, consentement UE avant tout pixel, identifiants par
   l'environnement, jamais en dur.
 
-## Pointeurs
+- Avant livraison ou mise en production : agent
+  `checklist-verifier` (`.github/agents/checklist-verifier.agent.md`)
+  contre les checklists de la bibliothèque, rapport bloquant /
+  non bloquant, corrections seulement après feu vert.
+
+## Pointeurs## Pointeurs
 
 - Cadrage et contexte : `.ai/` (lire l'état courant avant de
   reposer une question déjà tranchée).

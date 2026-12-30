@@ -123,3 +123,12 @@ avec les ressources existantes signalées plutôt que masquées.
 Pour un projet généré : vérification bloquante icônes installées
 (manifeste front, lockfile, build SCSS, icône de contrôle
 rendue) avant de déclarer l'initialisation terminée.
+Pour un projet généré, l'agent `checklist-verifier`
+(`agents/review/checklist-verifier.md`) vérifie le projet contre
+les checklists de la bibliothèque avant livraison ou mise en
+production — SEO/GEO (title/description uniques, image de partage,
+JSON-LD valide, sitemap, consentement), icônes installées, CI,
+docker rempli, fixtures, admin, navigation mobile, config/routes,
+code aéré, SOLID/DRY/SCSS, aucun message technique public, aucun
+secret — rapport bloquant / non bloquant, corrections proposées,
+aucune modification sans feu vert.

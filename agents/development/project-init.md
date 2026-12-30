@@ -128,7 +128,15 @@ manifeste front, lockfile généré, build SCSS qui passe, icône de
 contrôle rendue (ou repli local `assets/icons/` vérifié, PHP
 vanilla / WordPress seulement). Sinon l'initialisation n'est pas
 terminée.
-
+ Avant de déclarer le projet terminé, lancer l'agent
+`checklist-verifier` (`agents/review/checklist-verifier.md`) :
+vérification du projet généré contre les checklists de la
+bibliothèque (SEO/GEO, icônes, CI, docker, fixtures, admin,
+navigation mobile, config/routes, code aéré, SOLID/DRY/SCSS,
+aucun message technique public, aucun secret), rapport bloquant /
+non bloquant ; corriger les bloquants dans la même exécution quand
+ils relèvent du périmètre demandé, sinon les signaler
+précisément.
 ### Planifier, puis exécuter
 
 Sélectionner les ressources dans le registry (dépendances
