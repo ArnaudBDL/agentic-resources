@@ -51,8 +51,14 @@ N'annoncer une famille que si elle contient au moins une ressource.
 
 ## Règles que la bibliothèque impose aux projets
 
-- Racine d'un projet créé : `.git`, `.ai`, `apps`, `docker`,
-  `docs`. `.ai/` = dossier de travail de l'agent ; ce que Copilot
+- Racine d'un projet créé : `.git`, `.ai`, `app`, `docker`,
+  `docs`. `app/` au singulier, jamais `apps/` ni `apps/web/` :
+  mono-application par défaut (code directement dans `app/` :
+  `app/src`, `app/public`, `app/config`, `app/database`,
+  `app/assets` selon la stack) ; multi-applications seulement si
+  le cadrage le justifie (front/API séparés, mobile, workers),
+  alors `app/<nom>/` pour chacune, question à l'initialisation
+  si le brief est muet et qu'un doute réel existe. `.ai/` = dossier de travail de l'agent ; ce que Copilot
   charge vit aux endroits natifs (`AGENTS.md` court, instructions
   scopées `applyTo`, skills/agents natifs).
 - Génération non destructive : jamais d'écrasement sans validation
@@ -103,7 +109,7 @@ N'annoncer une famille que si elle contient au moins une ressource.
   choix explicite du client ; publicité Meta/TikTok/Google, mesure
   GA4, consentement UE avant tout pixel — sans préférence, base
   sans mesure ni publicité ; détail
-  `conventions/general/seo-geo.md`), projet e-commerce ? (si oui :
+  `conventions/general/seo-geo.md`), mono-application ou multi-applications ? (mono par défaut, `app/` direct ; multi seulement justifié, `app/<nom>/`), projet e-commerce ? (si oui :
   stock propre ou dropshipping, fournisseurs/API, paiement
   (prestataires retenus, plusieurs en parallèle, choix
   utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et

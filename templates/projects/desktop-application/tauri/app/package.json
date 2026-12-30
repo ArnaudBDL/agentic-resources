@@ -1,0 +1,19 @@
+{
+  "name": "desktop",
+  "version": "<version>",
+  "private": true,
+  "engines": {
+    "node": "<version>"
+  },
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "test": "<commande-test>"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "<version>"
+  },
+  "devDependencies": {
+    "typescript": "<version>"
+  }
+}

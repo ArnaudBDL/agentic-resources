@@ -24,7 +24,7 @@ sans le remplacer.
 - Données locales : emplacement, chiffrement éventuel, sauvegarde
 
 ## Instructions
-- 1. Partir du starter desktop Tauri ; ne pas restructurer la racine imposée (.git/.ai/apps/docker/docs).
+- 1. Partir du starter desktop Tauri ; ne pas restructurer la racine imposée (.git/.ai/app/docker/docs).
 - 2. Lister les commandes natives nécessaires avant de coder : une commande = une capacité, typée des deux côtés.
 - 3. Accorder les permissions natives au plus juste, capacité par capacité ; toute permission large se justifie par écrit.
 - 4. Garder la logique métier dans le front ou un cœur testable ; le Rust ne contient que le pont natif et ce qui exige le natif.

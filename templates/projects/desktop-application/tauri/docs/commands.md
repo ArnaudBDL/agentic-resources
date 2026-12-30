@@ -6,7 +6,7 @@
 <gestionnaire> install
 <gestionnaire> run dev
 <gestionnaire> run build
-cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
+cargo test --manifest-path app/src-tauri/Cargo.toml
 ```
 
 - Versions retenues : <version> (à noter ici une fois choisies)

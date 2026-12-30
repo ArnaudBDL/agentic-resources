@@ -1,7 +1,7 @@
 ---
 name: 'TODO nom de la stack'
 description: 'Règles TODO stack pour ce projet. Use when editing TODO stack files.'
-applyTo: 'apps/TODO/**/*.TODO'
+applyTo: 'app/TODO/**/*.TODO'
 ---
 
 # TODO stack — règles du projet

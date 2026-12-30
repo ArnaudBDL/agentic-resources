@@ -15,7 +15,7 @@ Outil en ligne de commande Python avec Typer : commandes typées, aide généré
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,10 +23,10 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/cli/src/<paquet>/commands/ : une commande par module
-- apps/cli/src/<paquet>/core/ : logique métier sans terminal
-- apps/cli/src/<paquet>/io/ : fichiers, réseau, affichage
-- apps/cli/tests/ : tests des commandes (client de test) et du cœur
+- app/src/<paquet>/commands/ : une commande par module
+- app/src/<paquet>/core/ : logique métier sans terminal
+- app/src/<paquet>/io/ : fichiers, réseau, affichage
+- app/tests/ : tests des commandes (client de test) et du cœur
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 

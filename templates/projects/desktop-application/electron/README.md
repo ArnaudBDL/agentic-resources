@@ -44,8 +44,8 @@ src/renderer/{index.html,renderer.ts,styles.scss}
 
 ## Règles communes imposées
 
-- Racine du projet créé : `.git/`, `.ai/`, `apps/`, `docker/`, `docs/`.
-  Ce starter se place dans `apps/<nom-application>/` sauf décision contraire
+- Racine du projet créé : `.git/`, `.ai/`, `app/`, `docker/`, `docs/`.
+  Ce starter se place dans `app/` sauf décision contraire
   consignée à l'interview de cadrage.
 - Versions : choisies pendant l'interview, jamais figées ici. Remplacer
   chaque `<version>` par la version retenue, puis verrouiller (lockfile).

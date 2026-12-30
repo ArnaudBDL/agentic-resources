@@ -14,13 +14,13 @@ cadrage choisit les versions et les options, pas la structure.
 ## Où va ce squelette
 
 Le contenu de ce dossier (hors ce README) **est le contenu de
-`apps/web/`** dans la racine de projet imposée :
+`app/`** dans la racine de projet imposée :
 
 ```text
 <projet>/
   .git/
   .ai/            dossier de travail de l'agent
-  apps/
+  app/
     web/          <-- tout le squelette ci-dessous
       public/     seul dossier exposé par le serveur web
       src/
@@ -34,8 +34,8 @@ Le contenu de ce dossier (hors ce README) **est le contenu de
   docs/           <-- y copier docs/commandes.md du squelette
 ```
 
-Ne jamais exposer la racine du projet ni `apps/web/` : le document
-root du serveur (ou du conteneur) pointe sur `apps/web/public/`.
+Ne jamais exposer la racine du projet ni `app/` : le document
+root du serveur (ou du conteneur) pointe sur `app/public/`.
 
 ## Placeholders à trancher à l'interview
 
@@ -147,7 +147,7 @@ moment de la création, puis les verrouiller dans le projet créé
 6. Une responsabilité par fichier ; pas de logique métier dans
    les vues ni dans le front controller.
 
-## Démarrage (après copie dans `apps/web/`)
+## Démarrage (après copie dans `app/`)
 
 Voir `docs/commandes.md` (aide-mémoire à copier dans `docs/` du
 projet) : installation Composer, serveur de développement PHP,
@@ -189,4 +189,4 @@ Pas d'ORM, pas de moteur de templates externe, pas d'injection de
 dépendances : si le projet grandit au-delà (API riche, files
 d'attente, admin complexe), réévaluer un framework plutôt
 qu'empiler des couches maison. Génération non destructive :
-ne jamais écraser un `apps/web/` existant sans feu vert humain.
+ne jamais écraser un `app/` existant sans feu vert humain.

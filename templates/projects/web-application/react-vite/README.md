@@ -15,7 +15,7 @@ Application monopage React servie en statique, quand aucun rendu serveur n'est r
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,17 +23,17 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/web/src/pages/ : écrans routés, un dossier par écran
-- apps/web/src/features/ : fonctionnalités autonomes par domaine métier
-- apps/web/src/shared/ : composants partagés, hooks et utilitaires transverses
-- apps/web/src/layouts/ : pièces de layout autonomes (header, sidebar, footer, offcanvas-menu, bottom-nav)
-- apps/web/src/styles/ : SCSS global, variables, mixins
+- app/src/pages/ : écrans routés, un dossier par écran
+- app/src/features/ : fonctionnalités autonomes par domaine métier
+- app/src/shared/ : composants partagés, hooks et utilitaires transverses
+- app/src/layouts/ : pièces de layout autonomes (header, sidebar, footer, offcanvas-menu, bottom-nav)
+- app/src/styles/ : SCSS global, variables, mixins
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 
 ## Layouts et composants partagés
 - Layouts : header, top bar, sidebar, footer, breadcrumb, menu mobile offcanvas, barre de navigation basse, drawer, loader — pièces autonomes du layout, jamais dans une feature.
-- Navigation mobile : responsive obligatoire ; menu offcanvas par défaut (tiroir latéral, Échap et clic extérieur ferment, focus piégé puis rendu au bouton, défilement du fond bloqué) et, selon l'application, barre de navigation basse (actions principales au pouce, safe-area, contenu réservé via has-bottom-nav). Choix à l'initialisation ou selon le type d'application ; les deux peuvent coexister (barre = principal, offcanvas = reste) ; retirer la barre basse si offcanvas seul. Déclinaison : apps/web/src/layouts/{Header,OffcanvasMenu,BottomNav}.tsx, navigation déclarée une fois dans layouts/navigation.ts, état dans App.tsx, styles dans src/styles/main.scss.
+- Navigation mobile : responsive obligatoire ; menu offcanvas par défaut (tiroir latéral, Échap et clic extérieur ferment, focus piégé puis rendu au bouton, défilement du fond bloqué) et, selon l'application, barre de navigation basse (actions principales au pouce, safe-area, contenu réservé via has-bottom-nav). Choix à l'initialisation ou selon le type d'application ; les deux peuvent coexister (barre = principal, offcanvas = reste) ; retirer la barre basse si offcanvas seul. Déclinaison : app/src/layouts/{Header,OffcanvasMenu,BottomNav}.tsx, navigation déclarée une fois dans layouts/navigation.ts, état dans App.tsx, styles dans src/styles/main.scss.
 - Icônes : question à l'initialisation si le brief est muet, Tabler Icons en principale par défaut (Remix Icon — licence propre depuis v4.9, usage logo interdit, ≤ 4.8 Apache 2.0 —, Lucide, Phosphor en alternatives selon le style) ; une seule bibliothèque principale, SVG plutôt que police, tree-shaking par imports ciblés par icône (`import { IconHome } from '@tabler/icons-react'`), décorative `aria-hidden`, libellé sur le contrôle, jetons SCSS $icon-*, outline inactif / filled actif, jamais d'icône seule sans texte ni aria-label (convention librairie d'icônes). Déclinaison : dépendance `@tabler/icons-react` en placeholder "<version>" dans package.json.
 - Principes de code : SOLID et DRY sans dogme (règle de trois, source unique de vérité), bonnes pratiques SCSS (convention principes de code).
 - Composants partagés : modal, toast, alerte, accordéon, carousel — dans shared/, réutilisés tels quels par toutes les features.

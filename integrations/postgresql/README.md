@@ -20,7 +20,7 @@ moteur de `postgresql-convention` et `postgresql-skill` (lot 1).
 ```text
 .git/    historique et configuration Git
 .ai/     notes de travail de l'agent
-apps/    applications du projet
+app/    applications du projet
 docker/  services et environnements
 docs/    documentation, aide-mémoire de commandes
 ```
@@ -33,7 +33,7 @@ signaler l'écart et demander un arbitrage plutôt que déplacer.
 
 ```text
 docker/            service postgresql (version <version>)
-apps/<app>/        configuration de connexion par environnement
+app/<app>/        configuration de connexion par environnement
 docs/              sauvegarde, restauration, rôles
 .env.example       clés vides : hôte, port, base, utilisateur
 ```

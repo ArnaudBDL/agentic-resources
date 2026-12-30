@@ -57,26 +57,26 @@ jobs:
         with:
           node-version: "<version>"
           cache: npm
-          cache-dependency-path: apps/app/package-lock.json
+          cache-dependency-path: app/package-lock.json
 
       - name: Installer les dépendances (versions du lockfile)
-        working-directory: apps/app
+        working-directory: app
         run: npm ci
 
       - name: Lint
-        working-directory: apps/app
+        working-directory: app
         run: npm run lint
 
       - name: Vérification de types
-        working-directory: apps/app
+        working-directory: app
         run: npm run typecheck
 
       - name: Tests
-        working-directory: apps/app
+        working-directory: app
         run: npm test
 
       - name: Build
-        working-directory: apps/app
+        working-directory: app
         run: npm run build
 
       # Aucun secret n'est nécessaire à la CI : si un test en réclame

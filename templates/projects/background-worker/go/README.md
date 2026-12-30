@@ -15,7 +15,7 @@ Processus Go consommant des tâches en arrière-plan : idempotence, reprises bor
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,10 +23,10 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/worker/cmd/worker/ : point d'entrée, câblage uniquement
-- apps/worker/internal/jobs/ : un gestionnaire par type de tâche
-- apps/worker/internal/queue/ : client de file, accusés et reprises
-- apps/worker/internal/config/ : configuration depuis l'environnement
+- app/cmd/worker/ : point d'entrée, câblage uniquement
+- app/internal/jobs/ : un gestionnaire par type de tâche
+- app/internal/queue/ : client de file, accusés et reprises
+- app/internal/config/ : configuration depuis l'environnement
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 
@@ -53,7 +53,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ## Commandes de départ
 ```bash
 go mod tidy
-go run ./apps/worker/cmd/worker
+go run ./app/cmd/worker
 go test ./...
 ```
 - Reporter ces commandes, une fois adaptées, dans `docs/commands.md` (aide-mémoire du quotidien).

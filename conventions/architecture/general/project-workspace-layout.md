@@ -1,6 +1,6 @@
 ---
 name: project-workspace-layout
-description: Racine de référence d'un projet créé — .git, .ai, apps, docker, docs — et projection native Copilot.
+description: Racine de référence d'un projet créé — .git, .ai, app (mono-application par défaut, app/<nom>/ si multi justifié), docker, docs — et projection native Copilot.
 status: draft
 maturity: experimental
 ---
@@ -15,7 +15,7 @@ Quand un projet se crée, sa racine contient :
 <projet>/
 ├── .git/                  # dépôt Git
 ├── .ai/                   # dossier de travail de l'agent
-├── apps/                  # applications, une par surface
+├── app/                  # l'application (mono par défaut ; app/<nom>/ si multi justifié)
 ├── docker/                # conteneurs et environnements
 ├── docs/                  # documentation humaine
 ├── .github/               # plateforme GitHub + projection Copilot
@@ -37,14 +37,21 @@ défaut. La numérotation ne survit que dans le profil optionnel
 
 ## Responsabilités
 
-- **`apps/`** : une application par surface (`apps/web/`,
-  `apps/admin/`, `apps/api/`, `apps/mobile/`…), chacune avec son
-  manifeste, ses commandes, et si besoin son `AGENTS.md` imbriqué.
-  Un projet à une seule surface a une seule app ; on ne crée pas
-  de surfaces vides « au cas où ». Le code partagé entre apps ne
-  justifie un dossier supplémentaire (par exemple `packages/`)
-  que s'il existe réellement : adaptation documentée dans `.ai/`,
-  pas défaut.
+- **`app/`** (au singulier, jamais `apps/`) : **mono-application
+  par défaut** — le code vit directement dans `app/` à la racine
+  (`app/src`, `app/public`, `app/config`, `app/database`,
+  `app/assets` selon la stack), sans niveau intermédiaire type
+  `web/`. **Multi-applications seulement si le cadrage le
+  justifie** (front et API séparés, application mobile, workers
+  distincts) : alors `app/<nom>/` pour chacune (`app/api/`,
+  `app/mobile/`, `app/worker/`…), chacune avec son manifeste, ses
+  commandes, et si besoin son `AGENTS.md` imbriqué. Question à
+  l'initialisation si le brief est muet et qu'un doute réel existe ;
+  sans justification, mono-application sans question. On ne crée
+  pas de surfaces vides « au cas où ». Le code partagé entre
+  applications ne justifie un dossier supplémentaire (par exemple
+  `packages/`) que s'il existe réellement : adaptation documentée
+  dans `.ai/`, pas défaut.
 - **`docker/`** : définitions de conteneurs par rôle de service,
   configurations d'environnements, sans code métier ni secret.
 - **`docs/`** : documentation humaine légère (aide-mémoire
@@ -63,8 +70,8 @@ défaut. La numérotation ne survit que dans le profil optionnel
 
 Ne générer que le nécessaire, et documenter chaque adaptation
 dans `.ai/` : projet sans conteneur → pas de `docker/` vide ;
-bibliothèque ou CLI → `apps/` peut contenir l'unique artefact ou
-être remplacé par la structure native de l'écosystème, adaptation
+bibliothèque ou CLI → `app/` contient l'unique artefact, ou la
+structure native de l'écosystème s'y substitue, adaptation
 écrite ; reprise d'un projet existant → on consolide l'existant,
 on ne déplace pas pour uniformiser.
 

@@ -93,7 +93,7 @@ l'initialisation terminée)., SEO/GEO si pages publiques
 (niveau base par défaut ; robots IA recherche vs entraînement,
 décision client explicite ; publicité Meta/TikTok/Google, mesure
 GA4, consentement UE avant tout pixel ; sans préférence, base sans
-mesure ni publicité ; détail `conventions/general/seo-geo.md`)., projet e-commerce ? (si oui : stock
+mesure ni publicité ; détail `conventions/general/seo-geo.md`)., mono-application ou multi-applications ? (mono par défaut, code dans `app/` direct, jamais `apps/` ; multi seulement justifié au cadrage, `app/<nom>/`), projet e-commerce ? (si oui : stock
 propre ou dropshipping, fournisseurs/API, paiement
 (prestataires retenus, plusieurs en parallèle, choix
 utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et

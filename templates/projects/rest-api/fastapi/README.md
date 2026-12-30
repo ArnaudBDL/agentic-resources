@@ -15,7 +15,7 @@ API REST Python typée : schémas d'entrée/sortie explicites, documentation Ope
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,11 +23,11 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/api/app/main.py : création de l'application, montage des routeurs
-- apps/api/app/<domaine>/ : routeur, schémas, service et accès données du domaine
-- apps/api/app/core/ : configuration, sécurité, dépendances communes
-- apps/api/app/db/ : sessions, modèles, migrations
-- apps/api/tests/ : tests par ressource avec client de test
+- app/app/main.py : création de l'application, montage des routeurs
+- app/app/<domaine>/ : routeur, schémas, service et accès données du domaine
+- app/app/core/ : configuration, sécurité, dépendances communes
+- app/app/db/ : sessions, modèles, migrations
+- app/tests/ : tests par ressource avec client de test
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 

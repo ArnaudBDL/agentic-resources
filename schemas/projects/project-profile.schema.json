@@ -61,14 +61,14 @@
           "items": {
             "type": "string"
           },
-          "description": "Répertoires racine retenus ; référence : .ai, apps, docker, docs (.git implicite)."
+          "description": "Répertoires racine retenus ; référence : .ai, app, docker, docs (.git implicite)."
         },
-        "apps": {
+        "app": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "Surfaces sous apps/."
+          "description": "Surfaces sous app/."
         },
         "adaptations": {
           "type": "array",
@@ -127,7 +127,7 @@
           },
           "app": {
             "type": "string",
-            "description": "Surface apps/ concernée, si applicable."
+            "description": "Surface app/ concernée, si applicable."
           }
         }
       }

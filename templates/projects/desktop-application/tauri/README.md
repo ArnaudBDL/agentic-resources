@@ -15,7 +15,7 @@ Application desktop légère : front web (framework choisi à l'interview) et c�
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,10 +23,10 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/desktop/src/ : front web (pages, features, shared, shell, styles SCSS)
-- apps/desktop/src-tauri/src/ : cœur Rust, commandes exposées au front
-- apps/desktop/src-tauri/capabilities/ : permissions natives accordées, au plus juste
-- apps/desktop/tests/ : tests du front ; tests Rust dans src-tauri
+- app/src/ : front web (pages, features, shared, shell, styles SCSS)
+- app/src-tauri/src/ : cœur Rust, commandes exposées au front
+- app/src-tauri/capabilities/ : permissions natives accordées, au plus juste
+- app/tests/ : tests du front ; tests Rust dans src-tauri
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 
@@ -59,7 +59,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 <gestionnaire> install
 <gestionnaire> run dev
 <gestionnaire> run build
-cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
+cargo test --manifest-path app/src-tauri/Cargo.toml
 ```
 - Reporter ces commandes, une fois adaptées, dans `docs/commands.md` (aide-mémoire du quotidien).
 - La CI du projet créé (lint, tests, build) se décrit à l'interview ; aucun script n'est imposé ici.

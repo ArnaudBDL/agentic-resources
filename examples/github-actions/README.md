@@ -34,7 +34,7 @@ La feature complète démontrée, de la branche au déploiement gardé :
 ```
 
 Dans un projet créé, ces fichiers vivent à la racine du dépôt du projet
-(`.github/` à côté de `.ai/`, `apps/`, `docker/`, `docs/`).
+(`.github/` à côté de `.ai/`, `app/`, `docker/`, `docs/`).
 
 ## Comment lire cet exemple
 

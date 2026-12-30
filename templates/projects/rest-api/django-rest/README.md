@@ -15,7 +15,7 @@ API REST Python sur Django : sérialiseurs explicites, vues par ressource, permi
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,10 +23,10 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/api/config/ : réglages, URLs racine, WSGI/ASGI
-- apps/api/<domaine>/ : modèles, sérialiseurs, vues, permissions, URLs du domaine
-- apps/api/<domaine>/tests/ : tests d'API du domaine
-- apps/api/tests/ : tests transverses (authentification, erreurs)
+- app/config/ : réglages, URLs racine, WSGI/ASGI
+- app/<domaine>/ : modèles, sérialiseurs, vues, permissions, URLs du domaine
+- app/<domaine>/tests/ : tests d'API du domaine
+- app/tests/ : tests transverses (authentification, erreurs)
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 

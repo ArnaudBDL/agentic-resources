@@ -8,8 +8,8 @@
 ## Ce que cet exemple illustre
 
 L'organisation Docker d'un projet créé, à la racine imposée
-(`.git`, `.ai`, `apps/`, `docker/`, `docs/`) : tout ce qui concerne les
-conteneurs vit sous `docker/`, le code applicatif sous `apps/`.
+(`.git`, `.ai`, `app/`, `docker/`, `docs/`) : tout ce qui concerne les
+conteneurs vit sous `docker/`, le code applicatif sous `app/`.
 
 La feature complète démontrée : une application web générique derrière
 un reverse-proxy nginx, avec sa base de données, en deux environnements
@@ -39,8 +39,8 @@ docker/
 └── nginx/default.conf      # reverse-proxy vers l'application
 ```
 
-Dans un projet créé, `apps/` contient le code ; le `Dockerfile` de
-l'exemple suppose un contexte de build pointant sur `apps/app`
+Dans un projet créé, `app/` contient le code ; le `Dockerfile` de
+l'exemple suppose un contexte de build pointant sur `app`
 (placeholder à adapter à la stack retenue à l'interview).
 
 ## Comment lire cet exemple

@@ -137,6 +137,18 @@ revalider l'ensemble :
     tranche déjà : ne pas reposer, enchaîner. Détail :
     `conventions/general/ecommerce.md`.
 
+12. **Mono-application ou multi-applications ?** Par défaut
+    **mono-application** : le code vit directement dans `app/` à la
+    racine (`app/src`, `app/public`, `app/config`, `app/database`,
+    `app/assets` selon la stack), avec `.ai/`, `docker/`, `docs/` à
+    la racine — jamais `apps/`, jamais un niveau `web/` inutile.
+    Multi-applications seulement si le cadrage le justifie (front et
+    API séparés, application mobile, workers distincts) : alors
+    `app/<nom>/` pour chacune. Si le brief est muet et qu'un doute
+    réel existe, demander ; sans justification, mono-application
+    sans question. Réponse tracée dans le profil du projet.
+    Détail : `conventions/architecture/general/project-workspace-layout.md`.
+
 Fixtures et seeds obligatoires dès qu'il y a une base de données :
 catalogue et données métier en BDD, pas en dur dans le code,
 commande de chargement documentée ; comptes fictifs de dev
@@ -165,7 +177,7 @@ précisément.
 
 Sélectionner les ressources dans le registry (dépendances
 suivies), présenter brièvement le plan : racine
-`.git`/`.ai`/`apps`/`docker`/`docs`, projection Copilot native,
+`.git`/`.ai`/`app`/`docker`/`docs`, projection Copilot native,
 fichiers créés, adaptations, versions retenues. Puis enchaîner
 immédiatement dans la même exécution, sans attendre une validation
 séparée du plan : brief complet + demande de créer ou de

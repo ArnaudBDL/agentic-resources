@@ -533,9 +533,10 @@ resources:
   - id: project-workspace-layout-convention
     name: Project Workspace Layout
     description: >
-      Reference numbered workspace layout for initialized projects,
-      conditional by profile, with a monorepo variant; adaptable house
-      default.
+      Reference root layout for created projects (.git/.ai/app/docker/
+      docs): single-application by default with code directly in app/,
+      app/<name>/ per application only when multi-application is
+      justified at framing; never apps/ or an intermediate web/ level.
     path: conventions/architecture/general/project-workspace-layout.md
     tags:
       - architecture
@@ -831,7 +832,7 @@ resources:
   - id: go-convention
     name: 'Go'
     description: >
-      Go conventions for created projects: imposed apps layout with cmd and
+      Go conventions for created projects: imposed app layout with cmd and
       internal packages, a single deployable binary, error wrapping with
       percent-w, context propagation, and bounded concurrency, SOLID and DRY in Go form (small consumer-side interfaces).
     path: conventions/languages/go.md

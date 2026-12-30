@@ -8,8 +8,8 @@ name: <nom-du-projet>
 services:
   app:
     build:
-      # Contexte : code applicatif du projet créé, sous apps/.
-      context: ../apps/app
+      # Contexte : code applicatif du projet créé, sous app/.
+      context: ../app
       dockerfile: ../../docker/app/Dockerfile
     environment:
       # Valeurs fournies par l'environnement / .env, jamais en dur ici.

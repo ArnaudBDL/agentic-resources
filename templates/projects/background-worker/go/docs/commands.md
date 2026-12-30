@@ -4,7 +4,7 @@
 
 ```bash
 go mod tidy
-go run ./apps/worker/cmd/worker
+go run ./app/cmd/worker
 go test ./...
 ```
 

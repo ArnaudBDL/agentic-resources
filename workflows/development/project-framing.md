@@ -178,6 +178,18 @@ revalider l'ensemble :
     tranche déjà : ne pas reposer, enchaîner. Détail :
     `conventions/general/ecommerce.md`.
 
+12. **Mono-application ou multi-applications ?** Par défaut
+    **mono-application** : le code vit directement dans `app/` à la
+    racine (`app/src`, `app/public`, `app/config`, `app/database`,
+    `app/assets` selon la stack), avec `.ai/`, `docker/`, `docs/` à
+    la racine — jamais `apps/`, jamais un niveau `web/` inutile.
+    Multi-applications seulement si le cadrage le justifie (front et
+    API séparés, application mobile, workers distincts) : alors
+    `app/<nom>/` pour chacune. Si le brief est muet et qu'un doute
+    réel existe, demander ; sans justification, mono-application
+    sans question. Réponse tracée dans le profil du projet.
+    Détail : `conventions/architecture/general/project-workspace-layout.md`.
+
 Projet généré complet : workflow CI/CD GitHub Actions présent,
 `docker/` rempli avec base de données démarrable (compose par
 environnement), `.env.example`, fichier de routage lisible — ou écart
@@ -194,7 +206,7 @@ en questions courtes regroupées, puis l'exécution enchaîne.
 
 ## Où vivent les documents
 
-Racine du projet : `.git/`, `.ai/`, `apps/`, `docker/`, `docs/`.
+Racine du projet : `.git/`, `.ai/`, `app/` (mono-application par défaut, code directement dans `app/` ; `app/<nom>/` seulement si multi justifié), `docker/`, `docs/`.
 
 - `.ai/` est le dossier de travail de l'agent : contexte, notes
   d'interview, brouillons de cadrage (`.ai/cadrage/`). Ce que

@@ -54,7 +54,7 @@ jobs:
           docker build \
             --file docker/app/Dockerfile \
             --tag "${{ steps.meta.outputs.image }}" \
-            apps/app
+            app
           docker push "${{ steps.meta.outputs.image }}"
 
   deploy:

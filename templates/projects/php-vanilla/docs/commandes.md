@@ -3,7 +3,7 @@
 > À copier dans `docs/` à la racine du projet créé, puis à tenir
 > à jour au fil du projet. Versions : celles choisies à
 > l'interview (`<version-php>`, `<version-sass>`), jamais figées ici.
-> Toutes les commandes se lancent depuis `apps/web/`, sauf mention.
+> Toutes les commandes se lancent depuis `app/`, sauf mention.
 
 ## Installation
 

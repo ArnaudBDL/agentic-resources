@@ -550,8 +550,8 @@ resources:
     name: 'php-vanilla'
     description: >
       Starter for a framework-free PHP web application: the skeleton is the
-      content of apps/web/ under the imposed project root
-      (.git/.ai/apps/docker/docs), with a single front controller, named
+      content of app/ under the imposed project root
+      (.git/.ai/app/docker/docs), with a single front controller, named
       routes with typed parameters and 404/405 handling, example controller,
       imposed view split (layout/site/, layout/admin/,
       components/<component>/, pages/site/<page>/, pages/admin/<page>/,
@@ -602,7 +602,7 @@ resources:
   - id: php-vanilla-user-template
     name: 'php-vanilla-user-account'
     description: >
-      User account companion skeleton mergeable into apps/web/ of a php-
+      User account companion skeleton mergeable into app/ of a php-
       vanilla project: unique email login, password hashing, anti-phishing
       memo retranscribed in application emails at a configurable position,
       optional gender field with an expanded value list, light registration,
@@ -1139,7 +1139,7 @@ resources:
       root and architecture, version placeholders chosen at framing interview,
       minimal skeleton with smoke test, mobile navigation (offcanvas
       menu by default, bottom navigation bar depending on the
-      application, both may coexist), provided front package.json in apps/web/ (front compiler, Tabler Icons installed dependency, SCSS built to the served static/ directory). Draft, untested.
+      application, both may coexist), provided front package.json in app/ (front compiler, Tabler Icons installed dependency, SCSS built to the served static/ directory). Draft, untested.
       SEO/GEO declined for this stack: reusable head component
       (unique title/description, canonical, OpenGraph/Twitter
       Card, JSON-LD), generated sitemap.xml and robots.txt,
@@ -1179,7 +1179,7 @@ resources:
       root and architecture, version placeholders chosen at framing interview,
       minimal skeleton with smoke test, mobile navigation (offcanvas
       menu by default, bottom navigation bar depending on the
-      application, both may coexist), provided front package.json in apps/web/ (front compiler, Tabler Icons installed dependency, SCSS built to the served static/ directory). Draft, untested.
+      application, both may coexist), provided front package.json in app/ (front compiler, Tabler Icons installed dependency, SCSS built to the served static/ directory). Draft, untested.
       SEO/GEO declined for this stack: reusable head component
       (unique title/description, canonical, OpenGraph/Twitter
       Card, JSON-LD), generated sitemap.xml and robots.txt,

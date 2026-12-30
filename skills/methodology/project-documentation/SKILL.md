@@ -29,7 +29,7 @@ déclaré vaut mieux qu'un texte de remplissage.
 
 Selon leur disponibilité :
 
-- le code source et son organisation (`apps/`, `docker/`, `docs/`…) ;
+- le code source et son organisation (`app/`, `docker/`, `docs/`…) ;
 - la configuration versionnée (fichiers d'exemple, pipelines,
   orchestration) — jamais les valeurs sensibles ;
 - le contexte validé : objectifs, utilisateurs, environnements,

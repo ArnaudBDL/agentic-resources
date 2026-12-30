@@ -15,7 +15,7 @@ API REST TypeScript structurée en modules par domaine, avec validation des DTO 
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,10 +23,10 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/api/src/<domaine>/ : module, contrôleur, service, DTO du domaine
-- apps/api/src/common/ : filtres d'erreur, intercepteurs, décorateurs transverses
-- apps/api/src/config/ : configuration typée lue depuis l'environnement
-- apps/api/test/ : tests de bout en bout par ressource
+- app/src/<domaine>/ : module, contrôleur, service, DTO du domaine
+- app/src/common/ : filtres d'erreur, intercepteurs, décorateurs transverses
+- app/src/config/ : configuration typée lue depuis l'environnement
+- app/test/ : tests de bout en bout par ressource
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 

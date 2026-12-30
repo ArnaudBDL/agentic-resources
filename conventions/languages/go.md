@@ -13,15 +13,15 @@ unique facile à déployer, des erreurs qui racontent leur chemin, un
 ## Périmètre
 
 - S'applique aux services, API et CLI écrits en Go dans un projet créé.
-- Racine du projet imposée : `.git`, `.ai`, `apps`, `docker`, `docs`.
-  L'application Go vit dans `apps/<app>/`.
+- Racine du projet imposée : `.git`, `.ai`, `app`, `docker`, `docs`.
+  L'application Go vit dans `app/` (mono-application par défaut ; `app/<nom>/` seulement si multi justifié).
 - Les choix de framework web, routeur ou ORM sont tranchés à l'interview ;
   cette convention impose la structure, pas la bibliothèque.
 
 ## Layout imposé
 
 ```text
-apps/<app>/
+app/
   go.mod
   cmd/
     <app>/main.go        point d'entrée unique, assemblage seulement

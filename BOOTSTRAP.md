@@ -33,7 +33,9 @@ des réponses et ne portent que sur ce que le brief et les défauts
 imposés de la bibliothèque ne tranchent pas déjà), cadrage
 multi-points de vue, plan présenté brièvement, puis génération non
 destructive et développement dans la même exécution (voir
-« Règle d'exécution »). Racine créée : `.git`, `.ai`, `apps`,
+« Règle d'exécution »). Racine créée : `.git`, `.ai`, `app`
+(mono-application par défaut : code directement dans `app/` ;
+`app/<nom>/` seulement si multi-applications justifié au cadrage),
 `docker`, `docs`, plus `AGENTS.md` court, `.github/` (instructions
 scopées, agents, skills, workflows), `.vscode/`, `.gitignore` de
 référence avant le premier commit.
@@ -166,6 +168,18 @@ revalider l'ensemble :
     Réponses tracées dans le profil du projet. Brief complet qui
     tranche déjà : ne pas reposer, enchaîner. Détail :
     `conventions/general/ecommerce.md`.
+
+12. **Mono-application ou multi-applications ?** Par défaut
+    **mono-application** : le code vit directement dans `app/` à la
+    racine (`app/src`, `app/public`, `app/config`, `app/database`,
+    `app/assets` selon la stack), avec `.ai/`, `docker/`, `docs/` à
+    la racine — jamais `apps/`, jamais un niveau `web/` inutile.
+    Multi-applications seulement si le cadrage le justifie (front et
+    API séparés, application mobile, workers distincts) : alors
+    `app/<nom>/` pour chacune. Si le brief est muet et qu'un doute
+    réel existe, demander ; sans justification, mono-application
+    sans question. Réponse tracée dans le profil du projet.
+    Détail : `conventions/architecture/general/project-workspace-layout.md`.
 
 Fixtures et seeds obligatoires dès qu'il y a une base de données :
 catalogue et données métier en BDD, pas en dur dans le code,

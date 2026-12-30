@@ -1,6 +1,6 @@
 ---
 name: naming
-description: Nommage transversal — kebab-case, slug stable, identifiant machine vs label affiché, racine de projet .git/.ai/apps/docker/docs, fichiers community health, .gitattributes, pièges Windows/casse/Unicode, branches alignées sur les types Conventional Commits, dossiers méta numérotés en profil optionnel. Cross-stack naming rules, slugs, branch names and portable path pitfalls.
+description: Nommage transversal — kebab-case, slug stable, identifiant machine vs label affiché, racine de projet .git/.ai/app/docker/docs, fichiers community health, .gitattributes, pièges Windows/casse/Unicode, branches alignées sur les types Conventional Commits, dossiers méta numérotés en profil optionnel. Cross-stack naming rules, slugs, branch names and portable path pitfalls.
 ---
 
 # Nommage transversal
@@ -51,7 +51,7 @@ projet à l'autre :
 <projet>/
 ├── .git/        versionnement
 ├── .ai/         travail de l'agent : contexte, cadrage, notes
-├── apps/        applications du projet
+├── app/        applications du projet
 ├── docker/      conteneurisation
 ├── docs/        documentation du projet
 ├── README.md    point d'entrée humain
@@ -67,9 +67,9 @@ projet à l'autre :
 - Les fichiers racine imposés par les outils (`.gitignore`,
   `.editorconfig`, `.gitattributes`, `composer.json`, `package.json`…)
   gardent leur nom exact, à la racine.
-- Une application supplémentaire va dans `apps/<slug>/`, pas à la
+- En multi-applications justifié, chaque application va dans `app/<slug>/` (mono-application par défaut : code directement dans `app/`), pas à la
   racine ; un service d'infrastructure va dans `docker/`, pas dans
-  `apps/`.
+  `app/`.
 
 ## Dossiers et fichiers
 
@@ -272,7 +272,7 @@ Quand le profil est choisi :
   l'organisation relève des conventions d'architecture et de stack.
 
 Hors profil choisi, on ne numérote pas « parce que c'est rangé » :
-la racine de référence (`.ai/`, `apps/`, `docker/`, `docs/`) et les
+la racine de référence (`.ai/`, `app/`, `docker/`, `docs/`) et les
 noms de rôle usuels (`docs/adr/`, `docs/runbooks/`, `docs/commands/`)
 suffisent, et un dossier portant un nom de rôle doit remplir ce rôle
 ou changer de nom.

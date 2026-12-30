@@ -5,7 +5,7 @@
 ```bash
 <gestionnaire> install
 <gestionnaire> run build
-node apps/cli/dist/main.js --help
+node app/dist/main.js --help
 <gestionnaire> run test
 ```
 

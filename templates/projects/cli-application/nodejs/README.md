@@ -15,7 +15,7 @@ Outil en ligne de commande Node.js/TypeScript : commandes par domaine, sortie li
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,10 +23,10 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/cli/src/commands/ : une commande par fichier, enregistrée explicitement
-- apps/cli/src/core/ : logique métier, sans accès direct au terminal
-- apps/cli/src/io/ : lecture de fichiers, réseau, affichage
-- apps/cli/tests/ : tests des commandes et du cœur
+- app/src/commands/ : une commande par fichier, enregistrée explicitement
+- app/src/core/ : logique métier, sans accès direct au terminal
+- app/src/io/ : lecture de fichiers, réseau, affichage
+- app/tests/ : tests des commandes et du cœur
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 
@@ -54,7 +54,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```bash
 <gestionnaire> install
 <gestionnaire> run build
-node apps/cli/dist/main.js --help
+node app/dist/main.js --help
 <gestionnaire> run test
 ```
 - Reporter ces commandes, une fois adaptées, dans `docs/commands.md` (aide-mémoire du quotidien).

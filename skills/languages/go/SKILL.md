@@ -30,7 +30,7 @@ jamais une version figée devinée.
 
 ## Instructions
 
-1. Structure par domaine sous `apps/` ; `main` mince qui
+1. Structure par domaine sous `app/` ; `main` mince qui
    assemble, la logique vit dans des paquets testables.
 2. Erreurs : retourner avec contexte (`fmt.Errorf("...: %w")`),
    traiter une seule fois, jamais ignorer un retour d'erreur.

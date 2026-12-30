@@ -15,7 +15,7 @@ Processus Node.js/TypeScript consommant des tâches : idempotence, reprises born
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,10 +23,10 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/worker/src/jobs/ : un gestionnaire par type de tâche
-- apps/worker/src/queue/ : client de file, accusés et reprises
-- apps/worker/src/config/ : configuration typée depuis l'environnement
-- apps/worker/tests/ : tests des gestionnaires, file simulée
+- app/src/jobs/ : un gestionnaire par type de tâche
+- app/src/queue/ : client de file, accusés et reprises
+- app/src/config/ : configuration typée depuis l'environnement
+- app/tests/ : tests des gestionnaires, file simulée
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 

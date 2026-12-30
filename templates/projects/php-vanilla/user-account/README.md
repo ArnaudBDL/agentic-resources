@@ -5,7 +5,7 @@
 
 ## Ce que c'est
 
-Module compte utilisateur **fusionnable dans `apps/web/`** d'un
+Module compte utilisateur **fusionnable dans `app/`** d'un
 projet créé avec le template `php-vanilla` : inscription légère,
 connexion, profil, réinitialisation de mot de passe, sessions
 sécurisées et protection CSRF. Il applique les conventions
@@ -14,11 +14,11 @@ sécurisées et protection CSRF. Il applique les conventions
 ## Fusion dans un projet existant
 
 Copier le contenu de ce dossier (hors ce README) par-dessus
-`apps/web/`, **sans écraser** : génération non destructive, feu
+`app/`, **sans écraser** : génération non destructive, feu
 vert humain avant fusion, diff relu fichier par fichier.
 
 ```text
-apps/web/
+app/
   config/user-account.php        réglages du module
   config/routes.user-account.php routes à inclure depuis routes.php
   src/Entity/User.php

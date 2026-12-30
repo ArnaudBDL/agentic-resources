@@ -31,7 +31,7 @@ La racine de référence d'un projet créé est :
 <projet>/
 ├── .git/        versionnement
 ├── .ai/         travail de l'agent : contexte, cadrage, notes
-├── apps/        applications du projet
+├── app/        applications du projet
 ├── docker/      conteneurisation
 ├── docs/        documentation du projet (cette convention)
 ├── README.md    point d'entrée humain

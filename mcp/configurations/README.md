@@ -20,7 +20,7 @@ ici ne contient de secret ni d'accès réel.
 ```text
 .git/    historique et configuration Git
 .ai/     notes de travail de l'agent
-apps/    applications du projet
+app/    applications du projet
 docker/  services et environnements
 docs/    documentation, aide-mémoire de commandes
 ```

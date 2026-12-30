@@ -15,7 +15,7 @@ API REST PHP avec Eloquent, validation par requêtes dédiées, ressources de s�
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,12 +23,12 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/api/app/Domain/<Domaine>/ : modèles, services et règles du domaine
-- apps/api/app/Http/Controllers/Api/ : contrôleurs fins, une action par méthode
-- apps/api/app/Http/Requests/ : validation d'entrée, une classe par cas
-- apps/api/app/Http/Resources/ : sérialisation de sortie explicite
-- apps/api/routes/api.php : routes versionnées (/api/v1/...)
-- apps/api/tests/Feature/ : tests d'API par ressource
+- app/app/Domain/<Domaine>/ : modèles, services et règles du domaine
+- app/app/Http/Controllers/Api/ : contrôleurs fins, une action par méthode
+- app/app/Http/Requests/ : validation d'entrée, une classe par cas
+- app/app/Http/Resources/ : sérialisation de sortie explicite
+- app/routes/api.php : routes versionnées (/api/v1/...)
+- app/tests/Feature/ : tests d'API par ressource
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 

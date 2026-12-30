@@ -15,7 +15,7 @@ Application web Svelte full-stack, légère, avec routes fichier, chargement de 
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,17 +23,17 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/web/src/routes/ : routes fichier (+page, +layout, +server)
-- apps/web/src/lib/features/ : fonctionnalités autonomes par domaine
-- apps/web/src/lib/shared/ : composants et utilitaires partagés
-- apps/web/src/lib/server/ : code serveur uniquement, jamais importé côté client
-- apps/web/src/styles/ : SCSS global, variables, mixins
+- app/src/routes/ : routes fichier (+page, +layout, +server)
+- app/src/lib/features/ : fonctionnalités autonomes par domaine
+- app/src/lib/shared/ : composants et utilitaires partagés
+- app/src/lib/server/ : code serveur uniquement, jamais importé côté client
+- app/src/styles/ : SCSS global, variables, mixins
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 
 ## Layouts et composants partagés
 - Layouts : header, top bar, sidebar, footer, breadcrumb, menu mobile offcanvas, barre de navigation basse, drawer, loader — pièces autonomes du layout, jamais dans une feature.
-- Navigation mobile : responsive obligatoire ; menu offcanvas par défaut (tiroir latéral, Échap et clic extérieur ferment, focus piégé puis rendu au bouton, défilement du fond bloqué) et, selon l'application, barre de navigation basse (actions principales au pouce, safe-area, contenu réservé via has-bottom-nav). Choix à l'initialisation ou selon le type d'application ; les deux peuvent coexister (barre = principal, offcanvas = reste) ; retirer la barre basse si offcanvas seul. Déclinaison : apps/web/src/lib/layouts/{Header,OffcanvasMenu,BottomNav}.svelte composés par src/routes/+layout.svelte, navigation déclarée une fois dans lib/layouts/navigation.ts, styles dans src/styles/main.scss ; syntaxe runes à adapter à la version choisie.
+- Navigation mobile : responsive obligatoire ; menu offcanvas par défaut (tiroir latéral, Échap et clic extérieur ferment, focus piégé puis rendu au bouton, défilement du fond bloqué) et, selon l'application, barre de navigation basse (actions principales au pouce, safe-area, contenu réservé via has-bottom-nav). Choix à l'initialisation ou selon le type d'application ; les deux peuvent coexister (barre = principal, offcanvas = reste) ; retirer la barre basse si offcanvas seul. Déclinaison : app/src/lib/layouts/{Header,OffcanvasMenu,BottomNav}.svelte composés par src/routes/+layout.svelte, navigation déclarée une fois dans lib/layouts/navigation.ts, styles dans src/styles/main.scss ; syntaxe runes à adapter à la version choisie.
 - Icônes : question à l'initialisation si le brief est muet, Tabler Icons en principale par défaut (Remix Icon — licence propre depuis v4.9, usage logo interdit, ≤ 4.8 Apache 2.0 —, Lucide, Phosphor en alternatives selon le style) ; une seule bibliothèque principale, SVG plutôt que police, tree-shaking par imports ciblés par icône (`import { IconHome } from '@tabler/icons-svelte'`), décorative `aria-hidden`, libellé sur le contrôle, jetons SCSS $icon-*, outline inactif / filled actif, jamais d'icône seule sans texte ni aria-label (convention librairie d'icônes). Déclinaison : dépendance `@tabler/icons-svelte` en placeholder "<version>" dans package.json.
 - Principes de code : SOLID et DRY sans dogme (règle de trois, source unique de vérité), bonnes pratiques SCSS (convention principes de code).
 - Composants partagés : modal, toast, alerte, accordéon, carousel — dans shared/, réutilisés tels quels par toutes les features.

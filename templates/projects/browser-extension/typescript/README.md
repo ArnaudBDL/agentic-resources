@@ -15,7 +15,7 @@ Extension navigateur TypeScript : popup, script d'arrière-plan et scripts de co
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,11 +23,11 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/extension/src/popup/ : interface du popup (pages, composants partagés, SCSS)
-- apps/extension/src/background/ : logique d'arrière-plan, aucun accès DOM
-- apps/extension/src/content/ : scripts injectés, isolés du reste
-- apps/extension/src/shared/ : messages typés entre surfaces, stockage
-- apps/extension/public/manifest.json : manifeste, permissions au plus juste
+- app/src/popup/ : interface du popup (pages, composants partagés, SCSS)
+- app/src/background/ : logique d'arrière-plan, aucun accès DOM
+- app/src/content/ : scripts injectés, isolés du reste
+- app/src/shared/ : messages typés entre surfaces, stockage
+- app/public/manifest.json : manifeste, permissions au plus juste
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 

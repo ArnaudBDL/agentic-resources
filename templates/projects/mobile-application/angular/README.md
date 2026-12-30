@@ -15,7 +15,7 @@ Application mobile hybride : front Angular (architecture par features imposée) 
 ```text
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
-apps/     applications du projet (ou packages/ pour une bibliothèque)
+app/     applications du projet (ou packages/ pour une bibliothèque)
 docker/   environnements conteneurisés du projet créé, si retenus à l'interview
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
@@ -23,12 +23,12 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Le suivi des tâches se fait dans GitHub, visible depuis l'éditeur ; pas de fichier de tâches parallèle.
 
 ## Architecture imposée
-- apps/mobile/src/app/core/ : services transverses, gardes, intercepteurs
-- apps/mobile/src/app/features/ : fonctionnalités autonomes par domaine
-- apps/mobile/src/app/pages/ : écrans routés
-- apps/mobile/src/app/shared/ : composants partagés
-- apps/mobile/src/app/shell/ : coquille (top bar, navigation basse, drawer)
-- apps/mobile/native/ : projets natifs générés par le shell, jamais édités à la main sans trace
+- app/src/app/core/ : services transverses, gardes, intercepteurs
+- app/src/app/features/ : fonctionnalités autonomes par domaine
+- app/src/app/pages/ : écrans routés
+- app/src/app/shared/ : composants partagés
+- app/src/app/shell/ : coquille (top bar, navigation basse, drawer)
+- app/native/ : projets natifs générés par le shell, jamais édités à la main sans trace
 - Un concept métier = un dossier autonome ; une responsabilité par fichier.
 - Le code transverse ne connaît aucun domaine ; un domaine n'importe pas l'intérieur d'un autre.
 

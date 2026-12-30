@@ -43,7 +43,7 @@ ne jamais figer une version devinée.
    du rapport attendu, délai.
 2. **Collecter** avec `analyst-agent` : structure, manifestes,
    historique, documentation, tickets ouverts ; dater les relevés.
-3. **Cartographier** : applications dans `apps/`, services
+3. **Cartographier** : applications dans `app/`, services
    dans `docker/`, données, flux, dépendances externes.
 4. **Constater** : écarts aux conventions, dettes, absences
    (tests, doc, CI), en distinguant fait et hypothèse.

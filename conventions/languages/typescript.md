@@ -16,8 +16,8 @@ l'interview de cadrage (`<version>`), jamais figée ici.
   Node.js, scripts d'outillage du projet créé.
 - Ne remplace pas la convention du framework utilisé (Angular, Express…) :
   elle la complète sur le langage.
-- Racine du projet imposée : `.git`, `.ai`, `apps`, `docker`, `docs`.
-  Le code TypeScript vit dans `apps/<app>/src/`.
+- Racine du projet imposée : `.git`, `.ai`, `app`, `docker`, `docs`.
+  Le code TypeScript vit dans `app/<app>/src/`.
 
 ## Configuration stricte obligatoire
 
@@ -65,7 +65,7 @@ l'interview de cadrage (`<version>`), jamais figée ici.
 ## Types partagés
 
 - Les types métier partagés entre front et back vivent dans un paquet ou un
-  dossier dédié (`apps/<app>/src/shared/` ou paquet workspace), jamais
+  dossier dédié (`app/<app>/src/shared/` ou paquet workspace), jamais
   dupliqués par copier-coller.
 - Un type partagé décrit un contrat : DTO d'API, énumérations métier,
   identifiants brandés. Il ne contient aucune logique d'exécution lourde.

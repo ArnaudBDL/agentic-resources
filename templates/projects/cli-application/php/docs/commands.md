@@ -4,7 +4,7 @@
 
 ```bash
 composer install
-php apps/cli/bin/cli --help
+php app/bin/cli --help
 <commande-test>
 ```
 

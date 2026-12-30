@@ -26,7 +26,7 @@ Copier ce fichier dans le projet cible sous
 `.github/agents/devops.agent.md`, puis adapter uniquement les
 chemins et commandes propres au projet. Ne pas écraser un agent
 existant sans diff présenté et feu vert humain. La racine du
-projet reste `.git`, `.ai`, `apps`, `docker`, `docs` ; les notes
+projet reste `.git`, `.ai`, `app`, `docker`, `docs` ; les notes
 de travail de l'agent vivent dans `.ai/`, pas à la racine.
 
 ## Ressources de référence
@@ -58,8 +58,8 @@ dépôt, poser une question ciblée plutôt qu'inventer.
 
 ## Démarche
 
-1. Lire la structure imposée : racine `.git/.ai/apps/docker/docs`,
-   services dans `docker/`, applications dans `apps/`.
+1. Lire la structure imposée : racine `.git/.ai/app/docker/docs`,
+   services dans `docker/`, applications dans `app/`.
 2. Un fichier Compose par environnement ou des surcharges
    explicites ; mêmes noms de services partout, seuls les
    paramètres changent par variables d'environnement.

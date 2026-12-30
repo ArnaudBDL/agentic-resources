@@ -56,7 +56,7 @@ humain. Un skill non évalué reste draft, quelle que soit sa qualité apparente
 - Copier les gabarits fournis dans le projet (`.ai/` pour le travail d'agent, `docs/` pour la documentation légère).
 - Adapter les placeholders au projet pendant l'interview de cadrage ; ne rien laisser en `<...>` sans le signaler.
 - Brancher le suivi dans GitHub : une tâche par lot, critères d'acceptation écrits.
-- Respecter la racine imposée (.git/.ai/apps/docker/docs) et l'architecture du starter retenu.
+- Respecter la racine imposée (.git/.ai/app/docker/docs) et l'architecture du starter retenu.
 - Versions des outils en placeholder `<version>` jusqu'à l'interview, puis épinglées dans les manifestes.
 - Feu vert humain avant tout push, déploiement ou publication qui découle de ce cadre.
 

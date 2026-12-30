@@ -14,7 +14,7 @@ TODO commande build
 
 ## Carte des dossiers
 
-- `apps/` — TODO applications (une par surface).
+- `app/` — TODO l'application (mono-application par défaut, code directement dans `app/` ; `app/<nom>/` par application seulement si multi justifié au cadrage).
 - `docker/` — TODO définitions de conteneurs et environnements.
 - `docs/` — documentation humaine, ADR dans `docs/adr/`.
 - `.ai/` — dossier de travail de l'agent : contexte, cadrage,

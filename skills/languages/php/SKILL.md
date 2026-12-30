@@ -47,7 +47,7 @@ l'interview de cadrage, jamais figés ici.
 ### Sans framework : architecture imposée
 
 ```text
-apps/<app>/
+app/<app>/
   composer.json          autoload PSR-4 : "App\\": "src/"
   public/
     index.php            front controller, SEUL fichier web accessible

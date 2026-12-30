@@ -1,7 +1,7 @@
 # Image applicative multi-étapes, exemple générique Node.js.
 # Adapter la base et les commandes à la stack retenue à l'interview ;
 # versions <version> épinglées, jamais "latest" en production.
-# Contexte de build : apps/app du projet créé (voir compose.yaml).
+# Contexte de build : app du projet créé (voir compose.yaml).
 
 # --- Étape build : dépendances et compilation, jetées ensuite ---
 FROM node:<version>-alpine AS build
