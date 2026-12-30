@@ -106,5 +106,5 @@ d'e-mail à l'inscription ou non, politique de mot de passe
 Pas de rôles/permissions fins, pas de 2FA, pas d'OAuth : les
 ajouter au projet si l'interview les demande, sans affaiblir les
 règles ci-dessus. Limitation de débit (login, reset) à brancher
-au niveau projet/serveur. Aucun secret ici : `.env.example` du
+au niveau projet/serveur. Aucun secret ici : `.env.dist` du
 template de base reçoit les clés mail/base, valeurs vides.

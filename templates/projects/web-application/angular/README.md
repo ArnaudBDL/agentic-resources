@@ -92,11 +92,11 @@ src/
 - Génération non destructive : ne jamais écraser un fichier existant sans
   feu vert humain. Aucune publication, aucun déploiement, aucun push sans
   feu vert humain explicite.
-- Aucun secret dans le dépôt : `.env.example` avec clés vides seulement,
+- Aucun secret dans le dépôt : `.env.dist` avec clés vides seulement,
   valeurs réelles hors dépôt.
 - Docker : un fichier compose complet par environnement (dev, test, prod),
   pas de compose de base bricolé par surcharges successives.
-Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.example` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
+Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.dist` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
 
 ## Commandes (à adapter après choix des versions)
 
@@ -128,7 +128,7 @@ npm test           # tests unitaires (runner choisi à l'interview)
 ## Vérification avant premier commit
 
 - [ ] Tous les `<version>` remplacés, lockfile généré et commité.
-- [ ] `.env` réel hors dépôt, `.env.example` clés vides seulement.
+- [ ] `.env` réel hors dépôt, `.env.dist` clés vides seulement.
 - [ ] Branche `dev` créée, `main` réservée à la publication.
 - [ ] Aide-mémoire commandes créé dans `docs/`.
 - [ ] Application démarre en local et page/endpoint de démonstration répond.

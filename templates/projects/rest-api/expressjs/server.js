@@ -10,7 +10,7 @@ const app = require('./src/app');
 const port = process.env.PORT;
 
 if (!port) {
-  console.error('Variable PORT manquante : voir .env.example');
+  console.error('Variable PORT manquante : voir .env.dist');
   process.exit(1);
 }
 

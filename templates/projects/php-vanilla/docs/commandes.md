@@ -8,7 +8,7 @@
 ## Installation
 
 ```bash
-cp .env.example .env        # puis remplir .env localement, jamais commité
+cp .env.dist .env        # puis remplir .env localement, jamais commité
 composer install            # autoload PSR-4 + dépendances
 composer dump-autoload      # après ajout d'une classe hors PSR-4
 npm install                 # manifeste front : sass, @tabler/icons, compilateur retenu
@@ -51,6 +51,6 @@ git switch -c feature/<nom>   # branche par feature
 ## À ne jamais faire
 
 - Servir autre chose que `public/` comme document root.
-- Commiter `.env` ou un secret ; `.env.example` reste clés vides.
+- Commiter `.env` ou un secret ; `.env.dist` reste clés vides.
 - Écrire une URL interne en dur : toujours le nom de route.
 - Publier/déployer/pusher sans feu vert humain explicite.

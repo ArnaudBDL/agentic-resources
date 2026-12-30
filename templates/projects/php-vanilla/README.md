@@ -29,7 +29,7 @@ Le contenu de ce dossier (hors ce README) **est le contenu de
       config/
       composer.json
       package.json    manifeste front (compilateur, icônes)
-      .env.example
+      .env.dist
   docker/
   docs/           <-- y copier docs/commandes.md du squelette
 ```
@@ -107,7 +107,7 @@ moment de la création, puis les verrouiller dans le projet créé
   attendant la syntaxe maison du mainteneur.
 - `config/` — `config.php` (lecture de l'environnement) et
   `routes.php` (déclaration des routes nommées).
-- `.env.example` — clés **vides** uniquement ; le vrai `.env`
+- `.env.dist` — clés **vides** uniquement ; le vrai `.env`
   reste hors dépôt.
 
 - **Icônes** : question à l'initialisation si le brief est muet,
@@ -141,7 +141,7 @@ moment de la création, puis les verrouiller dans le projet créé
 3. Un contrôleur ne lit ni `$_GET`/`$_POST` ni `$_SERVER`
    directement : il reçoit une `Request`.
 4. Aucun secret dans le dépôt : `.env` ignoré par Git,
-   `.env.example` ne contient que des clés vides.
+   `.env.dist` ne contient que des clés vides.
 5. SCSS par défaut ; pour un petit site statique, l'interview
    peut arbitrer CSS simple — le noter dans les décisions (MADR).
 6. Une responsabilité par fichier ; pas de logique métier dans
@@ -151,7 +151,7 @@ moment de la création, puis les verrouiller dans le projet créé
 
 Voir `docs/commandes.md` (aide-mémoire à copier dans `docs/` du
 projet) : installation Composer, serveur de développement PHP,
-compilation SCSS, vérifications. En résumé : copier `.env.example`
+compilation SCSS, vérifications. En résumé : copier `.env.dist`
 en `.env`, remplir les valeurs localement, `composer install`,
 `npm install` puis `npm run build:css`, servir `public/`.
 
@@ -164,7 +164,7 @@ si build refusé). Sinon l'initialisation n'est pas terminée.
 - **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : composant `views/components/head/head.php` paramétré par un tableau par page (title, description, canonical, image de partage, JSON-LD), valeurs par défaut du site dans `config/` ; `sitemap.xml` **généré** par un script ou une route depuis les pages publiques et le catalogue, `robots.txt` à la racine servie avec les règles robots IA décidées. Convention : `conventions/general/seo-geo.md`.
 
 - **Admin et manager** : Admin et manager : un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; question à l'initialisation si le brief est muet, défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur (convention `conventions/general/admin-manager.md`).
-- **Docker obligatoire** : Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.example` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
+- **Docker obligatoire** : Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.dist` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
 - **SCSS source obligatoire** : SCSS source obligatoire dans `assets/scss/` (point d'entrée `assets/scss/main.scss`), compilé vers `public/css/` (ou le répertoire servi de la stack) par `build:css` exécuté ; jamais de CSS écrit à la main dans `public/` — le compilé est un artefact, `.gitignore` par défaut, commité avec en-tête « généré, ne pas éditer » seulement si hébergement sans build (décision tracée) ; exception petit projet statique décidé à l'initialisation.
 - **E-commerce (si le projet est un e-commerce)** : question à l'initialisation si le brief est muet ; si oui, cadrage stock propre ou dropshipping, fournisseurs/API fournisseur, prestataire de paiement, livraison, TVA/pays, puis socle complet (catalogue/variantes/prix TTC/promotions, stocks et réservations, panier, checkout, paiement 3D Secure sans carte stockée, commandes, facturation et avoirs, retours et rétractation UE, comptes clients, e-mails transactionnels avec mémo anti-phishing, admin e-commerce, recherche/filtres, avis réels, SEO produit et catalogues Meta/TikTok/Google Merchant, CGV/RGPD, fraude de base, métriques). Déclinaison : domaines catalogue / commandes / paiement / livraison séparés dans `src/`, pages site et admin e-commerce dans le découpage de vues imposé, fixtures catalogue en base. Convention : `conventions/general/ecommerce.md`.
 

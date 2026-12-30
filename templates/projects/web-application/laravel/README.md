@@ -12,7 +12,7 @@ contrôleurs fins et logique en services.
 ## Arborescence du squelette
 
 ```text
-composer.json  package.json  .env.example
+composer.json  package.json  .env.dist
 routes/web.php
 app/Models/User.php
 database/migrations/<date>_add_user_identity_fields.php
@@ -61,7 +61,7 @@ resources/scss/app.scss  resources/js/mobile-nav.js
 - Routes nommées systématiquement, groupes par domaine, middleware
   d'authentification sur tout ce qui n'est pas public.
 - Migrations versionnées, seeders génériques sans donnée réelle,
-  aucun secret dans le dépôt (`.env.example` clés vides).
+  aucun secret dans le dépôt (`.env.dist` clés vides).
 - Tests : feature tests sur les parcours critiques, unitaires sur les
   services.
 
@@ -86,11 +86,11 @@ resources/scss/app.scss  resources/js/mobile-nav.js
 - Génération non destructive : ne jamais écraser un fichier existant sans
   feu vert humain. Aucune publication, aucun déploiement, aucun push sans
   feu vert humain explicite.
-- Aucun secret dans le dépôt : `.env.example` avec clés vides seulement,
+- Aucun secret dans le dépôt : `.env.dist` avec clés vides seulement,
   valeurs réelles hors dépôt.
 - Docker : un fichier compose complet par environnement (dev, test, prod),
   pas de compose de base bricolé par surcharges successives.
-Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.example` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
+Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.dist` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
 
 - **Icônes** : question à l'initialisation si le brief est muet,
   **Tabler Icons en principale par défaut** (Remix Icon, Lucide,
@@ -150,7 +150,7 @@ php artisan test
 - [ ] **Bloquant** : icônes installées — librairie présente dans
       `package.json`, `npm install` fait, build SCSS passe, icône
       de contrôle rendue ; sinon initialisation non terminée.
-- [ ] `.env` réel hors dépôt, `.env.example` clés vides seulement.
+- [ ] `.env` réel hors dépôt, `.env.dist` clés vides seulement.
 - [ ] Branche `dev` créée, `main` réservée à la publication.
 - [ ] Aide-mémoire commandes créé dans `docs/`.
 - [ ] Application démarre en local et page/endpoint de démonstration répond.

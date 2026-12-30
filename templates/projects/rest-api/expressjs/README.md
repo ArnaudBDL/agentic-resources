@@ -29,7 +29,7 @@ pas.
 project-root/
 ├── server.js                  écoute HTTP, aucune logique métier
 ├── package.json
-├── .env.example               clés seulement, valeurs vides
+├── .env.dist                  clés seulement, valeurs vides
 ├── .env                       réel, jamais commité
 ├── src/
 │   ├── app.js                 assemble et exporte l'app, sans écouter
@@ -69,7 +69,7 @@ répertoires réellement utilisés.
   exposant `safeParse`, `validate`, ou une fonction
   `(data) => ({ value, errors })` ; adapter à la bibliothèque
   retenue au cadrage.
-- `.env.example` — clés seulement, valeurs vides : `PORT`,
+- `.env.dist` — clés seulement, valeurs vides : `PORT`,
   `NODE_ENV`, `DATABASE_URL`, secrets et expirations JWT,
   origine CORS. Copier en `.env` et remplir hors dépôt ; ne
   jamais commiter de valeur réelle.
@@ -84,7 +84,7 @@ répertoires réellement utilisés.
 2. Remplacer les placeholders de version dans `package.json`
    par les versions choisies à l'interview, ajuster la liste de
    dépendances aux choix de cadrage, installer.
-3. Copier `.env.example` en `.env`, remplir les valeurs hors
+3. Copier `.env.dist` en `.env`, remplir les valeurs hors
    dépôt (secrets générés pour l'environnement, jamais repris
    d'un autre projet).
 4. Ajouter la première ressource en suivant le skill

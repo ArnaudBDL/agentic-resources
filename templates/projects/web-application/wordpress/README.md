@@ -6,7 +6,7 @@ défaut**, layout classique seulement si l'hébergement l'impose,
 block theme maison, plugin maison namespacé, configuration par
 environnement (`.env`), versions choisies à l'interview puis épinglées.
 
-Aucun secret réel ne figure ici : `.env.example` ne contient que des
+Aucun secret réel ne figure ici : `.env.dist` ne contient que des
 placeholders évidents. Aucune version précise n'est inventée : les
 contraintes sont larges et marquées `TODO`, à resserrer à l'interview
 de cadrage puis à épingler par les lockfiles.
@@ -19,7 +19,7 @@ de cadrage puis à épingler par les lockfiles.
 | `composer.json` | racine | cœur, plugins, thèmes, autoload PSR-4 — versions `TODO` à épingler |
 | `.wp-env.json` | racine | environnement local wp-env, versions `TODO` à épingler |
 | `phpcs.xml.dist` | racine | WordPress Coding Standards (WPCS) |
-| `.env.example` | racine, copié en `.env` par environnement (hors Git) | placeholders évidents uniquement |
+| `.env.dist` | racine, copié en `.env` par environnement (hors Git) | placeholders évidents uniquement |
 | `web/app/themes/mon-theme/parts/{header,offcanvas-menu,bottom-nav}.html` | même chemin dans le projet | navigation mobile du thème : offcanvas par défaut, barre basse selon l'application |
 | `web/app/themes/mon-theme/assets/scripts/mobile-nav.js` | même chemin | comportement offcanvas accessible (Échap, clic extérieur, focus piégé puis rendu) |
 | `web/app/themes/mon-theme/assets/scss/_mobile-nav.scss` | même chemin | styles navigation mobile, compilés vers `assets/css/` |
@@ -40,7 +40,7 @@ projet/
 ├── composer.json / composer.lock   # épinglé après interview
 ├── package.json / package-lock.json # build blocs, si JS maison (le manifeste front du thème vit dans le thème)
 ├── .env                            # hors Git, par environnement
-├── .env.example                    # placeholders, versionné
+├── .env.dist                       # placeholders, versionné
 ├── .wp-env.json                    # local wp-env
 ├── phpcs.xml.dist                  # WPCS
 ├── config/
@@ -81,7 +81,7 @@ projet/
 ├── wp-content/{themes/mon-theme,plugins/mon-plugin-metier,mu-plugins,uploads/}
 ├── wp-config.php                   # hors Git, permissions restreintes,
 │                                   # un niveau au-dessus de la racine web si possible
-├── .env.example                    # si .env utilisable ; sinon wp-config par env.
+├── .env.dist                       # si .env utilisable ; sinon wp-config par env.
 ├── .wp-env.json  phpcs.xml.dist  docs/  README.md
 ```
 
@@ -176,7 +176,7 @@ Prérequis : Docker, Node, Composer, PHP de la version choisie.
 
 ```bash
 # 1. Configuration locale (placeholders à remplacer, hors Git)
-cp .env.example .env
+cp .env.dist .env
 #    Éditer .env : valeurs locales uniquement, jamais de secret réel partagé.
 
 # 2. Dépendances (après épinglage des versions, voir ci-dessus)
@@ -203,7 +203,7 @@ d'environnement ou saisie interactive.
 ## Configuration par environnement
 
 Un `.env` par environnement (local, préproduction, production),
-jamais versionné ; `.env.example` versionné ne contient que des
+jamais versionné ; `.env.dist` versionné ne contient que des
 placeholders évidents. Constantes attendues : base de données, clés
 et salts propres à chaque environnement, `WP_ENVIRONMENT_TYPE`,
 `WP_DEBUG` (local uniquement), `DISALLOW_FILE_EDIT=true`, préfixe de
@@ -216,7 +216,7 @@ préproduction en `noindex`.
 ## Ce qui est versionné, ce qui ne l'est pas
 
 Versionné : thème et plugin maison, mu-plugins, traductions maison,
-`composer.json` + `composer.lock`, `.env.example`, `.wp-env.json`,
+`composer.json` + `composer.lock`, `.env.dist`, `.wp-env.json`,
 `phpcs.xml.dist`, documentation, ressources agentiques installées.
 
 Hors Git, toujours : `.env` réel, `wp-config.php` réel, cœur

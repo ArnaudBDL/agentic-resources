@@ -24,7 +24,7 @@ qui partagent la même base de composition :
 Points démontrés : healthchecks réels (`/health`, `pg_isready`) et
 `depends_on: condition: service_healthy`, réseaux séparés (public /
 interne), base de données jamais exposée en production, secrets par
-variables d'environnement (`.env.example` à clés vides), utilisateur
+variables d'environnement (`.env.dist` à clés vides), utilisateur
 non-root dans l'image, build multi-étapes.
 
 ## Arborescence
@@ -34,7 +34,7 @@ docker/
 ├── compose.yaml            # base commune dev + prod
 ├── compose.override.yaml   # développement (automatique)
 ├── compose.prod.yaml       # production (explicite)
-├── .env.example            # clés vides uniquement
+├── .env.dist               # clés vides uniquement
 ├── app/Dockerfile          # image applicative multi-étapes
 └── nginx/default.conf      # reverse-proxy vers l'application
 ```
@@ -50,7 +50,7 @@ l'exemple suppose un contexte de build pointant sur `app`
    ce qui change entre environnements, et seulement cela.
 3. `docker/nginx/default.conf` — l'unique porte d'entrée en production.
 4. `docker/app/Dockerfile` — comment l'image est construite.
-5. `docker/.env.example` — les variables attendues, sans valeurs.
+5. `docker/.env.dist` — les variables attendues, sans valeurs.
 
 ## Commandes (à adapter au projet créé)
 

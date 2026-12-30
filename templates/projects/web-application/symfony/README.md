@@ -68,7 +68,7 @@ package.json  (manifeste front : compilateur, @tabler/icons)
   validation côté serveur systématique.
 - Docker : un fichier compose complet par environnement (dev, test,
   prod) sous `docker/`, pas de surcharges empilées.
-Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.example` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
+Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.dist` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
 - Versions choisies à l'interview : `<version>` partout, jamais figées
   dans ce starter ; lockfiles commités après choix.
 - GitFlow maison : branche par feature, merge dans `dev`, `main` =
@@ -96,7 +96,7 @@ Docker obligatoire dès la génération : `docker/` à la racine, jamais absent 
 - Génération non destructive : ne jamais écraser un fichier existant sans
   feu vert humain. Aucune publication, aucun déploiement, aucun push sans
   feu vert humain explicite.
-- Aucun secret dans le dépôt : `.env.example` avec clés vides seulement,
+- Aucun secret dans le dépôt : `.env.dist` avec clés vides seulement,
   valeurs réelles hors dépôt.
 - Docker : un fichier compose complet par environnement (dev, test, prod),
   pas de compose de base bricolé par surcharges successives.
@@ -158,7 +158,7 @@ php bin/phpunit        # tests
 - [ ] **Bloquant** : icônes installées — librairie présente dans
       `package.json`, `npm install` fait, build SCSS passe, icône
       de contrôle rendue ; sinon initialisation non terminée.
-- [ ] `.env` réel hors dépôt, `.env.example` clés vides seulement.
+- [ ] `.env` réel hors dépôt, `.env.dist` clés vides seulement.
 - [ ] Branche `dev` créée, `main` réservée à la publication.
 - [ ] Aide-mémoire commandes créé dans `docs/`.
 - [ ] Application démarre en local et page/endpoint de démonstration répond.

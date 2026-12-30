@@ -12,7 +12,7 @@ tout ajout se décide à l'interview et se justifie.
 ## Arborescence du squelette
 
 ```text
-go.mod  .env.example
+go.mod  .env.dist
 cmd/api/main.go
 internal/config/config.go
 internal/httpapi/{router.go,response.go,catalogue.go}
@@ -56,7 +56,7 @@ internal/httpapi/{router.go,response.go,catalogue.go}
 - Génération non destructive : ne jamais écraser un fichier existant sans
   feu vert humain. Aucune publication, aucun déploiement, aucun push sans
   feu vert humain explicite.
-- Aucun secret dans le dépôt : `.env.example` avec clés vides seulement,
+- Aucun secret dans le dépôt : `.env.dist` avec clés vides seulement,
   valeurs réelles hors dépôt.
 - Docker : un fichier compose complet par environnement (dev, test, prod),
   pas de compose de base bricolé par surcharges successives.
@@ -80,7 +80,7 @@ go build -o bin/api ./cmd/api
 ## Vérification avant premier commit
 
 - [ ] Tous les `<version>` remplacés, lockfile généré et commité.
-- [ ] `.env` réel hors dépôt, `.env.example` clés vides seulement.
+- [ ] `.env` réel hors dépôt, `.env.dist` clés vides seulement.
 - [ ] Branche `dev` créée, `main` réservée à la publication.
 - [ ] Aide-mémoire commandes créé dans `docs/`.
 - [ ] Application démarre en local et page/endpoint de démonstration répond.

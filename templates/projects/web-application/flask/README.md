@@ -56,7 +56,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Toutes les versions du squelette sont des `<version>` à remplacer pendant l'interview de cadrage.
 - Choisir des versions supportées au moment de la création, puis les épingler dans le manifeste et le fichier de verrouillage.
 - Noter les versions retenues dans `.ai/project-context.md` et l'aide-mémoire des commandes.
-- Variables d'environnement attendues : `DATABASE_URL`, `SECRET_KEY` (clés vides dans `.env.example`, valeurs hors dépôt).
+- Variables d'environnement attendues : `DATABASE_URL`, `SECRET_KEY` (clés vides dans `.env.dist`, valeurs hors dépôt).
 
 ## Commandes de départ
 ```bash
@@ -69,7 +69,7 @@ flask --app app run --debug
 
 - **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : gabarit `templates/code/frontend/layouts/head.html` inclus par le layout site, paramétré par vue (title, description, canonical, image de partage, JSON-LD), valeurs par défaut du site dans la configuration ; routes `/sitemap.xml` et `/robots.txt` **générées** depuis les routes publiques et le catalogue, jamais maintenues à la main. Convention : `conventions/general/seo-geo.md`.
 
-- **Docker obligatoire** : Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.example` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
+- **Docker obligatoire** : Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.dist` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
 - **E-commerce (si le projet est un e-commerce)** : question à l'initialisation si le brief est muet ; si oui, cadrage stock propre ou dropshipping, fournisseurs/API fournisseur, prestataire de paiement, livraison, TVA/pays, puis socle complet (catalogue/variantes/prix TTC/promotions, stocks et réservations, panier, checkout, paiement 3D Secure sans carte stockée, commandes, facturation et avoirs, retours et rétractation UE, comptes clients, e-mails transactionnels avec mémo anti-phishing, admin e-commerce, recherche/filtres, avis réels, SEO produit et catalogues Meta/TikTok/Google Merchant, CGV/RGPD, fraude de base, métriques). Déclinaison : blueprints ou modules par domaine (catalogue, commandes, paiement, livraison), admin e-commerce dans l'espace admin, fixtures catalogue. Convention : `conventions/general/ecommerce.md`.
 
 ## Décisions à trancher à l'interview
@@ -92,7 +92,7 @@ flask --app app run --debug
 ## Vérification du squelette
 - Installer les dépendances avec les versions choisies, lancer le test de fumée fourni, puis le build.
 - **Bloquant** : icônes installées — librairie présente dans `app/package.json`, `npm install` fait (lockfile généré), `npm run build:css` passe, icône de contrôle rendue ; sinon initialisation non terminée.
-- Vérifier que l'écran ou l'endpoint de démarrage répond, et que `.env.example` ne contient aucune valeur.
+- Vérifier que l'écran ou l'endpoint de démarrage répond, et que `.env.dist` ne contient aucune valeur.
 - Consigner ce qui a dû être corrigé : c'est la matière pour faire mûrir ce starter.
 
 ## Limites

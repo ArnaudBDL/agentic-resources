@@ -39,7 +39,7 @@ src/
 ├── services/items.service.ts # règles métier
 └── repositories/items.repository.ts  # persistance (mémoire, exemple)
 tests/items.api.test.ts       # tests HTTP (auth, pagination, erreurs)
-.env.example                  # clés vides uniquement
+.env.dist                     # clés vides uniquement
 ```
 
 ## Comment lire cet exemple

@@ -62,7 +62,7 @@ src/renderer/{index.html,renderer.ts,styles.scss}
 - Génération non destructive : ne jamais écraser un fichier existant sans
   feu vert humain. Aucune publication, aucun déploiement, aucun push sans
   feu vert humain explicite.
-- Aucun secret dans le dépôt : `.env.example` avec clés vides seulement,
+- Aucun secret dans le dépôt : `.env.dist` avec clés vides seulement,
   valeurs réelles hors dépôt.
 - Docker : un fichier compose complet par environnement (dev, test, prod),
   pas de compose de base bricolé par surcharges successives.
@@ -86,7 +86,7 @@ npm run package    # empaquetage (outil choisi à l'interview)
 ## Vérification avant premier commit
 
 - [ ] Tous les `<version>` remplacés, lockfile généré et commité.
-- [ ] `.env` réel hors dépôt, `.env.example` clés vides seulement.
+- [ ] `.env` réel hors dépôt, `.env.dist` clés vides seulement.
 - [ ] Branche `dev` créée, `main` réservée à la publication.
 - [ ] Aide-mémoire commandes créé dans `docs/`.
 - [ ] Application démarre en local et page/endpoint de démonstration répond.

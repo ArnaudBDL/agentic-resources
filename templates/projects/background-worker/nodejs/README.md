@@ -39,7 +39,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ## Identité utilisateur
 - Pas de comptes utilisateurs dans ce starter par défaut.
 - Si l'interview en ajoute : login = e-mail unique, mémo anti-phishing sur l'entité User retranscrit dans les e-mails, genre optionnel selon l'application.
-- Aucun secret dans le dépôt : .env.example ne contient que des clés vides.
+- Aucun secret dans le dépôt : .env.dist ne contient que des clés vides.
 
 ## Styles
 - Sans interface, pas de styles ; si une page de statut est ajoutée, SCSS par défaut (question d'interview pour un petit statique).
@@ -48,7 +48,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Toutes les versions du squelette sont des `<version>` à remplacer pendant l'interview de cadrage.
 - Choisir des versions supportées au moment de la création, puis les épingler dans le manifeste et le fichier de verrouillage.
 - Noter les versions retenues dans `.ai/project-context.md` et l'aide-mémoire des commandes.
-- Variables d'environnement attendues : `QUEUE_URL`, `DATABASE_URL` (clés vides dans `.env.example`, valeurs hors dépôt).
+- Variables d'environnement attendues : `QUEUE_URL`, `DATABASE_URL` (clés vides dans `.env.dist`, valeurs hors dépôt).
 
 ## Commandes de départ
 ```bash
@@ -76,7 +76,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 
 ## Vérification du squelette
 - Installer les dépendances avec les versions choisies, lancer le test de fumée fourni, puis le build.
-- Vérifier que l'écran ou l'endpoint de démarrage répond, et que `.env.example` ne contient aucune valeur.
+- Vérifier que l'écran ou l'endpoint de démarrage répond, et que `.env.dist` ne contient aucune valeur.
 - Consigner ce qui a dû être corrigé : c'est la matière pour faire mûrir ce starter.
 
 ## Limites
