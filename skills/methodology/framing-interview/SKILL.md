@@ -86,7 +86,10 @@ librairie d'icônes si interface — Tabler Icons en principale par
 défaut, Remix Icon / Lucide / Phosphor en alternatives selon le
 style, une seule principale par projet, dépendance installée
 dans le manifeste front dès SCSS compilé, vérification bloquante
-icônes installées avant de terminer)
+icônes installées avant de terminer), SEO/GEO si pages publiques
+(base par défaut, robots IA recherche vs entraînement en décision
+client explicite, publicité Meta/TikTok/Google, mesure GA4,
+consentement UE avant tout pixel)
 se posent si le
 brief est muet — ce sont des questions courtes, pas l'interview
 complète.

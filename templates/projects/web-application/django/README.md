@@ -68,6 +68,8 @@ python manage.py test
 - Reporter ces commandes, une fois adaptées, dans `docs/commands.md` (aide-mémoire du quotidien).
 - La CI du projet créé (lint, tests, build) se décrit à l'interview ; aucun script n'est imposé ici.
 
+- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : gabarit `templates/components/head/head.html` inclus par le layout site, paramétré par vue (contexte : title, description, canonical, image de partage, JSON-LD), valeurs par défaut du site en un seul endroit ; `sitemap.xml` **généré** via le framework sitemaps de Django (`django.contrib.sitemaps`) depuis les vues et le catalogue, sitemap d'images si catalogue ; `robots.txt` servi par une vue ou un gabarit, règles robots IA selon la décision client. Convention : `conventions/general/seo-geo.md`.
+
 ## Décisions à trancher à l'interview
 - Base de données (PostgreSQL par défaut à confirmer) et hébergement
 - Gabarits serveur seuls ou front séparé consommant une API

@@ -262,7 +262,9 @@ resources:
       and while tracking open questions; mandatory initialization
       questions when the brief is silent, including mobile navigation
       (offcanvas by default, bottom bar depending on the application)
-      and icon library (Tabler Icons main by default).
+      and icon library (Tabler Icons main by default), SEO/GEO when
+      public pages (base level by default, AI search versus training
+      robots, advertising, GA4, consent).
     path: skills/methodology/framing-interview/SKILL.md
     tags:
       - methodology

@@ -143,6 +143,8 @@ npm start          # production
 npm run build:css  # compilation SCSS
 ```
 
+- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : composant `views/components/head/` inclus par `views/layout/site/`, paramétré par page (title, description, canonical, image de partage, JSON-LD passés par le contrôleur), valeurs par défaut du site dans `config/` ; routes `GET /sitemap.xml` et `GET /robots.txt` **générées** depuis `config/routes.js` et le catalogue en base, jamais de fichier statique qui vieillit. Convention : `conventions/general/seo-geo.md`.
+
 ## Décisions à trancher à l'interview
 
 - Versions Node / Express / EJS : `<version>` à remplacer.

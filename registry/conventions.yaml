@@ -285,6 +285,69 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: seo-geo-convention
+    name: SEO / GEO, Social Sharing, Measurement and Advertising
+    description: >
+      Transversal SEO/GEO convention for any project with public pages,
+      whatever the stack: level decided at initialization (none for
+      internal tools, base by default, pushed, e-commerce); technical
+      SEO (unique title and description per page, canonical, robots
+      meta, lang, clean URLs, 301 redirects, useful 404, robots.txt,
+      generated sitemap.xml plus image sitemap for catalogues, server
+      rendering or prerendering so content is in the served HTML, Core
+      Web Vitals, optimized dimensioned lazy images, cache and
+      compression, mobile first, HTTPS, hreflang when multilingual,
+      breadcrumbs); social sharing (complete OpenGraph with 1200x630
+      image, Twitter Card summary_large_image, default image plus
+      per-page or per-product image, favicon and PWA manifest);
+      JSON-LD structured data (Organization or LocalBusiness,
+      WebSite with SearchAction, BreadcrumbList, and per project
+      Product/Offer, Article, FAQPage, HowTo, Event, Recipe,
+      JobPosting, Review/AggregateRating with real data only, never
+      misleading); GEO (indexed and crawlable content, AI robots
+      chosen explicitly per robot, search robots such as
+      OAI-SearchBot and PerplexityBot versus training robots as a
+      client decision never made silently, direct answer first,
+      question headings, lists and tables, cited sources and figures,
+      Organization entity with sameAs, author and dates, optional
+      llms.txt with no promised effect); measurement and advertising
+      (EU consent before any pixel, refusal as easy as acceptance and
+      remembered, Consent Mode v2, GA4, Search Console, Google Ads,
+      GTM or direct, Meta Pixel plus Conversions API and TikTok
+      Pixel plus Events API with event_id deduplication, standard
+      events ViewContent, AddToCart, InitiateCheckout, Purchase with
+      value and currency, Lead, CompleteRegistration, UTM naming,
+      Meta/TikTok/Google Merchant catalogue when e-commerce, verified
+      domain, hashed identifiers only when provided and consented,
+      identifiers and keys from the environment never hard-coded);
+      local presence and trust (Google Business Profile, consistent
+      contact details, contact page, legal notice, privacy policy
+      matching the implementation, real reviews only); reusable head
+      component per stack and sitemap/robots generation documented in
+      every web starter.
+    path: conventions/general/seo-geo.md
+    tags:
+      - seo
+      - geo
+      - opengraph
+      - structured-data
+      - analytics
+      - advertising
+      - consent
+    technologies: []
+    capabilities:
+      - seo
+      - geo
+      - social-sharing
+      - structured-data
+      - measurement
+      - advertising-pixels
+    dependencies:
+      - view-organization-convention
+      - icon-library-convention
+    status: draft
+    maturity: experimental
+
   - id: code-principles-convention
     name: Code Principles (SOLID, DRY, SCSS)
     description: >

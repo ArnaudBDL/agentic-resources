@@ -137,6 +137,10 @@ tracées, mise à jour manuelle assumée. Conventions :
 `conventions/general/icon-library.md`, et SOLID/DRY/SCSS sans
 dogme : `conventions/general/code-principles.md`.
 
+## SEO/GEO et partage
+
+- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : head du thème via les hooks du cœur (`wp_head`, filtres title/meta) ou plugin SEO retenu à l'interview — jamais les deux en concurrence, décision tracée ; OpenGraph/Twitter/JSON-LD paramétrés par contenu, image de partage par défaut du site plus image mise en avant par article/produit ; sitemaps du cœur (`wp-sitemaps`) activés et vérifiés (ou ceux du plugin SEO retenu), `robots.txt` virtuel filtré avec les règles robots IA décidées ; aucun doublon de canonical entre thème et plugin. Convention : `conventions/general/seo-geo.md`.
+
 ## Versions : contraintes larges, épinglage à l'interview
 
 Le `composer.json` et le `.wp-env.json` de ce gabarit portent des

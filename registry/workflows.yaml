@@ -78,7 +78,9 @@ resources:
       mandatory initialization questions when the brief is silent,
       including mobile navigation (offcanvas by default, bottom bar
       depending on the application, both may coexist) and icon
-      library (Tabler Icons main by default, alternatives by style).
+      library (Tabler Icons main by default, alternatives by style)
+      and SEO/GEO when public pages (base by default, AI search
+      versus training robots, advertising, GA4, EU consent).
     path: workflows/development/project-framing.md
     tags:
       - project

@@ -132,6 +132,8 @@ symfony serve          # ou stack Docker de l'environnement dev
 php bin/phpunit        # tests
 ```
 
+- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : composant Twig `templates/components/head.html.twig` (ou bloc du layout site) paramétré par page (title, description, canonical, image de partage, JSON-LD passés par le contrôleur), valeurs par défaut du site en configuration ; `sitemap.xml` **généré** (contrôleur dédié ou bundle sitemap retenu à l'interview, depuis les routes et le catalogue), `robots.txt` servi avec les règles robots IA décidées. Convention : `conventions/general/seo-geo.md`.
+
 ## Décisions à trancher à l'interview
 
 - Versions PHP / Symfony / base de données : `<version>` à remplacer.

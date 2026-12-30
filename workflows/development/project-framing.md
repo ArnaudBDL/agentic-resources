@@ -135,6 +135,25 @@ revalider l'ensemble :
    qui tranche déjà : ne pas reposer, enchaîner. Détail :
    `conventions/general/icon-library.md`.
 
+10. **SEO/GEO, mesure et publicité ?** (projets avec pages
+    publiques) Niveau SEO/GEO (aucun si outil interne, **base par
+    défaut** : title/description uniques, canonical, OpenGraph/
+    Twitter Card image 1200 × 630, JSON-LD Organization/WebSite/
+    BreadcrumbList, `robots.txt`, `sitemap.xml` généré, favicon/
+    manifest ; poussé ou e-commerce selon le projet), **robots IA**
+    (recherche type OAI-SearchBot/PerplexityBot vs entraînement :
+    choix explicite par robot, décision du client, jamais en
+    silence), **publicité** Meta / TikTok / Google ou aucune,
+    **mesure GA4** ou aucune, **consentement** UE avant tout pixel
+    (bandeau, refus aussi simple que l'acceptation et mémorisé,
+    Consent Mode v2 si Google). Sans préférence : SEO/GEO de base,
+    robots de recherche autorisés, entraînement demandé au client,
+    ni mesure ni publicité tant qu'aucun compte n'est fourni
+    (emplacements et consentement préparés, identifiants par
+    l'environnement). Réponses enregistrées dans le profil du
+    projet. Brief complet qui tranche déjà : ne pas reposer,
+    enchaîner. Détail : `conventions/general/seo-geo.md`.
+
 Projet généré complet : workflow CI/CD GitHub Actions présent,
 `docker/` rempli avec base de données démarrable (compose par
 environnement), `.env.example`, fichier de routage lisible — ou écart

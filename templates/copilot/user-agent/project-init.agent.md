@@ -82,7 +82,12 @@ texte ni aria-label ; interface web + SCSS compilé =
 compilateur front et package.json, librairie en dépendance
 installée, jamais note README ni CDN production sans décision ;
 vérification bloquante icônes installées avant de terminer ;
-brief qui tranche = ne pas reposer).
+brief qui tranche = ne pas reposer).; SEO/GEO si pages publiques
+(niveau base par défaut ; robots IA recherche type
+OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du
+client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE
+avant tout pixel, refus mémorisé ; sans préférence, base sans
+mesure ni publicité)
 Référence graphique fournie
 = contrainte vérifiable (structure, couleurs, typographie relevées,
 écarts signalés). Projet généré complet : CI/CD GitHub Actions

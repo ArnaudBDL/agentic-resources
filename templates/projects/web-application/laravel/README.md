@@ -126,6 +126,8 @@ php artisan serve
 php artisan test
 ```
 
+- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : composant Blade `x-head` (`resources/views/components/head.blade.php`) paramétré par page (title, description, canonical, image de partage, JSON-LD), valeurs par défaut du site en configuration ; `sitemap.xml` **généré** (route ou commande planifiée depuis les routes et le catalogue, paquet sitemap si retenu à l'interview), `robots.txt` servi avec les règles robots IA décidées. Convention : `conventions/general/seo-geo.md`.
+
 ## Décisions à trancher à l'interview
 
 - Versions PHP / Laravel / base de données : `<version>` à remplacer.

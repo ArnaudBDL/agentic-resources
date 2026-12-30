@@ -89,7 +89,11 @@ principale par projet ; interface web + SCSS compilé =
 compilateur front et `package.json`, librairie en dépendance
 installée — jamais note README ni CDN production sans décision —
 et vérification bloquante icônes installées avant de déclarer
-l'initialisation terminée).
+l'initialisation terminée)., SEO/GEO si pages publiques
+(niveau base par défaut ; robots IA recherche vs entraînement,
+décision client explicite ; publicité Meta/TikTok/Google, mesure
+GA4, consentement UE avant tout pixel ; sans préférence, base sans
+mesure ni publicité ; détail `conventions/general/seo-geo.md`).
 Si le brief est muet sur l'une d'elles, c'est une décision
 structurante non couverte : question courte regroupée, puis reprise
 sans revalider l'ensemble. Si le brief y répond, ne pas reposer.

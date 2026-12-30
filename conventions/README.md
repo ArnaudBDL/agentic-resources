@@ -8,7 +8,7 @@ ou interdit relève de `policies/`.
 
 ## État actuel
 
-33 ressources au catalogue [registry/conventions.yaml](../registry/conventions.yaml),
+36 ressources au catalogue [registry/conventions.yaml](../registry/conventions.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente
@@ -22,7 +22,7 @@ n'est pas une ressource existante.
 - `devops/` — intégration et déploiement : rempli (1).
 - `frameworks/` — règles par framework : rempli (4).
 - `general/` — règles transversales (nommage, formatage, Git,
-  documentation, projection Copilot…) : rempli (13).
+  documentation, projection Copilot…) : rempli (16).
 - `identity/` — entité User, authentification, mémo anti-phishing :
   rempli (4).
 - `languages/` — règles par langage : rempli (4).

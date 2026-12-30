@@ -30,7 +30,9 @@ resources:
       mandatory initialization questions when the brief is silent,
       including mobile navigation (offcanvas by default, bottom bar
       depending on the application, both may coexist) and icon
-      library (Tabler Icons main by default, alternatives by style).
+      library (Tabler Icons main by default, alternatives by style)
+      and SEO/GEO when public pages (base by default, AI robots,
+      advertising, GA4, EU consent before any pixel).
     path: policies/human-in-the-loop.md
     tags:
       - governance

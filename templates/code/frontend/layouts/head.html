@@ -1,0 +1,77 @@
+<!--
+  Composant head réutilisable, paramétré par page (convention SEO/GEO :
+  conventions/general/seo-geo.md). Transcrire dans le mécanisme natif
+  de la stack (bloc de gabarit, composant, API metadata) en gardant
+  les paramètres. Les valeurs par défaut du site (nom, image de
+  partage par défaut, locale) vivent en un seul endroit de
+  configuration ; chaque page ne fournit que ce qui la distingue.
+
+  Paramètres attendus :
+    title          titre unique de la page, sans le nom du site
+    description    description unique de la page
+    canonicalUrl   URL canonique absolue de la page
+    imageUrl       image de partage absolue 1200x630
+                   (défaut : image de partage du site)
+    type           og:type : website | article | product | ...
+    locale         ex. fr_FR ; lang de <html> : fr
+    robots         optionnel : noindex, nofollow (admin, comptes...)
+    jsonLd         objet(s) JSON-LD de la page, générés depuis les
+                   mêmes données que le contenu affiché, jamais
+                   mensongers (avis, prix, stocks réels uniquement)
+    alternates     optionnel, multilingue : paires hreflang / URL
+-->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- SEO de base : uniques par page -->
+<title>{{ title }} — {{ siteName }}</title>
+<meta name="description" content="{{ description }}" />
+<link rel="canonical" href="{{ canonicalUrl }}" />
+<!-- Seulement si la page ne doit pas être indexée : -->
+<!-- <meta name="robots" content="{{ robots }}" /> -->
+
+<!-- Multilingue seulement : une ligne par langue + x-default -->
+<!-- <link rel="alternate" hreflang="{{ lang }}" href="{{ url }}" /> -->
+
+<!-- Partage social : OpenGraph complet, image 1200x630 -->
+<meta property="og:site_name" content="{{ siteName }}" />
+<meta property="og:title" content="{{ title }}" />
+<meta property="og:description" content="{{ description }}" />
+<meta property="og:type" content="{{ type }}" />
+<meta property="og:url" content="{{ canonicalUrl }}" />
+<meta property="og:image" content="{{ imageUrl }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="{{ locale }}" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ title }}" />
+<meta name="twitter:description" content="{{ description }}" />
+<meta name="twitter:image" content="{{ imageUrl }}" />
+
+<!-- Favicon et manifest PWA -->
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<!--
+  Données structurées JSON-LD, générées depuis les données de la
+  page. Socle du site (Organization ou LocalBusiness avec sameAs,
+  WebSite + SearchAction si recherche publique, BreadcrumbList) posé
+  une fois dans le layout ; types par page selon le projet (Product
+  + Offer, Article, FAQPage, HowTo, Event, Recipe, JobPosting,
+  Review / AggregateRating réels uniquement).
+-->
+<script type="application/ld+json">
+  {{ jsonLd }}
+</script>
+
+<!--
+  Mesure et publicité : rien ici en dur. Aucun pixel ni outil de
+  mesure ne se charge avant le consentement (public UE) ; les
+  identifiants viennent de la configuration par environnement, les
+  clés serveur (Conversions API, Events API) restent côté serveur.
+  Voir la section « Mesure et publicité » de la convention SEO/GEO.
+-->

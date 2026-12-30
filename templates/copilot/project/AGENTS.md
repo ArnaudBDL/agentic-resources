@@ -60,7 +60,11 @@ TODO commande build
   principale, SVG plutôt que police, icône décorative
   aria-hidden, action avec aria-label, jamais d'icône seule ;
   dépendance installée dans le package.json front, jamais note
-  README ni CDN production sans décision).
+  README ni CDN production sans décision). SEO/GEO : TODO niveau
+  retenu (base par défaut) ; robots IA recherche vs entraînement
+  selon décision client tracée ; mesure/publicité TODO outils
+  retenus, consentement UE avant tout pixel, identifiants par
+  l'environnement, jamais en dur.
 
 ## Pointeurs
 

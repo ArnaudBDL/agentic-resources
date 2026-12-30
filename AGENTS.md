@@ -98,7 +98,12 @@ N'annoncer une famille que si elle contient au moins une ressource.
   dépendance installée, jamais note README ni CDN production
   sans décision). Brief complet qui tranche : ne pas reposer,
   enchaîner. Détail : `BOOTSTRAP.md` et
-  `conventions/general/icon-library.md`.
+  `conventions/general/icon-library.md`., SEO/GEO si pages publiques
+  (niveau : base par défaut ; robots IA recherche vs entraînement,
+  choix explicite du client ; publicité Meta/TikTok/Google, mesure
+  GA4, consentement UE avant tout pixel — sans préférence, base
+  sans mesure ni publicité ; détail
+  `conventions/general/seo-geo.md`)
 - Fixtures et seeds obligatoires si base de données : catalogue et
   données métier en BDD, pas en dur dans le code, commande de
   chargement documentée ; comptes fictifs de dev `john@doe.com`

@@ -80,7 +80,10 @@ resources:
       mobile navigation (offcanvas by default, bottom navigation bar
       depending on the application, both may coexist), icon library
       (Tabler Icons main by default, Remix Icon, Lucide, Phosphor as
-      alternatives);
+      alternatives), SEO/GEO when public pages (base level by
+      default, AI search versus training robots as an explicit
+      client decision, Meta/TikTok/Google advertising, GA4
+      measurement, EU consent before any pixel);
       brief plan presentation then execution chained in the
       same run without separate plan validation) or reframes and
       consolidates an existing one; never overwrites without explicit

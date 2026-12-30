@@ -26,6 +26,7 @@ frontend/
     main.scss         # point d'entrée, importe layouts/composants
   layouts/
     header.html / header.scss      # bouton menu mobile inclus
+    head.html                      # meta/OG/Twitter/JSON-LD par page
     top-bar.html / top-bar.scss
     sidebar.html / sidebar.scss
     offcanvas-menu.html / .scss    # menu mobile, défaut
@@ -61,6 +62,17 @@ Composant de référence `components/icon.html` / `icon.scss` :
 décorative `aria-hidden`, action avec `aria-label`, jamais
 d'icône seule sans texte, filled pour l'état actif quand la
 librairie le permet, tailles/trait en jetons `$icon-*`.
+
+**SEO/GEO et partage** (convention SEO/GEO) : composant
+`layouts/head.html` paramétré par page (title et description
+uniques, canonical, OpenGraph complet image 1200 × 630,
+Twitter Card `summary_large_image`, favicon/manifest, JSON-LD
+généré depuis les données de la page, jamais mensonger) ; valeurs
+par défaut du site en un seul endroit, image de partage par défaut
+plus image par page/produit quand le contenu s'y prête. Aucun pixel
+ni outil de mesure en dur dans le head : consentement UE avant tout
+chargement, identifiants par l'environnement. Convention :
+`conventions/general/seo-geo.md`.
 
 **Principes de code** : SOLID et DRY sans dogme, bonnes
 pratiques SCSS (jetons, partials, imbrication limitée, nommage
@@ -121,6 +133,9 @@ par rôle, pas de valeurs en dur répétées, ordre des imports) —
   seule, ou les deux, selon le type d'application.
 - Librairie d'icônes : Tabler (défaut), Remix Icon, Lucide ou
   Phosphor selon le style ; version choisie à l'interview.
+- Niveau SEO/GEO (base par défaut), robots IA recherche vs
+  entraînement, publicité Meta/TikTok/Google, mesure GA4 et
+  consentement, si pages publiques.
 - Identité visuelle : jetons de `_variables.scss`.
 - Niveau d'accessibilité visé dans les exigences non
   fonctionnelles du projet.

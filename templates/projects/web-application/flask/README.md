@@ -67,6 +67,8 @@ flask --app app run --debug
 - Reporter ces commandes, une fois adaptées, dans `docs/commands.md` (aide-mémoire du quotidien).
 - La CI du projet créé (lint, tests, build) se décrit à l'interview ; aucun script n'est imposé ici.
 
+- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : gabarit `templates/components/head/head.html` inclus par le layout site, paramétré par vue (title, description, canonical, image de partage, JSON-LD), valeurs par défaut du site dans la configuration ; routes `/sitemap.xml` et `/robots.txt` **générées** depuis les routes publiques et le catalogue, jamais maintenues à la main. Convention : `conventions/general/seo-geo.md`.
+
 ## Décisions à trancher à l'interview
 - Persistance : ORM ou requêtes directes, migrations
 - Authentification : session, bibliothèque retenue
