@@ -13,18 +13,12 @@ Le registre référence notamment :
 - Les agents
 - Les conventions
 - Les skills
-- Les prompts
 - Les workflows
-- Les tools
-- Les serveurs et configurations MCP
-- Les intégrations
-- Les mécanismes d'orchestration
-- Les mécanismes de mémoire
 - Les templates
 - Les schémas
-- Les exemples
 - Les politiques
-- Les évaluations
+
+Seules les familles contenant au moins une ressource sont annoncées dans `index.yaml` ; une famille vide rejoint le catalogue quand elle est remplie.
 
 Le registre ne contient pas les ressources elles-mêmes.
 Il fournit uniquement les métadonnées nécessaires à leur découverte.
@@ -41,18 +35,10 @@ registry/
 ├── agents.yaml
 ├── conventions.yaml
 ├── skills.yaml
-├── prompts.yaml
 ├── workflows.yaml
-├── tools.yaml
-├── mcp.yaml
-├── integrations.yaml
-├── orchestration.yaml
-├── memory.yaml
 ├── templates.yaml
 ├── schemas.yaml
-├── examples.yaml
 ├── policies.yaml
-└── evaluations.yaml
 ```
 
 ### Index principal
@@ -71,18 +57,10 @@ registries:
   agents: agents.yaml
   conventions: conventions.yaml
   skills: skills.yaml
-  prompts: prompts.yaml
   workflows: workflows.yaml
-  tools: tools.yaml
-  mcp: mcp.yaml
-  integrations: integrations.yaml
-  orchestration: orchestration.yaml
-  memory: memory.yaml
   templates: templates.yaml
   schemas: schemas.yaml
-  examples: examples.yaml
   policies: policies.yaml
-  evaluations: evaluations.yaml
 ```
 
 Les chemins déclarés dans `registries` sont relatifs au répertoire
