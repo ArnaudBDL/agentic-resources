@@ -12,7 +12,8 @@
     "@angular/core": "<version>",
     "@angular/router": "<version>",
     "rxjs": "<version>",
-    "@tabler/icons": "<version>"
+    "@tabler/icons": "<version>",
+    "bootstrap": "<version>"
   },
   "devDependencies": {
     "@angular/cli": "<version>",

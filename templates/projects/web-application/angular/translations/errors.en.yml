@@ -1,0 +1,3 @@
+errors:
+  generic: An error occurred.
+  not_found: Page not found.

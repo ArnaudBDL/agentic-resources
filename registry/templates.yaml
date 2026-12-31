@@ -714,6 +714,15 @@ resources:
       Card, JSON-LD), generated sitemap.xml and robots.txt,
       initialization questions on SEO/GEO level, AI robots,
       advertising, GA4 measurement and consent.
+      Aligned on the recent rules: CI workflow projected to the
+      project root .github/workflows/, admin (global) / manager
+      (limited) grouped question, Bootstrap SCSS with
+      dark/light/system theme selector, cookie consent and
+      language selector components, app/.env.dist split from
+      docker/.env.dist, FR/EN translations by domain, error
+      pages, and a front/back/security checklist referencing
+      the conventions and BOOTSTRAP questions 1-22 (prose only,
+      still a draft skeleton; SSR/prerender for public SEO).
       E-commerce declined when the project is an e-commerce
       (catalogue, stock, suppliers/dropshipping, checkout,
       payment, orders, invoicing, delivery, transactional emails,

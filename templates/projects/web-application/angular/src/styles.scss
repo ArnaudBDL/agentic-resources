@@ -1,6 +1,25 @@
-// SCSS global : variables et base. Les styles de composant restent locaux.
-:root { --color-text: #1a1a1a; --color-bg: #ffffff; }
-body { margin: 0; font-family: system-ui, sans-serif; color: var(--color-text); background: var(--color-bg); }
+// SCSS global Angular (exception framework : sources dans src/,
+// compilees par le build, jamais de CSS a la main dans le servi).
+// Bootstrap SCSS par defaut (Tailwind = option declaree, jamais
+// les deux) : surcharges AVANT l'import, partials du projet apres.
+// Theme dark/light/systeme via data-bs-theme sur <html>
+// (shared/components/theme-selector/, defaut systeme).
+$primary: #2456c8;
+@import "bootstrap/scss/bootstrap";
 
-/* Offcanvas mobile ouvert : défilement du fond bloqué */
+:root, [data-bs-theme="light"] {
+  --app-bg: #ffffff; --app-surface: #f6f7f9;
+  --app-text: #1a1a1a; --app-muted: #5b6068; --app-border: #d9dce1;
+}
+[data-bs-theme="dark"] {
+  --app-bg: #121417; --app-surface: #1b1e23;
+  --app-text: #eceef1; --app-muted: #a7adb8; --app-border: #2c3038;
+}
+body { margin: 0; background: var(--app-bg); color: var(--app-text); }
 body.offcanvas-open { overflow: hidden; }
+.cookie-consent {
+  position: fixed; inset: auto 1rem 1rem 1rem; z-index: 70;
+  padding: 1rem; border: 1px solid var(--app-border);
+  border-radius: .5rem; background: var(--app-surface);
+  color: var(--app-text);
+}

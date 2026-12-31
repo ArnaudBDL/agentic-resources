@@ -7,5 +7,9 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./features/catalogue/catalogue.routes').then((m) => m.CATALOGUE_ROUTES),
   },
-  { path: '**', redirectTo: '' },
+  // Pages d'erreur : 401/403/405/500 via la garde/intercepteur ou
+  // la route dediee du projet ; 404 = route inconnue (jamais de
+  // redirection silencieuse vers l'accueil).
+  { path: 'erreur/:code', loadComponent: () => import('./pages/errors/error.page').then((m) => m.ErrorPage) },
+  { path: '**', loadComponent: () => import('./pages/errors/error.page').then((m) => m.ErrorPage), data: { code: 404 } },
 ];

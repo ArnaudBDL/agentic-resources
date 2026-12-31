@@ -107,11 +107,124 @@ npm run build      # build de production
 npm test           # tests unitaires (runner choisi à l'interview)
 ```
 
-- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : composant `shared/components/head/` ou service dédié posant title/meta/canonical/OpenGraph/Twitter/JSON-LD par route (services Title/Meta de la plateforme ou équivalent de la version retenue), valeurs par défaut du site en un seul endroit ; contenu indexable = SSR ou prerender des routes publiques, SPA seule seulement si aucun enjeu SEO/GEO (décision tracée) ; `robots.txt` servi à la racine et `sitemap.xml` **généré au build** depuis les routes publiques (script documenté dans l'aide-mémoire des commandes), jamais maintenu à la main. Convention : `conventions/general/seo-geo.md`.
+- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot autorisés, **robots d'entraînement refusés par défaut** si le client n'a pas décidé, réversible ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : composant `shared/components/head/` ou service dédié posant title/meta/canonical/OpenGraph/Twitter/JSON-LD par route (services Title/Meta de la plateforme ou équivalent de la version retenue), valeurs par défaut du site en un seul endroit ; contenu indexable = SSR ou prerender des routes publiques, SPA seule seulement si aucun enjeu SEO/GEO (décision tracée) ; `robots.txt` servi à la racine et `sitemap.xml` **généré au build** depuis les routes publiques (script documenté dans l'aide-mémoire des commandes), jamais maintenu à la main. Convention : `conventions/general/seo-geo.md`.
 
-- **Admin et manager** : Admin et manager : un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; question à l'initialisation si le brief est muet, défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur (convention `conventions/general/admin-manager.md`).
-- **SCSS source obligatoire** : SCSS source obligatoire dans `assets/scss/` (point d'entrée `assets/scss/main.scss`), compilé vers `public/css/` (ou le répertoire servi de la stack) par `build:css` exécuté ; jamais de CSS écrit à la main dans `public/` — le compilé est un artefact, `.gitignore` par défaut, commité avec en-tête « généré, ne pas éditer » seulement si hébergement sans build (décision tracée) ; exception petit projet statique décidé à l'initialisation.
+- **Admin et manager** : Admin et manager : un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; **question regroupée obligatoire si le brief est muet** (BOOTSTRAP question 6 : admin seule ou admin + manager), défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur ; **admin = administration globale, accès complet ; manager = accès métier limité** (convention `conventions/general/admin-manager.md`).
+- **SCSS source obligatoire (exception framework Angular)** : sources SCSS dans `src/styles.scss` + partials `src/styles/` et SCSS par composant, compilées par le build Angular vers le répertoire servi ; jamais de CSS écrit à la main dans le répertoire servi — le compilé est un artefact, `.gitignore` par défaut, commité avec en-tête « généré, ne pas éditer » seulement si hébergement sans build (décision tracée) ; exception petit projet statique décidé à l'initialisation.
 - **E-commerce (si le projet est un e-commerce)** : question à l'initialisation si le brief est muet ; si oui, cadrage stock propre ou dropshipping, fournisseurs/API fournisseur, prestataire de paiement, livraison, TVA/pays, puis socle complet (catalogue/variantes/prix TTC/promotions, stocks et réservations, panier, checkout, paiement 3D Secure sans carte stockée, commandes, facturation et avoirs, retours et rétractation UE, comptes clients, e-mails transactionnels avec mémo anti-phishing, admin e-commerce, recherche/filtres, avis réels, SEO produit et catalogues Meta/TikTok/Google Merchant, CGV/RGPD, fraude de base, métriques). Déclinaison : domaines catalogue / panier / checkout / commandes en features séparées, admin e-commerce dans l'espace admin, prix et totaux toujours recalculés côté serveur (l'API décide, le front affiche). Convention : `conventions/general/ecommerce.md`.
+
+- **Bootstrap SCSS, thème, consentement** : Bootstrap SCSS par
+  défaut (Tailwind = option déclarée à l'initialisation, jamais
+  les deux), dépendance `bootstrap` en placeholder `<version>`,
+  import dans `src/styles.scss` surcharges avant import ;
+  **sélecteur de thème dark/light/système** dans le header
+  (`shared/components/theme-selector/`, défaut système, choix
+  mémorisé, `data-bs-theme` sur `<html>`) ; **consentement
+  cookies par défaut** (`shared/components/cookie-consent/`) :
+  aucun pixel ni mesure avant accord, refus aussi simple et
+  mémorisé, identifiants par l'environnement. Conventions
+  `conventions/general/frontend-experience.md`,
+  `conventions/general/scss-architecture.md`,
+  `conventions/general/seo-geo.md`.
+- **CI, environnement, structure projetée** : workflow
+  `.github/workflows/ci.yml` du squelette projeté à la racine du
+  projet créé (branches feature → `dev` → `stage` → `main`,
+  install reproductible, lint, tests par domaine, audit de
+  dépendances, scan de secrets à brancher ; publication
+  seulement sur feu vert humain) ; `.env.dist` du squelette
+  projeté en `app/.env.dist`, **séparé de `docker/.env.dist`**
+  (une variable, un fichier ; Angular ne lit que des valeurs de
+  build non secrètes, aucun secret côté navigateur) ; compose
+  `.yml` uniquement (global + dev/staging/production dès le
+  départ, les anciens `.yaml` vidés restent à supprimer par le
+  mainteneur) ; `layouts/` pluriel partout ; `public/` plat
+  (`css/`, `scripts/`, `images/`, `font/`, `audio/`, `video/`
+  seulement si nécessaire, servi/compilé uniquement) ;
+  configuration déclarative typée dans `src/app/configs/`,
+  routes dans `app.routes.ts` + routes lazy par feature,
+  aucun secret ni connexion dans la configuration.
+- **Multilingue, erreurs** : FR/EN par domaine
+  (`translations/<domaine>.fr.yml` / `.en.yml`, français par
+  défaut configurable, sélecteur de langue dans le header, URL
+  préfixée, choix mémorisé, `hreflang` aligné en SSR/prerender ;
+  outil i18n retenu à l'initialisation, aucun texte en dur) ;
+  pages d'erreur `pages/errors/` pour 401/403/404/405/500
+  (+ CSRF si authentification par cookie et formulaires),
+  détail journalisé côté serveur seulement. Convention
+  `conventions/general/multilingual-application.md`.
+- **Données** : Angular seul ne porte ni migrations ni
+  fixtures/seeds — ils vivent dans le backend/API du projet
+  (`app/database/` migrations/fixtures/seeds, un fichier par
+  domaine métier, comptes fictifs de dev documentés, jamais en
+  production) ; si aucun backend, clause « sans objet » tracée.
+
+## Socle front / back / sécurité — checklist du starter
+
+Prose et points de contrôle seulement : le starter reste un
+squelette draft, chaque fonction se construit au projet selon le
+brief et les réponses d'initialisation. Détail qui fait foi dans
+les conventions, jamais recopié ici :
+`conventions/general/frontend-experience.md`,
+`conventions/general/backend-services.md`,
+`conventions/general/security.md`,
+`conventions/identity/authentication.md`,
+`conventions/general/multilingual-application.md`. Clause
+« sans objet » du type de projet applicable (BOOTSTRAP).
+
+- [ ] **Questions d'initialisation 1 à 22** posées si le brief est
+  muet, dans l'ordre canonique de `BOOTSTRAP.md` (dont rendu
+  SPA/SSR/prerender, admin/manager question regroupée,
+  recherche, notifications, PWA, protection des données,
+  passkeys) — liste référencée, jamais recopiée ici.
+- [ ] **SEO/GEO si pages publiques** : SSR ou prerender des
+  routes publiques (question de rendu), head par route,
+  sitemap/robots générés, robots d'entraînement refusés par
+  défaut ; SPA seule seulement si aucun enjeu SEO (tracé).
+- [ ] **Sélecteur de langue** FR/EN dans le header, **recherche**
+  si contenu cherchable (question 18, autocomplétion, plein
+  texte par l'index de la base du backend d'abord).
+- [ ] **Listes** : pagination, filtres et tri dans l'URL,
+  partageables et rejouables ; états chargement / vide / erreur
+  sur chaque liste et formulaire.
+- [ ] **Upload** si fichiers : validation type/taille côté
+  serveur, stockage isolé hors webroot exécutable, miniatures
+  et variantes générées au backend, `srcset` responsive,
+  jamais le fichier d'origine servi tel quel.
+- [ ] **Notifications in-app** si comptes (question 19) et
+  **PWA** (question 20) : seulement si retenues, jamais imposées.
+- [ ] **Accessibilité** socle non optionnel : contrastes des deux
+  thèmes, focus visible et piégé dans les tiroirs/modales,
+  labels et `aria-*`, cibles tactiles, `prefers-reduced-motion`.
+- [ ] **Comptes** si retenus (backend/API) : login = e-mail
+  unique, champs demandés un à un (question 7), indicateur de
+  force du mot de passe, **2FA TOTP**, **connexion Google et
+  Apple d'office** (pas de doublon silencieux), **passkeys**
+  selon question 22, mémo anti-phishing repris dans les
+  e-mails, mot de passe compromis vérifié en k-anonymat,
+  Argon2id pour les secrets.
+- [ ] **Protection des données personnelles** (question 21,
+  défaut oui si comptes) : secrets hachés Argon2id, données
+  relues chiffrées champ par champ clé hors base, index aveugle
+  HMAC pour la recherche par e-mail, minimisation.
+- [ ] **Back** (API associée) : file de tâches et cron si
+  traitements longs/périodiques, journal d'audit, sauvegardes
+  chiffrées hors serveur (Dropbox/FTP/Google Drive) testées en
+  restauration, PDF à la volée depuis des données figées à
+  l'émission, API publique versionnée et webhooks sortants
+  signés seulement si demandés (question 4), plein texte par
+  la base d'abord.
+- [ ] **Sécurité** : en-têtes (CSP, anti-iframe, referrer,
+  nosniff, HSTS) posés par le serveur/reverse-proxy ou le SSR,
+  sessions durcies côté backend si cookie (httpOnly,
+  sameSite, secure, régénération à la connexion, appareils
+  révocables, alerte nouvelle connexion), CSRF si cookie,
+  rate limit / anti-bot sur connexion/inscription/reset,
+  tests d'autorisation IDOR, CI audit + scan de secrets,
+  SPF/DKIM/DMARC si e-mails, `security.txt` et procédure
+  d'incident avant production.
+- [ ] **Inventaire front/back** validé une à une à
+  l'initialisation, revue d'interface après la partie
+  technique ; maquette fournie inventoriée avant le front.
 
 ## Décisions à trancher à l'interview
 
