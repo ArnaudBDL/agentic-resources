@@ -305,6 +305,17 @@ revalider l'ensemble :
     (icônes, hors-ligne basique, jamais de cache agressif
     périmé en silence). Détail :
     `conventions/general/frontend-experience.md`.
+21. **Protection des données personnelles ?** (projets avec
+    comptes utilisateurs) Chiffrement au repos champ par
+    champ des données personnelles relues (e-mail, nom,
+    adresse, téléphone, mémo anti-phishing), clé hors base,
+    index aveugle HMAC pour retrouver le compte sans e-mail
+    en clair, secrets (mot de passe, codes de secours, clés
+    API) hachés Argon2id : oui/non, **défaut oui recommandé
+    dès qu'il y a des comptes utilisateurs**, sans objet si
+    aucune donnée personnelle n'est collectée. Détail :
+    `conventions/identity/authentication.md`, section
+    « Protection des données personnelles ».
 
 Fixtures et seeds obligatoires dès qu'il y a une base de données :
 catalogue et données métier en BDD, pas en dur dans le code,

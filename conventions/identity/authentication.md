@@ -642,3 +642,57 @@ automatiquement lors d'une évolution de ces conventions.
 ## Hachage, genre, force du mot de passe
 
 Hachage **Argon2id** partout où la stack le permet ; bcrypt seulement en écart tracé. Genre optionnel : femme, homme, non-binaire, autre (**champ libre si « autre »**), je préfère ne pas répondre. **Indicateur de force de mot de passe** à l'inscription et à la recréation/réinitialisation : évaluation côté client (type zxcvbn), jauge + libellé, modèle https://bitwarden.com/password-strength/ ; jamais d'envoi du mot de passe à un tiers pour évaluation. Fixtures de dev : `john@doe.com`, `bob@doe.com`, `jane@doe.com`, `dev-password`, dev uniquement.
+
+## Protection des données personnelles
+
+Question posée à l'initialisation (BOOTSTRAP, question 21) :
+**défaut oui recommandé dès qu'il y a des comptes
+utilisateurs**, sans objet si le projet ne collecte aucune
+donnée personnelle. Le modèle distingue trois catégories —
+on ne traite pas toutes les données de la même façon, et le
+hachage systématique de toutes les informations est
+explicitement écarté : irréversible, il rendrait
+l'application inutilisable (impossible de relire un e-mail
+pour écrire à l'utilisateur, d'afficher son nom, etc.).
+
+1. **Secrets jamais relus** — mot de passe, codes de secours,
+   clés API : **hachage Argon2id** (§7, §8), jamais de
+   chiffrement réversible ni de clair. On vérifie une valeur
+   présentée, on ne la retrouve jamais.
+2. **Données personnelles relues** — e-mail, nom, adresse,
+   téléphone, mémo anti-phishing (§12) : **chiffrement au
+   repos, champ par champ**, avec une **clé hors base**
+   (variable d'environnement ou coffre de secrets, jamais
+   dans la base ni dans le dépôt). Une base fuitée seule est
+   alors illisible. Chiffrer champ par champ, pas la base
+   entière : les données non personnelles restent
+   interrogeables normalement.
+3. **Recherche sur données chiffrées** — pour retrouver un
+   compte sans stocker l'e-mail en clair : **index aveugle**,
+   c'est-à-dire un **HMAC de l'e-mail normalisé** (§4) stocké
+   à côté du champ chiffré, avec sa propre clé (ou une clé
+   dérivée distincte). La connexion calcule le HMAC de
+   l'e-mail saisi et cherche par égalité ; l'unicité (§5) se
+   porte sur cet index. Même principe, au cas par cas, pour
+   tout autre champ devant être retrouvé par égalité exacte.
+
+Règles associées :
+
+- **Minimisation** : ne collecter que les données
+  personnelles nécessaires au service ; chaque champ
+  personnel ajouté se justifie, et ce qui n'est pas collecté
+  n'a pas à être protégé.
+- **Clé perdue = données perdues** : le chiffrement est réel,
+  il n'y a pas de porte de secours. Prévoir dès le départ
+  une **sauvegarde séparée de la clé** (hors base, hors
+  dépôt, accès restreint) et une **rotation prévue** :
+  versionner la clé, pouvoir rechiffrer les champs avec la
+  nouvelle clé sans interruption, puis retirer l'ancienne.
+- **Limites assumées** : pas de tri ni de recherche plein
+  texte sur les champs chiffrés (l'index aveugle ne donne
+  que l'égalité exacte) ; un besoin de recherche riche sur
+  des données personnelles se tranche explicitement, il ne
+  justifie pas de repasser en clair en silence.
+- Les journaux, exports et sauvegardes ne contiennent pas
+  les données personnelles en clair ; une sauvegarde de la
+  base et la clé ne voyagent jamais ensemble.
