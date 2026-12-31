@@ -68,47 +68,13 @@ agentic-resources, dont le clone local se trouve à :
 
 ## Questions d'initialisation obligatoires
 
-Si le brief est muet, demander (questions courtes regroupées, puis
-enchaîner) : admin nécessaire ? admin seule ou admin + manager ? (défaut : oui présumé, évaluer et
-demander) ; interview des métiers à démarrer ou non (ne pas
-l'imposer à chaque projet, brief complet = enchaîner) ; EJS ou HTML
-(vues serveur Node) ; Vite ou Webpack pour compiler `app/assets/` vers
-`public/` ; champs du formulaire de création de compte si comptes
-(SMTP configurable sans donnée d'accès dans le projet, transport
-simulé pour les tests, démo signalée sans message technique public) ;
-API publique et/ou API admin, avec documentation
-OpenAPI (upload multipart si fichiers) ; navigation mobile si
-interface web (offcanvas par défaut ; barre de navigation basse
-selon l'application, en plus ou à la place ; les deux peuvent
-coexister, barre = principal, offcanvas = reste ; brief complet qui
-tranche = ne pas reposer, enchaîner) ; librairie d'icônes si
-interface (Tabler Icons en principale par défaut, MIT outline +
-filled ; Remix Icon — licence propre depuis v4.9, usage logo
-interdit, ≤ 4.8 Apache 2.0 —, Lucide, Phosphor en alternatives
-selon le style ; sans préférence, Tabler ; une seule principale
-par projet, SVG plutôt que police, jamais d'icône seule sans
-texte ni aria-label ; interface web + SCSS compilé =
-compilateur front et package.json, librairie en dépendance
-installée, jamais note README ni CDN production sans décision ;
-vérification bloquante icônes installées avant de terminer ;
-brief qui tranche = ne pas reposer).; SEO/GEO si pages publiques
-(niveau base par défaut ; robots IA recherche type
-OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du
-client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE
-avant tout pixel, refus mémorisé ; sans préférence, base sans
-mesure ni publicité); projet e-commerce ? (si oui :
-stock propre ou dropshipping, fournisseurs/API fournisseur,
-paiement (prestataires retenus, plusieurs en parallèle, choix
-utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et
-règlement), livraison zones/transporteurs/frais,
-TVA et pays de vente ; socle convention e-commerce)
-mono-application ou multi-applications ? (mono par défaut, code
-dans `app/` direct, jamais `apps/` en mono ; multi seulement
-justifié au cadrage, `apps/<nom>/`) ; architecture de rendu
-(SSR seul / SSR + API défaut si API demandée, front SSR ne
-consommant pas l'API / SPA + API / API seule) ; langue par
-défaut de l'application multilingue FR/EN imposée. Liste
-canonique numérotée 1 à 14 : `BOOTSTRAP.md`. Référence graphique fournie
+Si le brief est muet, poser les questions d'initialisation
+concernées (questions courtes regroupées, puis enchaîner) :
+liste canonique numérotée 1 à 14, section « Questions
+d'initialisation obligatoires » de `BOOTSTRAP.md` de la
+bibliothèque, qui fait foi — s'y référer par les numéros, sans
+la recopier. Brief qui tranche déjà : ne pas reposer, enchaîner.
+Réponses enregistrées dans le profil du projet. Référence graphique fournie
 = contrainte vérifiable (structure, couleurs, typographie relevées,
 écarts signalés). Projet généré complet : CI/CD GitHub Actions
 présent, `docker/` rempli (base de données démarrable, compose par

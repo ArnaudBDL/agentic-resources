@@ -117,36 +117,11 @@ N'annoncer une famille que si elle contient au moins une ressource.
   question à l'interview seulement si le choix est structurant.
   Jamais en silence.
 
-- Questions d'initialisation obligatoires si le brief est muet
-  (liste canonique numérotée 1 à 14 dans `BOOTSTRAP.md`, qui fait
-  foi ; résumé ci-dessous) :
-  admin nécessaire ? admin seule ou admin + manager ? (défaut : admin présumée, évaluer et demander ; un seul espace deux niveaux de rôles — manager métier quotidien limité, admin CRUD complets/workflows/configurations — menus filtrés par permission, contrôle serveur, jamais deux applications ; les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur ; détail `conventions/general/admin-manager.md`),
-  interview des métiers à démarrer ou non, EJS ou HTML (vues serveur
-  Node), Vite ou Webpack pour `assets/` → `public/`, champs du
-  formulaire de création de compte (si comptes), API publique et/ou API admin, avec documentation OpenAPI (upload
-  multipart si fichiers) ; le front SSR ne consomme pas l'API, navigation mobile si interface web
-  (offcanvas par défaut ; barre de navigation basse selon
-  l'application, en plus ou à la place ; coexistence possible —
-  barre = principal, offcanvas = reste), librairie d'icônes si
-  interface (Tabler Icons en principale par défaut ; Remix Icon,
-  Lucide, Phosphor en alternatives selon le style ; une seule
-  principale par projet, SVG plutôt que police, jamais d'icône
-  seule sans texte ni `aria-label` ; interface web + SCSS
-  compilé = compilateur front et `package.json`, librairie en
-  dépendance installée, jamais note README ni CDN production
-  sans décision). Brief complet qui tranche : ne pas reposer,
-  enchaîner. Détail : `BOOTSTRAP.md` et
-  `conventions/general/icon-library.md`), référence graphique fournie ou non, architecture de rendu (SSR seul / SSR + API défaut si API demandée, front SSR ne consommant pas l'API / SPA + API / API seule), langue par défaut de l'application multilingue FR/EN imposée, SEO/GEO si pages publiques
-  (niveau : base par défaut ; robots IA recherche vs entraînement,
-  choix explicite du client ; publicité Meta/TikTok/Google, mesure
-  GA4, consentement UE avant tout pixel — sans préférence, base
-  sans mesure ni publicité ; détail
-  `conventions/general/seo-geo.md`), mono-application ou multi-applications ? (mono par défaut, `app/` direct ; multi seulement justifié au cadrage, `apps/<nom>/`), projet e-commerce ? (si oui :
-  stock propre ou dropshipping, fournisseurs/API, paiement
-  (prestataires retenus, plusieurs en parallèle, choix
-  utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et
-  règlement), livraison, TVA/pays ; socle
-  `conventions/general/ecommerce.md`)
+- Questions d'initialisation obligatoires si le brief est muet :
+  liste canonique numérotée 1 à 14 dans `BOOTSTRAP.md` (section
+  « Questions d'initialisation obligatoires »), qui fait foi ; ne
+  pas la recopier ici, s'y référer par les numéros. Brief complet
+  qui tranche : ne pas reposer, enchaîner.
 - Fixtures et seeds obligatoires si base de données : catalogue et
   données métier en BDD, pas en dur dans le code, commande de
   chargement documentée ; comptes fictifs de dev `john@doe.com`

@@ -81,26 +81,11 @@ chaque projet : **demander d'abord si elle doit démarrer**. Brief
 complet + demande de développer : pas d'interview imposée, on
 enchaîne (plan bref puis exécution) ; elle ne se lance que si elle
 est demandée ou si un point structurant reste ouvert. Dans tous les
-cas, les questions d'initialisation obligatoires du `BOOTSTRAP.md`
-(admin nécessaire ? admin seule ou admin + manager — un seul espace deux niveaux, les deux par défaut dès utilisateurs métier non techniques, admin seule mono-utilisateur —, EJS ou HTML, Vite ou Webpack, champs de création de compte,
-API publique/admin + OpenAPI, référence graphique, navigation mobile
-si interface web — offcanvas par défaut, barre de navigation basse
-selon l'application, en plus ou à la place, coexistence possible,
-librairie d'icônes si interface — Tabler Icons en principale par
-défaut, Remix Icon / Lucide / Phosphor en alternatives selon le
-style, une seule principale par projet, dépendance installée
-dans le manifeste front dès SCSS compilé, vérification bloquante
-icônes installées avant de terminer), SEO/GEO si pages publiques
-(base par défaut, robots IA recherche vs entraînement en décision
-client explicite, publicité Meta/TikTok/Google, mesure GA4,
-consentement UE avant tout pixel), mono-application ou multi-applications ? (mono par défaut, code dans `app/` direct, jamais `apps/` en mono ; multi seulement justifié au cadrage, `apps/<nom>/` : `apps/web/`, `apps/api/`, `apps/mobile/`…), projet e-commerce ? (si oui :
-stock propre ou dropshipping, fournisseurs/API, paiement
-(prestataires retenus, plusieurs en parallèle, choix
-utilisateur/client ; plusieurs fois oui/non ; crypto oui/non et
-règlement), livraison, TVA/pays), architecture de rendu (SSR seul / SSR + API défaut si API demandée / SPA + API / API seule), langue par défaut de l'application multilingue FR/EN imposée
-se posent si le
-brief est muet — ce sont des questions courtes, pas l'interview
-complète.
+cas, les questions d'initialisation obligatoires de la liste
+canonique numérotée 1 à 14 de `BOOTSTRAP.md` (section
+« Questions d'initialisation obligatoires », qui fait foi ; ne
+pas la recopier ici) se posent si le brief est muet — ce sont des
+questions courtes, pas l'interview complète.
 
 ## Profondeurs
 
@@ -562,9 +547,7 @@ Conventions : `project-base-structure`,
 `scss-architecture`, `declarative-config-and-routing`,
 `graphic-reference-fidelity`, organisation des vues.
 
-Questions d'initialisation à poser si le brief est muet (regroupées,
-courtes) : architecture de rendu (SSR seul / SSR + API défaut si
-API demandée, front SSR ne consommant pas l'API / SPA + API / API
-seule), langue par défaut de l'application multilingue FR/EN
-imposée, EJS ou HTML (défaut HTML si brief muet et aucune décision
-contraire tracée). Réponses tracées au profil du projet.
+Questions d'initialisation à poser si le brief est muet
+(regroupées, courtes) : liste canonique numérotée 1 à 14 de
+`BOOTSTRAP.md`, qui fait foi. Réponses tracées au profil du
+projet.

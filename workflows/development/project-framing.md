@@ -90,136 +90,15 @@ workflow et traiter la tâche directement.
 
 ## Questions d'initialisation obligatoires
 
-Si le brief y répond déjà, ne pas reposer la question. S'il est muet,
-ces points se demandent — regroupés en questions courtes — avant de
-générer, car ce sont des décisions structurantes non couvertes par
-les défauts maison ; après la réponse, l'exécution enchaîne sans
-revalider l'ensemble :
-
-1. **Admin ? Admin seule ou admin + manager ?** Par défaut on part
-   du principe qu'il faut une administration : évaluer le projet et
-   demander si une admin est nécessaire. Si oui, demander le(s)
-   niveau(x) : **un seul espace, deux niveaux de rôles** — manager
-   (métier du quotidien, limité : commandes/statuts, catalogue
-   courant, stocks, clients, rapports simples) et admin (CRUD
-   complets toutes entités, workflows/transitions,
-   rôles/permissions, fournisseurs/synchronisations, zones/frais,
-   promotions, paramètres, journaux d'audit, imports/exports),
-   menus filtrés par permission, contrôle serveur, jamais deux
-   applications séparées. Défaut : **les deux** dès des utilisateurs
-   métier non techniques ; **admin seule** pour un petit projet
-   mono-utilisateur. Si oui : `pages/admin/` + `layout/admin/` dès
-   la génération ; si non, décision tracée. Détail :
-   `conventions/general/admin-manager.md`.
-2. **Interview des métiers ?** Demander d'abord si l'interview
-   multi-points de vue doit démarrer ; ne pas l'imposer à chaque
-   projet. Brief complet : elle ne se lance que si elle est demandée
-   ou si un point structurant reste ouvert.
-3. **Vues serveur : EJS ou HTML ?** (défaut HTML si brief muet
-   et aucune décision contraire tracée ; projets Node rendus côté
-   serveur) Jamais choisi en silence.
-4. **Bundler assets : Vite ou Webpack ?** Pour compiler/copier
-   `assets/` (entries par zone, scss, images, fonts, videos, audios, scripts si
-   nécessaire) vers `public/`.
-5. **Comptes : quels champs au formulaire de création de compte ?**
-   Question obligatoire dès qu'il y a des comptes ; inscription
-   légère par défaut. Et l'envoi d'e-mails : SMTP configurable sans
-   donnée d'accès dans le projet, transport simulé pour les tests,
-   mode démo/fictif signalé sans message technique public.
-6. **API ?** Pour chaque projet, demander si une version API de la
-   partie publique et de l'admin est voulue, avec documentation API
-   (OpenAPI) ; upload multipart si des fichiers sont envoyés.
-7. **Référence graphique fournie ?** La relever (structure, couleurs,
-   typographie) comme contrainte vérifiable ; tout écart signalé.
-8. **Navigation mobile ?** (projets avec interface web) Menu
-   **offcanvas par défaut** ; selon l'application, **barre de
-   navigation basse** en plus ou à la place — les deux peuvent
-   coexister (barre = actions principales au pouce, offcanvas =
-   reste de la navigation). Si le brief est muet, demander :
-   offcanvas seul, barre basse seule, ou les deux ? Réponse
-   enregistrée dans le profil du projet ; administration :
-   offcanvas par défaut. Brief complet qui tranche déjà : ne pas
-   reposer, enchaîner. Détail : convention d'organisation des vues,
-   section « Navigation mobile et responsive ».
-9. **Librairie d'icônes ?** (projets avec interface) **Tabler
-   Icons en principale par défaut** (MIT, outline + filled) ;
-   alternatives proposées selon le style du projet : Remix Icon
-   (licence propre depuis v4.9, usage logo interdit ; ≤ 4.8
-   Apache 2.0), Lucide, Phosphor. Si le brief est muet,
-   demander ; sans préférence, Tabler. Une seule bibliothèque
-   principale par projet, SVG plutôt que police quand le build
-   le permet, jamais d'icône seule sans texte ni `aria-label`.
-   Interface web + SCSS compilé = compilateur front (Vite ou
-   Webpack) et `package.json` : la librairie y est une
-   dépendance **installée**, jamais une note README ni un CDN
-   en production sans décision (repli local `assets/icons/`
-   seulement PHP vanilla / WordPress si build refusé).
-   Réponse enregistrée dans le profil du projet. Brief complet
-   qui tranche déjà : ne pas reposer, enchaîner. Détail :
-   `conventions/general/icon-library.md`.
-
-10. **SEO/GEO, mesure et publicité ?** (projets avec pages
-    publiques) Niveau SEO/GEO (aucun si outil interne, **base par
-    défaut** : title/description uniques, canonical, OpenGraph/
-    Twitter Card image 1200 × 630, JSON-LD Organization/WebSite/
-    BreadcrumbList, `robots.txt`, `sitemap.xml` généré, favicon/
-    manifest ; poussé ou e-commerce selon le projet), **robots IA**
-    (recherche type OAI-SearchBot/PerplexityBot vs entraînement :
-    choix explicite par robot, décision du client, jamais en
-    silence), **publicité** Meta / TikTok / Google ou aucune,
-    **mesure GA4** ou aucune, **consentement** UE avant tout pixel
-    (bandeau, refus aussi simple que l'acceptation et mémorisé,
-    Consent Mode v2 si Google). Sans préférence : SEO/GEO de base,
-    robots de recherche autorisés, entraînement demandé au client,
-    ni mesure ni publicité tant qu'aucun compte n'est fourni
-    (emplacements et consentement préparés, identifiants par
-    l'environnement). Réponses enregistrées dans le profil du
-    projet. Brief complet qui tranche déjà : ne pas reposer,
-    enchaîner. Détail : `conventions/general/seo-geo.md`.
-
-11. **Projet e-commerce ?** Si le brief est muet, demander. Si oui,
-    questions de cadrage e-commerce avant de générer : **stock
-    propre ou dropshipping** (ou mixte, produit par produit),
-    **fournisseurs et API fournisseur** (import catalogue,
-    synchronisation stock/prix, envoi de commandes, suivi de colis,
-    webhooks ; clés API en `.env`, jamais commitées), **paiement** (prestataires retenus, plusieurs
-    intégrations possibles en parallèle — cartes/wallets, PayPal, plusieurs
-    fois, SEPA, cryptomonnaie — choix laissé à
-    l'utilisateur/client ; plusieurs fois oui/non ; crypto oui/non
-    et règlement fiat ou conservation ; 3D Secure, jamais de carte
-    stockée, adaptateur par prestataire),
-    **livraison** (zones, transporteurs, frais, retours et
-    rétractation UE), **TVA et pays de vente**. Le socle
-    e-commerce s'applique alors en entier : catalogue/variantes/
-    prix TTC/promotions, stocks et réservations, panier, checkout,
-    commandes et statuts, facturation et avoirs, comptes clients et
-    adresses, e-mails transactionnels avec mémo anti-phishing,
-    admin e-commerce, recherche et filtres, avis réels, SEO produit
-    et catalogues Meta/TikTok/Google Merchant si publicité,
-    conformité CGV/RGPD, sécurité et fraude de base, métriques.
-    Réponses tracées dans le profil du projet. Brief complet qui
-    tranche déjà : ne pas reposer, enchaîner. Détail :
-    `conventions/general/ecommerce.md`.
-
-12. **Mono-application ou multi-applications ?** Par défaut
-    **mono-application** : le code vit directement dans `app/` à la
-    racine (`app/src`, `app/public`, `app/config`, `.database (racine)`,
-    `app/assets` selon la stack), avec `.ai/`, `docker/`, `docs/` à
-    la racine — en mono, jamais `apps/`, jamais un niveau `web/`
-    inutile. Multi-applications seulement si le cadrage le justifie
-    (front et API séparés, application mobile, workers distincts) :
-    alors `apps/<nom>/` pour chacune (`apps/web/`, `apps/api/`,
-    `apps/mobile/`…). Si le brief est muet et qu'un doute
-    réel existe, demander ; sans justification, mono-application
-    sans question. Réponse tracée dans le profil du projet.
-    Détail : `conventions/architecture/general/project-workspace-layout.md`.
-
-13. **Architecture de rendu ?** SSR seul, **SSR + API (défaut si
-    API demandée ; le front SSR ne consomme pas l'API en HTTP)**,
-    SPA + API, API seule. Réponse au profil du projet.
-14. **Langue par défaut ?** Application multilingue FR/EN imposée ;
-    si le brief est muet, demander la langue par défaut
-    (configurable), réponse au profil.
+Liste canonique numérotée 1 à 14 : section « Questions
+d'initialisation obligatoires » de `BOOTSTRAP.md`, qui fait foi.
+Ne pas la recopier ici ; s'y référer par les numéros. Si le brief
+y répond déjà, ne pas reposer la question. S'il est muet, poser
+les questions concernées — regroupées en questions courtes —
+avant de générer, car ce sont des décisions structurantes non
+couvertes par les défauts maison ; après la réponse, l'exécution
+enchaîne sans revalider l'ensemble. Réponses enregistrées dans le
+profil du projet (`.ai/stack.yml`).
 
 Projet généré complet : workflow CI/CD GitHub Actions présent,
 `docker/` **obligatoire, jamais absent ni vide** : compose fonctionnel base de données et services (application si pertinent), `.env.dist` aligné, commande de démarrage dans le README, vérification que la base démarre ; pas de question, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée). `.env.dist`, fichier de routage lisible — ou écart explicite signalé pour chaque autre élément absent. Pas de dossier vide
