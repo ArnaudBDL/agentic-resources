@@ -814,6 +814,28 @@ resources:
     status: draft
     maturity: experimental
 
+  - id: user-account-scope-convention
+    name: User Account Scope
+    description: >
+      Functional scope of the user account: profile, security (password,
+      email, anti-phishing memo, sessions), user data (objects, history,
+      favorites, addresses, invoices) by relation to the user id,
+      preferences, rights (export, deletion, rectification); every
+      function asked at initialization, isolation always; declined per
+      application type.
+    path: conventions/identity/user-account-scope.md
+    tags:
+      - identity
+      - users
+      - account
+    technologies: []
+    capabilities:
+      - user-account-scope
+    dependencies:
+      - anti-phishing-memo-convention
+    status: draft
+    maturity: experimental
+
   - id: user-entity-symfony-node-convention
     name: User Entity Symfony and Node
     description: >
