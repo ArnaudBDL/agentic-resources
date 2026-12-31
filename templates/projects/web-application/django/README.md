@@ -66,7 +66,9 @@ python manage.py runserver
 python manage.py test
 ```
 - Reporter ces commandes, une fois adaptées, dans `docs/commands.md` (aide-mémoire du quotidien).
-- La CI du projet créé (lint, tests, build) se décrit à l'interview ; aucun script n'est imposé ici.
+- CI GitHub Actions dès la génération : workflow `.github/workflows/`
+  (lint, tests, build) créé avec le projet ; exception seulement si le
+  brief tranche explicitement contre la CI (décision tracée).
 
 - **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : gabarit `templates/code/frontend/layouts/head.html` inclus par le layout site, paramétré par vue (contexte : title, description, canonical, image de partage, JSON-LD), valeurs par défaut du site en un seul endroit ; `sitemap.xml` **généré** via le framework sitemaps de Django (`django.contrib.sitemaps`) depuis les vues et le catalogue, sitemap d'images si catalogue ; `robots.txt` servi par une vue ou un gabarit, règles robots IA selon la décision client. Convention : `conventions/general/seo-geo.md`.
 
@@ -97,11 +99,15 @@ python manage.py test
 - Consigner ce qui a dû être corrigé : c'est la matière pour faire mûrir ce starter.
 
 ## Limites
-- Squelette minimal : pas d'authentification, de persistance ni de CI fonctionnels fournis.
+- Squelette minimal : pas d'authentification ni de persistance
+  fonctionnelles fournies ; Docker et CI GitHub Actions sont générés
+  dès la création du projet (voir ci-dessus), pas fournis tout faits
+  dans le squelette.
 - Non testé de bout en bout ; les commandes sont des points de départ, pas des garanties.
 - Toute divergence avec l'architecture imposée se décide à l'interview et se trace, elle ne se glisse pas en silence.
 
 ## Projet généré complet
-- Workflow CI/CD GitHub Actions présent dès la génération, ou écart explicite signalé.
+- Workflow CI/CD GitHub Actions présent dès la génération ; exception
+  seulement si le brief tranche explicitement contre la CI (décision tracée).
 - Assets sources dans assets/ (scss/, images/, fonts/, video/, audio/, scripts/ si nécessaire), compilés/copiés vers le répertoire servi par Vite ou Webpack (choix à l'initialisation) ; migrations hors du code applicatif (emplacement du framework documenté).
 - Code aéré et commenté simplement ; jamais de message d'infrastructure au visiteur, même en démo.

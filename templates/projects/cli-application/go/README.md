@@ -59,8 +59,14 @@ internal/cli/cli_test.go
   feu vert humain explicite.
 - Aucun secret dans le dépôt : `.env.dist` avec clés vides seulement,
   valeurs réelles hors dépôt.
-- Docker : un fichier compose complet par environnement (dev, test, prod),
-  pas de compose de base bricolé par surcharges successives.
+- Docker obligatoire dès la génération (`docker/` jamais absent ni
+  vide ; exception seulement si le brief tranche explicitement contre
+  Docker, décision tracée) : un fichier compose complet par
+  environnement (dev, test, prod), pas de compose de base bricolé par
+  surcharges successives.
+- CI GitHub Actions dès la génération : workflow `.github/workflows/`
+  (lint, tests, build) créé avec le projet ; exception seulement si le
+  brief tranche explicitement contre la CI (décision tracée).
 
 ## Commandes (à adapter après choix des versions)
 

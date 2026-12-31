@@ -71,9 +71,11 @@ public/                       (servi/compilé uniquement)
   `npm run fixtures:load` ; comptes fictifs de dev `john@doe.com`
   (admin), `bob@doe.com` (user), `jane@doe.com` (contributrice),
   mot de passe de dev `dev-password` documenté, jamais en production.
-- Projet généré complet : workflow CI/CD GitHub Actions présent,
-  `docker/` rempli (base de données démarrable, compose par
-  environnement), ou écart explicite signalé.
+- Projet généré complet : workflow CI/CD GitHub Actions présent dès
+  la génération, `docker/` obligatoire rempli (base de données
+  démarrable, compose par environnement) ; exception seulement si
+  le brief tranche explicitement contre Docker ou la CI (décision
+  tracée).
 - Messages flash en session, rendus en toast par le partial dédié,
   consommés une seule fois puis effacés.
 - Sessions : cookie `httpOnly`, `sameSite=lax`, `secure` en production,

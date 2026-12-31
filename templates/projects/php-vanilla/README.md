@@ -170,10 +170,14 @@ si build refusé). Sinon l'initialisation n'est pas terminée.
 
 ## Décisions d'interview à enregistrer
 
-Version PHP, outil SCSS (ou CSS simple), Vite ou Webpack, base de
-données éventuelle, hébergement (Docker sous `docker/`, rempli avec
-base de données démarrable, compose par environnement, ou écart
-explicite signalé ; workflow CI/CD GitHub Actions présent), admin
+Réponses aux questions d'initialisation de la liste canonique
+numérotée 1 à 14 de `BOOTSTRAP.md` (qui fait foi), dont pour ce
+starter : version PHP, outil SCSS (ou CSS simple), Vite ou Webpack, base de
+données éventuelle, hébergement (Docker obligatoire dès la génération sous `docker/`,
+rempli, base de données démarrable, compose par environnement ;
+workflow CI/CD GitHub Actions présent dès la génération ;
+exception seulement si le brief tranche explicitement contre
+Docker ou la CI, décision tracée), admin
 nécessaire ou non, navigation mobile (offcanvas seul par défaut,
 barre basse seule, ou les deux selon le type d'application),
 librairie d'icônes (Tabler Icons par défaut, Remix Icon / Lucide /

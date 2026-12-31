@@ -55,8 +55,9 @@ package.json  (manifeste front : compilateur, @tabler/icons)
   écart documenté si l'outil du framework impose `assets/styles/`.
   CSS simple seulement pour un petit statique validé. Migrations
   hors `src/` (emplacement du framework documenté) ; projet généré
-  complet : CI/CD GitHub Actions présent, `docker/` rempli ou écart
-  explicite ; jamais de message d'infrastructure au visiteur.
+  complet : CI/CD GitHub Actions présent dès la génération,
+  `docker/` obligatoire rempli ; exception seulement si le brief
+  tranche explicitement contre Docker ou la CI (décision tracée) ; jamais de message d'infrastructure au visiteur.
 - User : login = adresse e-mail unique, mot de passe haché par le
   composant Security, mémo anti-phishing (champ User, terme connu du
   seul utilisateur, retranscrit dans les e-mails de l'application,

@@ -102,3 +102,8 @@ répertoires réellement utilisés.
   (`authentication.md`, `user.md`, `anti-phishing-memo.md`).
 - Git : branche par feature, merge dans `dev`, `main` =
   publication — voir `conventions/general/git-workflow.md`.
+- Docker et CI : `docker/` obligatoire dès la génération, jamais
+  absent ni vide, et workflow CI/CD GitHub Actions
+  (`.github/workflows/`, lint/tests/build) présent dès la
+  génération ; exception seulement si le brief tranche
+  explicitement contre Docker ou la CI (décision tracée).

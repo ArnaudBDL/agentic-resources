@@ -66,7 +66,9 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 <gestionnaire> run test
 ```
 - Reporter ces commandes, une fois adaptées, dans `docs/commands.md` (aide-mémoire du quotidien).
-- La CI du projet créé (lint, tests, build) se décrit à l'interview ; aucun script n'est imposé ici.
+- CI GitHub Actions dès la génération : workflow `.github/workflows/`
+  (lint, tests, build) créé avec le projet ; exception seulement si le
+  brief tranche explicitement contre la CI (décision tracée).
 
 - **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : API metadata du framework : `metadata` / `generateMetadata` par route (title, description, canonical, OpenGraph, Twitter Card), JSON-LD en composant serveur généré depuis les données de la page, valeurs par défaut du site dans le layout racine ; `app/sitemap.ts` et `app/robots.ts` **générés** depuis les routes et le catalogue, image de partage par défaut plus `opengraph-image` par page/produit quand le contenu s'y prête. Convention : `conventions/general/seo-geo.md`.
 
@@ -97,7 +99,10 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Consigner ce qui a dû être corrigé : c'est la matière pour faire mûrir ce starter.
 
 ## Limites
-- Squelette minimal : pas d'authentification, de persistance ni de CI fonctionnels fournis.
+- Squelette minimal : pas d'authentification ni de persistance
+  fonctionnelles fournies ; Docker et CI GitHub Actions sont générés
+  dès la création du projet (voir ci-dessus), pas fournis tout faits
+  dans le squelette.
 - Non testé de bout en bout ; les commandes sont des points de départ, pas des garanties.
 - Toute divergence avec l'architecture imposée se décide à l'interview et se trace, elle ne se glisse pas en silence.
 

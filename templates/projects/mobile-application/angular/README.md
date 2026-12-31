@@ -16,7 +16,8 @@ Application mobile hybride : front Angular (architecture par features imposée) 
 .git/     historique Git (branche par feature -> dev -> main publication)
 .ai/      dossier de travail de l'agent (contexte projet, décisions en cours)
 app/     l'application, mono (apps/<nom>/ si multi justifié ; ou packages/ pour une bibliothèque)
-docker/   environnements conteneurisés du projet créé, si retenus à l'interview
+docker/   environnements conteneurisés, obligatoires dès la génération
+          (exception : brief explicite contre Docker, décision tracée)
 docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 ```
 - Ne pas ajouter de dossier racine sans décision tracée dans docs/.
@@ -64,7 +65,9 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 <commande-sync-native>
 ```
 - Reporter ces commandes, une fois adaptées, dans `docs/commands.md` (aide-mémoire du quotidien).
-- La CI du projet créé (lint, tests, build) se décrit à l'interview ; aucun script n'est imposé ici.
+- CI GitHub Actions dès la génération : workflow `.github/workflows/`
+  (lint, tests, build) créé avec le projet ; exception seulement si le
+  brief tranche explicitement contre la CI (décision tracée).
 
 ## Décisions à trancher à l'interview
 - Shell natif retenu et plugins nécessaires (liste fermée)
@@ -87,6 +90,9 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Consigner ce qui a dû être corrigé : c'est la matière pour faire mûrir ce starter.
 
 ## Limites
-- Squelette minimal : pas d'authentification, de persistance ni de CI fonctionnels fournis.
+- Squelette minimal : pas d'authentification ni de persistance
+  fonctionnelles fournies ; Docker et CI GitHub Actions sont générés
+  dès la création du projet (voir ci-dessus), pas fournis tout faits
+  dans le squelette.
 - Non testé de bout en bout ; les commandes sont des points de départ, pas des garanties.
 - Toute divergence avec l'architecture imposée se décide à l'interview et se trace, elle ne se glisse pas en silence.
