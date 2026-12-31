@@ -7,7 +7,7 @@ project:
   type: web-application
 layout:
   root: [.ai, .database, .github, app, docker, docs]
-  app: app
+  app: [app]
   adaptations: []
 assistant:
   target: github-copilot
@@ -22,7 +22,7 @@ data:
 identity:
   anti_phishing_memo:
     enabled: true
-    email_placement: TODO-top-ou-bottom-configurable-par-projet
+    email_placement: top # top ou bottom, configurable par projet, a confirmer a l'initialisation
   registration_fields: [email, password]
 security:
   asvs_level: L1
@@ -30,3 +30,15 @@ delivery:
   git_flow: gitflow-dev-main
   task_tracking: github-issues-projects
   versioning: semver
+initialization:
+  work_mode: build # build ou accompany, question « Construire ou accompagner »
+  search:
+    enabled: false
+    autocomplete: false
+    full_text: none # database-index, dedicated-engine ou none
+  notifications:
+    in_app: false
+  pwa: false
+  personal_data_protection: enabled # enabled, declined ou not-applicable
+  passkeys: profile-option # at-initialization, profile-option ou declined
+  docker: required # required, declined-in-brief ou not-applicable (bibliotheque, CLI, statique)

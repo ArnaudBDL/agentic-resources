@@ -29,7 +29,7 @@
         "dependencies": {
           "description": "Identifiants des ressources nécessaires au fonctionnement de celle-ci. Chaque identifiant référencé doit exister dans le registre et les dépendances ne doivent pas former de références circulaires (contrôles hors schéma). Liste vide ou champ omis : aucune dépendance obligatoire. Les dépendances ne représentent pas nécessairement un ordre d'exécution. Champ facultatif.",
           "items": {
-            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-(agent|skill|convention|policy|workflow|schema|template)$",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-(agent|skill|convention|policy|workflow|schema|template|evaluation|example|integration|mcp|memory|orchestration|prompt|tool)$",
             "type": "string"
           },
           "type": "array",
@@ -41,7 +41,7 @@
           "type": "string"
         },
         "id": {
-          "description": "Identifiant unique dans l'ensemble du registre : nom de base en kebab-case suivi du suffixe de type (-agent, -skill, -convention, -policy, -workflow, -schema, -template). Le suffixe rend le type lisible dans les dépendances et garantit l'unicité entre familles. Pour les agents et les skills, le name du frontmatter de la ressource est cet identifiant sans le suffixe. Stable après publication.",
+          "description": "Identifiant unique dans l'ensemble du registre : nom de base en kebab-case suivi du suffixe propre à son type (-agent, -skill, -convention, -policy, -workflow, -schema, -template, -evaluation, -example, -integration, -mcp, -memory, -orchestration, -prompt, -tool), jamais emprunté à un autre type. Le suffixe rend le type lisible dans les dépendances et garantit l'unicité entre familles. Pour les agents et les skills, le name du frontmatter de la ressource est cet identifiant sans le suffixe. Stable après publication.",
           "examples": [
             "angular-builder-agent",
             "sqlite-migrations-skill",
@@ -51,7 +51,7 @@
             "checkpoint-schema",
             "symfony-web-application-template"
           ],
-          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-(agent|skill|convention|policy|workflow|schema|template)$",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-(agent|skill|convention|policy|workflow|schema|template|evaluation|example|integration|mcp|memory|orchestration|prompt|tool)$",
           "type": "string"
         },
         "maturity": {
@@ -122,7 +122,7 @@
         "supersedes": {
           "type": "array",
           "items": {
-            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-(agent|skill|convention|policy|workflow|schema|template)$",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-(agent|skill|convention|policy|workflow|schema|template|evaluation|example|integration|mcp|memory|orchestration|prompt|tool)$",
             "type": "string"
           },
           "uniqueItems": true,

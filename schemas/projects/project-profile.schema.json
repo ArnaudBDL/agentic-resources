@@ -297,7 +297,7 @@
     "initialization": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Reponses aux questions d'initialisation obligatoires (liste canonique BOOTSTRAP.md 1 a 14).",
+      "description": "Reponses aux questions d'initialisation obligatoires (liste canonique dans BOOTSTRAP.md, renvois par nom de question).",
       "properties": {
         "admin": {
           "type": "string",
@@ -430,8 +430,71 @@
           "type": "string",
           "enum": [
             "required",
-            "declined-in-brief"
-          ]
+            "declined-in-brief",
+            "not-applicable"
+          ],
+          "description": "Docker impose si service ; not-applicable = bibliotheque, CLI distribuee ou statique sans build serveur (clause sans objet)."
+        },
+        "work_mode": {
+          "type": "string",
+          "enum": [
+            "build",
+            "accompany"
+          ],
+          "description": "Question « Construire ou accompagner » : build = l'agent construit, accompany = accompagnement seulement si choisi."
+        },
+        "search": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Question « Recherche » (projets avec contenu cherchable).",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "autocomplete": {
+              "type": "boolean"
+            },
+            "full_text": {
+              "type": "string",
+              "enum": [
+                "database-index",
+                "dedicated-engine",
+                "none"
+              ]
+            }
+          }
+        },
+        "notifications": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Question « Notifications in-app » (projets avec comptes).",
+          "properties": {
+            "in_app": {
+              "type": "boolean"
+            }
+          }
+        },
+        "pwa": {
+          "type": "boolean",
+          "description": "Question « PWA » (projets avec interface web) ; defaut non pour un site vitrine."
+        },
+        "personal_data_protection": {
+          "type": "string",
+          "enum": [
+            "enabled",
+            "declined",
+            "not-applicable"
+          ],
+          "description": "Question « Protection des donnees personnelles » : chiffrement au repos champ par champ, index aveugle HMAC, minimisation ; defaut enabled des qu'il y a des comptes."
+        },
+        "passkeys": {
+          "type": "string",
+          "enum": [
+            "at-initialization",
+            "profile-option",
+            "declined"
+          ],
+          "description": "Question « Passkeys » : des l'initialisation ou option du profil."
         }
       }
     }
