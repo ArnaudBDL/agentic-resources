@@ -1695,3 +1695,83 @@ resources:
       - resource-validation-policy
     status: draft
     maturity: experimental
+
+  - id: domain-spec-gabarit-companion-template
+    name: 'Gabarit — Companion métier'
+    description: >
+      Sector companion template: boundaries, gaps to close, recommended deliverables, DoR checklist, anti-patterns. Generic examples only.
+    path: templates/documentation/domain-specs/gabarit-companion.md
+    tags:
+      - templates
+      - domain
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: domain-spec-diffusion-audio-template
+    name: 'Companion — Diffusion audio / radio en ligne'
+    description: >
+      Sector companion template: boundaries, gaps to close, recommended deliverables, DoR checklist, anti-patterns. Generic examples only.
+    path: templates/documentation/domain-specs/diffusion-audio.md
+    tags:
+      - templates
+      - domain
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: domain-spec-saas-b2b-template
+    name: 'Companion — SaaS B2B'
+    description: >
+      Sector companion template: boundaries, gaps to close, recommended deliverables, DoR checklist, anti-patterns. Generic examples only.
+    path: templates/documentation/domain-specs/saas-b2b.md
+    tags:
+      - templates
+      - domain
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: domain-spec-e-commerce-template
+    name: 'Companion — E-commerce'
+    description: >
+      Sector companion template: boundaries, gaps to close, recommended deliverables, DoR checklist, anti-patterns. Generic examples only.
+    path: templates/documentation/domain-specs/e-commerce.md
+    tags:
+      - templates
+      - domain
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - ecommerce-convention
+    status: draft
+    maturity: experimental
+
+  - id: domain-spec-marketplace-template
+    name: 'Companion — Marketplace'
+    description: >
+      Sector companion template: boundaries, gaps to close, recommended deliverables, DoR checklist, anti-patterns. Generic examples only.
+    path: templates/documentation/domain-specs/marketplace.md
+    tags:
+      - templates
+      - domain
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
