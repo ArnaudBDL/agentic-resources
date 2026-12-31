@@ -96,8 +96,12 @@ on ne déplace pas pour uniformiser.
 ## Initialisation
 
 - **Projet vierge** : interview adaptative, cadrage, choix des
-  versions des stacks pendant l'interview, plan montré, validation,
-  génération non destructive.
+  versions des stacks pendant l'interview, plan présenté
+  brièvement puis exécution enchaînée dans la même exécution
+  (génération non destructive) ; validation du plan seulement si
+  l'utilisateur la demande explicitement, ou pour écraser,
+  supprimer ou trancher un conflit (`BOOTSTRAP.md`,
+  `policies/non-destructive-generation.md`).
 - **Projet existant** : recadrage si pas fait, consolidation,
   relecture des sources si besoin, complétion depuis le profil
   machine sans réinterview complète.

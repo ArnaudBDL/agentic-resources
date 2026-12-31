@@ -389,7 +389,8 @@ resources:
     name: Project Init
     description: >
       Initializes a blank project (adaptive interview, 5-step framing, stack
-      versions chosen in the interview, validated generation plan) or
+      versions chosen in the interview, generation plan presented
+      briefly then chained execution) or
       reframes and consolidates an existing one; plan and diff before
       applying, never overwrites.
     path: agents/development/project-init.md

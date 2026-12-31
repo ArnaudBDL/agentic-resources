@@ -57,8 +57,11 @@ ne jamais figer une version devinée.
 
 ## Points de contrôle humain
 
-- Avant toute génération qui touche des fichiers existants :
-  présenter le plan et le diff, attendre le feu vert.
+- Génération : plan présenté brièvement, puis exécution
+  enchaînée pour ce qui crée sans écraser ; feu vert seulement
+  pour écraser, supprimer ou trancher un conflit, ou si
+  l'utilisateur demande explicitement une validation du plan
+  (`policies/non-destructive-generation.md`).
 - Avant tout push, publication ou déploiement : feu vert
   explicite, jamais déduit d'un silence.
 - À chaque arbitrage métier ou architectural : proposer des
