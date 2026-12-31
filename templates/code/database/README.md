@@ -73,7 +73,9 @@ commandes du projet (`docs/`), une par ligne avec leur effet.
 - Aucun secret dans les fichiers copiés ; `.env.dist` ne
   contient que des clés vides.
 - Génération non destructive : diff avant écrasement, fichier
-  à retirer vidé avec un commentaire TODO, pas supprimé.
+  à retirer vidé en n'y laissant que le repère unique de
+  suppression (`TODO` + `: supprimer le fichier`), seul
+  contenu, rien d'autre, pas supprimé.
 - Feu vert humain avant push, publication ou déploiement.
 - Exemples génériques uniquement ; aucun projet réel cité.
 - Suivi des tâches dans GitHub, visible dans l'éditeur.

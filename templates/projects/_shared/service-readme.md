@@ -1,1 +1,1 @@
-<!-- TODO: supprimer le fichier — gabarit fondé sur la structure numérotée 00-META abandonnée (racine docs/ docker/ .database/ .github/ .ai/ app/, suivi GitHub Issues/Projects) ; remplacé par le README du starter retenu et templates/copilot/project/AGENTS.md. -->
+TODO: supprimer le fichier

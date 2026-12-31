@@ -1,1 +1,1 @@
--- TODO: supprimer le fichier (déplacé vers user-account/database/migrations/001_create_users.sql)
+TODO: supprimer le fichier

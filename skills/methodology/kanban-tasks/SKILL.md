@@ -1,1 +1,1 @@
-<!-- TODO: supprimer le fichier — remplacé par skills/methodology/github-tasks/SKILL.md et conventions/general/task-tracking.md (suivi GitHub Issues/Projects partout, board Markdown local abandonné). -->
+TODO: supprimer le fichier

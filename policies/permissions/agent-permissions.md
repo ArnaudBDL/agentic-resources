@@ -52,7 +52,7 @@ la plus restrictive s'applique.
 | Envoyer un e-mail ou un message à un tiers | | oui | |
 | Écraser un fichier existant hors génération prévue | | oui | |
 | Supprimer des fichiers ou des données | | oui | |
-| Vider un fichier à retirer avec commentaire TODO | oui | | |
+| Vider un fichier à retirer en n'y laissant que le repère unique de suppression (`TODO` + `: supprimer le fichier`), seul contenu, rien d'autre | oui | | |
 | Committer un secret, même « temporairement » | | | oui |
 | Recopier la valeur d'un secret trouvé | | | oui |
 | Contourner une porte qualité ou une protection de branche | | | oui |

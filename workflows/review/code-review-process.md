@@ -109,9 +109,12 @@ contenu de la relecture, le présent document pour son cadre.
 - **Génération par agent** : le code généré suit le même
   processus ; l'humain qui demande la génération est l'auteur
   au sens de ce workflow.
-- **Fichiers à retirer** : vidés avec un commentaire TODO plutôt
-  que supprimés quand la suppression casserait un historique ou
-  un outil, conformément aux arbitrages du projet.
+- **Fichiers à retirer** : vidés en n'y laissant que le repère
+  unique de suppression (`TODO` + `: supprimer le fichier`),
+  seul contenu, rien d'autre (ni déplacement, ni remplacement,
+  ni chemin de remplacement), plutôt que supprimés quand la
+  suppression casserait un historique ou un outil, conformément
+  aux arbitrages du projet.
 
 ## Traçabilité
 

@@ -43,8 +43,14 @@ N'annoncer une famille que si elle contient au moins une ressource.
   registry dans le même changement : identifiant unique,
   dépendances déclarées et existantes.
 - Suppression d'une ressource : retirer l'entrée du registry et
-  vider le fichier en y laissant un commentaire
-  `TODO: supprimer le fichier`, pour que le mainteneur le retrouve.
+  vider le fichier en n'y laissant que le repère unique de
+  suppression (`TODO` + `: supprimer le fichier`), seul
+  contenu du fichier, rien d'autre : ni syntaxe de commentaire,
+  ni mention de déplacement ou de remplacement, ni chemin de
+  remplacement. Le mainteneur le retrouve par recherche de ce
+  repère et supprime le fichier lui-même. Cette règle ne cite
+  jamais le repère en clair, pour que la recherche ne tombe que
+  sur les fichiers vidés.
 - Ne pas ajouter de logiciel, script de maintenance ou pipeline CI
   pour ce dépôt sans demande explicite du mainteneur. Les outils
   destinés aux projets utilisateurs restent des ressources.

@@ -1,1 +1,1 @@
--- TODO: supprimer le fichier — déplacé vers templates/projects/php-vanilla/user-account/database/migrations/001_create_users.sql (.database/ racine = données de la base ignorées par Git, aucune source versionnée).
+TODO: supprimer le fichier

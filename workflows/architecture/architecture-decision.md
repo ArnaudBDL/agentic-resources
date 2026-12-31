@@ -95,8 +95,9 @@ légère du quotidien (aide-mémoire de commandes) vit dans
   un commentaire suffisent.
 
 - Génération non destructive : on propose, on ne remplace pas
-  en silence ; un fichier à retirer est vidé avec un
-  commentaire TODO, pas supprimé d'office.
+  en silence ; un fichier à retirer est vidé en n'y laissant
+  que le repère unique de suppression (`TODO` + `: supprimer le fichier`),
+  seul contenu, rien d'autre, pas supprimé d'office.
 - Aucun secret manipulé ni recopié ; `.env.dist` clés vides.
 - Exemples génériques uniquement ; aucun projet réel cité.
 - Si une étape échoue deux fois pour la même cause, s'arrêter,

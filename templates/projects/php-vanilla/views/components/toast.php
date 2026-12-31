@@ -1,2 +1,1 @@
-<?php
-// TODO: supprimer le fichier (déplacé vers views/components/toast/toast.php)
+TODO: supprimer le fichier

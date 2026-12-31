@@ -43,7 +43,9 @@ ne jamais figer une version devinée.
    relevé, marquer ce qui est faux, manquant ou en double.
 2. **Plan** : proposer l'arborescence cible dans `docs/` et
    le README racine ; feu vert humain avant de déplacer quoi
-   que ce soit ; un fichier retiré est vidé avec TODO.
+   que ce soit ; un fichier retiré est vidé en n'y laissant que
+   le repère unique de suppression (`TODO` + `: supprimer le fichier`),
+   seul contenu, rien d'autre.
 3. **Rédaction** : `documenter-agent` écrit à partir du code,
    commandes vérifiées dans les manifestes, versions en
    `<version>` si non tranchées.
@@ -92,8 +94,9 @@ légère du quotidien (aide-mémoire de commandes) vit dans
   la passation numérotée seulement si le projet l'exige.
 
 - Génération non destructive : on propose, on ne remplace pas
-  en silence ; un fichier à retirer est vidé avec un
-  commentaire TODO, pas supprimé d'office.
+  en silence ; un fichier à retirer est vidé en n'y laissant
+  que le repère unique de suppression (`TODO` + `: supprimer le fichier`),
+  seul contenu, rien d'autre, pas supprimé d'office.
 - Aucun secret manipulé ni recopié ; `.env.dist` clés vides.
 - Exemples génériques uniquement ; aucun projet réel cité.
 - Si une étape échoue deux fois pour la même cause, s'arrêter,

@@ -54,7 +54,10 @@ Statut : draft / experimental, non testée sur un projet réel.
 - Force-push sur `dev` ou `main`.
 - Commit direct sur `main`, même « petit correctif ».
 - Fichier retiré supprimé en silence par génération : on le
-  vide avec un commentaire TODO, l'humain supprime.
+  vide en n'y laissant que le repère unique de suppression
+  (`TODO` + `: supprimer le fichier`), seul contenu, rien
+  d'autre (ni déplacement, ni remplacement, ni chemin de
+  remplacement) ; l'humain supprime.
 - Binaire ou donnée personnelle versionnés sans décision tracée.
 - Message de commit qui cite un secret, un client ou une
   donnée personnelle.

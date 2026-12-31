@@ -541,9 +541,14 @@ Avant de supprimer une ressource :
 3. Prévoir une alternative si nécessaire.
 4. Supprimer ou actualiser les références concernées.
 5. Retirer son entrée du registre.
-6. Vider le fichier de la ressource en y laissant un commentaire
-   `TODO: supprimer le fichier`, pour que le mainteneur le retrouve
-   et le supprime lui-même.
+6. Vider le fichier de la ressource en n'y laissant que le repère
+   unique de suppression (`TODO` + `: supprimer le fichier`),
+   seul contenu du fichier, rien d'autre : ni syntaxe de
+   commentaire, ni mention de déplacement ou de remplacement, ni
+   chemin de remplacement. Le mainteneur le retrouve par
+   recherche de ce repère et le supprime lui-même. Cette règle ne
+   cite jamais le repère en clair, pour que la recherche ne tombe
+   que sur les fichiers vidés.
 
 Une ressource encore utilisée peut être marquée
 `deprecated` avant sa suppression définitive.

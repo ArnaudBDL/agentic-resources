@@ -95,8 +95,10 @@ casse et lire chaque résultat :
   Un résultat positif bloque l'intégration jusqu'à correction,
   et la valeur n'est jamais recopiée dans un rapport.
 - **Marqueurs de chantier** : TODO, FIXME, XXX relus un à un :
-  assumés et datés, ou retirés. Les fichiers à retirer vidés
-  avec commentaire TODO sont le seul cas attendu.
+  assumés et datés, ou retirés. Les fichiers à retirer, vidés
+  en n'y laissant que le repère unique de suppression
+  (`TODO` + `: supprimer le fichier`), seul contenu, sont le
+  seul cas attendu.
 - **Incohérences** : ancien nom de la ressource, ancien chemin,
   identifiant renommé encore cité quelque part.
 

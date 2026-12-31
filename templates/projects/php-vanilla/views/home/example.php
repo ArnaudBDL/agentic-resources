@@ -1,2 +1,1 @@
-<?php
-// TODO: supprimer le fichier (déplacé vers views/pages/site/example/example.php)
+TODO: supprimer le fichier

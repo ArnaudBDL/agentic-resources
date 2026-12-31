@@ -1,1 +1,1 @@
-# TODO: supprimer le fichier — déplacé vers templates/projects/rest-api/flask/app/app/__init__.py (app/ en mono-application, .database/ à la racine).
+TODO: supprimer le fichier

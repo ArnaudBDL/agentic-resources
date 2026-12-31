@@ -1,1 +1,1 @@
-// TODO: supprimer le fichier — déplacé vers templates/projects/web-application/express-ejs/database/fixtures/load.js (.database/ racine = données de la base ignorées par Git, aucune source versionnée).
+TODO: supprimer le fichier

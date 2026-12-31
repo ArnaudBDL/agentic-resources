@@ -1,1 +1,1 @@
-<!-- TODO: supprimer le fichier — remplacé par questions ouvertes du PRD et .ai/framing.md. -->
+TODO: supprimer le fichier
