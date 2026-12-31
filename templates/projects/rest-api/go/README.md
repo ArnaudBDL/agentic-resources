@@ -76,6 +76,64 @@ go vet ./...
 go build -o bin/api ./cmd/api
 ```
 
+
+## Socle front / back / sécurité — checklist du starter
+
+Prose et points de contrôle seulement, squelette draft. Détail
+dans les conventions, jamais recopié :
+`conventions/general/frontend-experience.md`,
+`conventions/general/backend-services.md`,
+`conventions/general/security.md`,
+`conventions/identity/authentication.md`,
+`conventions/general/multilingual-application.md`. Clause
+« sans objet » selon le type de projet (BOOTSTRAP).
+
+- [ ] **Questions d'initialisation 1 à 22** si brief muet, ordre
+  canonique `BOOTSTRAP.md` (dont admin global/manager limité en
+  question regroupée si comptes/back-office, recherche,
+  notifications, PWA, protection des données, passkeys) —
+  référencées, jamais recopiées.
+- [ ] **CI** `.github/workflows/ci.yml` projetée à la racine
+  (feature → `dev` → `stage` → `main`, install reproductible,
+  lint/vet, tests par domaine, audit, scan secrets à brancher,
+  publication sur feu vert humain) ; compose `.yml` uniquement
+  si service Docker ; `layouts/` pluriel et `public/` plat
+  seulement si interface servie.
+
+- [ ] **Sans objet API seule** : Bootstrap SCSS, thème
+  dark/light/système, cookie consent, sélecteur de langue,
+  SEO/GEO, PWA et accessibilité d'interface sont portés par le
+  front consommateur ; l'API fournit les données (head/OG/JSON-LD,
+  sitemap, miniatures/`srcset`) sans les dupliquer.
+- [ ] **Contrat** : config déclarative, routes lisibles
+  domaine.action, contrôleurs/handlers fins un fichier par
+  domaine, erreurs homogènes 401/403/404/405/500 (+ CSRF si
+  authentification par cookie), messages d'erreur FR/EN par
+  domaine (`translations/errors.fr.yml` / `.en.yml`) si exposés
+  à l'utilisateur, pagination/filtres/tri dans l'URL.
+- [ ] **Données** : `app/.env.dist` séparé de `docker/.env.dist` ;
+  migrations/fixtures/seeds `app/database/`, un fichier par
+  domaine, comptes fictifs de dev documentés, jamais en prod.
+- [ ] **Upload** : validation serveur, stockage isolé hors
+  webroot exécutable, miniatures/variantes pour `srcset`.
+- [ ] **Comptes** si retenus : login e-mail unique, indicateur
+  de force côté front, 2FA TOTP, Google/Apple d'office sans
+  doublon silencieux, passkeys question 22, mémo anti-phishing
+  dans les e-mails, mot de passe compromis k-anonymat, Argon2id.
+- [ ] **Données personnelles** question 21 (défaut oui si
+  comptes) : chiffrement champ par champ clé hors base, index
+  aveugle HMAC e-mail, minimisation.
+- [ ] **Back** : file de tâches/cron, journal d'audit,
+  sauvegardes chiffrées hors serveur testées, PDF à la volée
+  depuis données figées, API publique versionnée et webhooks
+  signés si demandés (question 4), recherche plein texte par la
+  base d'abord (question 18, autocomplétion), notifications
+  question 19.
+- [ ] **Sécurité** : en-têtes, sessions durcies si cookie,
+  rate limit/anti-bot auth, tests IDOR, CI audit + scan
+  secrets, SPF/DKIM/DMARC si e-mails, `security.txt` +
+  procédure d'incident.
+
 ## Décisions à trancher à l'interview
 
 - Version Go : `<version>` à remplacer dans `go.mod`.

@@ -840,6 +840,10 @@ resources:
       handlers, a single error format, homogeneous pagination and environment-
       based configuration. Draft, untested, versions are placeholders chosen
       at the framing interview.
+      Aligned on the recent rules (CI projected to root,
+      front/back/security checklist 144-165 adapted to this
+      project type, BOOTSTRAP questions 1-22 referenced,
+      prose only, draft skeleton).
     path: templates/projects/rest-api/go/README.md
     tags:
       - go

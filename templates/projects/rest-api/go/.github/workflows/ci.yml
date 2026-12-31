@@ -1,0 +1,16 @@
+# CI des la generation, projetee a la racine (.github/workflows/).
+# feature -> dev -> stage -> main, publication sur feu vert humain.
+name: CI
+on: {push: {branches: [dev, stage, main]}, pull_request: null}
+permissions: {contents: read}
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version: '<version>', cache-dependency-path: app/go.sum}
+      - {name: Vet, working-directory: app, run: go vet ./...}
+      - {name: Test par domaine, working-directory: app, run: go test ./...}
+      - {name: Audit, working-directory: app, run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...}
+      # TODO projet : scan de secrets avant deploiement/publication.
