@@ -132,3 +132,23 @@ pas vérifié, jamais bloquant, sans contrôle de fraîcheur ;
 seule une impossibilité réelle de récupérer/corriger une copie
 pertinente est documentée. Même exigence : `.github/workflows/`
 CI/CD présent dès la génération, jamais absent.
+
+## Outil IA du projet : Copilot ou autre IA (question 16)
+
+L'outil IA se demande à l'initialisation (`BOOTSTRAP.md`,
+question 16) ; la réponse décide de l'emplacement des copies
+locales :
+
+- **Copilot** : agents, skills et instructions dans `.github/`
+  (`.github/agents/`, `.github/skills/`,
+  `.github/instructions/`), emplacements natifs ci-dessus.
+- **Autre IA** : agents, skills et instructions déplacés dans
+  `.ai/` (`.ai/agents/`, `.ai/skills/`, `.ai/instructions/`),
+  aux formats que cet outil charge ; `.ai/` garde aussi le
+  contexte de travail.
+- **Dans tous les cas** : `.github/workflows/` porte la CI/CD
+  GitHub Actions, quel que soit l'outil IA.
+
+Ne jamais dupliquer les mêmes copies dans `.github/` et `.ai/` :
+un seul emplacement, celui de l'outil retenu, provenance tracée
+dans `.ai/installed-resources.md`.

@@ -56,6 +56,17 @@ TODO commande build
   validée, `main` uniquement pour la publication.
 - Commits : Conventional Commits. Suivi : GitHub Issues/Projects.
 - Login User = adresse e-mail unique, quelle que soit la stack.
+- Mode : TODO construire (défaut) ou accompagner, choisi à
+  l'initialisation ; accompagnement seulement si explicitement
+  choisi, jamais supposé.
+- Outil IA : TODO Copilot (agents/skills/instructions dans
+  `.github/`) ou autre IA (tout dans `.ai/`) ;
+  `.github/workflows/` CI/CD dans tous les cas.
+- Sources aérées et documentées (blocs séparés, commentaire court
+  en tête de bloc logique) ; maquette fournie : inventaire dans
+  `.ai/` avant le front, passe de vérification et revue
+  d'interface une fois la partie technique terminée, écarts
+  listés.
 - Aucun fait ni version inventés : « à confirmer ».
 
 - Vues serveur : `app/views/components/<composant>/`,
@@ -168,7 +179,7 @@ profil ; sinon l'initialisation n'est pas terminée.
     `environments/compose.yml` + surcouches), `.database/`,
     `.github/`, `.ai/`, `app/` différent à chaque projet,
     `app/assets/` pour tous (`entries/` par zone, `scss/`,
-    `images/`, `fonts/`, `videos/`, `audios/`, `scripts/`).
+    `images/`, `fonts/`, `video/`, `audio/`, `scripts/`).
 14. **Multilingue FR/EN imposé** : langue par défaut configurable
     (question si brief muet), textes externalisés, aucun texte en
     dur dans les vues, sélecteur de langue, `hreflang`/SEO aligné.

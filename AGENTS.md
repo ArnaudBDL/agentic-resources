@@ -118,7 +118,7 @@ N'annoncer une famille que si elle contient au moins une ressource.
   Jamais en silence.
 
 - Questions d'initialisation obligatoires si le brief est muet :
-  liste canonique numérotée 1 à 14 dans `BOOTSTRAP.md` (section
+  liste canonique numérotée 1 à 16 dans `BOOTSTRAP.md` (section
   « Questions d'initialisation obligatoires »), qui fait foi ; ne
   pas la recopier ici, s'y référer par les numéros. Brief complet
   qui tranche : ne pas reposer, enchaîner.
@@ -211,7 +211,7 @@ profil ; sinon l'initialisation n'est pas terminée.
     `environments/compose.yml` + surcouches), `.database/`,
     `.github/`, `.ai/`, `app/` différent à chaque projet,
     `app/assets/` pour tous (`entries/` par zone, `scss/`,
-    `images/`, `fonts/`, `videos/`, `audios/`, `scripts/`).
+    `images/`, `fonts/`, `video/`, `audio/`, `scripts/`).
 14. **Multilingue FR/EN imposé** : langue par défaut configurable
     (question si brief muet), textes externalisés, aucun texte en
     dur dans les vues, sélecteur de langue, `hreflang`/SEO aligné.
@@ -220,3 +220,27 @@ Conventions : `project-base-structure`,
 `rendering-and-api-architecture`, `multilingual-application`,
 `scss-architecture`, `declarative-config-and-routing`,
 `graphic-reference-fidelity`, organisation des vues.
+
+## Compléments bloquants (arbitrages 2026-12-31)
+
+- Questions d'initialisation 15 (construire ou accompagner,
+  accompagnement seulement si choisi) et 16 (outil IA : Copilot →
+  agents/skills/instructions dans `.github/`, autre IA → tout dans
+  `.ai/`, `.github/workflows/` CI/CD dans tous les cas) : liste
+  canonique dans `BOOTSTRAP.md`, ne pas la recopier.
+- Compte utilisateur : socle et fonctions demandées une à une à
+  l'initialisation, `conventions/identity/user-account-scope.md`.
+- Sources aérées et documentées ; maquette : inventaire dans
+  `.ai/` avant le front, passe de vérification et revue
+  d'interface une fois la partie technique terminée.
+- Pages d'erreur 401/403/404/405/500 un fichier par type, + CSRF
+  dès qu'il y a un formulaire ; `public/` plat (`css/`,
+  `scripts/`, `images/`, `fonts/`, `audio/`, `video/`, dossiers
+  nécessaires seulement) ; `config/` déclaratif pur, routes en
+  tableau, référence `domaine.action` ; contrôleur et modèle par
+  domaine métier, un fichier par domaine, dès la génération ;
+  traductions `app/translations/domaine.fr.yml` /
+  `domaine.en.yml` ; `app/database/{migrations,fixtures,seeds}/`
+  un fichier par métier ; `app/.env.dist` + `docker/.env.dist`,
+  une variable un seul fichier, vérité côté application.
+  Détail bloquant : `BOOTSTRAP.md`, corrections 15 à 22.

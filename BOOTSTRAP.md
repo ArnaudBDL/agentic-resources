@@ -135,7 +135,7 @@ revalider l'ensemble :
    si aucune préférence n'est exprimée et qu'aucune décision
    contraire n'est tracée. Réponse enregistrée au profil et vérifiée.
 4. **Bundler assets : Vite ou Webpack ?** Pour compiler/copier
-   `app/assets/` (entries par zone, scss, images, fonts, videos, audios, scripts si
+   `app/assets/` (entries par zone, scss, images, fonts, video, audio, scripts si
    nécessaire) vers `app/public/`.
 5. **Comptes : quels champs au formulaire de création de compte ?**
    Question obligatoire dès qu'il y a des comptes ; inscription
@@ -149,6 +149,12 @@ revalider l'ensemble :
    par projet, à demander. Envoi d'e-mails : SMTP configurable
    sans donnée d'accès dans le projet, transport simulé pour les
    tests, mode démo/fictif signalé sans message technique public.
+   **Périmètre du compte utilisateur** : demander à
+   l'initialisation chacune des fonctions à injecter dans le
+   compte (profil, sécurité, données dont factures, préférences,
+   droits) selon le socle de
+   `conventions/identity/user-account-scope.md` ; isolation entre
+   utilisateurs toujours, hors question.
 6. **API publique et/ou API admin ?** En plus du rendu retenu
    (question 13) : faut-il exposer une API de la partie publique,
    une API de l'admin, les deux, ou aucune ? Si oui, documentation
@@ -248,6 +254,22 @@ revalider l'ensemble :
 14. **Langue par défaut ?** Application multilingue FR/EN imposée ;
     si le brief est muet, demander la langue par défaut
     (configurable), réponse au profil.
+15. **Construire ou accompagner ?** Demander à l'initialisation si
+    l'agent **construit** l'application (défaut : il génère et
+    développe lui-même, voir « Règle d'exécution ») ou
+    **accompagne** pas à pas (mode accompagnement : il guide,
+    explique et laisse l'utilisateur écrire). Le mode
+    accompagnement ne s'applique que s'il est explicitement
+    choisi ; jamais imposé ni supposé. Réponse au profil.
+16. **Avec quel outil IA travailles-tu sur ce projet ?** Si
+    **Copilot** : agents, skills et instructions copiés en local
+    dans `.github/agents/`, `.github/skills/`,
+    `.github/instructions/` (emplacements natifs Copilot). Si
+    **autre IA** : agents, skills et instructions dans `.ai/`
+    (`.ai/agents/`, `.ai/skills/`, `.ai/instructions/`).
+    `.github/workflows/` (CI/CD) reste dans `.github/` dans tous
+    les cas. Réponse au profil ; détail :
+    `conventions/general/copilot-projection.md`.
 
 Fixtures et seeds obligatoires dès qu'il y a une base de données :
 catalogue et données métier en BDD, pas en dur dans le code,
@@ -361,10 +383,65 @@ profil ; sinon l'initialisation n'est pas terminée.
     `environments/compose.yml` + surcouches), `.database/`,
     `.github/`, `.ai/`, `app/` différent à chaque projet,
     `app/assets/` pour tous (`entries/` par zone, `scss/`,
-    `images/`, `fonts/`, `videos/`, `audios/`, `scripts/`).
+    `images/`, `fonts/`, `video/`, `audio/`, `scripts/`).
 14. **Multilingue FR/EN imposé** : langue par défaut configurable
     (question si brief muet), textes externalisés, aucun texte en
     dur dans les vues, sélecteur de langue, `hreflang`/SEO aligné.
+15. **Sources aérées et documentées, maquette respectée** :
+    règles courtes bloquantes. Code aéré (blocs séparés par des
+    lignes vides, une responsabilité par fichier) et documenté
+    (commentaire court en tête de bloc logique, jamais de
+    paraphrase ligne à ligne). Maquette fournie : **inventaire
+    obligatoire dans `.ai/` avant de coder le front** (écrans,
+    composants, jetons), puis **passe de vérification et revue
+    d'interface une fois la partie technique terminée** ;
+    écarts listés et justifiés.
+16. **Pages d'erreur imposées** : `pages/errors/` contient un
+    fichier par type — **401, 403, 404, 405, 500** partout, plus
+    la page **CSRF** dès qu'il y a un formulaire. Le handler
+    mappe le statut vers la bonne vue ; page générique seulement
+    en repli. Messages publics neutres, multilingues, aucune
+    stack trace ni détail technique.
+17. **`public/` plat, dossiers nécessaires seulement** :
+    `css/`, `scripts/` (jamais `js/`), `images/`, `fonts/`,
+    `audio/`, `video/`. Aucun `public/assets/` imbriqué sauf
+    contrainte de framework documentée. Mapping source → servi
+    explicite dans la configuration du bundler ; sources
+    `assets/` aux mêmes noms.
+18. **`config/` déclaratif pur, arbre canonique** : `config/app`,
+    `config/database` (paramètres seulement, jamais de
+    connexion), `config/mail` si e-mails, `config/routes` en
+    **tableau déclaratif** (méthode, chemin, nom, surface,
+    gardes, référence contrôleur en chaîne `domaine.action`
+    résolue par un registre dans `src/`). Aucune fonction de
+    branchement, aucune logique, aucun effet de bord dans
+    `config/`.
+19. **Contrôleur et modèle par domaine métier dès la
+    génération** : **un fichier par domaine**, même nom de
+    domaine dans routes, contrôleur, service, modèle et vues.
+    Site et admin séparés, découpés par métier dans chaque
+    surface, jamais un fichier monolithique par surface.
+    Infrastructure (connexion, session store, mailer) séparée du
+    métier.
+20. **Traductions dans `app/translations/`**, découpées **par
+    domaine et par langue dès le départ** :
+    `domaine.fr.yml`, `domaine.en.yml`. Chargeur dans `src/`,
+    clés identiques entre langues, contrôle de parité. Framework
+    imposant son emplacement : le suivre, écart documenté.
+21. **Base de données versionnée dans `app/database/`** :
+    `app/database/migrations/`, `app/database/fixtures/`,
+    `app/database/seeds/` ; un fichier de fixtures et un fichier
+    de seed **par métier**. Format de l'ORM si ORM, sinon SQL.
+    Jamais de données en dur dans le code, fichiers rejouables
+    sans doublon, comptes fictifs de dev hachés, jamais en
+    production. `.database/` racine reste les données du moteur,
+    ignorées par Git.
+22. **Environnement séparé application / Docker** :
+    `app/.env.dist` pour l'application, `docker/.env.dist` pour
+    Docker ; **une variable dans un seul fichier**. Variable
+    partagée : vérité côté application, Docker lit `app/.env` ;
+    `docker/.env` ne garde que le propre à Docker (ports,
+    volumes, noms de conteneurs, proxy).
 
 Conventions : `project-base-structure`,
 `rendering-and-api-architecture`, `multilingual-application`,

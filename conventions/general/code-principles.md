@@ -168,3 +168,17 @@ laisser silencieux.
   (layouts/composants, SCSS par défaut), gabarits
   `templates/code/frontend/` (jetons, partials, nommage).
 - Starters : rappel dans chaque README de starter web.
+
+## Sources aérées et documentées (règle courte bloquante)
+
+- **Aéré** : blocs logiques séparés par des lignes vides, une
+  responsabilité par fichier, fonctions courtes, aucun mur de
+  code compacté. Le formateur de la stack ne suffit pas : il ne
+  crée pas les respirations logiques.
+- **Documenté** : commentaire court en tête de chaque bloc
+  logique (pourquoi, pas paraphrase du code), en-tête de fichier
+  quand le rôle n'est pas évident. Ni commentaire absent partout,
+  ni commentaire ligne à ligne.
+- Contrôle par échantillon à la vérification : ouvrir quelques
+  fichiers générés au hasard ; sources compactes ou non
+  documentées = défaut bloquant, correction avant livraison.
