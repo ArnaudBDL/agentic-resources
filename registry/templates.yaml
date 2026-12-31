@@ -1679,3 +1679,19 @@ resources:
     status: draft
     maturity: experimental
 
+
+  - id: technology-skill-template-template
+    name: 'Gabarit skill technologique'
+    description: >
+      Template for technology skills with the honest generic-fallback rule: undeclared specialization is forbidden, review required.
+    path: templates/skills/technology-skill-template.md
+    tags:
+      - templates
+      - skills
+    technologies: []
+    capabilities:
+      - skill-authoring
+    dependencies:
+      - resource-validation-policy
+    status: draft
+    maturity: experimental
