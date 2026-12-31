@@ -20,6 +20,17 @@ S'applique dès qu'il y a un serveur applicatif. Authentification
   quand la stack le permet, repli format d'origine.
 - Génération en tâche de fond si elle peut durer (§2), jamais
   bloquante pour l'utilisateur sans retour d'état.
+- **Sécurité des uploads** : type **vérifié côté serveur**
+  (contenu réel, pas seulement l'extension ni le type déclaré),
+  liste blanche par usage, taille bornée, nom de fichier
+  régénéré (jamais le nom fourni tel quel dans un chemin).
+  Un upload n'est **jamais exécutable** : pas d'interprétation
+  par le serveur, pas de script servi depuis le dossier
+  d'uploads, en-têtes de téléchargement sûrs.
+  Servi depuis un **chemin ou un domaine isolé** de
+  l'application (sous-domaine ou préfixe dédié, cookies de
+  session non partagés) pour qu'un fichier hostile ne puisse
+  ni usurper l'origine ni lire la session.
 
 ## 2. File de tâches et cron applicatif
 
@@ -49,6 +60,14 @@ S'applique dès qu'il y a un serveur applicatif. Authentification
   versionnés).
 - **Restauration testée régulièrement** : une sauvegarde jamais
   restaurée n'est pas une sauvegarde ; procédure documentée.
+- **Chiffrée avant tout envoi vers une destination externe** :
+  l'archive part chiffrée (clé ou phrase de passe forte), la
+  **clé est conservée séparément** de la destination (jamais
+  dans le même compte/dossier que les archives, jamais
+  versionnée) ; perdre la clé = perdre les sauvegardes, sa
+  sauvegarde propre fait partie de la procédure de restauration
+  testée. Une destination compromise seule ne doit rien livrer
+  de lisible.
 
 ## 5. PDF (factures et documents)
 

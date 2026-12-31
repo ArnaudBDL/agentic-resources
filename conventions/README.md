@@ -22,7 +22,7 @@ n'est pas une ressource existante.
 - `devops/` — intégration, déploiement, docker : rempli (2).
 - `frameworks/` — règles par framework : rempli (4).
 - `general/` — règles transversales (nommage, formatage, Git,
-  documentation, projection Copilot…) : rempli (23).
+  documentation, projection Copilot…) : rempli (24).
 - `identity/` — entité User, authentification, mémo anti-phishing :
   rempli (4).
 - `languages/` — règles par langage : rempli (4).

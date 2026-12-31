@@ -51,7 +51,7 @@ seulement les catalogues utiles. Ne rien générer à ce stade.
 
 ## Questions d'initialisation obligatoires
 
-Liste canonique numérotée 1 à 17 : section « Questions
+Liste canonique numérotée 1 à 22 : section « Questions
 d'initialisation obligatoires » de `BOOTSTRAP.md`, qui fait foi.
 Ne pas la recopier ici ; s'y référer par les numéros. Si le brief
 y répond déjà, ne pas reposer la question. S'il est muet, poser

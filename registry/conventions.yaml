@@ -1130,3 +1130,27 @@ resources:
       - authentication-convention
     status: draft
     maturity: experimental
+
+  - id: security-convention
+    name: Security
+    description: >
+      Imposed security base: HTTP security headers (CSP, HSTS,
+      anti-iframe, referrer policy), authenticated email
+      SPF/DKIM/DMARC deployment checklist, security.txt and short
+      incident procedure; single-source pointers to hardened
+      sessions, login alerts, compromised-password checks,
+      optional passkeys, CI security, isolated uploads,
+      authorization tests and encrypted backups.
+    path: conventions/general/security.md
+    tags:
+      - security
+      - headers
+      - incident
+    technologies: []
+    capabilities:
+      - security-base
+    dependencies:
+      - authentication-convention
+      - backend-services-convention
+    status: draft
+    maturity: experimental

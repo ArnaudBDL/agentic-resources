@@ -114,3 +114,23 @@ un défaut bloquant à la vérification, sans exception autre qu'une
 décision contraire explicite tracée au profil. Les agents et
 skills Copilot copiés en local (`.github/agents/`,
 `.github/skills/`) font partie de la même exigence de complétude.
+
+## CI sécurité (socle imposé)
+
+Dans le workflow d'intégration, dès la génération, sans question
+d'initialisation :
+
+- **Audit des dépendances** à chaque exécution (outil natif de
+  la stack ou équivalent) : rapport visible dans le journal,
+  **blocage du merge/déploiement sur vulnérabilité critique**
+  (et haute selon le cadrage) ; une vulnérabilité tolérée
+  temporairement est tracée avec échéance, jamais ignorée en
+  silence.
+- **Scan de secrets** sur le dépôt et l'historique : un secret
+  détecté **bloque** le workflow ; le secret exposé est révoqué
+  et tourné, pas seulement retiré du fichier.
+- Mises à jour de dépendances proposées automatiquement
+  (propositions relues, jamais fusionnées sans contrôle) pour
+  que l'audit ne devienne pas un mur d'alertes ignorées.
+- Échec de ces contrôles = échec de CI comme un test rouge :
+  pas de déploiement par-dessus sans décision tracée.

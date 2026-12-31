@@ -317,6 +317,20 @@ revalider l'ensemble :
     `conventions/identity/authentication.md`, section
     « Protection des données personnelles ».
 
+22. **Passkeys : dès l'initialisation ou option du profil ?**
+    (projets avec comptes) Passkeys **optionnelles, en plus du
+    TOTP** : les proposer dès la création du compte, ou seulement
+    en option du profil une fois le compte créé — **défaut option
+    du profil**. Le reste du socle sécurité n'est pas une
+    question : en-têtes, sessions durcies, alerte de connexion,
+    mot de passe compromis, CI sécurité, uploads isolés, tests
+    d'autorisation, sauvegardes chiffrées, SPF/DKIM/DMARC,
+    security.txt et procédure d'incident sont imposés (sources :
+    `conventions/general/security.md`,
+    `conventions/identity/authentication.md`,
+    `conventions/general/backend-services.md`,
+    `conventions/devops/github-actions.md`).
+
 Fixtures et seeds obligatoires dès qu'il y a une base de données :
 catalogue et données métier en BDD, pas en dur dans le code,
 commande de chargement documentée ; comptes fictifs de dev
@@ -359,6 +373,16 @@ seulement). Sinon l'initialisation n'est pas terminée.
   selon leur clause sans objet ; connexion Google + Apple et
   2FA TOTP selon `conventions/identity/authentication.md`
   (pas des questions d'initialisation).
+- **Sécurité** : socle imposé sans question (en-têtes CSP/HSTS/
+  anti-iframe/referrer, sessions durcies et appareils connectés,
+  alerte de nouvelle connexion avec mémo anti-phishing, mot de
+  passe compromis en k-anonymat, CI audit/scan de secrets
+  bloquante sur critique, uploads vérifiés jamais exécutables
+  servis isolés, tests d'autorisation IDOR par domaine,
+  sauvegardes chiffrées clé séparée, SPF/DKIM/DMARC en checklist
+  de déploiement, security.txt + procédure d'incident) ; seules
+  les passkeys font l'objet de la question 22. Sources uniques :
+  `conventions/general/security.md` et renvois qu'elle porte.
 - **Non-dérogeables** : aucun secret versionné, aucune bannière
   démo ni message d'infrastructure au visiteur, aucune copie
   périmée silencieuse, l'agent dit toujours quand il s'écarte.

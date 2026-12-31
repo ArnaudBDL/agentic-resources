@@ -294,10 +294,17 @@ modèle.
   prévisibles ; autoriser les phrases de passe et le coller
   (gestionnaires de mots de passe) ; longueur maximale généreuse
   (au moins 64 caractères).
-- Refuser les mots de passe présents dans les listes de mots de
-  passe compromis connues, lorsque le projet peut le faire sans
-  envoyer le mot de passe à un tiers en clair (vérification par
-  préfixe de hachage ou liste locale).
+- **Mot de passe compromis vérifié à l'inscription et à la
+  réinitialisation/recréation** : refus s'il figure dans les
+  listes de mots de passe compromis connues. Vérification en
+  **k-anonymat** (seul un préfixe du hachage part vers le
+  service de contrôle, la comparaison se fait localement) ou
+  liste locale : **le mot de passe ne quitte jamais le serveur,
+  ni en clair ni en hachage complet**, et n'est jamais journalisé.
+  Service de contrôle injoignable : ne pas bloquer l'inscription
+  en silence ni accepter sans trace — comportement choisi au
+  cadrage (repli liste locale ou acceptation journalisée),
+  jamais d'échec muet.
 - Aucune expiration périodique forcée sans motif (compromission
   suspectée, changement de rôle sensible) : elle dégrade la
   qualité des mots de passe choisis.
@@ -317,6 +324,13 @@ modèle.
   et passkeys (WebAuthn), applications TOTP, puis seulement en
   repli les codes par e-mail ou SMS (le SMS est vulnérable à
   l'échange de SIM ; l'e-mail est déjà le canal de récupération).
+- **Passkeys optionnelles, en plus du TOTP** (jamais à la place
+  sans décision tracée) : question d'initialisation (BOOTSTRAP
+  question 22) — proposées dès l'initialisation du projet ou
+  seulement en **option du profil** une fois le compte créé,
+  **défaut option du profil** ; dans les deux cas l'utilisateur
+  peut en enregistrer plusieurs, les nommer et les révoquer
+  depuis son profil (voir aussi §11bis).
 - Codes de secours à usage unique, générés à l'activation,
   stockés hachés, présentés une seule fois à l'utilisateur.
 - L'activation, la désactivation et la réinitialisation de la
@@ -341,8 +355,14 @@ modèle.
 - Révocation effective : déconnexion, changement de mot de
   passe, changement d'e-mail, désactivation du compte et
   suspicion de compromission invalident les sessions côté
-  serveur. L'utilisateur peut voir et révoquer ses sessions
-  actives si le projet le permet.
+  serveur. Au **changement de mot de passe, toutes les autres
+  sessions sont révoquées** (la session courante est régénérée),
+  sans exception silencieuse.
+- **Appareils connectés au profil** : l'utilisateur voit ses
+  sessions actives (appareil/navigateur, dernière activité,
+  adresse IP approximative) et peut révoquer chacune ou toutes
+  les autres ; imposé dès qu'il y a des comptes, pas une option
+  « si le projet le permet ».
 - Protection CSRF sur toutes les requêtes modifiant l'état
   lorsqu'un cookie d'authentification est utilisé.
 
@@ -484,8 +504,18 @@ Déclarer un niveau cible OWASP ASVS selon le projet (L1 minimum
 dès qu'il y a des comptes, L2 dès données personnelles sensibles,
 L3 cas critiques ; un site statique sans compte n'a pas de niveau
 à déclarer). NIST SP 800-63B-4 et ASVS sont validés comme
-références, pas imposés en bloc partout. Tests d'autorisation au
-niveau objet (IDOR) et isolation multi-tenant quand applicable.
+références, pas imposés en bloc partout.
+
+**Tests d'autorisation imposés** dès qu'il y a des comptes : un
+utilisateur ne lit, ne modifie et ne supprime **jamais** les
+données d'un autre (IDOR) — chaque ressource possédée est testée
+avec un second compte qui tente l'accès direct par identifiant
+(lecture, modification, suppression, export, pièce jointe),
+réponse refusée sans fuite d'existence si le projet l'exige.
+Isolation multi-tenant testée de même quand applicable. Tests
+**découpés par domaine** (un fichier par domaine métier, miroir
+du code), jamais un fichier fourre-tout ; un nouveau domaine
+avec des données possédées arrive avec ses tests d'autorisation.
 
 ## 11bis. Mots de passe et passkeys (NIST SP 800-63B-4)
 
@@ -696,3 +726,21 @@ Règles associées :
 - Les journaux, exports et sauvegardes ne contiennent pas
   les données personnelles en clair ; une sauvegarde de la
   base et la clé ne voyagent jamais ensemble.
+
+## Alerte de nouvelle connexion
+
+- À chaque connexion réussie depuis un **nouvel appareil ou un
+  contexte inhabituel** (nouveau navigateur, nouveau pays ou
+  réseau, première connexion après réinitialisation) : **e-mail
+  d'alerte** à l'utilisateur, avec date/heure, appareil et
+  localisation approximative, et la consigne « si ce n'était pas
+  vous » (changer le mot de passe, révoquer les sessions depuis
+  le profil, §9.1).
+- L'alerte porte le **mémo anti-phishing** de l'utilisateur comme
+  tout e-mail sortant (§12) : c'est l'e-mail qu'un attaquant
+  imiterait, il doit être reconnaissable.
+- Pas d'alerte à chaque connexion habituelle (fatigue d'alerte =
+  alertes ignorées) ; seuil et critères du « nouveau » configurables
+  par projet, journalisés dans l'audit. Connexions échouées
+  répétées : rate limit et captcha en escalade (socle back),
+  alerte seulement si le compte finit par être atteint.
