@@ -45,11 +45,13 @@ projet ; seul `app/` diffère d'un projet à l'autre selon la stack.
    `database` de `docker/`, builds et artefacts compris,
    **entièrement ignoré par Git** (`.database/` dans le `.gitignore`
    de référence). **Aucune source versionnée dedans** : ni migrations,
-   ni fixtures, ni seeds — ils vivent à l'emplacement natif de la
-   stack (Symfony : `app/migrations/`, `src/DataFixtures/` ;
-   Laravel : `database/`) ou, hors framework, dans
-   `database/{migrations,fixtures,seeds}/` à la racine du projet,
-   hors `src/`. La base n'est **jamais buildée dans le fichier de
+   ni fixtures, ni seeds — ils vivent dans
+   **`app/database/migrations/`**, **`app/database/fixtures/`**,
+   **`app/database/seeds/`**, un fichier de fixtures et un
+   fichier de seed par métier (format ORM si ORM, sinon SQL,
+   rejouables sans doublon, jamais de données en dur, comptes
+   fictifs de dev hachés) ; framework imposant un autre
+   emplacement : écart documenté, hors `src/`. La base n'est **jamais buildée dans le fichier de
    démarrage** (`server.js` ou équivalent) **ni dans `app/` ni
    dans `src/`**.
 4. **`.github/`** : `workflows/` CI/CD **obligatoire dès la

@@ -166,10 +166,9 @@ portent le même nom de domaine, à un endroit évident.
 
 Les migrations SQL vivent **hors de `src/`** et **hors de
 `.database/`** (`.database/` racine = données de la base, volume
-ignoré par Git, aucune source versionnée) : à l'emplacement natif
-de la stack (Symfony : `app/migrations/` ; Laravel : `database/`)
-ou, hors framework, dans `database/migrations/` à la racine du
-projet, et `database/seeds/` si des données initiales sont
+ignoré par Git, aucune source versionnée) : dans `app/database/migrations/`,
+`app/database/fixtures/`, `app/database/seeds/` (un fichier par
+métier), et seeds si des données initiales sont
 nécessaires. Jamais de fichier de migration dans le code source
 applicatif. Nommage
 générique provisoire en attendant la syntaxe maison du mainteneur :
