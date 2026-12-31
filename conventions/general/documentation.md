@@ -1,6 +1,8 @@
 ---
 name: documentation
 description: Documentation légère du quotidien — README racine, docs/ typé Diátaxis à la demande, aide-mémoire commandes par stack, architecture arc42/C4 allégée, ADR MADR, runbooks, CHANGELOG ; profil reprise numéroté optionnel pour la passation. Lightweight everyday project documentation, command cheatsheets, ADR, runbooks and an optional numbered handover profile.
+status: draft
+maturity: experimental
 ---
 
 # Documentation de projet

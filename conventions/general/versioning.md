@@ -1,3 +1,10 @@
+---
+name: versioning
+description: Versionnement et changelog
+status: draft
+maturity: experimental
+---
+
 # Versionnement et changelog
 
 ## 1. Objectif et périmètre

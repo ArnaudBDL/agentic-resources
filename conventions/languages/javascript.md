@@ -1,3 +1,10 @@
+---
+name: javascript
+description: Convention JavaScript
+status: draft
+maturity: experimental
+---
+
 # Convention JavaScript
 
 > Statut : draft / experimental. Non testée sur un projet complet ; à valider

@@ -1,3 +1,10 @@
+---
+name: project-discovery
+description: Project Discovery Convention
+status: draft
+maturity: experimental
+---
+
 # Project Discovery Convention
 
 ## Objectif

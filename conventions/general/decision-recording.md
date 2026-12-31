@@ -1,3 +1,10 @@
+---
+name: decision-recording
+description: Decision Recording Convention
+status: draft
+maturity: experimental
+---
+
 # Decision Recording Convention
 
 ## Objectif

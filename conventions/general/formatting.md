@@ -1,6 +1,8 @@
 ---
 name: formatting
 description: Formatage transversal — UTF-8 sans BOM, LF, .editorconfig avec max_line_length par type de fichier, distinction formateur vs linter par stack, échelle éditeur → pre-commit épinglé → CI en mode check, .git-blame-ignore-revs. Cross-stack formatting, formatter vs linter, and enforcement ladder.
+status: draft
+maturity: experimental
 ---
 
 # Formatage transversal

@@ -1,6 +1,8 @@
 ---
 name: naming
 description: Nommage transversal — kebab-case, slug stable, identifiant machine vs label affiché, racine de projet .git/.ai/app/docker/docs, fichiers community health, .gitattributes, pièges Windows/casse/Unicode, branches alignées sur les types Conventional Commits, dossiers méta numérotés en profil optionnel. Cross-stack naming rules, slugs, branch names and portable path pitfalls.
+status: draft
+maturity: experimental
 ---
 
 # Nommage transversal

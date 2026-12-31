@@ -1,3 +1,10 @@
+---
+name: mongodb
+description: Convention MongoDB
+status: draft
+maturity: experimental
+---
+
 # Convention MongoDB
 
 > Statut : draft / experimental. Non testée sur un projet complet ; à valider

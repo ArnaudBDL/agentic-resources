@@ -1,3 +1,10 @@
+---
+name: go
+description: Convention Go
+status: draft
+maturity: experimental
+---
+
 # Convention Go
 
 > Statut : draft / experimental. Non testée sur un projet complet ; à valider

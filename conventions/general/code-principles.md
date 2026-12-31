@@ -1,3 +1,10 @@
+---
+name: code-principles
+description: Convention principes de code — SOLID, DRY, SCSS
+status: draft
+maturity: experimental
+---
+
 # Convention principes de code — SOLID, DRY, SCSS
 
 ## Objectif

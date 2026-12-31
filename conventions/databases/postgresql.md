@@ -1,3 +1,10 @@
+---
+name: postgresql
+description: Convention PostgreSQL
+status: draft
+maturity: experimental
+---
+
 # Convention PostgreSQL
 
 > Statut : draft / experimental. Non testée sur un projet complet ; à valider

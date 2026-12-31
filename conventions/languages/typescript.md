@@ -1,3 +1,10 @@
+---
+name: typescript
+description: Convention TypeScript
+status: draft
+maturity: experimental
+---
+
 # Convention TypeScript
 
 > Statut : draft / experimental. Non testée sur un projet complet ; à valider

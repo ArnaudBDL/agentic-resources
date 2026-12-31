@@ -1,3 +1,10 @@
+---
+name: wordpress
+description: WordPress
+status: draft
+maturity: experimental
+---
+
 # WordPress
 
 Convention de développement et d'exploitation d'un projet WordPress :

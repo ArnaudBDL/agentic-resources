@@ -1,3 +1,10 @@
+---
+name: sqlite
+description: SQLite Conventions
+status: draft
+maturity: experimental
+---
+
 # SQLite Conventions
 
 ## 1. Objectif

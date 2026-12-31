@@ -1,3 +1,10 @@
+---
+name: task-tracking
+description: Suivi des tâches : GitHub Issues et Projects
+status: draft
+maturity: experimental
+---
+
 # Suivi des tâches : GitHub Issues et Projects
 
 ## 1. Décision

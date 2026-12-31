@@ -1,3 +1,10 @@
+---
+name: github-actions
+description: Convention GitHub Actions
+status: draft
+maturity: experimental
+---
+
 # Convention GitHub Actions
 
 ## Objectif

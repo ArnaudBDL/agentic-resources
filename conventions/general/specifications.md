@@ -1,7 +1,8 @@
 ---
 name: specifications
 description: Nos propres spécifications techniques — une spec par feature ou changement, delta en brownfield, contrats machine-lisibles OpenAPI/AsyncAPI/JSON Schema, statuts, traçabilité, précédence. Aucun cadre externe imposé.
-statut: draft
+status: draft
+maturity: experimental
 ---
 
 # Convention — Spécifications

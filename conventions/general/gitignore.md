@@ -1,3 +1,10 @@
+---
+name: gitignore
+description: Convention .gitignore
+status: draft
+maturity: experimental
+---
+
 # Convention .gitignore
 
 ## Objectif

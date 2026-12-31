@@ -1,3 +1,10 @@
+---
+name: icon-library
+description: Convention librairie d'icônes
+status: draft
+maturity: experimental
+---
+
 # Convention librairie d'icônes
 
 ## Objectif

@@ -1,3 +1,10 @@
+---
+name: ecommerce
+description: Convention e-commerce
+status: draft
+maturity: experimental
+---
+
 # Convention e-commerce
 
 ## Objectif et déclenchement

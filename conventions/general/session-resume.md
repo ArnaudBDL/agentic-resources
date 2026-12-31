@@ -1,3 +1,10 @@
+---
+name: session-resume
+description: Session Resume Convention
+status: draft
+maturity: experimental
+---
+
 # Session Resume Convention
 
 ## Objectif
