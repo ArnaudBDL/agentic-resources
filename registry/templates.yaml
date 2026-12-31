@@ -1549,6 +1549,10 @@ resources:
       Starter template for a worker d'arrière-plan go project: imposed project
       root and architecture, version placeholders chosen at framing interview,
       minimal skeleton with smoke test. Draft, untested.
+      Aligned on the recent rules (CI projected to root,
+      front/back/security checklist 144-165 adapted to this
+      project type, BOOTSTRAP questions 1-22 referenced,
+      prose only, draft skeleton).
     path: templates/projects/background-worker/go/README.md
     tags:
       - starter
