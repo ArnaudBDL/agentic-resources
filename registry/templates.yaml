@@ -256,6 +256,10 @@ resources:
       (catalogue, stock, suppliers/dropshipping, checkout,
       payment, orders, invoicing, delivery, transactional emails,
       e-commerce admin) per the e-commerce convention.
+      Aligned on the recent rules: CI projected to root,
+      admin global/manager limited, Bootstrap SCSS theme
+      selector and cookie consent, FR/EN by domain, error
+      templates, checklist 144-165, BOOTSTRAP 1-22 (draft).
     path: templates/projects/web-application/wordpress/README.md
     tags:
       - template

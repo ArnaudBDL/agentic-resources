@@ -1,0 +1,8 @@
+// Bootstrap SCSS defaut (ou equivalent natif trace), surcharges
+// avant import. Theme dark/light/systeme via data-bs-theme.
+$primary: #2456c8;
+@import "bootstrap/scss/bootstrap";
+:root,[data-bs-theme="light"]{--app-bg:#fff;--app-surface:#f6f7f9;--app-text:#1a1a1a;--app-border:#d9dce1;}
+[data-bs-theme="dark"]{--app-bg:#121417;--app-surface:#1b1e23;--app-text:#eceef1;--app-border:#2c3038;}
+body{background:var(--app-bg);color:var(--app-text);}
+.cookie-consent{position:fixed;inset:auto 1rem 1rem 1rem;z-index:70;padding:1rem;border:1px solid var(--app-border);border-radius:.5rem;background:var(--app-surface);color:var(--app-text);&[hidden]{display:none;}}

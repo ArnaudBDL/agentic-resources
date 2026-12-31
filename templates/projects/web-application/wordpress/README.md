@@ -139,7 +139,7 @@ dogme : `conventions/general/code-principles.md`.
 
 ## SEO/GEO et partage
 
-- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : head du thème via les hooks du cœur (`wp_head`, filtres title/meta) ou plugin SEO retenu à l'interview — jamais les deux en concurrence, décision tracée ; OpenGraph/Twitter/JSON-LD paramétrés par contenu, image de partage par défaut du site plus image mise en avant par article/produit ; sitemaps du cœur (`wp-sitemaps`) activés et vérifiés (ou ceux du plugin SEO retenu), `robots.txt` virtuel filtré avec les règles robots IA décidées ; aucun doublon de canonical entre thème et plugin. Convention : `conventions/general/seo-geo.md`.
+- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot autorisés, **robots d'entraînement refusés par défaut**, réversible ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : head du thème via les hooks du cœur (`wp_head`, filtres title/meta) ou plugin SEO retenu à l'interview — jamais les deux en concurrence, décision tracée ; OpenGraph/Twitter/JSON-LD paramétrés par contenu, image de partage par défaut du site plus image mise en avant par article/produit ; sitemaps du cœur (`wp-sitemaps`) activés et vérifiés (ou ceux du plugin SEO retenu), `robots.txt` virtuel filtré avec les règles robots IA décidées ; aucun doublon de canonical entre thème et plugin. Convention : `conventions/general/seo-geo.md`.
 
 ## E-commerce (si le projet est un e-commerce)
 
@@ -226,6 +226,89 @@ installé, `uploads/`, code des thèmes/plugins tiers (leur version est
 Le `.gitignore` part du gabarit de référence de la bibliothèque,
 complété des exclusions WordPress du profil retenu, et vérifié par
 `git check-ignore` sur un fichier de chaque catégorie exclue.
+
+## Alignement socle récent
+
+- **Rôles** : **admin = administration globale, accès complet**
+  (administrator) ; **manager = accès métier limité** (rôle
+  maison ou shop_manager/editor selon le besoin, capacités
+  minimales vérifiées côté serveur) ; **question regroupée
+  obligatoire si le brief est muet** (BOOTSTRAP 6). Convention
+  `conventions/general/admin-manager.md`.
+- **Bootstrap SCSS ou équivalent thème** : Bootstrap SCSS par
+  défaut dans le thème (`assets/scss/main.scss`, surcharges
+  avant import, Tailwind option déclarée jamais les deux) ou
+  équivalent natif tracé (theme.json + SCSS) ; sélecteur
+  dark/light/système header (`assets/scripts/theme.js`,
+  `data-bs-theme`) ; cookie consent par défaut (composant thème
+  ou plugin retenu, aucun pixel avant accord) ; sélecteur de
+  langue FR/EN header.
+- **CI/env/structure** : `.github/workflows/ci.yml` projetée à
+  la racine (feature → dev → stage → main, composer install,
+  phpcs, tests, audit, scan secrets à brancher) ; `.env.dist`
+  application séparé de `docker/.env.dist` ; compose `.yml`
+  uniquement ; `parts/` du thème = layouts (header/footer/
+  offcanvas/bottom-nav), composants partagés séparés ;
+  `web/app/uploads/` isolé, jamais d'exécution PHP dedans ;
+  config déclarative Bedrock `config/`, aucun secret versionné.
+- **i18n/erreurs/données** : traductions FR/EN par domaine
+  (fichiers `.po/.mo` du thème/plugin maison, domaine de texte
+  par domaine métier, français par défaut configurable,
+  `hreflang`) ; erreurs 401/403/404/405/500 (+ nonce/CSRF des
+  formulaires) via templates du thème et pages dédiées ;
+  migrations = routines de mise à jour versionnées du plugin
+  maison (dbDelta), fixtures/seeds = scripts WP-CLI
+  `database/fixtures/` et `database/seeds/` un fichier par
+  domaine, comptes fictifs de dev documentés, jamais en prod.
+- **Sécurité** : en-têtes via mu-plugin maison (CSP, anti-iframe,
+  referrer, nosniff, HSTS prod), sessions/cookies durcis,
+  nonces partout, capacités vérifiées (IDOR), rate limit login,
+  mises à jour cœur/plugins par Composer, sauvegardes chiffrées
+  hors serveur testées, `security.txt`, SPF/DKIM/DMARC.
+
+## Socle front / back / sécurité — checklist du starter
+
+Prose et points de contrôle seulement : squelette draft, chaque
+fonction se construit au projet. Détail dans les conventions,
+jamais recopié : `conventions/general/frontend-experience.md`,
+`conventions/general/backend-services.md`,
+`conventions/general/security.md`,
+`conventions/identity/authentication.md`,
+`conventions/general/multilingual-application.md`.
+
+- [ ] **Questions d'initialisation 1 à 22** si brief muet, ordre
+  canonique `BOOTSTRAP.md` (dont admin global/manager limité
+  question regroupée, recherche, notifications, PWA, protection
+  des données, passkeys) — référencées, jamais recopiées.
+- [ ] **Langue** FR/EN sélecteur header, URL préfixée, choix
+  mémorisé, `hreflang` ; **recherche** question 18
+  (autocomplétion, plein texte base d'abord).
+- [ ] **Listes** pagination/filtres/tri dans l'URL ; états
+  chargement/vide/erreur.
+- [ ] **Upload** validation serveur, stockage isolé, miniatures/
+  variantes, `srcset`.
+- [ ] **Notifications** question 19, **PWA** question 20 :
+  seulement si retenues.
+- [ ] **Accessibilité** socle : contrastes deux thèmes, focus,
+  labels/`aria-*`, cibles tactiles, `prefers-reduced-motion`.
+- [ ] **Comptes** : login e-mail unique, champs un à un,
+  indicateur de force, 2FA TOTP, Google/Apple d'office sans
+  doublon silencieux, passkeys question 22, mémo anti-phishing
+  dans les e-mails, mot de passe compromis k-anonymat, Argon2id
+  là où la stack le permet (écart tracé sinon).
+- [ ] **Données personnelles** question 21, défaut oui si
+  comptes : chiffrement champ par champ clé hors base, index
+  aveugle HMAC e-mail, minimisation.
+- [ ] **Back** : file de tâches/cron, journal d'audit,
+  sauvegardes chiffrées hors serveur testées, PDF à la volée
+  données figées, API versionnée/webhooks signés si demandés
+  (question 4), plein texte base d'abord.
+- [ ] **Sécurité** : en-têtes, sessions durcies, CSRF/nonces,
+  rate limit/anti-bot auth, tests IDOR/capacités, CI audit +
+  scan secrets, SPF/DKIM/DMARC si e-mails, `security.txt` +
+  procédure d'incident.
+- [ ] **Inventaire front/back** validé une à une, revue
+  d'interface après la technique, maquette inventoriée.
 
 ## Checklist de démarrage
 

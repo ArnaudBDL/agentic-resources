@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build:css": "sass assets/scss/_mobile-nav.scss assets/css/mobile-nav.css",
-    "watch:css": "sass --watch assets/scss/_mobile-nav.scss assets/css/mobile-nav.css",
+    "build:css": "sass assets/scss/main.scss assets/css/main.css",
+    "watch:css": "sass --watch assets/scss/main.scss assets/css/main.css",
     "build": "npm run build:css"
   },
   "dependencies": {
-    "@tabler/icons": "<version>"
+    "@tabler/icons": "<version>",
+    "bootstrap": "<version>"
   },
   "devDependencies": {
     "sass": "<version>"

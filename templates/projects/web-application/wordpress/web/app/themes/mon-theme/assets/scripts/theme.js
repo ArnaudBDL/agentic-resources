@@ -1,0 +1,2 @@
+// Theme dark/light/systeme, defaut systeme, memorise.
+(function(){var s=localStorage.getItem('theme')||'system';function a(c){var d=c==='dark'||(c==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.bsTheme=d?'dark':'light';localStorage.setItem('theme',c);}a(s);document.querySelectorAll('[data-theme-choice]').forEach(function(b){b.addEventListener('click',function(){a(b.dataset.themeChoice);});});})();
