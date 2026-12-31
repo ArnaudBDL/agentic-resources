@@ -115,7 +115,7 @@ Appliquer `conventions/identity/authentication.md` et
 - mémo anti-phishing : champ de l'entité User selon
   `conventions/identity/anti-phishing-memo.md`, jamais exposé
   dans une réponse publique ;
-- mots de passe hachés avec bcrypt, jamais renvoyés ni
+- mots de passe hachés avec Argon2id (bcrypt écart tracé sinon), jamais renvoyés ni
   journalisés ;
 - JWT : access token court en `Authorization: Bearer`, refresh
   seulement si le cadrage l'a retenu, secrets hors dépôt via
@@ -126,7 +126,7 @@ service → model :
 
 - `register` : validation, unicité de l'e-mail (`409` si déjà
   pris, sans fuite d'information au-delà de ce que le cadrage
-  autorise), hash bcrypt, création ;
+  autorise), hash Argon2id, création ;
 - `login` : vérification e-mail + mot de passe, réponse d'échec
   indiscernable (`401` générique), émission des tokens ;
 - `profile` : lecture (et mise à jour si prévue) du compte

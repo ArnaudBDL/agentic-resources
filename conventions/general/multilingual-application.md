@@ -50,3 +50,7 @@ anglais dès la génération**, quelle que soit la stack.
    neutres dans les deux langues.
 8. Ajout d'une troisième langue : même mécanique, aucun
    réaménagement des vues.
+
+## Clause sans objet
+
+Multilingue imposé si interface utilisateur ; sans objet CLI, bibliothèque, API seule sans textes, prototype jetable ; outil interne : question, défaut une langue si équipe francophone.

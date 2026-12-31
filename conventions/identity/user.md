@@ -1,3 +1,10 @@
+---
+name: user
+description: User Identity Conventions
+status: draft
+maturity: experimental
+---
+
 # User Identity Conventions
 
 ## 1. Objectif
@@ -424,3 +431,7 @@ Toute modification doit :
 
 Les projets existants ne doivent pas être modifiés
 automatiquement lors d'une évolution de ces conventions.
+
+## Genre et mot de passe
+
+Genre optionnel : femme, homme, non-binaire, autre (**champ libre si « autre »**), je préfère ne pas répondre. Indicateur de force de mot de passe à l'inscription et à la réinitialisation, côté client (type zxcvbn, jauge + libellé, modèle https://bitwarden.com/password-strength/), jamais d'envoi à un tiers. Hachage Argon2id si la stack le permet, bcrypt en écart tracé sinon.

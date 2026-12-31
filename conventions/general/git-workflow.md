@@ -1,3 +1,10 @@
+---
+name: git-workflow
+description: Flux de travail Git
+status: draft
+maturity: experimental
+---
+
 # Flux de travail Git
 
 ## 1. Objectif et périmètre
@@ -246,3 +253,7 @@ This reverts commit 0123abc.
 - Écart à cette convention : le signaler en revue
   (Conventional Comments, voir `code-review`), corriger
   avant fusion plutôt qu'après.
+
+## Modèle maison (fait foi)
+
+`main` = finale publiée, `stage` = copie de la finale sur l'environnement de test, `dev` = features en cours, `feature/<nom>` par feature. Flux **feature → dev → stage → main**. Déploiement par branche : `dev` → environnement dev, `stage` → environnement de test, merge `main` par le porteur après validation sur stage → production ; un workflow CI par environnement, déclenché par sa branche. Commit d'initialisation sur `dev` dès l'init ; brief complet : push `dev` + issues GitHub sans feu vert séparé ; `stage`/`main` sur feu vert. Ce modèle remplace les variantes `feat/`/`release/` ci-dessus quand elles le contredisent.

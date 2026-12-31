@@ -1,3 +1,10 @@
+---
+name: authentication
+description: Authentification et autorisation
+status: draft
+maturity: experimental
+---
+
 # Authentification et autorisation
 
 ## 1. Objectif et périmètre
@@ -624,3 +631,7 @@ modification est documentée, préserve autant que possible la
 compatibilité et prévoit la migration des comptes existants si
 nécessaire. Les projets existants ne sont pas modifiés
 automatiquement lors d'une évolution de ces conventions.
+
+## Hachage, genre, force du mot de passe
+
+Hachage **Argon2id** partout où la stack le permet ; bcrypt seulement en écart tracé. Genre optionnel : femme, homme, non-binaire, autre (**champ libre si « autre »**), je préfère ne pas répondre. **Indicateur de force de mot de passe** à l'inscription et à la recréation/réinitialisation : évaluation côté client (type zxcvbn), jauge + libellé, modèle https://bitwarden.com/password-strength/ ; jamais d'envoi du mot de passe à un tiers pour évaluation. Fixtures de dev : `john@doe.com`, `bob@doe.com`, `jane@doe.com`, `dev-password`, dev uniquement.

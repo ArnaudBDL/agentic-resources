@@ -57,7 +57,7 @@ Rappels qui structurent la mise en œuvre ci-dessous :
 |---|---|---|---|
 | `id` | `#[ORM\Id]`, type `uuid` (ou identifiant technique du projet) | `_id` (ObjectId ou UUID selon projet) | clé primaire `id`, UUID de préférence |
 | `email` (login) | colonne `unique: true`, valeur normalisée, `getUserIdentifier()` | `unique: true`, `index: true`, valeur normalisée avant écriture | colonne `UNIQUE` (index unique), valeur normalisée |
-| mot de passe | colonne `password` (haché par le hasher Symfony), `PasswordAuthenticatedUserInterface` | `passwordHash`, haché bcrypt, `select: false` | colonne `password_hash`, haché bcrypt, jamais sélectionnée par défaut |
+| mot de passe | colonne `password` (haché par le hasher Symfony), `PasswordAuthenticatedUserInterface` | `passwordHash`, haché Argon2id, `select: false` | colonne `password_hash`, haché Argon2id, jamais sélectionnée par défaut |
 | `anti_phishing_memo` | colonne nullable, type Doctrine custom chiffré ou chiffrement applicatif | `antiPhishingMemoEncrypted`, nullable, `select: false`, texte chiffré uniquement | colonne `anti_phishing_memo_encrypted` nullable, texte chiffré uniquement |
 | `gender` | enum PHP backed string `Gender`, colonne `nullable: true` | `enum` de chaînes + `null`, `default: null` | colonne nullable + contrainte `CHECK` sur la liste de référence |
 | `gender_description` | colonne texte nullable (si précision libre proposée) | chaîne nullable, longueur bornée | colonne texte nullable, longueur bornée |
@@ -435,9 +435,9 @@ CREATE TABLE users (
   `password_hash` ni `anti_phishing_memo_encrypted` par défaut
   (projection explicite ou scopes de l'ORM).
 
-### 4.3 Mot de passe : bcrypt
+### 4.3 Mot de passe : Argon2id
 
-- Hachage **bcrypt**, coût **configurable** (configuration du
+- Hachage **Argon2id** (bcrypt en écart tracé seulement), paramètres **configurables** (configuration du
   projet, pas une constante dispersée dans le code), sel généré
   par la bibliothèque. Jamais de mot de passe en clair stocké,
   journalisé ou renvoyé.
@@ -522,7 +522,7 @@ CREATE TABLE users (
 - Genre : `null` accepté, chaque valeur de la liste acceptée,
   valeur hors liste rejetée par la validation **et** par le
   modèle/contrainte.
-- Mot de passe : stocké haché bcrypt au coût configuré, absent
+- Mot de passe : stocké haché Argon2id au coût configuré, absent
   de toutes les réponses API testées, re-hachage si le coût
   augmente.
 - Mémo : valeur stockée différente du clair, déchiffrement
@@ -554,7 +554,7 @@ CREATE TABLE users (
       mention explicite si vide, HTML échappé + texte brut.
 - [ ] Reset : jeton à usage unique, expirant, haché en base,
       réponse sans énumération, sessions invalidées.
-- [ ] Mot de passe haché (hasher Symfony / bcrypt Node à coût
+- [ ] Mot de passe haché (hasher Symfony / Argon2id Node aux paramètres
       configurable), jamais renvoyé ni journalisé.
 - [ ] Aucun secret ni mot de passe d'exemple dans le code, les
       tests ou la documentation ; clés hors du dépôt.

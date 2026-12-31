@@ -9,7 +9,7 @@ maturity: experimental
 
 Dès qu'une application a des comptes, le périmètre du compte
 utilisateur se définit à l'initialisation : **chaque fonction du
-socle ci-dessous est demandée une à une** (question 5 de
+socle ci-dessous est demandée une à une** (question 7 de
 `BOOTSTRAP.md`), retenue ou écartée explicitement, réponse tracée
 au profil du projet. Rien n'est injecté en silence, rien n'est
 oublié en silence.

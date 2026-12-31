@@ -1,3 +1,10 @@
+---
+name: seo-geo
+description: Convention SEO / GEO, partage social, mesure et publicité
+status: draft
+maturity: experimental
+---
+
 # Convention SEO / GEO, partage social, mesure et publicité
 
 ## Objectif
@@ -301,3 +308,7 @@ structuré sert les deux. Règles :
   l'acceptation.
 - Événements publicitaires dédupliqués (`event_id`), `Purchase`
   avec valeur et devise, aucun identifiant en dur ni clé commitée.
+
+## Défauts tranchés
+
+Robots d'entraînement IA **refusés par défaut** si le client n'a pas décidé (réversible) ; robots de recherche autorisés. Emplacements mesure/publicité préparés sans compte et sans code mort : consentement + variables d'environnement, activation aux identifiants du client.
