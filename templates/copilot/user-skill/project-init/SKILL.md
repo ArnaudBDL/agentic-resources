@@ -171,7 +171,7 @@ profil ; sinon l'initialisation n'est pas terminée.
     `environments/compose.yml` + surcouches), `.database/`,
     `.github/`, `.ai/`, `app/` différent à chaque projet,
     `app/assets/` pour tous (`entries/` par zone, `scss/`,
-    `images/`, `fonts/`, `videos/`, `audios/`, `scripts/`).
+    `images/`, `fonts/`, `video/`, `audio/`, `scripts/`).
 14. **Multilingue FR/EN imposé** : langue par défaut configurable
     (question si brief muet), textes externalisés, aucun texte en
     dur dans les vues, sélecteur de langue, `hreflang`/SEO aligné.

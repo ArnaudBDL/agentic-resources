@@ -190,7 +190,7 @@ l'appui, sans documentation externe.
   (+ `database/seeds/`, `database/fixtures/` si besoin), nommage
   générique provisoire en attendant la syntaxe maison du mainteneur.
 - Assets sources dans `app/assets/` (`entries/` par zone, `scss/`,
-  `images/`, `fonts/`, `videos/`, `audios/`, `scripts/` si
+  `images/`, `fonts/`, `video/`, `audio/`, `scripts/` si
   nécessaire), au même niveau que `public/` et `src/`,
   compilés/copiés vers `public/` par Vite ou Webpack (choix à
   l'initialisation).

@@ -155,7 +155,7 @@ du serveur et des scripts gérés par le gestionnaire de paquets.
   la base, volume ignoré par Git), nommage générique provisoire en
   attendant la syntaxe maison du mainteneur.
 - `assets/` : sources (`entries/` par zone, `scss/`, `images/`,
-  `fonts/`, `videos/`, `audios/`, `scripts/` si nécessaire), au
+  `fonts/`, `video/`, `audio/`, `scripts/` si nécessaire), au
   même niveau que `public/` et `src/` dans `app/`, compilées/copiées
   vers `public/` par Vite ou Webpack (choix à l'initialisation).
 

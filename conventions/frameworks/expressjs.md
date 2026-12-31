@@ -35,14 +35,14 @@ prennent la forme capitalisée :
 ```text
 project-root/
 ├── server.js          démarrage seul, aucune configuration
-├── config/            config de l'app, config/routes… (routage lisible)
-├── database/
-│   └── migrations/    migrations SQL, hors src/ (+ seeds/ si besoin)
+├── config/            déclaratif pur : app, database (paramètres),
+│                      mail si e-mails, routes (tableau déclaratif)
+├── database/          migrations/, fixtures/, seeds/ (par métier)
 ├── assets/            sources scss/, images/, fonts/, video/, audio/,
 │                      scripts/ si nécessaire → compilées vers public/
 ├── src/
 │   ├── app.js
-│   ├── Routes/
+│   ├── routing/       adaptateur : lit config/routes, branche Express
 │   ├── Controllers/
 │   ├── Middlewares/
 │   ├── Validators/
@@ -62,8 +62,12 @@ renommer les répertoires au passage d'une fonctionnalité.
 
 Ne créer que les couches réellement utilisées. Responsabilités :
 
-- `Routes/` : déclare chemins et méthodes HTTP, branche middlewares
-  et contrôleurs. Transport HTTP uniquement, aucune règle métier.
+- Routage : **déclaré en tableau dans `config/routes`** (méthode,
+  chemin, nom, surface, gardes, référence `domaine.action`) ;
+  l'adaptateur dans `src/` lit le tableau, résout les chaînes via
+  le registre des contrôleurs et branche Express. Jamais de
+  déclaration de routes dans `src/`, jamais de fonction de
+  branchement (`app.get(...)`, `dotenv.config()`) dans `config/`.
 - `Controllers/` : lit la requête validée, appelle le service,
   prépare la réponse (code HTTP, corps). Pas de logique métier ni
   de requêtes de persistance directes.

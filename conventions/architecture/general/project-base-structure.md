@@ -32,8 +32,10 @@ projet ; seul `app/` diffère d'un projet à l'autre selon la stack.
    vide ; structure `containers/<rôle>/<technologie>/`
    (`Dockerfile`, `config/`, `scripts/`), `environments/compose.yml`
    et surcouches `compose.<environnement>.yml`, `scripts/` communs ;
-   compose fonctionnel base de données et services, `.env.dist`
-   racine aligné (nom imposé), commande de démarrage documentée
+   compose fonctionnel base de données et services,
+   `docker/.env.dist` (propre à Docker) et `app/.env.dist`
+   (application, vérité des variables partagées), commande de
+   démarrage documentée
    et vérifiée. Détail : convention `docker` (devops). Exception
    seulement si le brief tranche explicitement contre Docker,
    décision tracée.
@@ -64,7 +66,7 @@ projet ; seul `app/` diffère d'un projet à l'autre selon la stack.
    `entries/` (points d'entrée du bundler, un par zone : site /
    administration), `controllers/` si Stimulus (ou équivalent),
    `scss/` (architecture découpée, voir convention SCSS),
-   `images/`, `fonts/`, `videos/`, `audios/`, `scripts/` lorsque
+   `images/`, `fonts/`, `video/`, `audio/`, `scripts/` lorsque
    nécessaire. Sources compilées/copiées vers le répertoire servi
    (`public/` ou équivalent) par Vite ou Webpack ; aucun CSS
    manuscrit dans le répertoire servi ; toute entrée référencée par

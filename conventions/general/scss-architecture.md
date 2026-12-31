@@ -21,7 +21,7 @@ app/assets/
 │   ├── front-office.js  importe scss/main.scss + scripts de la zone
 │   └── back-office.js   importe scss/admin.scss + scripts admin
 ├── controllers/         contrôleurs Stimulus si la stack l'utilise
-├── images/ fonts/ videos/ audios/ scripts/
+├── images/ fonts/ video/ audio/ scripts/
 └── scss/
     ├── main.scss        entrée site : imports seulement
     ├── admin.scss       entrée administration, si zone admin
