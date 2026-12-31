@@ -1,0 +1,13 @@
+{# Head SEO/GEO parametre par page : title, description, canonical,
+   OpenGraph/Twitter, JSON-LD passes par le controleur, defauts en
+   configuration. Robots d'entrainement refuses par defaut via
+   robots.txt genere (controleur SEO). #}
+<title>{% block title %}{{ page_title|default('<nom-application>') }}{% endblock %}</title>
+<meta name="description" content="{{ page_description|default('') }}">
+<link rel="canonical" href="{{ canonical_url|default(app.request.uri) }}">
+<meta property="og:title" content="{{ page_title|default('<nom-application>') }}">
+<meta property="og:description" content="{{ page_description|default('') }}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ og_image|default(asset('images/og-default.jpg')) }}">
+<meta name="twitter:card" content="summary_large_image">
+{% for locale in ['fr','en'] %}<link rel="alternate" hreflang="{{ locale }}" href="/{{ locale }}/">{% endfor %}

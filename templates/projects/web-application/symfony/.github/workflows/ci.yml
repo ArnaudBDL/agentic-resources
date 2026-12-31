@@ -1,0 +1,40 @@
+# Integration continue des la generation, projetee a la racine du
+# projet cree (.github/workflows/), jamais dans app/.github/.
+# Branches feature -> dev -> stage -> main, publication sur feu
+# vert humain. Versions <version> remplacees a l'initialisation.
+name: CI
+on:
+  push:
+    branches: [dev, stage, main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '<version>'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '<version>'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install PHP
+        working-directory: app
+        run: composer install --no-interaction --prefer-dist
+      - name: Install front + build SCSS
+        working-directory: app
+        run: npm ci && npm run build:css
+      - name: Lint
+        working-directory: app
+        run: php bin/console lint:container && php bin/console lint:twig templates
+      - name: Test (par domaine)
+        working-directory: app
+        run: php bin/phpunit
+      - name: Audit dependances
+        working-directory: app
+        run: composer audit
+      # TODO projet : scan de secrets avant tout deploiement.

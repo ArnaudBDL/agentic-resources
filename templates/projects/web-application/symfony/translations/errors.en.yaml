@@ -1,0 +1,3 @@
+errors:
+  generic: An error occurred.
+  csrf: Form expired, please retry.

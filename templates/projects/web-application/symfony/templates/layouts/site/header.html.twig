@@ -13,4 +13,11 @@
     <a href="/aide">Aide</a>
     <a href="/connexion">Se connecter</a>
   </nav>
+  {# Selecteurs langue FR/EN + theme dark/light/systeme #}
+  <nav aria-label="Langue"><a href="/fr/" hreflang="fr">FR</a> <a href="/en/" hreflang="en">EN</a></nav>
+  <div role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="system">Systeme</button>
+    <button type="button" data-theme-choice="light">Clair</button>
+    <button type="button" data-theme-choice="dark">Sombre</button>
+  </div>
 </header>

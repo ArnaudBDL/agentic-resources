@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ app.request.locale|default('fr') }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}<nom-application>{% endblock %}</title>
+    {% include 'components/head.html.twig' %}
     {# Assets compilés/copiés depuis assets/ vers public/ par Vite
        ou Webpack (choix à l'initialisation) ; adapter les chemins
        au bundler retenu. #}
@@ -21,6 +21,9 @@
     {% include 'layouts/footer.html.twig' ignore missing %}
     {% include 'layouts/site/bottom-nav.html.twig' %}
     {% include 'components/toast.html.twig' ignore missing %}
+    {% include 'components/cookie-consent.html.twig' %}
     <script src="{{ asset('js/mobile-nav.js') }}" defer></script>
+    <script src="{{ asset('js/theme.js') }}" defer></script>
+    <script src="{{ asset('js/cookie-consent.js') }}" defer></script>
 </body>
 </html>

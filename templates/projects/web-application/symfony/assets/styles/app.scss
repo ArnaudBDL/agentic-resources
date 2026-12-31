@@ -1,3 +1,13 @@
+// Bootstrap SCSS par defaut (Tailwind = option declaree, jamais
+// les deux) : surcharges AVANT l'import. Theme dark/light/systeme
+// via data-bs-theme (assets/scripts/theme.js, selecteur header).
+$primary: #2456c8;
+@import "bootstrap/scss/bootstrap";
+:root, [data-bs-theme="light"] { --app-bg:#ffffff; --app-surface:#f6f7f9; --app-text:#1a1a1a; --app-muted:#5b6068; --app-border:#d9dce1; }
+[data-bs-theme="dark"] { --app-bg:#121417; --app-surface:#1b1e23; --app-text:#eceef1; --app-muted:#a7adb8; --app-border:#2c3038; }
+body { background: var(--app-bg); color: var(--app-text); }
+.cookie-consent { position:fixed; inset:auto 1rem 1rem 1rem; z-index:70; padding:1rem; border:1px solid var(--app-border); border-radius:.5rem; background:var(--app-surface); color:var(--app-text); &[hidden]{display:none;} }
+
 // SCSS par défaut ; variables partagées ici, styles par composant ensuite.
 $color-text: #1a1a1a;
 body { margin: 0; font-family: system-ui, sans-serif; color: $color-text; }
