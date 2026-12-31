@@ -119,11 +119,23 @@ framework l'impose, écart documenté.
 
 ### `pages/errors/`
 
-Contient les vues d'erreur communes à plusieurs parties de
-l'application, par exemple les pages introuvables ou les erreurs
-serveur. Elles vivent sous `pages/`, pas à la racine des vues.
+Contient les vues d'erreur communes, sous `pages/`, pas à la
+racine des vues. **Un fichier par type d'erreur, imposé dès la
+génération** :
 
-Une erreur propre à une fonctionnalité peut rester dans le domaine concerné.
+- **401** (authentification requise), **403** (accès refusé),
+  **404** (introuvable), **405** (méthode non autorisée),
+  **500** (erreur serveur) — partout, sans exception.
+- **CSRF** : page d'erreur dédiée dès qu'il y a un formulaire.
+- Selon le projet : 503 (maintenance) et autres statuts réels.
+
+Le handler d'erreurs **mappe le statut vers la bonne vue** ; une
+page générique ne sert qu'en repli pour les statuts non prévus.
+Messages publics **neutres et multilingues** (textes dans
+`app/translations/`, domaine erreurs), **aucune stack trace ni
+détail technique** affichés ; le détail va dans les logs. Une
+erreur propre à une fonctionnalité peut rester dans le domaine
+concerné, en plus du socle ci-dessus.
 
 ### `emails/`
 
@@ -280,6 +292,26 @@ Elles sont compilées ou copiées vers `public/` (le répertoire servi)
 par **Vite ou Webpack — choix fait à l'initialisation**, pas en
 silence ; les SCSS de `assets/scss/` compilent vers `public/css/`
 (script `build:css`, exécuté et vérifié en fin d'exécution).
+
+**`public/` plat, dossiers nécessaires seulement** — mêmes noms
+que les sources `assets/` :
+
+```text
+public/
+├── css/       compilé depuis assets/scss/
+├── scripts/   compilé/copié depuis assets/scripts/ (jamais js/)
+├── images/    copié depuis assets/images/
+├── fonts/     copié depuis assets/fonts/
+├── audio/     copié depuis assets/audio/, si besoin
+└── video/     copié depuis assets/video/, si besoin
+```
+
+Aucun `public/assets/` imbriqué (pas de `public/assets/css/` en
+double de `public/css/`) sauf contrainte de framework
+documentée. Le **mapping source → servi est explicite** dans la
+configuration du bundler, dossier par dossier. Aucun dossier
+vide de complaisance : un dossier servi n'existe que si le
+projet sert réellement ce type de ressource.
 `public/` ne contient que du servi/compilé : aucune source SCSS,
 aucune image source à retoucher, et **aucun CSS écrit à la main**
 n'y vit — le CSS de `public/css/` est un artefact régénérable

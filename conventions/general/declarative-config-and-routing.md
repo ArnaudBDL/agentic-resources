@@ -49,3 +49,50 @@ Couches obligatoires selon la stack — `controllers/`,
 utilisées. Un `src/` plat, ou vidé de ses couches (logique dans
 les routes, les vues ou le fichier de démarrage), est bloquant.
 Le fichier de démarrage ne fait que démarrer (bootstrap).
+
+## Arbre canonique de `config/`
+
+```text
+config/
+├── app.*         paramètres de l'application (déclarés)
+├── database.*    paramètres de connexion seulement, jamais de connexion
+├── mail.*        paramètres d'envoi, si e-mails
+└── routes.*      tableau déclaratif de routage
+```
+
+Autres fichiers par domaine seulement si besoin réel
+(`config/<domaine>.*`), jamais de fichier vide de complaisance.
+Aucune fonction de branchement, aucune logique, aucun effet de
+bord à l'import dans `config/` : ni `dotenv.config()`, ni
+`app.get(...)`, ni connexion, ni lecture qui échoue.
+
+## Tableau de routage déclaratif
+
+`config/routes.*` exporte un **tableau** ; chaque entrée déclare :
+
+- `method` (GET, POST…), `path`, `name` (nom de route unique) ;
+- `surface` : `site`, `admin` ou `api` ;
+- `guards` : gardes déclarées (authentification, rôle, CSRF…) ;
+- `controller` : référence en **chaîne `domaine.action`**,
+  résolue par un **registre dans `src/`** — aucun import de
+  contrôleur depuis `config/`.
+
+Un adaptateur dans `src/` lit le tableau et branche le framework
+(Express, routeur maison…). L'exécution vit dans `src/`, jamais
+dans `config/`. Route absente du tableau = route inexistante.
+
+## Contrôleur et modèle par domaine métier, dès la génération
+
+- **Un fichier par domaine**, dès la génération, pas « quand le
+  projet grandit » : `controllers/<domaine>.*`,
+  `models/<domaine>.*`, service du même nom.
+- **Même nom de domaine** dans routes (`domaine.action`),
+  contrôleur, service, modèle et vues (`pages/site/<domaine>/`,
+  `pages/admin/<domaine>/`).
+- Site et admin sont des **surfaces séparées découpées par
+  métier** dans chacune (`controllers/site/<domaine>.*`,
+  `controllers/admin/<domaine>.*` ou équivalent stack) ; jamais
+  un contrôleur monolithique par surface.
+- L'**infrastructure** (connexion base, session store, mailer,
+  adaptateur de routage) vit à part du métier et ne compte pas
+  comme modèle.

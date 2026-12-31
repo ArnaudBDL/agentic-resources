@@ -20,11 +20,20 @@ anglais dès la génération**, quelle que soit la stack.
    est muet, la langue par défaut se demande à l'initialisation ;
    réponse tracée au profil du projet.
 3. **Textes externalisés** : tous les textes d'interface vivent
-   dans des fichiers de traduction (un par langue, découpés par
-   domaine si le volume l'exige), **jamais de texte en dur dans les
-   vues** — ni libellés, ni messages, ni placeholders, ni
-   `aria-label`. Les contenus métier traduisibles suivent le modèle
-   de données du projet, pas les vues.
+   dans **`app/translations/`**, découpés **par domaine et par
+   langue dès le départ** : `domaine.fr.yml`, `domaine.en.yml`
+   (même nom de domaine que routes/contrôleur/vues).
+   **Jamais de texte en dur dans les vues** — ni libellés, ni
+   messages, ni placeholders, ni `aria-label`. Les contenus
+   métier traduisibles suivent le modèle de données du projet,
+   pas les vues.
+   - Chargeur de traductions dans `src/` ; `app/translations/`
+     ne contient que des données.
+   - **Clés identiques entre langues** : contrôle de parité
+     (script ou test) qui échoue si une clé manque d'un côté.
+   - Framework imposant son emplacement de traductions : suivre
+     le framework, garder le découpage domaine + langue si
+     possible, écart documenté au profil.
 4. **Sélecteur de langue** visible dans le layout (site et admin),
    persistance du choix (URL préfixée par langue de préférence,
    sinon cookie/session), jamais de détection qui écrase un choix
