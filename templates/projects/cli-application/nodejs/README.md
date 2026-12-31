@@ -63,6 +63,47 @@ node app/dist/main.js --help
   (lint, tests, build) créé avec le projet ; exception seulement si le
   brief tranche explicitement contre la CI (décision tracée).
 
+
+## Socle front / back / sécurité — checklist du starter
+
+Prose et points de contrôle seulement, squelette draft. Détail
+dans les conventions, jamais recopié :
+`conventions/general/frontend-experience.md`,
+`conventions/general/backend-services.md`,
+`conventions/general/security.md`,
+`conventions/identity/authentication.md`,
+`conventions/general/multilingual-application.md`. Clause
+« sans objet » selon le type de projet (BOOTSTRAP).
+
+- [ ] **Questions d'initialisation 1 à 22** si brief muet, ordre
+  canonique `BOOTSTRAP.md` (dont admin global/manager limité en
+  question regroupée si comptes/back-office, recherche,
+  notifications, PWA, protection des données, passkeys) —
+  référencées, jamais recopiées.
+- [ ] **CI** `.github/workflows/ci.yml` projetée à la racine
+  (feature → `dev` → `stage` → `main`, install reproductible,
+  lint/vet, tests par domaine, audit, scan secrets à brancher,
+  publication sur feu vert humain) ; compose `.yml` uniquement
+  si service Docker ; `layouts/` pluriel et `public/` plat
+  seulement si interface servie.
+
+- [ ] **Sans objet CLI** : interface web, Bootstrap/thème/cookie,
+  SEO/GEO, PWA, admin/manager et pages d'erreur web ; codes de
+  sortie et messages d'erreur documentés à la place, aide FR/EN
+  par domaine si outil public (français par défaut configurable).
+- [ ] **Config** déclarative (fichier + environnement, aucun
+  secret versionné, `.env.dist` seulement si variables réelles,
+  séparé de tout `docker/.env.dist`) ; pas de migrations/
+  fixtures sauf base locale, alors `app/database/` par domaine.
+- [ ] **Données personnelles** si traitées (question 21) :
+  minimisation, chiffrement au repos des données relues, secrets
+  Argon2id/hachés, jamais de secret en argument de commande
+  visible ; journal d'audit local si actions sensibles.
+- [ ] **Sécurité** : audit dépendances et scan secrets en CI,
+  signature/checksums des artefacts publiés si distribution,
+  rate limit des appels sortants, sauvegardes chiffrées des
+  données locales si l'outil en détient.
+
 ## Décisions à trancher à l'interview
 - Bibliothèque d'analyse d'arguments retenue
 - Formats de sortie : humain, JSON, les deux

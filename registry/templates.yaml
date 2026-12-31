@@ -1463,6 +1463,10 @@ resources:
       Starter template for a application cli node.js project: imposed project
       root and architecture, version placeholders chosen at framing interview,
       minimal skeleton with smoke test. Draft, untested.
+      Aligned on the recent rules (CI projected to root,
+      front/back/security checklist 144-165 adapted to this
+      project type, BOOTSTRAP questions 1-22 referenced,
+      prose only, draft skeleton).
     path: templates/projects/cli-application/nodejs/README.md
     tags:
       - starter
