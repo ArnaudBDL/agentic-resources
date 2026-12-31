@@ -119,3 +119,10 @@ body.offcanvas-open { overflow: hidden; }
     padding-bottom: calc($bottom-nav-height + env(safe-area-inset-bottom));
   }
 }
+
+// --- Bibliothèque CSS : Bootstrap en SCSS par défaut ---
+// Sources SCSS compilées par Vite/Webpack, variables surchargées
+// avant l'import, jamais CDN ni CSS précompilé. Tailwind seulement
+// si client/maquette l'impose ; jamais les deux.
+// @import "bootstrap/scss/bootstrap"; // après surcharge des variables
+// Thème : data-bs-theme sur <html> (dark/light/système, voir theme.js).

@@ -8,7 +8,9 @@
     "build": "npm run build:css"
   },
   "dependencies": {
-    "@tabler/icons": "<version>"
+    "@tabler/icons": "<version>",
+    "bootstrap": "<version>",
+    "@zxcvbn-ts/core": "<version>"
   },
   "devDependencies": {
     "sass": "<version>"

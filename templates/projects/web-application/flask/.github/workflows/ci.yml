@@ -1,0 +1,10 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: installer les dépendances, lint, tests par domaine.
+      # Déploiement : dev -> environnement dev, stage -> test,
+      # main (merge après validation stage) -> production.

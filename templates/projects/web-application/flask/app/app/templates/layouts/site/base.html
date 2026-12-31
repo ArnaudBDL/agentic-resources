@@ -1,8 +1,14 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-bs-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}<nom-application>{% endblock %}">
+  <meta property="og:type" content="website">
+  {# Emplacements mesure/publicité préparés : aucun traceur avant
+     consentement (cookie-consent), identifiants en variables d'env. #}
+  <script src="{{ url_for('static', filename='scripts/theme.js') }}"></script>
   <title>{% block title %}<nom-application>{% endblock %}</title>
   {# Assets sources dans assets/, compilés/copiés vers app/static/
      par Vite ou Webpack (choix à l'initialisation). #}
@@ -19,5 +25,7 @@
   <main>{% block content %}{% endblock %}</main>
   {% include "layouts/site/bottom-nav.html" %}
   <script src="{{ url_for('static', filename='js/mobile-nav.js') }}" defer></script>
+{% include "layouts/site/footer.html" %}
+  {% include "components/cookie-consent/cookie-consent.html" %}
 </body>
 </html>

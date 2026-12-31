@@ -83,3 +83,8 @@ site et admin séparés si leurs habillages diffèrent.
 - Maquette fournie : les jetons (couleurs, typo, espacements)
   reprennent la référence, écart documenté (voir convention
   fidélité à la référence graphique).
+
+## Bibliothèque CSS, thème et consentement (2026-12-31)
+- Bootstrap en SCSS par défaut : sources SCSS compilées par Vite/Webpack, variables surchargées avant import, jamais CDN ni CSS précompilé. Tailwind seulement en option déclarée si le client ou la maquette l'impose ; jamais les deux.
+- Sélecteur de thème front dark / light / comme le système : défaut système (prefers-color-scheme), choix persisté (localStorage, et préférence profil si compte), application avant le premier rendu sans flash, Bootstrap data-bs-theme quand Bootstrap, composant partagé dans les layouts site et admin.
+- Cookie consent en composant front par défaut sur le site public : refus aussi simple qu'accepter, choix par catégorie mesure/publicité, aucun traceur avant consentement, choix persisté et modifiable depuis le footer, lié aux emplacements mesure/publicité préparés.

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+# Robots d'entraînement IA refusés par défaut (réversible sur décision client).
+User-agent: GPTBot
+Disallow: /
+User-agent: CCBot
+Disallow: /
+Sitemap: /sitemap.xml

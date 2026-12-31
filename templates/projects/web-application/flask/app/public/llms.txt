@@ -1,0 +1,2 @@
+# <nom-application>
+Résumé destiné aux moteurs de réponse IA (optionnel).

@@ -110,3 +110,13 @@ flask --app app run --debug
   seulement si le brief tranche explicitement contre la CI (décision tracée).
 - Assets sources dans assets/ (scss/, images/, fonts/, video/, audio/, scripts/ si nécessaire), compilés/copiés vers le répertoire servi par Vite ou Webpack (choix à l'initialisation) ; migrations hors du code applicatif (emplacement du framework documenté).
 - Code aéré et commenté simplement ; jamais de message d'infrastructure au visiteur, même en démo.
+
+## Alignement (étape starters, 2026-12-31)
+- Workflows CI dès la génération (.github/workflows/), branches feature -> dev -> stage -> main, déploiement par environnement.
+- Admin = administration globale ; manager = accès métier limité ; question regroupée obligatoire si le brief est muet.
+- Bibliothèque CSS : Bootstrap en SCSS par défaut (sources compilées Vite/Webpack, variables surchargées, jamais CDN ni précompilé) ; Tailwind seulement si client/maquette l'impose, jamais les deux.
+- Thème front : sélecteur dark / light / comme le système, défaut système, persisté, sans flash, data-bs-theme, layouts site et admin.
+- Cookie consent par défaut (site public) : refus aussi simple qu'accepter, catégories mesure/publicité, aucun traceur avant consentement, modifiable depuis le footer.
+- Indicateur de force de mot de passe (inscription, recréation) : évaluation côté client type zxcvbn, jauge + libellé, jamais d'envoi à un tiers.
+- SEO/GEO de base, robots d'entraînement IA refusés par défaut, emplacements mesure/publicité préparés sans code mort.
+- Erreurs 401/403/404/405/500 + CSRF, un fichier par type ; config déclarative ; traductions par domaine et langue ; fixtures/seeds/migrations séparés ; env séparés app/.env.dist et docker/.env.dist.
