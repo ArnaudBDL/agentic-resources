@@ -1,6 +1,6 @@
 ---
 name: docker
-description: Structure docker imposée — containers par rôle et technologie, environments compose base et surcouches, scripts numérotés, .database volume racine, .env.dist racine ; obligatoire et rempli dès la génération.
+description: Structure docker imposée — containers par rôle et technologie, environments compose.yml base + compose.dev.yaml/compose.staging.yaml/compose.production.yaml dès le départ, scripts numérotés, .database volume racine, app/.env.dist et docker/.env.dist séparés ; obligatoire et rempli dès la génération.
 status: draft
 maturity: experimental
 ---
@@ -28,9 +28,9 @@ docker/
 │       └── scripts/             scripts numérotés d'amorçage
 ├── environments/
 │   ├── compose.yml              base commune à tous les envs
-│   ├── compose.dev.yml          surcouche développement
-│   ├── compose.staging.yml      surcouche préproduction
-│   └── compose.production.yml   surcouche production
+│   ├── compose.dev.yaml         surcouche développement
+│   ├── compose.staging.yaml     surcouche préproduction
+│   └── compose.production.yaml  surcouche production
 └── scripts/
     └── entrypoint.sh            exécute les scripts numérotés du
                                  conteneur, puis la commande
@@ -44,10 +44,19 @@ docker/
   `scripts/` n'existent que s'ils contiennent quelque chose.
 - La base commune `environments/compose.yml` décrit les services,
   volumes et réseaux partagés ; chaque surcouche
-  `compose.<environnement>.yml` ne porte que l'écart de son
-  environnement (fichier d'environnement, conf proxy, ports
-  exposés). Toute surcouche référencée par le README ou les
-  commandes documentées existe dans le dépôt.
+  (`compose.dev.yaml`, `compose.staging.yaml`,
+  `compose.production.yaml` — les trois dès la génération,
+  production comprise) ne porte que **l'écart de son
+  environnement** (ports, volumes, proxy, variables, restart),
+  jamais une copie de la base. Toute surcouche référencée par le
+  README ou les commandes documentées existe dans le dépôt.
+- De **vrais gabarits compose** vivent dans les starters
+  (`templates/projects/**/docker/environments/`) : on les adapte
+  au projet, on n'improvise pas un compose vide.
+- **Validation** : la configuration compose de chaque
+  environnement est validée (`docker compose … config`) avant
+  livraison ; démarrage réel vérifié si l'environnement le
+  permet (base démarrée, application répond).
 
 ## Services de référence
 
@@ -91,18 +100,22 @@ docker/
 
 ## Environnement
 
-- `.env.dist` **à la racine**, nom imposé du gabarit
-  d'environnement, versionné,
-  placeholders et valeurs nulles seulement, variables préfixées par
-  domaine (`APP_`, `PROXY_`, `SERVER_`, `DATABASE_`, `MAILER_`…).
-- `.env` racine ignoré par Git, créé depuis le modèle ; les
-  surcouches compose chargent le fichier de leur environnement
-  (`.env`, `.env.staging`…) sans jamais committer de valeurs
-  réelles.
-- Le `.env` applicatif dans `app/`, quand la stack en veut un, est
-  généré depuis l'environnement racine ou local à la machine :
-  la source de vérité est la racine, pas une copie divergente.
-- Commande de démarrage documentée dans le README racine, avec
-  `--env-file` et les fichiers compose de l'environnement visé,
-  **exécutée et vérifiée** (base démarrée, application répond)
-  avant livraison.
+- **Deux gabarits, une variable dans un seul fichier** :
+  `app/.env.dist` pour l'application, `docker/.env.dist` pour
+  Docker. Nom `.env.dist` imposé, versionnés, placeholders et
+  valeurs nulles seulement, variables préfixées par domaine
+  (`APP_`, `DATABASE_`, `MAILER_`… côté application ; ports,
+  volumes, noms de conteneurs, proxy côté Docker).
+- **Variable partagée** (mot de passe de la base, par exemple) :
+  vérité côté application — elle vit dans `app/.env.dist`,
+  Docker lit `app/.env` (`env_file`) ; `docker/.env` ne garde
+  que le propre à Docker. L'application existe sans Docker,
+  jamais l'inverse.
+- `.env` réels ignorés par Git, créés depuis les modèles, jamais
+  de valeurs réelles commitées.
+- Commandes documentées par environnement dans le README, base
+  + surcouche, par exemple développement :
+  `docker compose --env-file docker/.env -f docker/environments/compose.yml -f docker/environments/compose.dev.yaml up -d`
+  (idem `compose.staging.yaml`, `compose.production.yaml`).
+  Commande de démarrage **exécutée et vérifiée** avant
+  livraison.

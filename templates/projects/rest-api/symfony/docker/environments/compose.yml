@@ -1,0 +1,40 @@
+# Base commune a tous les environnements.
+# Adapter les TODO a la stack du projet ; versions epinglees,
+# jamais de tag flottant. Variables partagees : verite cote
+# application (app/.env), Docker lit ce fichier.
+name: TODO-projet
+
+services:
+  database:
+    # TODO image du moteur retenu, version epinglee
+    image: TODO-database:TODO-version
+    env_file:
+      - ../../app/.env
+    volumes:
+      # Donnees du moteur a la racine, ignorees par Git
+      - ../../.database:/var/lib/TODO-database-data
+    healthcheck:
+      # TODO commande de sante du moteur retenu
+      test: ["CMD", "true"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  server:
+    build:
+      context: ../../
+      # TODO Dockerfile du role server pour la technologie retenue
+      dockerfile: docker/containers/server/TODO-technologie/Dockerfile
+    env_file:
+      - ../../app/.env
+    volumes:
+      - ../../app:/app
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  default:
+    name: TODO-projet-net

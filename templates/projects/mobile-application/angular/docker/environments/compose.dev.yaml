@@ -1,0 +1,11 @@
+# Surcouche developpement : uniquement l'ecart avec la base.
+services:
+  database:
+    ports:
+      - "${DATABASE_PORT:-3306}:3306"
+  server:
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    environment:
+      APP_ENV: dev
+    restart: "no"
