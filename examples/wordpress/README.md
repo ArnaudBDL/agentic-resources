@@ -41,8 +41,8 @@ web/app/themes/example-theme/
 │   ├── setup.php                   # supports, menus, widgets
 │   └── enqueue.php                 # styles/scripts versionnés
 ├── template-parts/
-│   ├── layout/top-bar.php
-│   ├── layout/breadcrumb.php
+│   ├── layouts/top-bar.php
+│   ├── layouts/breadcrumb.php
 │   └── components/article-card.php
 └── assets/scss/main.scss           # source SCSS, compilée par le projet
 ```

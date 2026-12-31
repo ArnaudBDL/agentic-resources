@@ -82,7 +82,7 @@ complet + demande de développer : pas d'interview imposée, on
 enchaîne (plan bref puis exécution) ; elle ne se lance que si elle
 est demandée ou si un point structurant reste ouvert. Dans tous les
 cas, les questions d'initialisation obligatoires de la liste
-canonique numérotée 1 à 16 de `BOOTSTRAP.md` (section
+canonique numérotée 1 à 17 de `BOOTSTRAP.md` (section
 « Questions d'initialisation obligatoires », qui fait foi ; ne
 pas la recopier ici) se posent si le brief est muet — ce sont des
 questions courtes, pas l'interview complète.
@@ -519,8 +519,8 @@ profil ; sinon l'initialisation n'est pas terminée.
 10. **Tests découpés par domaine/fonctionnalité**, miroir du code,
     jamais tous en un seul fichier.
 11. **Vues découpées** header/footer/sidebar/topbar/offcanvas/
-    bottom-nav dans `layout/site/` et `layout/admin/`, jamais
-    `views/layout/page.*` unique ; `pages/site/<page>/`,
+    bottom-nav dans `layouts/site/` et `layouts/admin/`, jamais
+    `views/layouts/page.*` unique ; `pages/site/<page>/`,
     `pages/admin/<page>/`, `pages/errors/` exactement, aucun
     écart de nommage.
 12. **EJS ou HTML** : question d'initialisation, réponse respectée
@@ -546,6 +546,6 @@ Conventions : `project-base-structure`,
 `graphic-reference-fidelity`, organisation des vues.
 
 Questions d'initialisation à poser si le brief est muet
-(regroupées, courtes) : liste canonique numérotée 1 à 16 de
+(regroupées, courtes) : liste canonique numérotée 1 à 17 de
 `BOOTSTRAP.md`, qui fait foi. Réponses tracées au profil du
 projet.

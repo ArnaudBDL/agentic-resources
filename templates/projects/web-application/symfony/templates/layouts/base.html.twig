@@ -15,11 +15,11 @@
     {# Habillage du site : header/footer appartiennent au layout.
        Navigation mobile : offcanvas par défaut, barre basse
        selon l'application (choix à l'initialisation). #}
-    {% include 'layout/site/header.html.twig' %}
-    {% include 'layout/site/offcanvas-menu.html.twig' %}
+    {% include 'layouts/site/header.html.twig' %}
+    {% include 'layouts/site/offcanvas-menu.html.twig' %}
     <main>{% block body %}{% endblock %}</main>
     {% include 'layouts/footer.html.twig' ignore missing %}
-    {% include 'layout/site/bottom-nav.html.twig' %}
+    {% include 'layouts/site/bottom-nav.html.twig' %}
     {% include 'components/toast.html.twig' ignore missing %}
     <script src="{{ asset('js/mobile-nav.js') }}" defer></script>
 </body>

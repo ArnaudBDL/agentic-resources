@@ -1,3 +1,10 @@
+---
+name: backend-structure
+description: Node.js Backend Structure Convention
+status: draft
+maturity: experimental
+---
+
 # Node.js Backend Structure Convention
 
 ## Objectif
@@ -42,7 +49,7 @@ project-root/
 │   └── commands/
 ├── views/             components/<composant>/, pages/site/<page>/,
 │                      pages/admin/<page>/, pages/errors/,
-│                      layout/site/, layout/admin/
+│                      layouts/site/, layouts/admin/
 └── public/            servi/compilé uniquement (assets compilés)
 ```
 

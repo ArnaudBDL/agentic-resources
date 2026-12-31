@@ -63,11 +63,11 @@ moment de la création, puis les verrouiller dans le projet créé
   et contrôleur d'exemple `HomeController`.
 - `src/View/View.php` — rendu de vues avec layout, échappement
   `e()`, génération d'URL `url()` depuis les routes nommées.
-- `views/layout/site/` — `main.php` assemble `header.php`,
+- `views/layouts/site/` — `main.php` assemble `header.php`,
   `offcanvas-menu.php`, `bottom-nav.php` et `footer.php` (top bar,
   sidebar, breadcrumb, drawer, loader : ajouter ici, jamais dans
-  les pages) ; `views/layout/admin/` pour l'administration
-  (singulier `layout/` en vues serveur).
+  les pages) ; `views/layouts/admin/` pour l'administration
+  (pluriel `layouts/` partout).
 - **Navigation mobile** : responsive obligatoire ; menu
   **offcanvas par défaut** (tiroir latéral, bouton dans le header,
   Échap et clic extérieur ferment, focus piégé puis rendu au
@@ -86,7 +86,7 @@ moment de la création, puis les verrouiller dans le projet créé
   endroit). Pas de `partials/`.
 - **Admin par défaut** : on part du principe qu'il en faut une,
   l'agent évalue et demande à l'initialisation si elle est
-  nécessaire ; ne créer `pages/admin/` + `layout/admin/` que si oui.
+  nécessaire ; ne créer `pages/admin/` + `layouts/admin/` que si oui.
 - `assets/` — sources (`scss/`, `images/`, `fonts/`, `video/`,
   `audio/`, `scripts/` si nécessaire), au même niveau que `public/`
   et `src/`, compilées/copiées vers `public/` par le compilateur
@@ -171,7 +171,7 @@ si build refusé). Sinon l'initialisation n'est pas terminée.
 ## Décisions d'interview à enregistrer
 
 Réponses aux questions d'initialisation de la liste canonique
-numérotée 1 à 16 de `BOOTSTRAP.md` (qui fait foi), dont pour ce
+numérotée 1 à 17 de `BOOTSTRAP.md` (qui fait foi), dont pour ce
 starter : version PHP, outil SCSS (ou CSS simple), Vite ou Webpack, base de
 données éventuelle, hébergement (Docker obligatoire dès la génération sous `docker/`,
 rempli, base de données démarrable, compose par environnement ;
@@ -225,9 +225,9 @@ BDD, exécution dans `src/` ; `src/` structuré
 controllers/services/models ou équivalent, jamais plat ; tests
 découpés par domaine en miroir du code, jamais un seul fichier ;
 vues header/footer/sidebar/topbar/offcanvas/bottom-nav découpées
-dans `layout/site/` et `layout/admin/`, pages
+dans `layouts/site/` et `layouts/admin/`, pages
 `pages/site/<page>/`, `pages/admin/<page>/`, `pages/errors/`
-nommage exact, jamais `views/layout/page.*` unique ; multilingue
+nommage exact, jamais `views/layouts/page.*` unique ; multilingue
 FR/EN imposé, langue par défaut configurable (question si brief
 muet), textes externalisés, aucun texte en dur, sélecteur de
 langue, `hreflang`/SEO aligné.

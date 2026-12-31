@@ -133,9 +133,9 @@ BDD, exécution dans `src/` ; `src/` structuré
 controllers/services/models ou équivalent, jamais plat ; tests
 découpés par domaine en miroir du code, jamais un seul fichier ;
 vues header/footer/sidebar/topbar/offcanvas/bottom-nav découpées
-dans `layout/site/` et `layout/admin/`, pages
+dans `layouts/site/` et `layouts/admin/`, pages
 `pages/site/<page>/`, `pages/admin/<page>/`, `pages/errors/`
-nommage exact, jamais `views/layout/page.*` unique ; multilingue
+nommage exact, jamais `views/layouts/page.*` unique ; multilingue
 FR/EN imposé, langue par défaut configurable (question si brief
 muet), textes externalisés, aucun texte en dur, sélecteur de
 langue, `hreflang`/SEO aligné.

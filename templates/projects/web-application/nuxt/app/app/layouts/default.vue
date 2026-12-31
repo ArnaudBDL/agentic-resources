@@ -5,9 +5,9 @@
 // l'initialisation ; retirer BottomNav et has-bottom-nav si
 // offcanvas seul).
 import { ref } from 'vue';
-import SiteHeader from '../components/layout/SiteHeader.vue';
-import OffcanvasMenu from '../components/layout/OffcanvasMenu.vue';
-import BottomNav from '../components/layout/BottomNav.vue';
+import SiteHeader from '../components/layouts/SiteHeader.vue';
+import OffcanvasMenu from '../components/layouts/OffcanvasMenu.vue';
+import BottomNav from '../components/layouts/BottomNav.vue';
 
 const menuOpen = ref(false);
 const route = useRoute();

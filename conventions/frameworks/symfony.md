@@ -1,3 +1,10 @@
+---
+name: symfony
+description: Convention Symfony
+status: draft
+maturity: experimental
+---
+
 # Convention Symfony
 
 ## Objectif
@@ -195,7 +202,7 @@ templates/
 ├── base/
 │   ├── front-office.html.twig
 │   └── back-office.html.twig
-├── layout/
+├── layouts/
 │   └── webapp/
 │       ├── navbar.html.twig
 │       ├── sidebar.html.twig
@@ -227,7 +234,7 @@ templates/
   (administration/manager). Chaque base déclare `lang`, meta
   SEO/OG de base et l'entrée d'assets de sa zone, déclarée au
   bundler ; aucun style en ligne dans les pages.
-- `layout/` : les zones structurelles d'une base (barre de
+- `layouts/` : les zones structurelles d'une base (barre de
   navigation, barre latérale, barre supérieure), regroupées
   par zone.
 - `components/` : les éléments réutilisables, un sous-répertoire

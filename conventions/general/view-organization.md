@@ -1,3 +1,10 @@
+---
+name: view-organization
+description: View Organization Convention
+status: draft
+maturity: experimental
+---
+
 # View Organization Convention
 
 ## Objectif
@@ -28,7 +35,7 @@ silencieux.
 │   ├── admin/
 │   │   └── <page>/           un répertoire par page d'administration
 │   └── errors/               pages d'erreur communes
-├── layout/
+├── layouts/
 │   ├── site/                 habillage de la partie publique
 │   └── admin/                habillage de l'administration
 └── emails/                   gabarits d'e-mails, si même moteur
@@ -43,13 +50,13 @@ et son propre layout. La page d'accueil est une page comme les autres :
 **Admin par défaut.** On part du principe qu'un projet a besoin d'une
 administration : l'agent évalue le projet et **demande à
 l'initialisation si une admin est nécessaire** (question obligatoire
-si le brief est muet). Si oui, `pages/admin/` et `layout/admin/`
+si le brief est muet). Si oui, `pages/admin/` et `layouts/admin/`
 existent dès la génération ; si non, la décision est tracée et les
 répertoires admin ne sont pas créés vides « au cas où ».
 
 **Singulier/pluriel harmonisé.** En vues serveur, le répertoire
-d'habillage s'écrit `layout/` au singulier (`layout/site/`,
-`layout/admin/`). Dans un front à composants où la convention déjà
+d'habillage s'écrit `layouts/` au pluriel (`layouts/site/`,
+`layouts/admin/`). Dans un front à composants où la convention déjà
 établie est `layouts/` au pluriel (Angular), on garde `layouts/` :
 même responsabilité, même découpage interne, seul le nom du
 répertoire suit la stack. Ne jamais mélanger les deux formes dans un
@@ -67,7 +74,7 @@ seulement un framework donné ; on parle de **layouts**, pas de
 
 Un layout définit la structure commune et le point d'insertion du contenu
 de la page. Les layouts peuvent être séparés par espace, par exemple
-`layout/site/` et `layout/admin/` (vues serveur). Il ne doit pas contenir la logique
+`layouts/site/` et `layouts/admin/` (vues serveur). Il ne doit pas contenir la logique
 métier des pages.
 
 Chaque responsabilité du layout est un composant autonome séparé,
@@ -114,7 +121,7 @@ Les fragments utilisés uniquement par une page ou une fonctionnalité restent
 
 Pas de répertoire `partials/` : un fragment partagé est soit un
 composant (`components/<composant>/`), soit une pièce du layout
-(`layout/site/`, `layout/admin/`). `partials/` ne réapparaît que si le
+(`layouts/site/`, `layouts/admin/`). `partials/` ne réapparaît que si le
 framework l'impose, écart documenté.
 
 ### `pages/errors/`
@@ -173,8 +180,8 @@ seule sans nom accessible —, page courante marquée
 ### Menu mobile en offcanvas, par défaut
 
 Défaut maison pour la navigation mobile : un **menu offcanvas**
-(tiroir latéral) appartenant au layout — `layout/site/` et
-`layout/admin/` en vues serveur, `layouts/offcanvas-menu/` dans un
+(tiroir latéral) appartenant au layout — `layouts/site/` et
+`layouts/admin/` en vues serveur, `layouts/offcanvas-menu/` dans un
 front à composants. Jamais un menu replié dans le flux de la page,
 jamais la sidebar desktop affichée telle quelle sur mobile.
 
@@ -383,8 +390,8 @@ natifs autonomes, état et focus gérés par le framework).
 
 - Layouts découpés en fichiers séparés — **header, footer, sidebar,
   topbar, offcanvas, bottom-nav** (ceux retenus au cadrage) — dans
-  **`layout/site/`** et **`layout/admin/`**. Jamais un
-  `views/layout/page.*` unique, jamais un layout monolithique.
+  **`layouts/site/`** et **`layouts/admin/`**. Jamais un
+  `views/layouts/page.*` unique, jamais un layout monolithique.
 - Pages : **`pages/site/<page>/`**, **`pages/admin/<page>/`**,
   **`pages/errors/`** — exactement ces noms, aucun écart de
   nommage (`pages/error/`, `pages/homepage/` à la racine des

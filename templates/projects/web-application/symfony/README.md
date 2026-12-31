@@ -16,8 +16,8 @@ reste inchangée, aucune nouvelle entrée pour cette réécriture.
 README.md (ce fichier, réécrit aligné)
 src/Controller/HomeController.php
 templates/layouts/base.html.twig
-templates/layout/site/{header,offcanvas-menu,bottom-nav}.html.twig
-templates/layout/admin/offcanvas-menu.html.twig
+templates/layouts/site/{header,offcanvas-menu,bottom-nav}.html.twig
+templates/layouts/admin/offcanvas-menu.html.twig
 assets/styles/app.scss  assets/scripts/mobile-nav.js
 package.json  (manifeste front : compilateur, @tabler/icons)
 ```
@@ -30,8 +30,8 @@ package.json  (manifeste front : compilateur, @tabler/icons)
   ou `apps/<nom>/` (multi).
 - Contrôleurs fins : valider l'entrée, appeler un service, rendre un
   template. Aucune règle métier, aucune requête Doctrine dedans.
-- Templates Twig, découpage imposé : `templates/layout/site/` et
-  `templates/layout/admin/` (base, header, top bar, sidebar, footer,
+- Templates Twig, découpage imposé : `templates/layouts/site/` et
+  `templates/layouts/admin/` (base, header, top bar, sidebar, footer,
   breadcrumb, drawer, loader selon besoin), composants partagés
   `templates/components/<composant>/` (modal, toast, alerte,
   accordéon, carousel), pages `templates/pages/site/<page>/` (dont
@@ -40,7 +40,7 @@ package.json  (manifeste front : compilateur, @tabler/icons)
   évaluer et demander à l'initialisation si elle est nécessaire. Admin et manager : un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; question à l'initialisation si le brief est muet, défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur (convention `conventions/general/admin-manager.md`).
   Une responsabilité par fichier.
 - **Navigation mobile** : responsive obligatoire, site et admin ;
-  menu **offcanvas par défaut** (`templates/layout/site/offcanvas-menu.html.twig`, idem admin : tiroir
+  menu **offcanvas par défaut** (`templates/layouts/site/offcanvas-menu.html.twig`, idem admin : tiroir
   latéral, Échap et clic extérieur ferment, focus piégé puis rendu
   au bouton, `assets/scripts/mobile-nav.js` compilé/copié vers `public/js/`) et, selon l'application,
   **barre de navigation basse** (`bottom-nav.html.twig`, actions principales
@@ -192,9 +192,9 @@ BDD, exécution dans `src/` ; `src/` structuré
 controllers/services/models ou équivalent, jamais plat ; tests
 découpés par domaine en miroir du code, jamais un seul fichier ;
 vues header/footer/sidebar/topbar/offcanvas/bottom-nav découpées
-dans `layout/site/` et `layout/admin/`, pages
+dans `layouts/site/` et `layouts/admin/`, pages
 `pages/site/<page>/`, `pages/admin/<page>/`, `pages/errors/`
-nommage exact, jamais `views/layout/page.*` unique ; multilingue
+nommage exact, jamais `views/layouts/page.*` unique ; multilingue
 FR/EN imposé, langue par défaut configurable (question si brief
 muet), textes externalisés, aucun texte en dur, sélecteur de
 langue, `hreflang`/SEO aligné.

@@ -72,7 +72,7 @@ TODO commande build
 - Vues serveur : `app/views/components/<composant>/`,
   `app/views/pages/site/<page>/` (dont `homepage/`),
   `app/views/pages/admin/<page>/`, `app/views/pages/errors/`,
-  `app/views/layout/site/`, `app/views/layout/admin/` ; pas de
+  `app/views/layouts/site/`, `app/views/layouts/admin/` ; pas de
   `partials/`. Assets sources dans `app/assets/`, compilés vers
   `app/public/` (Vite ou Webpack, choix à l'initialisation). SCSS
   source obligatoire dans `app/assets/scss/main.scss` en partials
@@ -161,8 +161,8 @@ profil ; sinon l'initialisation n'est pas terminée.
 10. **Tests découpés par domaine/fonctionnalité**, miroir du code,
     jamais tous en un seul fichier.
 11. **Vues découpées** header/footer/sidebar/topbar/offcanvas/
-    bottom-nav dans `layout/site/` et `layout/admin/`, jamais
-    `views/layout/page.*` unique ; `pages/site/<page>/`,
+    bottom-nav dans `layouts/site/` et `layouts/admin/`, jamais
+    `views/layouts/page.*` unique ; `pages/site/<page>/`,
     `pages/admin/<page>/`, `pages/errors/` exactement, aucun
     écart de nommage.
 12. **EJS ou HTML** : question d'initialisation, réponse respectée
@@ -186,3 +186,5 @@ Conventions : `project-base-structure`,
 `rendering-and-api-architecture`, `multilingual-application`,
 `scss-architecture`, `declarative-config-and-routing`,
 `graphic-reference-fidelity`, organisation des vues.
+
+- Questions d'initialisation : renvoi à `BOOTSTRAP.md` de la bibliothèque (source unique), jamais recopiées ici.

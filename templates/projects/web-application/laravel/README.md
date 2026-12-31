@@ -16,9 +16,9 @@ composer.json  package.json  .env.dist
 routes/web.php
 app/Models/User.php
 database/migrations/<date>_add_user_identity_fields.php
-resources/views/{layout/site,layout/admin,components/<composant>,pages/site/<page>,pages/admin/<page>,pages/errors}/
-resources/views/layout/site/{header,offcanvas-menu,bottom-nav,footer}.blade.php
-resources/views/layout/admin/offcanvas-menu.blade.php
+resources/views/{layouts/site,layouts/admin,components/<composant>,pages/site/<page>,pages/admin/<page>,pages/errors}/
+resources/views/layouts/site/{header,offcanvas-menu,bottom-nav,footer}.blade.php
+resources/views/layouts/admin/offcanvas-menu.blade.php
 resources/scss/app.scss  resources/js/mobile-nav.js
 ```
 
@@ -26,15 +26,15 @@ resources/scss/app.scss  resources/js/mobile-nav.js
 
 - Contrôleurs fins : valider (Form Requests), appeler un service,
   retourner une vue ou une redirection. Aucune règle métier dedans.
-- Vues Blade, découpage imposé : `resources/views/layout/site/` et
-  `layout/admin/` (header/footer appartiennent au layout, pas de
+- Vues Blade, découpage imposé : `resources/views/layouts/site/` et
+  `layouts/admin/` (header/footer appartiennent au layout, pas de
   `partials/`), `components/<composant>/` pour les partagés (toast
   fourni, modal, alerte, accordéon, carousel),
   `pages/site/<page>/` (dont `homepage/`), `pages/admin/<page>/`,
   `pages/errors/`. Admin par défaut : évaluer et demander à
   l'initialisation si elle est nécessaire. Admin et manager : un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; question à l'initialisation si le brief est muet, défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur (convention `conventions/general/admin-manager.md`).
 - **Navigation mobile** : responsive obligatoire, site et admin ;
-  menu **offcanvas par défaut** (`layout/site/offcanvas-menu.blade.php`, idem admin : tiroir
+  menu **offcanvas par défaut** (`layouts/site/offcanvas-menu.blade.php`, idem admin : tiroir
   latéral, Échap et clic extérieur ferment, focus piégé puis rendu
   au bouton, `resources/js/mobile-nav.js` compilé par le bundler) et, selon l'application,
   **barre de navigation basse** (`bottom-nav.blade.php`, actions principales
@@ -183,9 +183,9 @@ BDD, exécution dans `src/` ; `src/` structuré
 controllers/services/models ou équivalent, jamais plat ; tests
 découpés par domaine en miroir du code, jamais un seul fichier ;
 vues header/footer/sidebar/topbar/offcanvas/bottom-nav découpées
-dans `layout/site/` et `layout/admin/`, pages
+dans `layouts/site/` et `layouts/admin/`, pages
 `pages/site/<page>/`, `pages/admin/<page>/`, `pages/errors/`
-nommage exact, jamais `views/layout/page.*` unique ; multilingue
+nommage exact, jamais `views/layouts/page.*` unique ; multilingue
 FR/EN imposé, langue par défaut configurable (question si brief
 muet), textes externalisés, aucun texte en dur, sélecteur de
 langue, `hreflang`/SEO aligné.

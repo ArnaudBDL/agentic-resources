@@ -1,9 +1,1 @@
-# Surcouche production : uniquement l'ecart avec la base.
-# Aucun port de base de donnees expose en production.
-services:
-  server:
-    environment:
-      APP_ENV: production
-    restart: unless-stopped
-  database:
-    restart: unless-stopped
+TODO: supprimer le fichier

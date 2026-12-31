@@ -32,7 +32,7 @@ L'agent regarde d'abord ce qui existe.
 des réponses et ne portent que sur ce que le brief et les défauts
 imposés de la bibliothèque ne tranchent pas déjà), cadrage
 multi-points de vue seulement s'il est accepté ou si un point
-structurant reste ouvert (question 2), plan présenté brièvement, puis génération non
+structurant reste ouvert (question 15), plan présenté brièvement, puis génération non
 destructive et développement dans la même exécution (voir
 « Règle d'exécution »). Racine créée : `.git/`, `.ai/`, `.database/`, `.github/` (instructions scopées, agents, skills, workflows CI/CD), `app/` en mono-application (par défaut, code directement dans `app/`, dont `app/assets/`) ou `apps/<nom>/` par application en multi-applications justifié au cadrage, `docker/`, `docs/`, plus `AGENTS.md` court, `.github/` (instructions
 scopées, agents, skills, workflows), `.vscode/`, `.gitignore` de
@@ -98,7 +98,7 @@ project-init, project-framing, human-in-the-loop, framing-interview,
 gabarits Copilot) renvoient à cette liste par ses numéros, sans la
 recopier. Tous les chemins de structure sont donnés depuis la racine
 du projet : en mono-application `app/assets/`, `app/config/routes`,
-`app/src/`, `app/public/`, `app/views/layout/site|admin/`,
+`app/src/`, `app/public/`, `app/views/layouts/site|admin/`,
 `app/views/pages/site|admin/<page>/`, `app/views/pages/errors/`,
 `app/views/components/<composant>/` ; en multi, remplacer `app/` par
 `apps/<nom>/`. `.database/`, `docker/`, `docs/`, `.ai/`, `.github/`
@@ -111,107 +111,37 @@ générer, car ce sont des décisions structurantes non couvertes par
 les défauts maison ; après la réponse, l'exécution enchaîne sans
 revalider l'ensemble :
 
-1. **Admin ? Admin seule ou admin + manager ?** Par défaut on part
-   du principe qu'il faut une administration : évaluer le projet et
-   demander si une admin est nécessaire. Si oui, demander le(s)
-   niveau(x) : **un seul espace, deux niveaux de rôles** — manager
-   (métier du quotidien, limité : commandes/statuts, catalogue
-   courant, stocks, clients, rapports simples) et admin (CRUD
-   complets toutes entités, workflows/transitions,
-   rôles/permissions, fournisseurs/synchronisations, zones/frais,
-   promotions, paramètres, journaux d'audit, imports/exports),
-   menus filtrés par permission, contrôle serveur, jamais deux
-   applications séparées. Défaut : **les deux** dès des utilisateurs
-   métier non techniques ; **admin seule** pour un petit projet
-   mono-utilisateur. Si oui : `pages/admin/` + `layout/admin/` dès
-   la génération ; si non, décision tracée. Détail :
-   `conventions/general/admin-manager.md`.
-2. **Interview des métiers ?** Demander d'abord si l'interview
-   multi-points de vue doit démarrer ; ne pas l'imposer à chaque
-   projet. Brief complet : elle ne se lance que si elle est demandée
-   ou si un point structurant reste ouvert.
-3. **Vues serveur : EJS ou HTML ?** (projets Node rendus côté
-   serveur) Question posée si le brief est muet ; **défaut HTML**
-   si aucune préférence n'est exprimée et qu'aucune décision
-   contraire n'est tracée. Réponse enregistrée au profil et vérifiée.
-4. **Bundler assets : Vite ou Webpack ?** Pour compiler/copier
-   `app/assets/` (entries par zone, scss, images, fonts, video, audio, scripts si
-   nécessaire) vers `app/public/`.
-5. **Comptes : quels champs au formulaire de création de compte ?**
-   Question obligatoire dès qu'il y a des comptes ; inscription
-   légère par défaut : e-mail (login unique) et mot de passe, plus
-   seulement si besoin nom/prénom, date de naissance, genre
-   (optionnel ; femme / homme / non-binaire / autre / je préfère
-   ne pas répondre), adresse, téléphone. Mémo anti-phishing :
-   champ du profil (pas à l'inscription sauf cas particulier),
-   barre d'alerte tant qu'il est vide, retranscrit dans tous les
-   e-mails ; emplacement dans l'e-mail (début ou fin) configurable
-   par projet, à demander. Envoi d'e-mails : SMTP configurable
-   sans donnée d'accès dans le projet, transport simulé pour les
-   tests, mode démo/fictif signalé sans message technique public.
-   **Périmètre du compte utilisateur** : demander à
-   l'initialisation chacune des fonctions à injecter dans le
-   compte (profil, sécurité, données dont factures, préférences,
-   droits) selon le socle de
-   `conventions/identity/user-account-scope.md` ; isolation entre
-   utilisateurs toujours, hors question.
-6. **API publique et/ou API admin ?** En plus du rendu retenu
-   (question 13) : faut-il exposer une API de la partie publique,
+1. **Type de projet et stack ?** En tête, avant tout le reste : type
+   (application web, API seule, CLI, bibliothèque, statique,
+   prototype, outil interne…), stack retenue et **versions
+   LTS/stable proposées d'office, annoncées explicitement dans le
+   plan** ; question seulement si le choix est structurant ou si
+   une préférence est exprimée. Défauts si brief muet : **Vite**,
+   **pas d'API**, **pas d'e-commerce**, **français** par défaut.
+   Les clauses « sans objet » ci-dessous découlent du type.
+2. **Mono-application ou multi-applications ?** Par défaut
+    **mono-application** : le code vit directement dans `app/` à la
+    racine (`app/src`, `app/public`, `app/config`, `.database (racine)`,
+    `app/assets` selon la stack), avec `.ai/`, `docker/`, `docs/` à
+    la racine — en mono, jamais `apps/`, jamais un niveau `web/`
+    inutile. Multi-applications seulement si le cadrage le justifie
+    (front et API séparés, application mobile, workers distincts) :
+    alors `apps/<nom>/` pour chacune (`apps/web/`, `apps/api/`,
+    `apps/mobile/`…). Si le brief est muet et qu'un doute
+    réel existe, demander ; sans justification, mono-application
+    sans question. Réponse tracée dans le profil du projet.
+    Détail : `conventions/architecture/general/project-workspace-layout.md`.
+
+3. **Architecture de rendu ?** SSR seul, **SSR + API (défaut si
+    API demandée ; le front SSR ne consomme pas l'API en HTTP)**,
+    SPA + API, API seule. Réponse au profil du projet.
+4. **API publique et/ou API admin ?** En plus du rendu retenu
+   (question 3) : faut-il exposer une API de la partie publique,
    une API de l'admin, les deux, ou aucune ? Si oui, documentation
    API (OpenAPI) obligatoire ; upload multipart si des fichiers
    sont envoyés. Le front SSR ne consomme pas l'API en HTTP
    (défaut SSR + API).
-7. **Référence graphique fournie ?** Contrainte vérifiable
-   renforcée : structure, mise en page, composants, couleurs,
-   typographie repris ; écart documenté et justifié, jamais
-   ressemblance de loin.
-8. **Navigation mobile ?** (projets avec interface web) Menu
-   **offcanvas par défaut** ; selon l'application, **barre de
-   navigation basse** en plus ou à la place — les deux peuvent
-   coexister (barre = actions principales au pouce, offcanvas =
-   reste de la navigation). Si le brief est muet, demander :
-   offcanvas seul, barre basse seule, ou les deux ? Réponse
-   enregistrée dans le profil du projet ; administration :
-   offcanvas par défaut. Brief complet qui tranche déjà : ne pas
-   reposer, enchaîner. Détail : convention d'organisation des vues,
-   section « Navigation mobile et responsive ».
-9. **Librairie d'icônes ?** (projets avec interface) **Tabler
-   Icons en principale par défaut** (MIT, outline + filled) ;
-   alternatives proposées selon le style du projet : Remix Icon
-   (licence propre depuis v4.9, usage logo interdit ; ≤ 4.8
-   Apache 2.0), Lucide, Phosphor. Si le brief est muet,
-   demander ; sans préférence, Tabler. Une seule bibliothèque
-   principale par projet, SVG plutôt que police quand le build
-   le permet, jamais d'icône seule sans texte ni `aria-label`.
-   Interface web + SCSS compilé = compilateur front (Vite ou
-   Webpack) et `package.json` : la librairie y est une
-   dépendance **installée**, jamais une note README ni un CDN
-   en production sans décision (repli local `app/assets/icons/`
-   seulement PHP vanilla / WordPress si build refusé).
-   Réponse enregistrée dans le profil du projet. Brief complet
-   qui tranche déjà : ne pas reposer, enchaîner. Détail :
-   `conventions/general/icon-library.md`.
-
-10. **SEO/GEO, mesure et publicité ?** (projets avec pages
-    publiques) Niveau SEO/GEO (aucun si outil interne, **base par
-    défaut** : title/description uniques, canonical, OpenGraph/
-    Twitter Card image 1200 × 630, JSON-LD Organization/WebSite/
-    BreadcrumbList, `robots.txt`, `sitemap.xml` généré, favicon/
-    manifest ; poussé ou e-commerce selon le projet), **robots IA**
-    (recherche type OAI-SearchBot/PerplexityBot vs entraînement :
-    choix explicite par robot, décision du client, jamais en
-    silence), **publicité** Meta / TikTok / Google ou aucune,
-    **mesure GA4** ou aucune, **consentement** UE avant tout pixel
-    (bandeau, refus aussi simple que l'acceptation et mémorisé,
-    Consent Mode v2 si Google). Sans préférence : SEO/GEO de base,
-    robots de recherche autorisés, entraînement demandé au client,
-    ni mesure ni publicité tant qu'aucun compte n'est fourni
-    (emplacements et consentement préparés, identifiants par
-    l'environnement). Réponses enregistrées dans le profil du
-    projet. Brief complet qui tranche déjà : ne pas reposer,
-    enchaîner. Détail : `conventions/general/seo-geo.md`.
-
-11. **Projet e-commerce ?** Si le brief est muet, demander. Si oui,
+5. **Projet e-commerce ?** Si le brief est muet, demander. Si oui,
     questions de cadrage e-commerce avant de générer : **stock
     propre ou dropshipping** (ou mixte, produit par produit),
     **fournisseurs et API fournisseur** (import catalogue,
@@ -235,33 +165,113 @@ revalider l'ensemble :
     tranche déjà : ne pas reposer, enchaîner. Détail :
     `conventions/general/ecommerce.md`.
 
-12. **Mono-application ou multi-applications ?** Par défaut
-    **mono-application** : le code vit directement dans `app/` à la
-    racine (`app/src`, `app/public`, `app/config`, `.database (racine)`,
-    `app/assets` selon la stack), avec `.ai/`, `docker/`, `docs/` à
-    la racine — en mono, jamais `apps/`, jamais un niveau `web/`
-    inutile. Multi-applications seulement si le cadrage le justifie
-    (front et API séparés, application mobile, workers distincts) :
-    alors `apps/<nom>/` pour chacune (`apps/web/`, `apps/api/`,
-    `apps/mobile/`…). Si le brief est muet et qu'un doute
-    réel existe, demander ; sans justification, mono-application
-    sans question. Réponse tracée dans le profil du projet.
-    Détail : `conventions/architecture/general/project-workspace-layout.md`.
+6. **Admin ? Admin seule ou admin + manager ? (question regroupée obligatoire si le brief est muet)** Par défaut on part
+   du principe qu'il faut une administration : évaluer le projet et
+   demander si une admin est nécessaire. Si oui, demander le(s)
+   niveau(x) : **un seul espace, deux niveaux de rôles** — manager
+   (métier du quotidien, limité : commandes/statuts, catalogue
+   courant, stocks, clients, rapports simples) et admin (CRUD
+   complets toutes entités, workflows/transitions,
+   rôles/permissions, fournisseurs/synchronisations, zones/frais,
+   promotions, paramètres, journaux d'audit, imports/exports),
+   menus filtrés par permission, contrôle serveur, jamais deux
+   applications séparées. Défaut : **les deux** dès des utilisateurs
+   métier non techniques ; **admin seule** pour un petit projet
+   mono-utilisateur. Si oui : `pages/admin/` + `layouts/admin/` dès
+   la génération ; si non, décision tracée. Détail :
+   `conventions/general/admin-manager.md`.
+7. **Comptes : quels champs au formulaire de création de compte ?**
+   Question obligatoire dès qu'il y a des comptes ; inscription
+   légère par défaut : e-mail (login unique) et mot de passe, plus
+   seulement si besoin nom/prénom, date de naissance, genre
+   (optionnel ; femme / homme / non-binaire / autre (champ libre si « autre ») / je préfère
+   ne pas répondre), adresse, téléphone. Mémo anti-phishing :
+   champ du profil (pas à l'inscription sauf cas particulier),
+   barre d'alerte tant qu'il est vide, retranscrit dans tous les
+   e-mails ; emplacement dans l'e-mail (début ou fin) configurable
+   par projet, à demander. Envoi d'e-mails : SMTP configurable
+   sans donnée d'accès dans le projet, transport simulé pour les
+   tests, mode démo/fictif signalé sans message technique public.
+   **Périmètre du compte utilisateur** : demander à
+   l'initialisation chacune des fonctions à injecter dans le
+   compte (profil, sécurité, données dont factures, préférences,
+   droits) selon le socle de
+   `conventions/identity/user-account-scope.md` ; isolation entre
+   utilisateurs toujours, hors question.
+8. **Vues serveur : EJS ou HTML ?** (projets Node rendus côté
+   serveur) Question posée si le brief est muet ; **défaut HTML**
+   si aucune préférence n'est exprimée et qu'aucune décision
+   contraire n'est tracée. Réponse enregistrée au profil et vérifiée.
+9. **Bundler assets et SCSS : Vite ou Webpack, SCSS ou non ?** SCSS par défaut si interface web (petit statique type CV : question) ; **défaut Vite** si brief muet. Pour compiler/copier
+   `app/assets/` (entries par zone, scss, images, fonts, video, audio, scripts si
+   nécessaire) vers `app/public/`.
+10. **Navigation mobile ?** (projets avec interface web) Menu
+   **offcanvas par défaut** ; selon l'application, **barre de
+   navigation basse** en plus ou à la place — les deux peuvent
+   coexister (barre = actions principales au pouce, offcanvas =
+   reste de la navigation). Si le brief est muet, demander :
+   offcanvas seul, barre basse seule, ou les deux ? Réponse
+   enregistrée dans le profil du projet ; administration :
+   offcanvas par défaut. Brief complet qui tranche déjà : ne pas
+   reposer, enchaîner. Détail : convention d'organisation des vues,
+   section « Navigation mobile et responsive ».
+11. **Librairie d'icônes ?** (projets avec interface) **Tabler
+   Icons en principale par défaut** (MIT, outline + filled) ;
+   alternatives proposées selon le style du projet : Remix Icon
+   (licence propre depuis v4.9, usage logo interdit ; ≤ 4.8
+   Apache 2.0), Lucide, Phosphor. Si le brief est muet,
+   demander ; sans préférence, Tabler. Une seule bibliothèque
+   principale par projet, SVG plutôt que police quand le build
+   le permet, jamais d'icône seule sans texte ni `aria-label`.
+   Interface web + SCSS compilé = compilateur front (Vite ou
+   Webpack) et `package.json` : la librairie y est une
+   dépendance **installée**, jamais une note README ni un CDN
+   en production sans décision (repli local `app/assets/icons/`
+   seulement PHP vanilla / WordPress si build refusé).
+   Réponse enregistrée dans le profil du projet. Brief complet
+   qui tranche déjà : ne pas reposer, enchaîner. Détail :
+   `conventions/general/icon-library.md`.
 
-13. **Architecture de rendu ?** SSR seul, **SSR + API (défaut si
-    API demandée ; le front SSR ne consomme pas l'API en HTTP)**,
-    SPA + API, API seule. Réponse au profil du projet.
-14. **Langue par défaut ?** Application multilingue FR/EN imposée ;
-    si le brief est muet, demander la langue par défaut
-    (configurable), réponse au profil.
-15. **Construire ou accompagner ?** Demander à l'initialisation si
+12. **Langue par défaut ?** Multilingue FR/EN imposé si interface
+   utilisateur (sans objet : CLI, bibliothèque, API seule sans
+   textes, prototype jetable ; outil interne : question, défaut une
+   langue si équipe francophone) ; langue par défaut configurable,
+   **français par défaut**, réponse au profil.
+13. **SEO/GEO, mesure et publicité ?** (projets avec pages
+    publiques) Niveau SEO/GEO (aucun si outil interne, **base par
+    défaut** : title/description uniques, canonical, OpenGraph/
+    Twitter Card image 1200 × 630, JSON-LD Organization/WebSite/
+    BreadcrumbList, `robots.txt`, `sitemap.xml` généré, favicon/
+    manifest ; poussé ou e-commerce selon le projet), **robots IA**
+    (recherche type OAI-SearchBot/PerplexityBot vs entraînement :
+    choix explicite par robot, décision du client, jamais en
+    silence), **publicité** Meta / TikTok / Google ou aucune,
+    **mesure GA4** ou aucune, **consentement** UE avant tout pixel
+    (bandeau, refus aussi simple que l'acceptation et mémorisé,
+    Consent Mode v2 si Google). Sans préférence : SEO/GEO de base,
+    robots de recherche autorisés, **robots d'entraînement refusés par défaut** si le client n'a pas décidé (réversible), recherche autorisée,
+    ni mesure ni publicité tant qu'aucun compte n'est fourni
+    (emplacements et consentement préparés, identifiants par
+    l'environnement). Réponses enregistrées dans le profil du
+    projet. Brief complet qui tranche déjà : ne pas reposer,
+    enchaîner. Détail : `conventions/general/seo-geo.md`.
+
+14. **Référence graphique fournie ?** Contrainte vérifiable
+   renforcée : structure, mise en page, composants, couleurs,
+   typographie repris ; écart documenté et justifié, jamais
+   ressemblance de loin.
+15. **Interview des métiers ?** Demander d'abord si l'interview
+   multi-points de vue doit démarrer ; ne pas l'imposer à chaque
+   projet. Brief complet : elle ne se lance que si elle est demandée
+   ou si un point structurant reste ouvert.
+16. **Construire ou accompagner ?** Demander à l'initialisation si
     l'agent **construit** l'application (défaut : il génère et
     développe lui-même, voir « Règle d'exécution ») ou
     **accompagne** pas à pas (mode accompagnement : il guide,
     explique et laisse l'utilisateur écrire). Le mode
     accompagnement ne s'applique que s'il est explicitement
     choisi ; jamais imposé ni supposé. Réponse au profil.
-16. **Avec quel outil IA travailles-tu sur ce projet ?** Si
+17. **Avec quel outil IA travailles-tu sur ce projet ?** Si
     **Copilot** : agents, skills et instructions copiés en local
     dans `.github/agents/`, `.github/skills/`,
     `.github/instructions/` (emplacements natifs Copilot). Si
@@ -284,6 +294,83 @@ manifeste front, lockfile généré, build SCSS `app/assets/` →
 répertoire servi qui passe, icône de contrôle rendue (ou repli
 local `app/assets/icons/` vérifié, PHP vanilla / WordPress
 seulement). Sinon l'initialisation n'est pas terminée.
+
+## Impositions et clauses « sans objet »
+
+- **Multilingue** : imposé si interface utilisateur ; sans objet
+  CLI, bibliothèque, API seule sans textes, prototype jetable ;
+  outil interne : question, défaut une langue si équipe francophone.
+- **Docker** : imposé si service ; sans objet bibliothèque, CLI
+  distribué, statique sans build serveur ; prototype : question,
+  défaut sans si jetable, avec si montré à un client. Compose :
+  `compose.yml` + `compose.dev.yml` / `compose.staging.yml` /
+  `compose.production.yml`, extension `.yml` partout.
+- **CI** : toujours dès la génération, **même sans dépôt GitHub
+  encore lié** (le dossier `.github/workflows/` attend et s'active
+  à la liaison) ; absence jamais silencieuse, écart tracé possible.
+- **Tests découpés** : imposés si logique métier, bibliothèque et
+  CLI inclus ; statique/prototype : seulement ce qui peut casser
+  en silence ; jamais un fichier fourre-tout multi-domaines.
+- **Agents/skills copiés** : imposés si travail avec IA ; sans
+  objet seulement si le brief dit pas d'IA.
+- **Assets/SCSS** : imposés si interface web ; sans objet API
+  seule, bibliothèque, CLI ; exception petit statique.
+- **Non-dérogeables** : aucun secret versionné, aucune bannière
+  démo ni message d'infrastructure au visiteur, aucune copie
+  périmée silencieuse, l'agent dit toujours quand il s'écarte.
+- **Exceptions framework** : exception écrite par stack dans chaque
+  convention concernée ; alignement sur la convention maison
+  seulement sans bricolage (ex. emplacement natif des migrations
+  du framework, documenté comme écart).
+- **Versions** : LTS/stable proposées d'office, annoncées dans le
+  plan ; question seulement si structurant ou préférence.
+
+## Branches, déploiement, commit initial
+
+- `main` = application finale publiée ; `stage` = copie de la
+  finale sur l'environnement de test ; `dev` = application avec
+  toutes les features en cours ; une branche `feature/<nom>` par
+  feature. Flux : **feature → dev → stage → main**.
+- Déploiement par branche : push `dev` met à jour l'environnement
+  dev, push `stage` l'environnement de test, merge sur `main`
+  par le porteur après validation sur stage, push `main` en
+  production. Les workflows CI suivent ce modèle (un workflow par
+  environnement, déclenché par sa branche).
+- Commit d'initialisation sur `dev` créée dès l'init ; dans
+  l'exécution d'un brief complet, push de `dev` et création des
+  issues GitHub sans feu vert séparé ; publication `stage`/`main`
+  sur feu vert, merge `main` par le porteur.
+
+## Principe anti-dérive
+
+Éviter toute conception qui permet des dérives : **une seule
+source de vérité par information**, renvois plutôt que copies,
+exemples schématiques fictifs jamais recopiés du réel, aucun
+compte ni liste recopiés à plusieurs endroits. Quand une
+information doit apparaître ailleurs, on renvoie à sa source.
+
+## Identité, fixtures, mesure
+
+- Admin = administration globale, accès complet ; manager = accès
+  métier limité. Brief muet : question regroupée obligatoire
+  (question 6).
+- Fixtures de dev : `john@doe.com`, `bob@doe.com`,
+  `jane@doe.com`, mot de passe `dev-password`, dev uniquement,
+  jamais en production.
+- Hachage des mots de passe : **Argon2id** partout où la stack le
+  permet ; bcrypt seulement en écart tracé si la stack l'impose.
+- Genre optionnel : femme, homme, non-binaire, autre (**champ
+  libre si « autre »**), je préfère ne pas répondre.
+- Indicateur de force de mot de passe à l'inscription et à la
+  recréation/réinitialisation : évaluation **côté client**
+  (type zxcvbn), jauge + libellé, modèle
+  https://bitwarden.com/password-strength/ ; jamais d'envoi du
+  mot de passe à un tiers pour évaluation.
+- Robots d'entraînement IA refusés par défaut si le client n'a
+  pas décidé, réversible ; robots de recherche autorisés.
+- Emplacements mesure/publicité préparés sans compte et sans code
+  mort : consentement + variables d'environnement en place,
+  activation quand le client fournit ses identifiants.
 
 ## Rôles
 
@@ -365,8 +452,8 @@ profil ; sinon l'initialisation n'est pas terminée.
 10. **Tests découpés par domaine/fonctionnalité**, miroir du code,
     jamais tous en un seul fichier.
 11. **Vues découpées** header/footer/sidebar/topbar/offcanvas/
-    bottom-nav dans `layout/site/` et `layout/admin/`, jamais
-    `views/layout/page.*` unique ; `pages/site/<page>/`,
+    bottom-nav dans `layouts/site/` et `layouts/admin/`, jamais
+    `views/layouts/page.*` unique ; `pages/site/<page>/`,
     `pages/admin/<page>/`, `pages/errors/` exactement, aucun
     écart de nommage.
 12. **EJS ou HTML** : question d'initialisation, réponse respectée

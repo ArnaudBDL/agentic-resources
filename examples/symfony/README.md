@@ -37,7 +37,7 @@ src/
 ├── Repository/ItemRepository.php, Repository/UserRepository.php
 └── Service/ItemManager.php              # règles métier + persistance
 templates/
-├── layout/base.html.twig                # header / sidebar / footer
+├── layouts/base.html.twig                # header / sidebar / footer
 ├── item/{index,show,form}.html.twig
 ├── profile/edit.html.twig
 └── email/base.html.twig                 # mémo anti-phishing retranscrit

@@ -51,7 +51,7 @@ app/assets/
 ```
 
 Les dossiers `layouts/` et `pages/` miroirs des vues
-(`layout/site`, `layout/admin`, `pages/site/<page>`,
+(`layouts/site`, `layouts/admin`, `pages/site/<page>`,
 `pages/admin/<page>`) quand le projet les distingue : partials
 site et admin séparés si leurs habillages diffèrent.
 

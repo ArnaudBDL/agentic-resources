@@ -553,7 +553,7 @@ resources:
       content of app/ under the imposed project root
       (.git/.ai/app/docker/docs), with a single front controller, named
       routes with typed parameters and 404/405 handling, example controller,
-      imposed view split (layout/site/, layout/admin/,
+      imposed view split (layouts/site/, layouts/admin/,
       components/<component>/, pages/site/<page>/, pages/admin/<page>/,
       pages/errors/), mandatory responsive design with an offcanvas
       mobile menu by default and a bottom navigation bar depending on
@@ -771,7 +771,7 @@ resources:
       Starter for a server-rendered Express web application (EJS or HTML
       asked at initialization) with the imposed view split
       (components/<component>/, pages/site/<page>/, pages/admin/<page>/,
-      pages/errors/, layout/site/, layout/admin/, no partials/), config/
+      pages/errors/, layouts/site/, layouts/admin/, no partials/), config/
       with readable routing, .env + dotenv, database/migrations/ at project root (outside .database/, database data volume), outside
       src/, assets/ sources compiled to public/, mandatory responsive
       design with an offcanvas mobile menu by default (site and admin)

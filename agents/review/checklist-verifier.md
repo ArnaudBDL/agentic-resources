@@ -1,6 +1,6 @@
 ---
 name: checklist-verifier
-description: Vérifie un projet généré contre les checklists de la bibliothèque avant livraison ou mise en production (bonnes copies d'instructions et bons skills, pertinents pour le projet, récupérés dans le projet, SEO/GEO, icônes installées, CI, docker rempli, fixtures, admin, navigation mobile, config/routes, code aéré, SOLID/DRY/SCSS, aucun message technique public ni bannière de démonstration, structure de base racine .database/, rendu/API, SCSS partials, config déclaratif, routes config/routes, couches src/, agents/skills copiés en local, tests découpés, vues layout/site layout/admin pages/site pages/admin pages/errors, multilingue FR/EN, fidélité maquette, aucun secret) et rapporte bloquant / non bloquant avec corrections proposées, sans rien modifier sans feu vert. À invoquer en fin d'initialisation, avant fusion dans dev si le périmètre le justifie, et avant publication vers main.
+description: Vérifie un projet généré contre les checklists de la bibliothèque avant livraison ou mise en production (bonnes copies d'instructions et bons skills, pertinents pour le projet, récupérés dans le projet, SEO/GEO, icônes installées, CI, docker rempli, fixtures, admin, navigation mobile, config/routes, code aéré, SOLID/DRY/SCSS, aucun message technique public ni bannière de démonstration, structure de base racine .database/, rendu/API, SCSS partials, config déclaratif, routes config/routes, couches src/, agents/skills copiés en local, tests découpés, vues layouts/site layouts/admin pages/site pages/admin pages/errors, multilingue FR/EN, fidélité maquette, aucun secret) et rapporte bloquant / non bloquant avec corrections proposées, sans rien modifier sans feu vert. À invoquer en fin d'initialisation, avant fusion dans dev si le périmètre le justifie, et avant publication vers main.
 tools: [read, search, execute]
 user-invocable: true
 status: draft
@@ -168,7 +168,7 @@ Convention : `conventions/general/seo-geo.md`.
   fichier de démarrage), fichier de routage lisible couvrant toute
   la navigation, `.env.dist` (nom imposé) à clés vides, `.env` réel
   hors dépôt, aucun gabarit d'environnement sous un autre nom.
-- **Vues** : découpage `layout/site|admin/` / composants partagés partagés / pages
+- **Vues** : découpage `layouts/site|admin/` / composants partagés partagés / pages
   (site, admin, erreurs) conforme à la convention d'organisation
   des vues, aucune logique métier dans les templates.
 - **E-mails** si comptes : SMTP configurable sans donnée d'accès
@@ -326,8 +326,8 @@ non livrable en l'état.
 10. **Tests découpés par domaine/fonctionnalité**, miroir du code ;
     tous les tests en un seul fichier = bloquant.
 11. **Vues** : header/footer/sidebar/topbar/offcanvas/bottom-nav
-    découpés dans `layout/site/` et `layout/admin/` ; jamais
-    `views/layout/page.*` unique ; `pages/site/<page>/`,
+    découpés dans `layouts/site/` et `layouts/admin/` ; jamais
+    `views/layouts/page.*` unique ; `pages/site/<page>/`,
     `pages/admin/<page>/`, `pages/errors/` nommage exact, tout
     écart = bloquant.
 12. **EJS/HTML conforme à la réponse d'initialisation** tracée au

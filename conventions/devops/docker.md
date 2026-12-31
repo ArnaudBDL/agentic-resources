@@ -1,6 +1,6 @@
 ---
 name: docker
-description: Structure docker imposée — containers par rôle et technologie, environments compose.yml base + compose.dev.yaml/compose.staging.yaml/compose.production.yaml dès le départ, scripts numérotés, .database volume racine, app/.env.dist et docker/.env.dist séparés ; obligatoire et rempli dès la génération.
+description: Structure docker imposée — containers par rôle et technologie, environments compose.yml base + compose.dev.yml/compose.staging.yml/compose.production.yml dès le départ, scripts numérotés, .database volume racine, app/.env.dist et docker/.env.dist séparés ; obligatoire et rempli dès la génération.
 status: draft
 maturity: experimental
 ---
@@ -28,9 +28,9 @@ docker/
 │       └── scripts/             scripts numérotés d'amorçage
 ├── environments/
 │   ├── compose.yml              base commune à tous les envs
-│   ├── compose.dev.yaml         surcouche développement
-│   ├── compose.staging.yaml     surcouche préproduction
-│   └── compose.production.yaml  surcouche production
+│   ├── compose.dev.yml         surcouche développement
+│   ├── compose.staging.yml     surcouche préproduction
+│   └── compose.production.yml  surcouche production
 └── scripts/
     └── entrypoint.sh            exécute les scripts numérotés du
                                  conteneur, puis la commande
@@ -44,8 +44,8 @@ docker/
   `scripts/` n'existent que s'ils contiennent quelque chose.
 - La base commune `environments/compose.yml` décrit les services,
   volumes et réseaux partagés ; chaque surcouche
-  (`compose.dev.yaml`, `compose.staging.yaml`,
-  `compose.production.yaml` — les trois dès la génération,
+  (`compose.dev.yml`, `compose.staging.yml`,
+  `compose.production.yml` — les trois dès la génération,
   production comprise) ne porte que **l'écart de son
   environnement** (ports, volumes, proxy, variables, restart),
   jamais une copie de la base. Toute surcouche référencée par le
@@ -115,7 +115,11 @@ docker/
   de valeurs réelles commitées.
 - Commandes documentées par environnement dans le README, base
   + surcouche, par exemple développement :
-  `docker compose --env-file docker/.env -f docker/environments/compose.yml -f docker/environments/compose.dev.yaml up -d`
-  (idem `compose.staging.yaml`, `compose.production.yaml`).
+  `docker compose --env-file docker/.env -f docker/environments/compose.yml -f docker/environments/compose.dev.yml up -d`
+  (idem `compose.staging.yml`, `compose.production.yml`).
   Commande de démarrage **exécutée et vérifiée** avant
   livraison.
+
+## Clause sans objet
+
+Docker imposé si service ; sans objet bibliothèque, CLI distribué, statique sans build serveur ; prototype : question, défaut sans si jetable, avec si montré à un client. Extension compose : `.yml` partout (`compose.yml`, `compose.dev.yml`, `compose.staging.yml`, `compose.production.yml`).

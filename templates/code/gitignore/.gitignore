@@ -470,11 +470,11 @@ docker-compose.local.yml
 docker-compose.dev.yml
 docker-compose.override.yml
 
-compose.local.yaml
 compose.local.yml
-compose.dev.yaml
+compose.local.yml
 compose.dev.yml
-compose.override.yaml
+compose.dev.yml
+compose.override.yml
 compose.override.yml
 
 # Docker runtime data

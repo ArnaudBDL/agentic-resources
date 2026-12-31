@@ -72,7 +72,7 @@ L'admin a accès à tout, dans le même espace :
 
 ## Règles communes
 
-- **Un seul espace** : `pages/admin/` + `layout/admin/` (ou
+- **Un seul espace** : `pages/admin/` + `layouts/admin/` (ou
   l'équivalent de la stack) portent les deux niveaux ; le manager
   n'est pas un second back-office.
 - **Menus filtrés par permission** et **contrôle serveur** sur
@@ -109,6 +109,10 @@ administration présumée nécessaire, puis niveau(x) retenu(s).
   « Admin e-commerce »).
 - **Starters web** : chaque starter décline l'espace unique à deux
   niveaux dans son README ; les vues restent `pages/admin/` +
-  `layout/admin/`, permissions par rôle.
+  `layouts/admin/`, permissions par rôle.
 - **API** : si une API admin est retenue, mêmes permissions côté
   serveur ; le manager n'accède jamais aux endpoints admin.
+
+## Noms et question obligatoire
+
+**Admin = administration globale, accès complet** (features, marketing, contenu, base) ; **manager = accès métier limité** (commandes, validation). Brief muet sur l'admin/manager : question regroupée obligatoire à l'initialisation, jamais de choix silencieux.

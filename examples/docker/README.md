@@ -15,10 +15,10 @@ La feature complète démontrée : une application web générique derrière
 un reverse-proxy nginx, avec sa base de données, en deux environnements
 qui partagent la même base de composition :
 
-- **base** (`compose.yaml`) — services, réseaux, volumes, healthchecks ;
-- **dev** (`compose.override.yaml`, chargé automatiquement) — code monté
+- **base** (`compose.yml`) — services, réseaux, volumes, healthchecks ;
+- **dev** (`compose.override.yml`, chargé automatiquement) — code monté
   en volume, ports exposés pour déboguer, pas de redémarrage auto ;
-- **prod** (`compose.prod.yaml`, chargé explicitement) — image construite,
+- **prod** (`compose.prod.yml`, chargé explicitement) — image construite,
   seul le reverse-proxy expose des ports, redémarrage, limites, logs bornés.
 
 Points démontrés : healthchecks réels (`/health`, `pg_isready`) et
@@ -31,9 +31,9 @@ non-root dans l'image, build multi-étapes.
 
 ```text
 docker/
-├── compose.yaml            # base commune dev + prod
-├── compose.override.yaml   # développement (automatique)
-├── compose.prod.yaml       # production (explicite)
+├── compose.yml            # base commune dev + prod
+├── compose.override.yml   # développement (automatique)
+├── compose.prod.yml       # production (explicite)
 ├── .env.dist               # clés vides uniquement
 ├── app/Dockerfile          # image applicative multi-étapes
 └── nginx/default.conf      # reverse-proxy vers l'application
@@ -45,8 +45,8 @@ l'exemple suppose un contexte de build pointant sur `app`
 
 ## Comment lire cet exemple
 
-1. `docker/compose.yaml` — les services et leurs relations.
-2. `docker/compose.override.yaml` puis `docker/compose.prod.yaml` —
+1. `docker/compose.yml` — les services et leurs relations.
+2. `docker/compose.override.yml` puis `docker/compose.prod.yml` —
    ce qui change entre environnements, et seulement cela.
 3. `docker/nginx/default.conf` — l'unique porte d'entrée en production.
 4. `docker/app/Dockerfile` — comment l'image est construite.
@@ -56,13 +56,13 @@ l'exemple suppose un contexte de build pointant sur `app`
 
 ```bash
 # Développement (base + override automatique)
-docker compose -f docker/compose.yaml up --build
+docker compose -f docker/compose.yml up --build
 
 # Production (base + prod explicite, jamais l'override)
-docker compose -f docker/compose.yaml -f docker/compose.prod.yaml up -d --build
+docker compose -f docker/compose.yml -f docker/compose.prod.yml up -d --build
 
 # Vérifier la composition fusionnée avant tout démarrage
-docker compose -f docker/compose.yaml -f docker/compose.prod.yaml config
+docker compose -f docker/compose.yml -f docker/compose.prod.yml config
 ```
 
 ## Points de vigilance

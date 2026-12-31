@@ -118,7 +118,7 @@ N'annoncer une famille que si elle contient au moins une ressource.
   Jamais en silence.
 
 - Questions d'initialisation obligatoires si le brief est muet :
-  liste canonique numérotée 1 à 16 dans `BOOTSTRAP.md` (section
+  liste canonique numérotée 1 à 17 dans `BOOTSTRAP.md` (section
   « Questions d'initialisation obligatoires »), qui fait foi ; ne
   pas la recopier ici, s'y référer par les numéros. Brief complet
   qui tranche : ne pas reposer, enchaîner.
@@ -193,8 +193,8 @@ profil ; sinon l'initialisation n'est pas terminée.
 10. **Tests découpés par domaine/fonctionnalité**, miroir du code,
     jamais tous en un seul fichier.
 11. **Vues découpées** header/footer/sidebar/topbar/offcanvas/
-    bottom-nav dans `layout/site/` et `layout/admin/`, jamais
-    `views/layout/page.*` unique ; `pages/site/<page>/`,
+    bottom-nav dans `layouts/site/` et `layouts/admin/`, jamais
+    `views/layouts/page.*` unique ; `pages/site/<page>/`,
     `pages/admin/<page>/`, `pages/errors/` exactement, aucun
     écart de nommage.
 12. **EJS ou HTML** : question d'initialisation, réponse respectée
@@ -244,3 +244,7 @@ Conventions : `project-base-structure`,
   un fichier par métier ; `app/.env.dist` + `docker/.env.dist`,
   une variable un seul fichier, vérité côté application.
   Détail bloquant : `BOOTSTRAP.md`, corrections 15 à 22.
+
+## Principe anti-dérive et impositions
+
+Une seule source de vérité par information : renvois plutôt que copies, exemples schématiques fictifs, comptes et listes jamais recopiés. Clauses « sans objet », branches feature → dev → stage → main, déploiement par environnement, non-dérogeables : voir `BOOTSTRAP.md`, sections « Impositions et clauses sans objet » et « Branches, déploiement, commit initial », qui font foi.

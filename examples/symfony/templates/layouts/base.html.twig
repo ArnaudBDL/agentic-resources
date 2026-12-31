@@ -1,0 +1,52 @@
+{# Layout de base : header / top bar / sidebar / footer.
+   Les composants partagés (modal, toast, alerte…) vivent à part. #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Application{% endblock %}</title>
+    {% block stylesheets %}{# SCSS compilé du projet créé #}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+
+    <header class="layout-header">
+        <a href="{{ path('item_index') }}">Application</a>
+        <nav aria-label="Navigation principale">
+            <a href="{{ path('item_index') }}">Items</a>
+            {% if app.user %}
+                <a href="{{ path('profile_edit') }}">Mon profil</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    {# Barre d'alerte tant que le mémo anti-phishing n'est pas renseigné. #}
+    {% if app.user and not app.user.hasAntiPhishingMemo %}
+        <div class="alert-bar" role="alert">
+            Renseignez votre mémo anti-phishing dans
+            <a href="{{ path('profile_edit') }}">votre profil</a>
+            pour reconnaître nos e-mails.
+        </div>
+    {% endif %}
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <p class="flash flash--{{ label }}" role="status">{{ message }}</p>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="layout-body">
+        <aside class="layout-sidebar">
+            {% block sidebar %}{% endblock %}
+        </aside>
+        <main id="main" class="layout-main">
+            {% block body %}{% endblock %}
+        </main>
+    </div>
+
+    <footer class="layout-footer">
+        <p>Application — exemple générique</p>
+    </footer>
+</body>
+</html>

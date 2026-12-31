@@ -24,7 +24,7 @@ if (!defined('ABSPATH')) {
     <?php esc_html_e('Aller au contenu', 'example-theme'); ?>
 </a>
 
-<?php get_template_part('template-parts/layout/top-bar'); ?>
+<?php get_template_part('template-parts/layouts/top-bar'); ?>
 
 <header class="layout-header">
     <div class="layout-header__inner">
@@ -50,4 +50,4 @@ if (!defined('ABSPATH')) {
     </div>
 </header>
 
-<?php get_template_part('template-parts/layout/breadcrumb'); ?>
+<?php get_template_part('template-parts/layouts/breadcrumb'); ?>

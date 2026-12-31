@@ -1,6 +1,6 @@
 // Point d'entrée SCSS. Compilé vers public/css/main.css
 // (voir docs/commandes.md). Ordre : variables, base, layouts,
-// composants — miroir de views/layout/ et views/components/.
+// composants — miroir de views/layouts/ et views/components/.
 @use 'variables';
 @use 'base';
 @use 'layouts/header';

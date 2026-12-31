@@ -11,7 +11,7 @@ const app = express();
 // Vues serveur : EJS ou HTML se choisit à l'initialisation.
 // Ici EJS ; découpage imposé views/components/<composant>/,
 // pages/site/<page>/, pages/admin/<page>/, pages/errors/,
-// layout/site/, layout/admin/.
+// layouts/site/, layouts/admin/.
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, '..', 'views'));
 

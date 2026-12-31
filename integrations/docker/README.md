@@ -33,9 +33,9 @@ signaler l'écart et demander un arbitrage plutôt que déplacer.
 
 ```text
 docker/
-  compose.yaml          services communs
-  compose.dev.yaml      surcharges développement
-  compose.prod.yaml     surcharges production (sans secret)
+  compose.yml          services communs
+  compose.dev.yml      surcharges développement
+  compose.prod.yml     surcharges production (sans secret)
   <service>/Dockerfile  une image par service construit
 ```
 

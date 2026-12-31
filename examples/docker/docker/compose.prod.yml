@@ -1,0 +1,47 @@
+# Production, toujours chargé explicitement :
+# docker compose -f compose.yml -f compose.prod.yml up -d
+# Jamais de port publié pour app ni db : seul le proxy écoute.
+
+services:
+  app:
+    environment:
+      NODE_ENV: production
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  db:
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  proxy:
+    restart: unless-stopped
+    ports:
+      # TLS terminé ici ou en amont selon le projet ; certificats
+      # montés depuis l'hôte, jamais commités dans le dépôt.
+      - "${NGINX_PORT:-80}:80"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

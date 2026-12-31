@@ -107,8 +107,8 @@ profil ; sinon l'initialisation n'est pas terminée.
 10. **Tests découpés par domaine/fonctionnalité**, miroir du code,
     jamais tous en un seul fichier.
 11. **Vues découpées** header/footer/sidebar/topbar/offcanvas/
-    bottom-nav dans `layout/site/` et `layout/admin/`, jamais
-    `views/layout/page.*` unique ; `pages/site/<page>/`,
+    bottom-nav dans `layouts/site/` et `layouts/admin/`, jamais
+    `views/layouts/page.*` unique ; `pages/site/<page>/`,
     `pages/admin/<page>/`, `pages/errors/` exactement, aucun
     écart de nommage.
 12. **EJS ou HTML** : question d'initialisation, réponse respectée

@@ -1,3 +1,10 @@
+---
+name: expressjs
+description: Express.js
+status: draft
+maturity: experimental
+---
+
 # Express.js
 
 Statut : draft / experimental.
@@ -51,7 +58,7 @@ project-root/
 │   └── Utils/
 ├── views/        (si rendu de vues : components/<composant>/,
 │                  pages/site/<page>/, pages/admin/<page>/,
-│                  pages/errors/, layout/site/, layout/admin/)
+│                  pages/errors/, layouts/site/, layouts/admin/)
 └── public/       (servi/compilé uniquement)
 ```
 
@@ -120,7 +127,7 @@ chaque service.
     d'environnement, distincts par environnement ;
   - payload minimal : identifiant utilisateur et claims nécessaires,
     jamais de données sensibles (mot de passe, mémo anti-phishing…).
-- Mots de passe hachés avec **bcrypt** (coût choisi au cadrage),
+- Mots de passe hachés avec **Argon2id** (bcrypt en écart tracé si la stack l'impose),
   jamais stockés ni journalisés en clair, jamais renvoyés dans une
   réponse — le champ de hash est exclu de toute sérialisation.
 - Le mémo anti-phishing est un champ de l'entité User, défini par
@@ -300,7 +307,7 @@ views/
 ├── pages/site/<page>/        dont pages/site/homepage/
 ├── pages/admin/<page>/       si admin retenue à l'initialisation
 ├── pages/errors/
-└── layout/site/  layout/admin/
+└── layouts/site/  layouts/admin/
 ```
 
 Pas de `partials/` : header/footer appartiennent au layout, le reste
@@ -359,9 +366,9 @@ configuration du moteur de rendu.
   jamais plat. **Tests découpés par domaine**, miroir du code,
   jamais un seul fichier.
 - **Vues** : header/footer/sidebar/topbar/offcanvas/bottom-nav
-  découpés dans `layout/site/` et `layout/admin/` ; pages
+  découpés dans `layouts/site/` et `layouts/admin/` ; pages
   `pages/site/<page>/`, `pages/admin/<page>/`, `pages/errors/`,
-  nommage exact, jamais `views/layout/page.*` unique.
+  nommage exact, jamais `views/layouts/page.*` unique.
 - **Multilingue FR/EN imposé**, langue par défaut configurable,
   textes externalisés, aucun texte en dur, sélecteur de langue,
   `hreflang` aligné. Aucune bannière de démonstration ni message

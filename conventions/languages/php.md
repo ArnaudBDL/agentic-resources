@@ -1,3 +1,10 @@
+---
+name: php
+description: Convention PHP
+status: draft
+maturity: experimental
+---
+
 # Convention PHP
 
 ## Objectif
@@ -37,7 +44,7 @@ www/
 ├── src/
 │   ├── controllers/
 │   ├── views/
-│   │   ├── layout/
+│   │   ├── layouts/
 │   │   ├── pages/
 │   │   ├── components/
 │   │   └── errors/
@@ -87,8 +94,8 @@ projet.
 
 ### Vues
 
-- `views/layout/site/` et `views/layout/admin/` : les squelettes de
-  page de chaque espace (singulier `layout/` en vues serveur).
+- `views/layouts/site/` et `views/layouts/admin/` : les squelettes de
+  page de chaque espace (pluriel `layouts/` partout).
 - `views/pages/site/<page>/` (dont `pages/site/homepage/`) et
   `views/pages/admin/<page>/` : un répertoire par page.
 - `views/components/<composant>/` : un répertoire par composant

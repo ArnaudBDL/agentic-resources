@@ -21,7 +21,7 @@ src/{app.js,server.js}
 views/components/<composant>/
 views/pages/site/<page>/      (dont homepage/)
 views/pages/admin/<page>/     views/pages/errors/
-views/layout/site/            views/layout/admin/
+views/layouts/site/            views/layouts/admin/
   (header, offcanvas-menu, bottom-nav, footer / offcanvas admin)
 assets/scripts/mobile-nav.js  (source, copié vers public/js/)
 public/                       (servi/compilé uniquement)
@@ -39,11 +39,11 @@ public/                       (servi/compilé uniquement)
 - Vues, découpage imposé : `views/components/<composant>/`,
   `views/pages/site/<page>/` (accueil dans `pages/site/homepage/`),
   `views/pages/admin/<page>/`, `views/pages/errors/`,
-  `views/layout/site/`, `views/layout/admin/`. Pas de `partials/` :
+  `views/layouts/site/`, `views/layouts/admin/`. Pas de `partials/` :
   header/footer appartiennent au layout. Aucune logique métier dans
   les templates.
 - **Navigation mobile** : responsive obligatoire, site et admin ;
-  menu **offcanvas par défaut** (`views/layout/site/offcanvas-menu.ejs`,
+  menu **offcanvas par défaut** (`views/layouts/site/offcanvas-menu.ejs`,
   idem admin : tiroir latéral, Échap et clic extérieur ferment,
   focus piégé puis rendu au bouton, `assets/scripts/mobile-nav.js`
   copié/compilé vers `public/js/`) et, selon l'application,
@@ -146,7 +146,7 @@ npm start          # production
 npm run build:css  # compilation SCSS
 ```
 
-- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : composant `views/components/head/` inclus par `views/layout/site/`, paramétré par page (title, description, canonical, image de partage, JSON-LD passés par le contrôleur), valeurs par défaut du site dans `config/` ; routes `GET /sitemap.xml` et `GET /robots.txt` **générées** depuis `config/routes.js` et le catalogue en base, jamais de fichier statique qui vieillit. Convention : `conventions/general/seo-geo.md`.
+- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : composant `views/components/head/` inclus par `views/layouts/site/`, paramétré par page (title, description, canonical, image de partage, JSON-LD passés par le contrôleur), valeurs par défaut du site dans `config/` ; routes `GET /sitemap.xml` et `GET /robots.txt` **générées** depuis `config/routes.js` et le catalogue en base, jamais de fichier statique qui vieillit. Convention : `conventions/general/seo-geo.md`.
 
 - **Admin et manager** : Admin et manager : un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; question à l'initialisation si le brief est muet, défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur (convention `conventions/general/admin-manager.md`).
 - **SCSS source obligatoire** : SCSS source obligatoire dans `assets/scss/` (point d'entrée `assets/scss/main.scss`), compilé vers `public/css/` (ou le répertoire servi de la stack) par `build:css` exécuté ; jamais de CSS écrit à la main dans `public/` — le compilé est un artefact, `.gitignore` par défaut, commité avec en-tête « généré, ne pas éditer » seulement si hébergement sans build (décision tracée) ; exception petit projet statique décidé à l'initialisation.
@@ -203,9 +203,9 @@ BDD, exécution dans `src/` ; `src/` structuré
 controllers/services/models ou équivalent, jamais plat ; tests
 découpés par domaine en miroir du code, jamais un seul fichier ;
 vues header/footer/sidebar/topbar/offcanvas/bottom-nav découpées
-dans `layout/site/` et `layout/admin/`, pages
+dans `layouts/site/` et `layouts/admin/`, pages
 `pages/site/<page>/`, `pages/admin/<page>/`, `pages/errors/`
-nommage exact, jamais `views/layout/page.*` unique ; multilingue
+nommage exact, jamais `views/layouts/page.*` unique ; multilingue
 FR/EN imposé, langue par défaut configurable (question si brief
 muet), textes externalisés, aucun texte en dur, sélecteur de
 langue, `hreflang`/SEO aligné.
