@@ -1,23 +1,26 @@
-// Routage de l'application : toute la navigation se vérifie ici.
-// Chaque fonctionnalité porte le même nom de domaine d'une couche à
-// l'autre (routes, contrôleur, service, vues) pour rester localisable.
+// Tableau declaratif de routage : toute la navigation se verifie ici.
+// Aucune fonction de branchement dans config/ : l'adaptateur
+// src/routing/ lit ce tableau et branche Express. La reference
+// controleur est une chaine "domaine.action", resolue par le
+// registre src/controllers/registry.js. Meme nom de domaine dans
+// routes, controleur, service, modele et vues.
 
-// Pages publiques (views/pages/site/)
-function registerSiteRoutes(app) {
-  app.get('/', (req, res) =>
-    res.render('pages/site/homepage/homepage', { title: 'Accueil' }));
-}
-
-// Pages d'administration (views/pages/admin/)
-// À ne garder que si l'admin est retenue à l'initialisation, et à
-// protéger par l'authentification/autorisation du projet.
-function registerAdminRoutes(app) {
-  app.get('/admin', (req, res) =>
-    res.render('pages/admin/dashboard/dashboard', { title: 'Administration' }));
-}
-
-// Branchement des routes sur l'application
-module.exports = function registerRoutes(app) {
-  registerSiteRoutes(app);
-  registerAdminRoutes(app);
-};
+module.exports = [
+  {
+    method: "GET",
+    path: "/",
+    name: "homepage.index",
+    surface: "site",
+    guards: [],
+    controller: "homepage.index",
+  },
+  {
+    method: "GET",
+    path: "/admin",
+    name: "dashboard.index",
+    surface: "admin",
+    // A proteger par l'authentification/autorisation du projet.
+    guards: ["auth", "admin"],
+    controller: "dashboard.index",
+  },
+];

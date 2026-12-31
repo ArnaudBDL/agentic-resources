@@ -90,7 +90,7 @@ workflow et traiter la tâche directement.
 
 ## Questions d'initialisation obligatoires
 
-Liste canonique numérotée 1 à 14 : section « Questions
+Liste canonique numérotée 1 à 16 : section « Questions
 d'initialisation obligatoires » de `BOOTSTRAP.md`, qui fait foi.
 Ne pas la recopier ici ; s'y référer par les numéros. Si le brief
 y répond déjà, ne pas reposer la question. S'il est muet, poser
@@ -418,9 +418,7 @@ profil ; sinon l'initialisation n'est pas terminée.
 13. **Données de la base à la racine `.database/`** (au niveau de
     `app/`, `.github/`, `.ai/`) : volume du service `database`,
     entièrement ignoré par Git, **aucune source versionnée dedans**
-    (migrations/fixtures/seeds à l'emplacement natif de la stack —
-    Symfony `app/migrations/`, `src/DataFixtures/` — ou dans
-    `database/` racine hors framework), jamais buildée dans le
+    (migrations/fixtures/seeds dans `app/database/{migrations,fixtures,seeds}/`, un fichier par métier), jamais buildée dans le
     fichier de démarrage ni dans `app/`. Racine de base : `docs/`,
     `docker/` (`containers/<rôle>/<technologie>/`,
     `environments/compose.yml` + surcouches), `.database/`,

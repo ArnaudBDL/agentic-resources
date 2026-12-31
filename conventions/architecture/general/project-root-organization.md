@@ -34,7 +34,7 @@ multi-applications justifié au cadrage.
    projet (et l'application si pertinent selon la stack), structure
    `containers/<rôle>/<technologie>/` + `environments/compose.yml`
    et surcouches par environnement (convention `docker`, devops),
-   `.env.dist` racine aligné (nom imposé), commande de
+   `app/.env.dist` et `docker/.env.dist` alignés (nom imposé, une variable un seul fichier, vérité côté application), commande de
    démarrage documentée dans le README,
    vérification que la base démarre. Un `docker/` absent ou vide
    est un défaut de génération bloquant ; seule exception, un brief

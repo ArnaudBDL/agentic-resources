@@ -73,7 +73,7 @@ agentic-resources, dont le clone local se trouve à :
 
 Si le brief est muet, poser les questions d'initialisation
 concernées (questions courtes regroupées, puis enchaîner) :
-liste canonique numérotée 1 à 14, section « Questions
+liste canonique numérotée 1 à 16, section « Questions
 d'initialisation obligatoires » de `BOOTSTRAP.md` de la
 bibliothèque, qui fait foi — s'y référer par les numéros, sans
 la recopier. Brief qui tranche déjà : ne pas reposer, enchaîner.

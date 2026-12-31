@@ -1,0 +1,7 @@
+errors:
+  unauthorized: Authentication required
+  forbidden: Access denied
+  not_found: Page not found
+  method_not_allowed: Method not allowed
+  server_error: Server error
+  csrf: Form expired, please try again

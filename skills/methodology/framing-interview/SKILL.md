@@ -82,7 +82,7 @@ complet + demande de développer : pas d'interview imposée, on
 enchaîne (plan bref puis exécution) ; elle ne se lance que si elle
 est demandée ou si un point structurant reste ouvert. Dans tous les
 cas, les questions d'initialisation obligatoires de la liste
-canonique numérotée 1 à 14 de `BOOTSTRAP.md` (section
+canonique numérotée 1 à 16 de `BOOTSTRAP.md` (section
 « Questions d'initialisation obligatoires », qui fait foi ; ne
 pas la recopier ici) se posent si le brief est muet — ce sont des
 questions courtes, pas l'interview complète.
@@ -529,9 +529,7 @@ profil ; sinon l'initialisation n'est pas terminée.
 13. **Données de la base à la racine `.database/`** (au niveau de
     `app/`, `.github/`, `.ai/`) : volume du service `database`,
     entièrement ignoré par Git, **aucune source versionnée dedans**
-    (migrations/fixtures/seeds à l'emplacement natif de la stack —
-    Symfony `app/migrations/`, `src/DataFixtures/` — ou dans
-    `database/` racine hors framework), jamais buildée dans le
+    (migrations/fixtures/seeds dans `app/database/{migrations,fixtures,seeds}/`, un fichier par métier), jamais buildée dans le
     fichier de démarrage ni dans `app/`. Racine de base : `docs/`,
     `docker/` (`containers/<rôle>/<technologie>/`,
     `environments/compose.yml` + surcouches), `.database/`,
@@ -548,6 +546,6 @@ Conventions : `project-base-structure`,
 `graphic-reference-fidelity`, organisation des vues.
 
 Questions d'initialisation à poser si le brief est muet
-(regroupées, courtes) : liste canonique numérotée 1 à 14 de
+(regroupées, courtes) : liste canonique numérotée 1 à 16 de
 `BOOTSTRAP.md`, qui fait foi. Réponses tracées au profil du
 projet.

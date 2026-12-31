@@ -80,9 +80,9 @@ TODO commande build
   jamais de CSS écrit à la main dans `app/public/` ; compilé =
   artefact en `.gitignore` par défaut (committé avec en-tête généré
   seulement si hébergement sans build, décision tracée) ; exception
-  petit projet statique décidé à l'initialisation. Migrations SQL
-  à l'emplacement natif de la stack (Symfony `app/migrations/`)
-  ou dans `database/migrations/` à la racine, hors `app/src/` et
+  petit projet statique décidé à l'initialisation. Migrations, fixtures et seeds dans
+  `app/database/{migrations,fixtures,seeds}/`, un fichier par
+  métier, hors `app/src/` et
   hors `.database/` (données de la base, ignorées par Git).
   Configuration déclarative dans `app/config/` (aucune exécution,
   aucune connexion BDD), routes uniquement dans
@@ -171,9 +171,7 @@ profil ; sinon l'initialisation n'est pas terminée.
 13. **Données de la base à la racine `.database/`** (au niveau de
     `app/`, `.github/`, `.ai/`) : volume du service `database`,
     entièrement ignoré par Git, **aucune source versionnée dedans**
-    (migrations/fixtures/seeds à l'emplacement natif de la stack —
-    Symfony `app/migrations/`, `src/DataFixtures/` — ou dans
-    `database/` racine hors framework), jamais buildée dans le
+    (migrations/fixtures/seeds dans `app/database/{migrations,fixtures,seeds}/`, un fichier par métier), jamais buildée dans le
     fichier de démarrage ni dans `app/`. Racine de base : `docs/`,
     `docker/` (`containers/<rôle>/<technologie>/`,
     `environments/compose.yml` + surcouches), `.database/`,

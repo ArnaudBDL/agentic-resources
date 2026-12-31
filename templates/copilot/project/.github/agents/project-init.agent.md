@@ -70,7 +70,7 @@ agentic-resources, dont le clone local se trouve à :
 
 Si le brief est muet, poser les questions d'initialisation
 concernées (questions courtes regroupées, puis enchaîner) :
-liste canonique numérotée 1 à 14, section « Questions
+liste canonique numérotée 1 à 16, section « Questions
 d'initialisation obligatoires » de `BOOTSTRAP.md` de la
 bibliothèque, qui fait foi — s'y référer par les numéros, sans
 la recopier. Brief qui tranche déjà : ne pas reposer, enchaîner.
@@ -159,9 +159,7 @@ profil ; sinon l'initialisation n'est pas terminée.
 13. **Données de la base à la racine `.database/`** (au niveau de
     `app/`, `.github/`, `.ai/`) : volume du service `database`,
     entièrement ignoré par Git, **aucune source versionnée dedans**
-    (migrations/fixtures/seeds à l'emplacement natif de la stack —
-    Symfony `app/migrations/`, `src/DataFixtures/` — ou dans
-    `database/` racine hors framework), jamais buildée dans le
+    (migrations/fixtures/seeds dans `app/database/{migrations,fixtures,seeds}/`, un fichier par métier), jamais buildée dans le
     fichier de démarrage ni dans `app/`. Racine de base : `docs/`,
     `docker/` (`containers/<rôle>/<technologie>/`,
     `environments/compose.yml` + surcouches), `.database/`,

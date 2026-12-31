@@ -1,0 +1,7 @@
+errors:
+  unauthorized: Authentification requise
+  forbidden: Accès refusé
+  not_found: Page introuvable
+  method_not_allowed: Méthode non autorisée
+  server_error: Erreur serveur
+  csrf: Formulaire expiré, veuillez réessayer
