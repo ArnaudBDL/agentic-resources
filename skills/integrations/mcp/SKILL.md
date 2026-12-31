@@ -20,7 +20,7 @@ pas une architecture complète ni un cours sur l'outil.
 
 - Le besoin précis que le serveur couvre et les outils
   qu'il expose, lus dans sa documentation.
-- `mcp-configurations-template` pour les configurations types.
+- `mcp-configurations-mcp` pour les configurations types.
 - `secrets-hygiene-policy` pour les identifiants éventuels.
 
 Les versions sont celles choisies à l'interview du projet ;

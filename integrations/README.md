@@ -10,7 +10,7 @@ les capacités d'exécution dans `tools/`.
 
 ## État actuel
 
-4 ressources au catalogue [registry/integrations.yaml](../registry/integrations.yaml),
+Ressources au catalogue [registry/integrations.yaml](../registry/integrations.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente

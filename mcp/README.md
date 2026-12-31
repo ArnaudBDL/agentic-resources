@@ -9,7 +9,7 @@ propres à MCP ; les intégrations non-MCP vivent dans
 
 ## État actuel
 
-2 ressources au catalogue [registry/mcp.yaml](../registry/mcp.yaml),
+Ressources au catalogue [registry/mcp.yaml](../registry/mcp.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente

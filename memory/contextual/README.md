@@ -7,7 +7,7 @@ maturity: experimental
 # Mémoire contextuelle du projet
 
 > Statut : draft / experimental — convention non testée en conditions réelles.
-> Famille : `memory`. Ressource : `contextual-memory-convention`.
+> Famille : `memory`. Ressource : `contextual-memory-memory`.
 
 ## Objet
 

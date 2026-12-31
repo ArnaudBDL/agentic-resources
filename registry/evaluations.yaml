@@ -2,7 +2,7 @@ version: "1.0"
 
 resources:
 
-  - id: skill-evaluation-template
+  - id: skill-evaluation-evaluation
     name: 'Évaluations : évaluer un skill'
     description: >
       Template and method to evaluate a library skill before promotion:
@@ -24,7 +24,7 @@ resources:
     maturity: experimental
 
 
-  - id: agent-evaluation-template
+  - id: agent-evaluation-evaluation
     name: 'Évaluations : évaluer un agent'
     description: >
       Template and method to evaluate a library agent before promotion:

@@ -2,7 +2,7 @@ version: "1.0"
 
 resources:
 
-  - id: angular-example-template
+  - id: angular-example-example
     name: 'Angular feature example'
     description: >
       Complete generic Angular feature example: standalone components,
@@ -31,7 +31,7 @@ resources:
     maturity: experimental
 
 
-  - id: symfony-example-template
+  - id: symfony-example-example
     name: 'Symfony CRUD and User example'
     description: >
       Complete generic Symfony example: layered CRUD with forms, Twig layouts,
@@ -63,7 +63,7 @@ resources:
     maturity: experimental
 
 
-  - id: expressjs-example-template
+  - id: expressjs-example-example
     name: 'Express authenticated API example'
     description: >
       Complete generic Express API example in layers: bearer token
@@ -93,7 +93,7 @@ resources:
     maturity: experimental
 
 
-  - id: wordpress-example-template
+  - id: wordpress-example-example
     name: 'WordPress Bedrock theme example'
     description: >
       Generic WordPress theme example for a Bedrock project: header, top bar,
@@ -124,7 +124,7 @@ resources:
     maturity: experimental
 
 
-  - id: docker-example-template
+  - id: docker-example-example
     name: 'Docker compose environments example'
     description: >
       Generic Docker example for a created project: shared compose base,
@@ -155,7 +155,7 @@ resources:
     maturity: experimental
 
 
-  - id: github-actions-example-template
+  - id: github-actions-example-example
     name: 'GitHub Actions GitFlow CI example'
     description: >
       Generic GitHub Actions example for a created project: CI on feature

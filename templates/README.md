@@ -9,7 +9,7 @@ résultat fini relève d'`examples/`.
 
 ## État actuel
 
-61 ressources au catalogue [registry/templates.yaml](../registry/templates.yaml),
+Ressources au catalogue [registry/templates.yaml](../registry/templates.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente

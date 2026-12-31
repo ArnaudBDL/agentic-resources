@@ -2,7 +2,7 @@ version: "1.0"
 
 resources:
 
-  - id: agent-delegation-workflow
+  - id: agent-delegation-orchestration
     name: 'Orchestration : délégation entre agents'
     description: >
       Workflow for delegating a bounded task from one agent to another:
@@ -27,7 +27,7 @@ resources:
     maturity: experimental
 
 
-  - id: agent-coordination-workflow
+  - id: agent-coordination-orchestration
     name: 'Orchestration : coordination de plusieurs agents'
     description: >
       Workflow for coordinating several agents on one project: exclusive
@@ -45,7 +45,7 @@ resources:
       - agent-orchestration
     dependencies:
       - human-in-the-loop-policy
-      - agent-delegation-workflow
+      - agent-delegation-orchestration
       - task-tracking-convention
     status: draft
     maturity: experimental

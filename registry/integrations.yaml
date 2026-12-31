@@ -2,7 +2,7 @@ version: "1.0"
 
 resources:
 
-  - id: github-integration-template
+  - id: github-integration-integration
     name: 'GitHub Integration'
     description: >
       Configuration template for a created project on GitHub: issues,
@@ -29,7 +29,7 @@ resources:
     status: draft
     maturity: experimental
 
-  - id: docker-integration-template
+  - id: docker-integration-integration
     name: 'Docker Integration'
     description: >
       Docker integration starting point: services under docker/, per-
@@ -50,7 +50,7 @@ resources:
     maturity: experimental
 
 
-  - id: postgresql-integration-template
+  - id: postgresql-integration-integration
     name: 'PostgreSQL Integration'
     description: >
       PostgreSQL integration starting point: local service, environment-based
@@ -69,7 +69,7 @@ resources:
     status: draft
     maturity: experimental
 
-  - id: mongodb-integration-template
+  - id: mongodb-integration-integration
     name: 'Intégration MongoDB'
     description: >
       Template for integrating MongoDB into a created project: domain

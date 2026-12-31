@@ -8,7 +8,7 @@ ou interdit relève de `policies/`.
 
 ## État actuel
 
-45 ressources au catalogue [registry/conventions.yaml](../registry/conventions.yaml),
+Ressources au catalogue [registry/conventions.yaml](../registry/conventions.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente

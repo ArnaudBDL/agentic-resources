@@ -10,7 +10,7 @@ processus (`workflows/`), ni les règles de conception générales
 
 ## État actuel
 
-44 ressources au catalogue [registry/skills.yaml](../registry/skills.yaml),
+Ressources au catalogue [registry/skills.yaml](../registry/skills.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente

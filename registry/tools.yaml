@@ -2,7 +2,7 @@ version: "1.0"
 
 resources:
 
-  - id: resource-validation-tools-template
+  - id: resource-validation-tools-tool
     name: 'Resource Validation Tools'
     description: >
       Manual procedure template to validate a library resource: registry
@@ -24,7 +24,7 @@ resources:
     status: draft
     maturity: experimental
 
-  - id: testing-tools-template
+  - id: testing-tools-tool
     name: 'Outils de test : cadre pour les projets créés'
     description: >
       Template for choosing and organizing testing tools in a created project:
@@ -45,7 +45,7 @@ resources:
     maturity: experimental
 
 
-  - id: code-analysis-tools-template
+  - id: code-analysis-tools-tool
     name: "Outils d'analyse de code : cadre pour les projets créés"
     description: >
       Template for wiring formatter, linter and static analysis into a created
@@ -68,7 +68,7 @@ resources:
     maturity: experimental
 
 
-  - id: security-tools-template
+  - id: security-tools-tool
     name: 'Outils de sécurité : cadre pour les projets créés'
     description: >
       Template for security tooling in a created project: secret scanning,

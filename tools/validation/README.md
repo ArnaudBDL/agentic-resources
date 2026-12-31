@@ -7,7 +7,7 @@ maturity: experimental
 # Outils de validation des ressources
 
 > Statut : draft / experimental — procédure non testée en conditions réelles.
-> Famille : `tools`. Ressource : `resource-validation-tools-template`.
+> Famille : `tools`. Ressource : `resource-validation-tools-tool`.
 
 ## Objet
 

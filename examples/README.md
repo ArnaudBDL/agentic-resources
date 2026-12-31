@@ -9,7 +9,7 @@ adapter vit dans `templates/`.
 
 ## État actuel
 
-6 ressources au catalogue [registry/examples.yaml](../registry/examples.yaml),
+Ressources au catalogue [registry/examples.yaml](../registry/examples.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente

@@ -7,7 +7,7 @@ maturity: experimental
 # Intégration GitHub d'un projet créé
 
 > Statut : draft / experimental — gabarit non testé en conditions réelles.
-> Famille : `integrations`. Ressource : `github-integration-template`.
+> Famille : `integrations`. Ressource : `github-integration-integration`.
 
 ## Objet
 

@@ -2,7 +2,7 @@ version: "1.0"
 
 resources:
 
-  - id: task-prompts-template
+  - id: task-prompts-prompt
     name: 'Task Prompts'
     description: >
       Reusable task prompts for agents: feature request, bugfix request and
@@ -20,7 +20,7 @@ resources:
     status: draft
     maturity: experimental
 
-  - id: prompt-template-template
+  - id: prompt-template-prompt
     name: 'Prompts : gabarits réutilisables'
     description: >
       Template for reusable prompt templates: verifiable goal, named inputs,

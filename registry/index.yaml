@@ -20,3 +20,7 @@ registries:
   examples: examples.yaml
   orchestration: orchestration.yaml
   evaluations: evaluations.yaml
+# Identifiants : suffixe propre au type de la ressource
+# (-agent, -convention, -skill, -workflow, -template, -schema,
+# -policy, -evaluation, -example, -integration, -mcp, -memory,
+# -orchestration, -prompt, -tool), jamais emprunté à un autre type.

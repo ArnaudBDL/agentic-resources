@@ -9,7 +9,7 @@ comment les agents collaborent entre eux.
 
 ## État actuel
 
-2 ressources au catalogue [registry/orchestration.yaml](../registry/orchestration.yaml),
+Ressources au catalogue [registry/orchestration.yaml](../registry/orchestration.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente

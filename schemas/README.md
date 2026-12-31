@@ -9,7 +9,7 @@ l'enchaînement des workflows.
 
 ## État actuel
 
-9 ressources au catalogue [registry/schemas.yaml](../registry/schemas.yaml),
+Ressources au catalogue [registry/schemas.yaml](../registry/schemas.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente

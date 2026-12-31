@@ -10,7 +10,7 @@ chaque étape vit dans `skills/`, la collaboration entre agents dans
 
 ## État actuel
 
-16 ressources au catalogue [registry/workflows.yaml](../registry/workflows.yaml),
+Ressources au catalogue [registry/workflows.yaml](../registry/workflows.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente

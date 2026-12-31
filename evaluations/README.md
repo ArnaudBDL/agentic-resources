@@ -9,7 +9,7 @@ disent ce qui doit être respecté, les évaluations le mesurent.
 
 ## État actuel
 
-2 ressources au catalogue [registry/evaluations.yaml](../registry/evaluations.yaml),
+Ressources au catalogue [registry/evaluations.yaml](../registry/evaluations.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente

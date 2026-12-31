@@ -2,7 +2,7 @@ version: "1.0"
 
 resources:
 
-  - id: contextual-memory-convention
+  - id: contextual-memory-memory
     name: 'Contextual Memory'
     description: >
       Defines what agents write, reread and purge in the .ai folder of a

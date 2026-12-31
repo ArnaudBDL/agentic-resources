@@ -15,7 +15,7 @@ Le registre référence notamment :
 - La mémoire, les outils, les intégrations, MCP, les prompts, les
   exemples, l'orchestration et les évaluations
 
-Seules les familles contenant au moins une ressource sont annoncées dans `index.yaml` ; une famille vide rejoint le catalogue quand elle est remplie. À ce jour, les quinze familles sont remplies et annoncées (223 ressources au total, toutes `draft` / `experimental`) ; le détail fait foi dans chaque catalogue, pas ici.
+Seules les familles contenant au moins une ressource sont annoncées dans `index.yaml` ; une famille vide rejoint le catalogue quand elle est remplie. À ce jour, les quinze familles sont remplies et annoncées (le catalogue fait foi pour les comptes) ; le détail fait foi dans chaque catalogue, pas ici.
 
 Le registre ne contient pas les ressources elles-mêmes.
 Il fournit uniquement les métadonnées nécessaires à leur découverte.
@@ -603,3 +603,15 @@ Le registre doit rester :
 - **Indépendant** : aucune dépendance obligatoire envers un fournisseur d'IA.
 - **Maintenable** : des conventions simples et documentées.
 - **Exploitable** : des données structurées pour les systèmes agentiques.
+
+## Exemples
+
+Les exemples de ce README sont **schématiques et fictifs** : ils montrent la forme, jamais un contenu réel recopié du catalogue (principe anti-dérive, source unique : les fichiers `registry/*.yaml`).
+
+```yaml
+# Exemple schématique fictif
+- id: exemple-fictif-convention
+  name: Exemple fictif
+  status: draft
+  maturity: experimental
+```

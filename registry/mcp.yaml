@@ -2,7 +2,7 @@ version: "1.0"
 
 resources:
 
-  - id: mcp-configurations-template
+  - id: mcp-configurations-mcp
     name: 'MCP Configurations'
     description: >
       Template MCP server configurations with least-privilege scope and
@@ -21,7 +21,7 @@ resources:
     status: draft
     maturity: experimental
 
-  - id: mcp-servers-template
+  - id: mcp-servers-mcp
     name: 'MCP : serveurs pour les projets créés'
     description: >
       Template and governance rules for declaring MCP servers in a created

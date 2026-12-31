@@ -11,7 +11,7 @@ demande explicite du mainteneur (voir [AGENTS.md](../AGENTS.md)).
 
 ## État actuel
 
-4 ressources au catalogue [registry/tools.yaml](../registry/tools.yaml),
+Ressources au catalogue [registry/tools.yaml](../registry/tools.yaml),
 toutes en statut `draft` / maturité `experimental`, et la famille est
 annoncée dans [registry/index.yaml](../registry/index.yaml). La liste
 des ressources fait foi au catalogue, pas ici : une ressource absente
