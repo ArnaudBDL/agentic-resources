@@ -55,15 +55,15 @@ internal/cli/cli_test.go
 - Suivi des tâches sur GitHub, visible dans l'éditeur. Documentation légère :
   aide-mémoire des commandes dans `docs/`, pas de prose superflue.
 - Génération non destructive : ne jamais écraser un fichier existant sans
-  feu vert humain. Aucune publication, aucun déploiement, aucun push sans
-  feu vert humain explicite.
+  feu vert humain. Brief complet : push de `dev` et création des
+  issues sans feu vert séparé ; publication `stage`/`main` et
+  déploiement de production sur feu vert humain explicite.
 - Aucun secret dans le dépôt : `.env.dist` avec clés vides seulement,
   valeurs réelles hors dépôt.
-- Docker obligatoire dès la génération (`docker/` jamais absent ni
-  vide ; exception seulement si le brief tranche explicitement contre
-  Docker, décision tracée) : un fichier compose complet par
-  environnement (dev, test, prod), pas de compose de base bricolé par
-  surcharges successives.
+- Docker : sans objet pour une CLI distribuée sans service
+  (clause « sans objet » de `BOOTSTRAP.md`) ; si la CLI accompagne
+  un service, `docker/` présent et rempli dès la génération,
+  compose par environnement, sauf refus explicite tracé au brief.
 - CI GitHub Actions dès la génération : workflow `.github/workflows/`
   (lint, tests, build) créé avec le projet ; exception seulement si le
   brief tranche explicitement contre la CI (décision tracée).
@@ -89,7 +89,7 @@ dans les conventions, jamais recopié :
 `conventions/general/multilingual-application.md`. Clause
 « sans objet » selon le type de projet (BOOTSTRAP).
 
-- [ ] **Questions d'initialisation 1 à 22** si brief muet, ordre
+- [ ] **Questions d'initialisation canoniques de `BOOTSTRAP.md`** si brief muet, ordre
   canonique `BOOTSTRAP.md` (dont admin global/manager limité en
   question regroupée si comptes/back-office, recherche,
   notifications, PWA, protection des données, passkeys) —
@@ -109,7 +109,7 @@ dans les conventions, jamais recopié :
   secret versionné, `.env.dist` seulement si variables réelles,
   séparé de tout `docker/.env.dist`) ; pas de migrations/
   fixtures sauf base locale, alors `app/database/` par domaine.
-- [ ] **Données personnelles** si traitées (question 21) :
+- [ ] **Données personnelles** si traitées (question « Protection des données personnelles ») :
   minimisation, chiffrement au repos des données relues, secrets
   Argon2id/hachés, jamais de secret en argument de commande
   visible ; journal d'audit local si actions sensibles.

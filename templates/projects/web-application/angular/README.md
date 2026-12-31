@@ -90,8 +90,9 @@ src/
 - Suivi des tâches sur GitHub, visible dans l'éditeur. Documentation légère :
   aide-mémoire des commandes dans `docs/`, pas de prose superflue.
 - Génération non destructive : ne jamais écraser un fichier existant sans
-  feu vert humain. Aucune publication, aucun déploiement, aucun push sans
-  feu vert humain explicite.
+  feu vert humain. Brief complet : push de `dev` et création des
+  issues sans feu vert séparé ; publication `stage`/`main` et
+  déploiement de production sur feu vert humain explicite.
 - Aucun secret dans le dépôt : `.env.dist` avec clés vides seulement,
   valeurs réelles hors dépôt.
 - Docker : un fichier compose complet par environnement (dev, test, prod),
@@ -109,7 +110,7 @@ npm test           # tests unitaires (runner choisi à l'interview)
 
 - **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot autorisés, **robots d'entraînement refusés par défaut** si le client n'a pas décidé, réversible ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : composant `shared/components/head/` ou service dédié posant title/meta/canonical/OpenGraph/Twitter/JSON-LD par route (services Title/Meta de la plateforme ou équivalent de la version retenue), valeurs par défaut du site en un seul endroit ; contenu indexable = SSR ou prerender des routes publiques, SPA seule seulement si aucun enjeu SEO/GEO (décision tracée) ; `robots.txt` servi à la racine et `sitemap.xml` **généré au build** depuis les routes publiques (script documenté dans l'aide-mémoire des commandes), jamais maintenu à la main. Convention : `conventions/general/seo-geo.md`.
 
-- **Admin et manager** : Admin et manager : un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; **question regroupée obligatoire si le brief est muet** (BOOTSTRAP question 6 : admin seule ou admin + manager), défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur ; **admin = administration globale, accès complet ; manager = accès métier limité** (convention `conventions/general/admin-manager.md`).
+- **Admin et manager** : Admin et manager : un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; **question regroupée obligatoire si le brief est muet** (BOOTSTRAP question « Admin / admin + manager » : admin seule ou admin + manager), défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur ; **admin = administration globale, accès complet ; manager = accès métier limité** (convention `conventions/general/admin-manager.md`).
 - **SCSS source obligatoire (exception framework Angular)** : sources SCSS dans `src/styles.scss` + partials `src/styles/` et SCSS par composant, compilées par le build Angular vers le répertoire servi ; jamais de CSS écrit à la main dans le répertoire servi — le compilé est un artefact, `.gitignore` par défaut, commité avec en-tête « généré, ne pas éditer » seulement si hébergement sans build (décision tracée) ; exception petit projet statique décidé à l'initialisation.
 - **E-commerce (si le projet est un e-commerce)** : question à l'initialisation si le brief est muet ; si oui, cadrage stock propre ou dropshipping, fournisseurs/API fournisseur, prestataire de paiement, livraison, TVA/pays, puis socle complet (catalogue/variantes/prix TTC/promotions, stocks et réservations, panier, checkout, paiement 3D Secure sans carte stockée, commandes, facturation et avoirs, retours et rétractation UE, comptes clients, e-mails transactionnels avec mémo anti-phishing, admin e-commerce, recherche/filtres, avis réels, SEO produit et catalogues Meta/TikTok/Google Merchant, CGV/RGPD, fraude de base, métriques). Déclinaison : domaines catalogue / panier / checkout / commandes en features séparées, admin e-commerce dans l'espace admin, prix et totaux toujours recalculés côté serveur (l'API décide, le front affiche). Convention : `conventions/general/ecommerce.md`.
 
@@ -171,7 +172,7 @@ les conventions, jamais recopié ici :
 `conventions/general/multilingual-application.md`. Clause
 « sans objet » du type de projet applicable (BOOTSTRAP).
 
-- [ ] **Questions d'initialisation 1 à 22** posées si le brief est
+- [ ] **Questions d'initialisation canoniques de `BOOTSTRAP.md`** posées si le brief est
   muet, dans l'ordre canonique de `BOOTSTRAP.md` (dont rendu
   SPA/SSR/prerender, admin/manager question regroupée,
   recherche, notifications, PWA, protection des données,
@@ -181,7 +182,7 @@ les conventions, jamais recopié ici :
   sitemap/robots générés, robots d'entraînement refusés par
   défaut ; SPA seule seulement si aucun enjeu SEO (tracé).
 - [ ] **Sélecteur de langue** FR/EN dans le header, **recherche**
-  si contenu cherchable (question 18, autocomplétion, plein
+  si contenu cherchable (question « Recherche », autocomplétion, plein
   texte par l'index de la base du backend d'abord).
 - [ ] **Listes** : pagination, filtres et tri dans l'URL,
   partageables et rejouables ; états chargement / vide / erreur
@@ -190,19 +191,19 @@ les conventions, jamais recopié ici :
   serveur, stockage isolé hors webroot exécutable, miniatures
   et variantes générées au backend, `srcset` responsive,
   jamais le fichier d'origine servi tel quel.
-- [ ] **Notifications in-app** si comptes (question 19) et
-  **PWA** (question 20) : seulement si retenues, jamais imposées.
+- [ ] **Notifications in-app** si comptes (question « Notifications in-app ») et
+  **PWA** (question « PWA ») : seulement si retenues, jamais imposées.
 - [ ] **Accessibilité** socle non optionnel : contrastes des deux
   thèmes, focus visible et piégé dans les tiroirs/modales,
   labels et `aria-*`, cibles tactiles, `prefers-reduced-motion`.
 - [ ] **Comptes** si retenus (backend/API) : login = e-mail
-  unique, champs demandés un à un (question 7), indicateur de
+  unique, champs demandés un à un (question « Champs du compte »), indicateur de
   force du mot de passe, **2FA TOTP**, **connexion Google et
   Apple d'office** (pas de doublon silencieux), **passkeys**
-  selon question 22, mémo anti-phishing repris dans les
+  selon question « Passkeys », mémo anti-phishing repris dans les
   e-mails, mot de passe compromis vérifié en k-anonymat,
   Argon2id pour les secrets.
-- [ ] **Protection des données personnelles** (question 21,
+- [ ] **Protection des données personnelles** (question « Protection des données personnelles »,
   défaut oui si comptes) : secrets hachés Argon2id, données
   relues chiffrées champ par champ clé hors base, index aveugle
   HMAC pour la recherche par e-mail, minimisation.
@@ -211,7 +212,7 @@ les conventions, jamais recopié ici :
   chiffrées hors serveur (Dropbox/FTP/Google Drive) testées en
   restauration, PDF à la volée depuis des données figées à
   l'émission, API publique versionnée et webhooks sortants
-  signés seulement si demandés (question 4), plein texte par
+  signés seulement si demandés (question « API publique et/ou API admin »), plein texte par
   la base d'abord.
 - [ ] **Sécurité** : en-têtes (CSP, anti-iframe, referrer,
   nosniff, HSTS) posés par le serveur/reverse-proxy ou le SSR,

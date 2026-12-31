@@ -74,7 +74,7 @@ dans les conventions, jamais recopié :
 `conventions/general/multilingual-application.md`. Clause
 « sans objet » selon le type de projet (BOOTSTRAP).
 
-- [ ] **Questions d'initialisation 1 à 22** si brief muet, ordre
+- [ ] **Questions d'initialisation canoniques de `BOOTSTRAP.md`** si brief muet, ordre
   canonique `BOOTSTRAP.md` (dont admin global/manager limité en
   question regroupée si comptes/back-office, recherche,
   notifications, PWA, protection des données, passkeys) —
@@ -97,7 +97,7 @@ dans les conventions, jamais recopié :
   avec backoff, dead-letter, cron applicatif documenté, arrêt
   propre, journal d'audit des actions sensibles, notifications
   et PDF figés générés ici si le projet les demande.
-- [ ] **Données** : protection question 21 si personnelles
+- [ ] **Données** : protection question « Protection des données personnelles » si personnelles
   (chiffrement champ par champ, minimisation, secrets Argon2id),
   sauvegardes chiffrées hors serveur testées, uploads traités
   en stockage isolé avec miniatures/variantes.

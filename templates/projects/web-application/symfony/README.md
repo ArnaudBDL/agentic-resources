@@ -37,7 +37,7 @@ package.json  (manifeste front : compilateur, @tabler/icons)
   accordéon, carousel), pages `templates/pages/site/<page>/` (dont
   `homepage/`), `templates/pages/admin/<page>/`,
   `templates/pages/errors/`. Pas de `partials/`. Admin par défaut :
-  évaluer et demander à l'initialisation si elle est nécessaire. **Admin = administration globale, accès complet ; manager = accès métier limité.** Un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; **question regroupée obligatoire si le brief est muet** (BOOTSTRAP question 6 : admin seule ou admin + manager), défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur (convention `conventions/general/admin-manager.md`).
+  évaluer et demander à l'initialisation si elle est nécessaire. **Admin = administration globale, accès complet ; manager = accès métier limité.** Un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; **question regroupée obligatoire si le brief est muet** (BOOTSTRAP question « Admin / admin + manager » : admin seule ou admin + manager), défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur (convention `conventions/general/admin-manager.md`).
   Une responsabilité par fichier.
 - **Navigation mobile** : responsive obligatoire, site et admin ;
   menu **offcanvas par défaut** (`templates/layouts/site/offcanvas-menu.html.twig`, idem admin : tiroir
@@ -96,8 +96,9 @@ Docker obligatoire dès la génération : `docker/` à la racine, jamais absent 
 - Suivi des tâches sur GitHub, visible dans l'éditeur. Documentation légère :
   aide-mémoire des commandes dans `docs/`, pas de prose superflue.
 - Génération non destructive : ne jamais écraser un fichier existant sans
-  feu vert humain. Aucune publication, aucun déploiement, aucun push sans
-  feu vert humain explicite.
+  feu vert humain. Brief complet : push de `dev` et création des
+  issues sans feu vert séparé ; publication `stage`/`main` et
+  déploiement de production sur feu vert humain explicite.
 - Aucun secret dans le dépôt : `.env.dist` avec clés vides seulement,
   valeurs réelles hors dépôt.
 - Docker : un fichier compose complet par environnement (dev, test, prod),
@@ -208,30 +209,30 @@ Détail qui fait foi dans les conventions, jamais recopié ici :
 `conventions/identity/authentication.md`,
 `conventions/general/multilingual-application.md`.
 
-- [ ] **Questions d'initialisation 1 à 22** si brief muet, ordre
+- [ ] **Questions d'initialisation canoniques de `BOOTSTRAP.md`** si brief muet, ordre
   canonique `BOOTSTRAP.md` (dont admin/manager question
   regroupée, recherche, notifications, PWA, protection des
   données, passkeys) — référencées, jamais recopiées.
 - [ ] **Sélecteur de langue** FR/EN header ; **recherche** si
-  contenu cherchable (question 18, autocomplétion, plein texte
+  contenu cherchable (question « Recherche », autocomplétion, plein texte
   par l'index de la base d'abord).
 - [ ] **Listes** : pagination/filtres/tri dans l'URL ; états
   chargement / vide / erreur partout.
 - [ ] **Upload** : validation serveur, stockage isolé hors
   webroot exécutable, miniatures/variantes, `srcset`, jamais
   l'original servi tel quel.
-- [ ] **Notifications** si comptes (question 19), **PWA**
-  (question 20) : seulement si retenues.
+- [ ] **Notifications** si comptes (question « Notifications in-app »), **PWA**
+  (question « PWA ») : seulement si retenues.
 - [ ] **Accessibilité** socle : contrastes deux thèmes, focus
   visible/piégé, labels/`aria-*`, cibles tactiles,
   `prefers-reduced-motion`.
 - [ ] **Comptes** : login e-mail unique, champs un à un
-  (question 7), indicateur de force du mot de passe, **2FA
+  (question « Champs du compte »), indicateur de force du mot de passe, **2FA
   TOTP**, **Google et Apple d'office** (pas de doublon
-  silencieux), **passkeys** question 22, mémo anti-phishing
+  silencieux), **passkeys** question « Passkeys », mémo anti-phishing
   dans les e-mails, mot de passe compromis k-anonymat,
   Argon2id.
-- [ ] **Données personnelles** (question 21, défaut oui si
+- [ ] **Données personnelles** (question « Protection des données personnelles », défaut oui si
   comptes) : secrets Argon2id, données relues chiffrées champ
   par champ clé hors base, index aveugle HMAC e-mail,
   minimisation.
@@ -239,7 +240,7 @@ Détail qui fait foi dans les conventions, jamais recopié ici :
   d'audit, sauvegardes chiffrées hors serveur
   (Dropbox/FTP/Google Drive) testées, PDF à la volée depuis
   données figées à l'émission, API versionnée et webhooks
-  signés seulement si demandés (question 4), plein texte base
+  signés seulement si demandés (question « API publique et/ou API admin »), plein texte base
   d'abord.
 - [ ] **Sécurité** : en-têtes/sessions du squelette, CSRF
   framework, rate limit/anti-bot connexion/inscription/reset,

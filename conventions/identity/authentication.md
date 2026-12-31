@@ -326,7 +326,7 @@ modèle.
   l'échange de SIM ; l'e-mail est déjà le canal de récupération).
 - **Passkeys optionnelles, en plus du TOTP** (jamais à la place
   sans décision tracée) : question d'initialisation (BOOTSTRAP
-  question 22) — proposées dès l'initialisation du projet ou
+  question « Passkeys ») — proposées dès l'initialisation du projet ou
   seulement en **option du profil** une fois le compte créé,
   **défaut option du profil** ; dans les deux cas l'utilisateur
   peut en enregistrer plusieurs, les nommer et les révoquer
@@ -675,7 +675,7 @@ Hachage **Argon2id** partout où la stack le permet ; bcrypt seulement en écart
 
 ## Protection des données personnelles
 
-Question posée à l'initialisation (BOOTSTRAP, question 21) :
+Question posée à l'initialisation (BOOTSTRAP, question « Protection des données personnelles ») :
 **défaut oui recommandé dès qu'il y a des comptes
 utilisateurs**, sans objet si le projet ne collecte aucune
 donnée personnelle. Le modèle distingue trois catégories —

@@ -16,7 +16,7 @@ Génération des variantes d'images : voir `backend-services.md`.
 - Recherche dans le **header**, **suggestions pendant la frappe**
   (autocomplétion), navigation **au clavier** complète
   (flèches, Entrée, Échap), page de **résultats** dédiée.
-- Question d'initialisation (BOOTSTRAP question 18) ; sans objet
+- Question d'initialisation (BOOTSTRAP question « Recherche ») ; sans objet
   si aucun contenu cherchable.
 
 ## 2. Pagination, filtres, tri
@@ -38,12 +38,12 @@ Génération des variantes d'images : voir `backend-services.md`.
 
 - **Cloche avec compteur** de non-lus, états **lu/non-lu**,
   **préférences au profil** (quels événements notifient).
-- Question d'initialisation (BOOTSTRAP question 19) ; sans objet
+- Question d'initialisation (BOOTSTRAP question « Notifications in-app ») ; sans objet
   sans comptes.
 
 ## 5. PWA
 
-- Question d'initialisation (BOOTSTRAP question 20) : **défaut
+- Question d'initialisation (BOOTSTRAP question « PWA ») : **défaut
   non pour un site vitrine**, **oui proposé pour une
   application à usage mobile quotidien**.
 - Si oui : **installable** (manifest, icônes aux tailles

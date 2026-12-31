@@ -82,7 +82,7 @@ S'applique dès qu'il y a un serveur applicatif. Authentification
 
 ## 6. API publique et webhooks sortants
 
-- Question d'initialisation (BOOTSTRAP question 4), **défaut
+- Question d'initialisation (BOOTSTRAP question « API publique et/ou API admin »), **défaut
   non** pour les deux ; webhooks proposés avec l'API si oui.
 - API si oui : **versionnée dans l'URL** (`/api/v1/…`), **clés
   par compte à droits limités**, **documentation générée**
@@ -97,7 +97,7 @@ S'applique dès qu'il y a un serveur applicatif. Authentification
   moteur supplémentaire par défaut.
 - Moteur dédié type **Meilisearch seulement si** le volume ou
   la tolérance aux fautes l'exige ; question d'initialisation
-  si gros contenu (BOOTSTRAP question 18).
+  si gros contenu (BOOTSTRAP question « Recherche »).
 
 ## Clause sans objet
 

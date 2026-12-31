@@ -22,7 +22,7 @@ resources:
       selector and cookie consent, app/.env.dist split from
       docker/.env.dist, security headers and hardened sessions in
       the skeleton, and a front/back/security checklist referencing
-      the conventions and BOOTSTRAP questions 1-22 (prose only,
+      the conventions and BOOTSTRAP questions « Type de projet et stack »-22 (prose only,
       still a draft skeleton).
       E-commerce declined when the project is an e-commerce
       (catalogue, stock, suppliers/dropshipping, checkout,
@@ -542,7 +542,7 @@ resources:
       at the initialization interview.
       Aligned on the recent rules (CI projected to root,
       front/back/security checklist 144-165 adapted to this
-      project type, BOOTSTRAP questions 1-22 referenced,
+      project type, BOOTSTRAP questions « Type de projet et stack »-22 referenced,
       prose only, draft skeleton).
     path: templates/projects/rest-api/expressjs/README.md
     tags:
@@ -729,7 +729,7 @@ resources:
       language selector components, app/.env.dist split from
       docker/.env.dist, FR/EN translations by domain, error
       pages, and a front/back/security checklist referencing
-      the conventions and BOOTSTRAP questions 1-22 (prose only,
+      the conventions and BOOTSTRAP questions « Type de projet et stack »-22 (prose only,
       still a draft skeleton; SSR/prerender for public SEO).
       E-commerce declined when the project is an e-commerce
       (catalogue, stock, suppliers/dropshipping, checkout,
@@ -846,7 +846,7 @@ resources:
       at the framing interview.
       Aligned on the recent rules (CI projected to root,
       front/back/security checklist 144-165 adapted to this
-      project type, BOOTSTRAP questions 1-22 referenced,
+      project type, BOOTSTRAP questions « Type de projet et stack »-22 referenced,
       prose only, draft skeleton).
     path: templates/projects/rest-api/go/README.md
     tags:
@@ -875,7 +875,7 @@ resources:
       chosen at the framing interview.
       Aligned on the recent rules (CI projected to root,
       front/back/security checklist 144-165 adapted to this
-      project type, BOOTSTRAP questions 1-22 referenced,
+      project type, BOOTSTRAP questions « Type de projet et stack »-22 referenced,
       prose only, draft skeleton).
     path: templates/projects/cli-application/go/README.md
     tags:
@@ -1363,7 +1363,7 @@ resources:
       skeleton with smoke test. Draft, untested.
       Aligned on the recent rules (CI projected to root,
       front/back/security checklist 144-165 adapted to this
-      project type, BOOTSTRAP questions 1-22 referenced,
+      project type, BOOTSTRAP questions « Type de projet et stack »-22 referenced,
       prose only, draft skeleton).
     path: templates/projects/rest-api/nestjs/README.md
     tags:
@@ -1477,7 +1477,7 @@ resources:
       minimal skeleton with smoke test. Draft, untested.
       Aligned on the recent rules (CI projected to root,
       front/back/security checklist 144-165 adapted to this
-      project type, BOOTSTRAP questions 1-22 referenced,
+      project type, BOOTSTRAP questions « Type de projet et stack »-22 referenced,
       prose only, draft skeleton).
     path: templates/projects/cli-application/nodejs/README.md
     tags:
@@ -1559,7 +1559,7 @@ resources:
       minimal skeleton with smoke test. Draft, untested.
       Aligned on the recent rules (CI projected to root,
       front/back/security checklist 144-165 adapted to this
-      project type, BOOTSTRAP questions 1-22 referenced,
+      project type, BOOTSTRAP questions « Type de projet et stack »-22 referenced,
       prose only, draft skeleton).
     path: templates/projects/background-worker/go/README.md
     tags:
@@ -1587,7 +1587,7 @@ resources:
       interview, minimal skeleton with smoke test. Draft, untested.
       Aligned on the recent rules (CI projected to root,
       front/back/security checklist 144-165 adapted to this
-      project type, BOOTSTRAP questions 1-22 referenced,
+      project type, BOOTSTRAP questions « Type de projet et stack »-22 referenced,
       prose only, draft skeleton).
     path: templates/projects/background-worker/nodejs/README.md
     tags:
@@ -1617,7 +1617,7 @@ resources:
       framing interview, minimal skeleton with smoke test. Draft, untested.
       Aligned on the recent rules (CI projected to root,
       front/back/security checklist 144-165 adapted to this
-      project type, BOOTSTRAP questions 1-22 referenced,
+      project type, BOOTSTRAP questions « Type de projet et stack »-22 referenced,
       prose only, draft skeleton).
     path: templates/projects/library/nodejs/README.md
     tags:
@@ -1660,7 +1660,7 @@ resources:
       Icon library asked at initialization, Tabler Icons main by default (placeholder dependency, SVG, accessible labels); SOLID/DRY/SCSS reminder.
       Aligned on the recent rules (CI projected to root,
       front/back/security checklist 144-165 adapted to this
-      project type, BOOTSTRAP questions 1-22 referenced,
+      project type, BOOTSTRAP questions « Type de projet et stack »-22 referenced,
       prose only, draft skeleton).
     path: templates/projects/library/go/README.md
     tags:

@@ -69,7 +69,7 @@ complémentaire référencée, jamais mélangée à ce socle.
 
 ## Questions d'initialisation propres au domaine
 
-À poser si le brief est muet, en plus des questions 1 à 22
+À poser si le brief est muet, en plus des questions d'initialisation canoniques de `BOOTSTRAP.md`
 de BOOTSTRAP (référencées, non recopiées) ; réponses tracées
 dans le profil du projet.
 

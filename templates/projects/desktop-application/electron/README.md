@@ -60,8 +60,9 @@ src/renderer/{index.html,renderer.ts,styles.scss}
 - Suivi des tâches sur GitHub, visible dans l'éditeur. Documentation légère :
   aide-mémoire des commandes dans `docs/`, pas de prose superflue.
 - Génération non destructive : ne jamais écraser un fichier existant sans
-  feu vert humain. Aucune publication, aucun déploiement, aucun push sans
-  feu vert humain explicite.
+  feu vert humain. Brief complet : push de `dev` et création des
+  issues sans feu vert séparé ; publication `stage`/`main` et
+  déploiement de production sur feu vert humain explicite.
 - Aucun secret dans le dépôt : `.env.dist` avec clés vides seulement,
   valeurs réelles hors dépôt.
 - Docker obligatoire dès la génération (`docker/` jamais absent ni

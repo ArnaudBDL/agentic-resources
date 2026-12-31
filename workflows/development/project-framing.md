@@ -90,9 +90,9 @@ workflow et traiter la tâche directement.
 
 ## Questions d'initialisation obligatoires
 
-Liste canonique numérotée 1 à 17 : section « Questions
+Liste canonique : section « Questions
 d'initialisation obligatoires » de `BOOTSTRAP.md`, qui fait foi.
-Ne pas la recopier ici ; s'y référer par les numéros. Si le brief
+Ne pas la recopier ici ; s'y référer par le nom de chaque question. Si le brief
 y répond déjà, ne pas reposer la question. S'il est muet, poser
 les questions concernées — regroupées en questions courtes —
 avant de générer, car ce sont des décisions structurantes non

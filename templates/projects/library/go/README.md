@@ -74,7 +74,7 @@ dans les conventions, jamais recopié :
 `conventions/general/multilingual-application.md`. Clause
 « sans objet » selon le type de projet (BOOTSTRAP).
 
-- [ ] **Questions d'initialisation 1 à 22** si brief muet, ordre
+- [ ] **Questions d'initialisation canoniques de `BOOTSTRAP.md`** si brief muet, ordre
   canonique `BOOTSTRAP.md` (dont admin global/manager limité en
   question regroupée si comptes/back-office, recherche,
   notifications, PWA, protection des données, passkeys) —
@@ -98,7 +98,7 @@ dans les conventions, jamais recopié :
 - [ ] **Données** : ne jamais journaliser de secret ni de donnée
   personnelle, minimisation, chiffrement/hachage délégués aux
   conventions sécurité/authentification si la bibliothèque les
-  manipule (question 21 si applicable).
+  manipule (question « Protection des données personnelles » si applicable).
 - [ ] **Sécurité** : CI audit + scan secrets, provenance des
   artefacts publiés, dépendances minimales épinglées par
   lockfile, procédure de divulgation de vulnérabilité.

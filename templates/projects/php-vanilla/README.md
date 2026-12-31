@@ -171,7 +171,7 @@ si build refusé). Sinon l'initialisation n'est pas terminée.
 ## Décisions d'interview à enregistrer
 
 Réponses aux questions d'initialisation de la liste canonique
-numérotée 1 à 17 de `BOOTSTRAP.md` (qui fait foi), dont pour ce
+canonique de `BOOTSTRAP.md` (qui fait foi), dont pour ce
 starter : version PHP, outil SCSS (ou CSS simple), Vite ou Webpack, base de
 données éventuelle, hébergement (Docker obligatoire dès la génération sous `docker/`,
 rempli, base de données démarrable, compose par environnement ;

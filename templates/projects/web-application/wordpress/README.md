@@ -276,33 +276,33 @@ jamais recopié : `conventions/general/frontend-experience.md`,
 `conventions/identity/authentication.md`,
 `conventions/general/multilingual-application.md`.
 
-- [ ] **Questions d'initialisation 1 à 22** si brief muet, ordre
+- [ ] **Questions d'initialisation canoniques de `BOOTSTRAP.md`** si brief muet, ordre
   canonique `BOOTSTRAP.md` (dont admin global/manager limité
   question regroupée, recherche, notifications, PWA, protection
   des données, passkeys) — référencées, jamais recopiées.
 - [ ] **Langue** FR/EN sélecteur header, URL préfixée, choix
-  mémorisé, `hreflang` ; **recherche** question 18
+  mémorisé, `hreflang` ; **recherche** question « Recherche »
   (autocomplétion, plein texte base d'abord).
 - [ ] **Listes** pagination/filtres/tri dans l'URL ; états
   chargement/vide/erreur.
 - [ ] **Upload** validation serveur, stockage isolé, miniatures/
   variantes, `srcset`.
-- [ ] **Notifications** question 19, **PWA** question 20 :
+- [ ] **Notifications** question « Notifications in-app », **PWA** question « PWA » :
   seulement si retenues.
 - [ ] **Accessibilité** socle : contrastes deux thèmes, focus,
   labels/`aria-*`, cibles tactiles, `prefers-reduced-motion`.
 - [ ] **Comptes** : login e-mail unique, champs un à un,
   indicateur de force, 2FA TOTP, Google/Apple d'office sans
-  doublon silencieux, passkeys question 22, mémo anti-phishing
+  doublon silencieux, passkeys question « Passkeys », mémo anti-phishing
   dans les e-mails, mot de passe compromis k-anonymat, Argon2id
   là où la stack le permet (écart tracé sinon).
-- [ ] **Données personnelles** question 21, défaut oui si
+- [ ] **Données personnelles** question « Protection des données personnelles », défaut oui si
   comptes : chiffrement champ par champ clé hors base, index
   aveugle HMAC e-mail, minimisation.
 - [ ] **Back** : file de tâches/cron, journal d'audit,
   sauvegardes chiffrées hors serveur testées, PDF à la volée
   données figées, API versionnée/webhooks signés si demandés
-  (question 4), plein texte base d'abord.
+  (question « API publique et/ou API admin »), plein texte base d'abord.
 - [ ] **Sécurité** : en-têtes, sessions durcies, CSRF/nonces,
   rate limit/anti-bot auth, tests IDOR/capacités, CI audit +
   scan secrets, SPF/DKIM/DMARC si e-mails, `security.txt` +

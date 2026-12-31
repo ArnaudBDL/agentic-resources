@@ -119,7 +119,7 @@ dans les conventions, jamais recopié :
 `conventions/general/multilingual-application.md`. Clause
 « sans objet » selon le type de projet (BOOTSTRAP).
 
-- [ ] **Questions d'initialisation 1 à 22** si brief muet, ordre
+- [ ] **Questions d'initialisation canoniques de `BOOTSTRAP.md`** si brief muet, ordre
   canonique `BOOTSTRAP.md` (dont admin global/manager limité en
   question regroupée si comptes/back-office, recherche,
   notifications, PWA, protection des données, passkeys) —
@@ -149,17 +149,17 @@ dans les conventions, jamais recopié :
   webroot exécutable, miniatures/variantes pour `srcset`.
 - [ ] **Comptes** si retenus : login e-mail unique, indicateur
   de force côté front, 2FA TOTP, Google/Apple d'office sans
-  doublon silencieux, passkeys question 22, mémo anti-phishing
+  doublon silencieux, passkeys question « Passkeys », mémo anti-phishing
   dans les e-mails, mot de passe compromis k-anonymat, Argon2id.
-- [ ] **Données personnelles** question 21 (défaut oui si
+- [ ] **Données personnelles** question « Protection des données personnelles » (défaut oui si
   comptes) : chiffrement champ par champ clé hors base, index
   aveugle HMAC e-mail, minimisation.
 - [ ] **Back** : file de tâches/cron, journal d'audit,
   sauvegardes chiffrées hors serveur testées, PDF à la volée
   depuis données figées, API publique versionnée et webhooks
-  signés si demandés (question 4), recherche plein texte par la
-  base d'abord (question 18, autocomplétion), notifications
-  question 19.
+  signés si demandés (question « API publique et/ou API admin »), recherche plein texte par la
+  base d'abord (question « Recherche », autocomplétion), notifications
+  question « Notifications in-app ».
 - [ ] **Sécurité** : en-têtes, sessions durcies si cookie,
   rate limit/anti-bot auth, tests IDOR, CI audit + scan
   secrets, SPF/DKIM/DMARC si e-mails, `security.txt` +

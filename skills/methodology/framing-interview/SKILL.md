@@ -82,7 +82,7 @@ complet + demande de développer : pas d'interview imposée, on
 enchaîne (plan bref puis exécution) ; elle ne se lance que si elle
 est demandée ou si un point structurant reste ouvert. Dans tous les
 cas, les questions d'initialisation obligatoires de la liste
-canonique numérotée 1 à 17 de `BOOTSTRAP.md` (section
+canonique de `BOOTSTRAP.md` (section
 « Questions d'initialisation obligatoires », qui fait foi ; ne
 pas la recopier ici) se posent si le brief est muet — ce sont des
 questions courtes, pas l'interview complète.
@@ -546,6 +546,6 @@ Conventions : `project-base-structure`,
 `graphic-reference-fidelity`, organisation des vues.
 
 Questions d'initialisation à poser si le brief est muet
-(regroupées, courtes) : liste canonique numérotée 1 à 17 de
+(regroupées, courtes) : liste canonique de
 `BOOTSTRAP.md`, qui fait foi. Réponses tracées au profil du
 projet.

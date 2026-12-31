@@ -58,7 +58,7 @@ public/                       (servi/compilé uniquement)
 - **Admin par défaut, manager en question regroupée** : on part du
   principe qu'il faut une admin, l'agent évalue et demande à
   l'initialisation si elle est nécessaire, et **admin seule ou
-  admin + manager** si le brief est muet (BOOTSTRAP question 6).
+  admin + manager** si le brief est muet (BOOTSTRAP question « Admin / admin + manager »).
   **Admin = administration globale, accès complet ; manager =
   accès métier limité** au quotidien, même espace, menus filtrés
   par permission, contrôle serveur — jamais deux applications.
@@ -131,8 +131,9 @@ public/                       (servi/compilé uniquement)
 - Suivi des tâches sur GitHub, visible dans l'éditeur. Documentation légère :
   aide-mémoire des commandes dans `docs/`, pas de prose superflue.
 - Génération non destructive : ne jamais écraser un fichier existant sans
-  feu vert humain. Aucune publication, aucun déploiement, aucun push sans
-  feu vert humain explicite.
+  feu vert humain. Brief complet : push de `dev` et création des
+  issues sans feu vert séparé ; publication `stage`/`main` et
+  déploiement de production sur feu vert humain explicite.
 - Aucun secret dans le dépôt : `.env.dist` avec clés vides seulement,
   valeurs réelles hors dépôt.
 - Docker : un fichier compose complet par environnement (dev, test, prod),
@@ -183,7 +184,7 @@ les conventions, jamais recopié ici :
 `conventions/identity/authentication.md`. Clause « sans objet »
 du type de projet applicable (BOOTSTRAP).
 
-- [ ] **Questions d'initialisation 1 à 22** posées si le brief est
+- [ ] **Questions d'initialisation canoniques de `BOOTSTRAP.md`** posées si le brief est
   muet, dans l'ordre canonique de `BOOTSTRAP.md` (type/stack,
   mono/multi, rendu, API, e-commerce, admin/manager, comptes,
   EJS/HTML, bundler/SCSS, navigation mobile, icônes, langue,
@@ -194,7 +195,7 @@ du type de projet applicable (BOOTSTRAP).
   (multilingue imposé, français par défaut configurable, textes
   externalisés `translations/<domaine>.fr.yml` / `.en.yml`,
   `hreflang` aligné) ; **recherche** si contenu cherchable
-  (question 18, autocomplétion, plein texte par l'index de la
+  (question « Recherche », autocomplétion, plein texte par l'index de la
   base d'abord).
 - [ ] **Listes** : pagination, filtres et tri dans l'URL,
   partageables et rejouables ; états chargement / vide / erreur
@@ -202,19 +203,19 @@ du type de projet applicable (BOOTSTRAP).
 - [ ] **Upload** si fichiers : validation type/taille, stockage
   isolé hors webroot exécutable, miniatures et variantes,
   `srcset` responsive, jamais le fichier d'origine servi tel quel.
-- [ ] **Notifications in-app** si comptes (question 19) et
-  **PWA** (question 20) : seulement si retenues, jamais imposées.
+- [ ] **Notifications in-app** si comptes (question « Notifications in-app ») et
+  **PWA** (question « PWA ») : seulement si retenues, jamais imposées.
 - [ ] **Accessibilité** socle non optionnel : contrastes des deux
   thèmes, focus visible et piégé dans les tiroirs/modales,
   labels et `aria-*`, cibles tactiles, `prefers-reduced-motion`.
 - [ ] **Comptes** si retenus : login = e-mail unique, champs
-  demandés un à un (question 7), indicateur de force du mot de
+  demandés un à un (question « Champs du compte »), indicateur de force du mot de
   passe, **2FA TOTP**, **connexion Google et Apple d'office**
   (pas de doublon silencieux avec un compte e-mail existant),
-  **passkeys** selon question 22, mémo anti-phishing sur
+  **passkeys** selon question « Passkeys », mémo anti-phishing sur
   l'utilisateur repris dans les e-mails, mot de passe compromis
   vérifié en k-anonymat, Argon2id pour les secrets.
-- [ ] **Protection des données personnelles** (question 21,
+- [ ] **Protection des données personnelles** (question « Protection des données personnelles »,
   défaut oui si comptes) : secrets hachés Argon2id, données
   relues chiffrées champ par champ clé hors base, index aveugle
   HMAC pour la recherche par e-mail, minimisation.
@@ -224,7 +225,7 @@ du type de projet applicable (BOOTSTRAP).
   Dropbox/FTP/Google Drive) testées en restauration, PDF générés
   à la volée depuis des données figées à l'émission, API publique
   versionnée et webhooks sortants signés seulement si demandés
-  (question 4), recherche plein texte par la base d'abord.
+  (question « API publique et/ou API admin »), recherche plein texte par la base d'abord.
 - [ ] **Sécurité** : en-têtes et sessions durcies (présents dans
   le squelette), CSRF bloquant avant production, rate limit /
   anti-bot sur connexion/inscription/reset, tests d'autorisation
@@ -239,7 +240,7 @@ du type de projet applicable (BOOTSTRAP).
 
 - Versions Node / Express / EJS / Bootstrap : `<version>` à
   remplacer (LTS/stable proposées, annoncées dans le plan).
-- Questions BOOTSTRAP 1 à 22 si le brief est muet (dont admin
+- Questions canoniques de `BOOTSTRAP.md` si le brief est muet (dont admin
   seule ou admin + manager, recherche, notifications, PWA,
   protection des données, passkeys) ; EJS ou HTML, Vite ou
   Webpack, Bootstrap (défaut) ou Tailwind déclaré.
