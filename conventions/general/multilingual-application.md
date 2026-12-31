@@ -34,10 +34,12 @@ anglais dès la génération**, quelle que soit la stack.
    - Framework imposant son emplacement de traductions : suivre
      le framework, garder le découpage domaine + langue si
      possible, écart documenté au profil.
-4. **Sélecteur de langue** visible dans le layout (site et admin),
-   persistance du choix (URL préfixée par langue de préférence,
-   sinon cookie/session), jamais de détection qui écrase un choix
-   explicite.
+4. **Sélecteur de langue dans le header**, site **et** admin.
+   Choix **mémorisé** (cookie/session) ; **URL préfixée par la
+   langue** (`/fr/…`, `/en/…`) pour le SEO, `hreflang` alignés
+   (règle 5). Si compte utilisateur : la préférence de langue est
+   aussi enregistrée au **profil** et prime à la connexion.
+   Jamais de détection qui écrase un choix explicite.
 5. **SEO aligné** : `hreflang` réciproques `fr`/`en`/`x-default`,
    `lang` correct par page, canonical par langue, sitemap avec
    alternates, OpenGraph `og:locale` et `og:locale:alternate`.

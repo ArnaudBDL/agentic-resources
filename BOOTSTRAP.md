@@ -137,10 +137,15 @@ revalider l'ensemble :
     SPA + API, API seule. Réponse au profil du projet.
 4. **API publique et/ou API admin ?** En plus du rendu retenu
    (question 3) : faut-il exposer une API de la partie publique,
-   une API de l'admin, les deux, ou aucune ? Si oui, documentation
-   API (OpenAPI) obligatoire ; upload multipart si des fichiers
-   sont envoyés. Le front SSR ne consomme pas l'API en HTTP
-   (défaut SSR + API).
+   une API de l'admin, les deux, ou aucune ? **Défaut : non**
+   pour l'API publique. Si oui : API **versionnée dans l'URL**
+   (`/api/v1/…`), **clés par compte à droits limités**, **doc
+   générée** (OpenAPI) obligatoire, **rate limit par clé**,
+   upload multipart si des fichiers sont envoyés ; proposer
+   alors aussi les **webhooks sortants signés** (question
+   regroupée, défaut non ; réessais et journal admin si oui).
+   Le front SSR ne consomme pas l'API en HTTP (défaut SSR + API).
+   Détail : `conventions/general/backend-services.md`.
 5. **Projet e-commerce ?** Si le brief est muet, demander. Si oui,
     questions de cadrage e-commerce avant de générer : **stock
     propre ou dropshipping** (ou mixte, produit par produit),
@@ -281,6 +286,26 @@ revalider l'ensemble :
     les cas. Réponse au profil ; détail :
     `conventions/general/copilot-projection.md`.
 
+18. **Recherche ?** (projets avec contenu cherchable) Recherche
+    dans le header avec autocomplétion : oui/non, **défaut oui
+    si contenu cherchable**, sans objet sinon. Si gros contenu :
+    moteur plein texte — **index de la base d'abord**
+    (MariaDB/PostgreSQL), moteur dédié type Meilisearch
+    seulement si volume ou tolérance aux fautes l'exige.
+    Détail : `conventions/general/frontend-experience.md` et
+    `conventions/general/backend-services.md`.
+19. **Notifications in-app ?** (projets avec comptes) Cloche
+    avec compteur, lu/non-lu, préférences au profil : oui/non,
+    **défaut oui si comptes et événements à signaler**, sans
+    objet sans comptes. Détail :
+    `conventions/general/frontend-experience.md`.
+20. **PWA ?** (projets avec interface web) Application
+    installable : **défaut non pour un site vitrine**, **oui
+    proposé pour une application à usage mobile quotidien**
+    (icônes, hors-ligne basique, jamais de cache agressif
+    périmé en silence). Détail :
+    `conventions/general/frontend-experience.md`.
+
 Fixtures et seeds obligatoires dès qu'il y a une base de données :
 catalogue et données métier en BDD, pas en dur dans le code,
 commande de chargement documentée ; comptes fictifs de dev
@@ -315,6 +340,14 @@ seulement). Sinon l'initialisation n'est pas terminée.
   objet seulement si le brief dit pas d'IA.
 - **Assets/SCSS** : imposés si interface web ; sans objet API
   seule, bibliothèque, CLI ; exception petit statique.
+- **Socle front/back** : conventions
+  `conventions/general/frontend-experience.md` (pagination,
+  upload, accessibilité, états, images…) et
+  `conventions/general/backend-services.md` (miniatures, file
+  de tâches, audit, sauvegardes, PDF, recherche…) imposées
+  selon leur clause sans objet ; connexion Google + Apple et
+  2FA TOTP selon `conventions/identity/authentication.md`
+  (pas des questions d'initialisation).
 - **Non-dérogeables** : aucun secret versionné, aucune bannière
   démo ni message d'infrastructure au visiteur, aucune copie
   périmée silencieuse, l'agent dit toujours quand il s'écarte.

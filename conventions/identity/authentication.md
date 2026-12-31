@@ -219,11 +219,13 @@ applicatif :
   e-mail ou mot de passe incorrect »), sans distinguer adresse
   inconnue, mot de passe faux ou compte non vérifié, tant que
   l'utilisateur n'a pas prouvé son identité.
-- Limitation du débit (rate limiting) par adresse e-mail et
-  par adresse IP, avec délais progressifs ; verrouillage
-  temporaire ou défi supplémentaire après un nombre d'échecs
-  défini par le projet, sans verrouillage définitif exploitable
-  pour nuire à autrui (déni de service ciblé).
+- **Rate limit** sur connexion, inscription, réinitialisation
+  de mot de passe et tout formulaire public : par adresse
+  e-mail et par adresse IP, délais progressifs ; verrouillage
+  temporaire après un nombre d'échecs défini par le projet,
+  sans verrouillage définitif exploitable pour nuire à autrui
+  (déni de service ciblé). **Captcha seulement en escalade**
+  (abus avéré / seuil dépassé), jamais en première ligne.
 - Un compte `disabled` ne peut pas se connecter ; un compte
   `locked` suit la politique de verrouillage du projet. Les
   transitions de statut sont définies dans user.md §7.
@@ -306,10 +308,11 @@ modèle.
 
 ## 8. Authentification multifacteur (MFA)
 
-- Proposer la MFA à tous les utilisateurs ; l'imposer aux rôles
-  à privilèges (administration, accès aux données d'autrui,
-  opérations financières) dès que le projet dépasse le stade du
-  prototype.
+- **2FA TOTP dans le profil** : proposée à tous les
+  utilisateurs, **obligatoire pour l'admin global** (et les
+  rôles à privilèges : accès aux données d'autrui, opérations
+  financières) dès que le projet dépasse le prototype,
+  **optionnelle pour les autres**.
 - Facteurs acceptés, par ordre de préférence : clés de sécurité
   et passkeys (WebAuthn), applications TOTP, puis seulement en
   repli les codes par e-mail ou SMS (le SMS est vulnérable à
@@ -372,13 +375,17 @@ modèle.
   pour les clients confidentiels. Flux implicite et flux
   « mot de passe du propriétaire » : interdits pour les
   nouveaux développements.
-- Connexion via un fournisseur externe (Google, Microsoft,
-  FranceConnect, etc.) : l'e-mail renvoyé par le fournisseur
-  n'est accepté comme identifiant de connexion que s'il est
-  marqué vérifié par le fournisseur ; le rattachement à un
-  compte local existant de même e-mail exige une preuve
-  supplémentaire (connexion locale ou lien de vérification),
-  jamais une fusion silencieuse.
+- **Connexion Google et Apple d'office** dès qu'il y a des
+  comptes : ce n'est **pas une question d'initialisation**.
+  Clés préparées en variables d'environnement (`.env.dist`
+  documenté, aucun secret versionné) ; activation dès que le
+  client fournit ses identifiants, sans code mort en attendant.
+- L'**e-mail unique reste l'identifiant** : l'e-mail renvoyé
+  par le fournisseur n'est accepté que s'il est marqué vérifié
+  par lui ; le **rattachement se fait au même utilisateur**
+  (compte local de même e-mail) après preuve supplémentaire
+  (connexion locale ou lien de vérification) — **jamais de
+  doublon ni de fusion silencieuse**.
 - La règle maison s'applique aussi en fédération : le compte
   local reste identifié par son e-mail unique ; l'identifiant
   du fournisseur (`sub`) est stocké comme liaison externe,

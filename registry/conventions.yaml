@@ -1091,3 +1091,42 @@ resources:
       - project-base-structure-convention
     status: draft
     maturity: experimental
+
+  - id: frontend-experience-convention
+    name: Frontend Experience
+    description: >
+      Imposed front base: header search with autocomplete, pagination and
+      URL filters/sort, shared upload component, in-app notifications, PWA,
+      accessibility floor, loading/empty/error states, responsive images.
+    path: conventions/general/frontend-experience.md
+    tags:
+      - frontend
+      - ux
+      - accessibility
+    technologies: []
+    capabilities:
+      - frontend-experience
+    dependencies:
+      - multilingual-application-convention
+    status: draft
+    maturity: experimental
+
+  - id: backend-services-convention
+    name: Backend Services
+    description: >
+      Imposed back base: upload thumbnails/variants, persistent job queue
+      and declarative app cron, audit log, off-server backups, on-the-fly
+      PDF from frozen data, versioned public API and signed webhooks,
+      database-first full-text search.
+    path: conventions/general/backend-services.md
+    tags:
+      - backend
+      - services
+      - operations
+    technologies: []
+    capabilities:
+      - backend-services
+    dependencies:
+      - authentication-convention
+    status: draft
+    maturity: experimental
