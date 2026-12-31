@@ -119,9 +119,9 @@ feu vert séparé ; le verifier invoqué seul, hors exécution
 autorisée, reste en rapport sans modification.
 
 Questions d'initialisation obligatoires : liste canonique
-numérotée 1 à 17 dans `BOOTSTRAP.md` (section « Questions
+canonique dans `BOOTSTRAP.md` (section « Questions
 d'initialisation obligatoires »), qui fait foi ; ne pas la
-recopier ici, s'y référer par les numéros.
+recopier ici, s'y référer par le nom de chaque question.
 Si le brief est muet sur l'une d'elles, c'est une décision
 structurante non couverte : question courte regroupée, puis reprise
 sans revalider l'ensemble. Si le brief y répond, ne pas reposer.
@@ -331,6 +331,6 @@ Conventions : `project-base-structure`,
 Ces points sont des défauts maison imposés : ils ne se redemandent
 pas et ne bloquent pas l'exécution d'un brief complet. Les
 questions d'initialisation de la liste canonique de `BOOTSTRAP.md`
-(1 à 17) se posent si le brief est muet sur l'une d'elles,
+(liste canonique de `BOOTSTRAP.md`) se posent si le brief est muet sur l'une d'elles,
 regroupées en questions courtes, puis l'exécution enchaîne sans
 revalider l'ensemble.

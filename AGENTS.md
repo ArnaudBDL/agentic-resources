@@ -118,9 +118,9 @@ N'annoncer une famille que si elle contient au moins une ressource.
   Jamais en silence.
 
 - Questions d'initialisation obligatoires si le brief est muet :
-  liste canonique numérotée 1 à 17 dans `BOOTSTRAP.md` (section
+  liste canonique dans `BOOTSTRAP.md` (section
   « Questions d'initialisation obligatoires »), qui fait foi ; ne
-  pas la recopier ici, s'y référer par les numéros. Brief complet
+  pas la recopier ici, s'y référer par le nom de chaque question. Brief complet
   qui tranche : ne pas reposer, enchaîner.
 - Fixtures et seeds obligatoires si base de données : catalogue et
   données métier en BDD, pas en dur dans le code, commande de
@@ -223,8 +223,8 @@ Conventions : `project-base-structure`,
 
 ## Compléments bloquants (arbitrages 2026-12-31)
 
-- Questions d'initialisation 15 (construire ou accompagner,
-  accompagnement seulement si choisi) et 16 (outil IA : Copilot →
+- Questions d'initialisation « Construire ou accompagner » (
+  accompagnement seulement si choisi) et « Outil IA » (outil IA : Copilot →
   agents/skills/instructions dans `.github/`, autre IA → tout dans
   `.ai/`, `.github/workflows/` CI/CD dans tous les cas) : liste
   canonique dans `BOOTSTRAP.md`, ne pas la recopier.

@@ -137,8 +137,12 @@ Convention : `conventions/general/seo-geo.md`.
 - **CI présente** : workflow CI/CD GitHub Actions du projet en place
   et vert, ou écart explicite signalé.
 - **`docker/` présent et rempli (bloquant)** : `docker/` absent ou
-  vide = bloquant, sans exception autre qu'un brief ayant tranché
-  explicitement contre Docker (décision tracée). Compose
+  vide = bloquant, sauf brief ayant tranché explicitement contre
+  Docker (décision tracée) ou clause « sans objet » : bibliothèque,
+  CLI distribuée ou statique sans build serveur, sans service à
+  conteneuriser (voir `BOOTSTRAP.md`, impositions et clauses
+  « sans objet »). Dans ces cas, l'absence de `docker/` n'est pas
+  un manquement. Compose
   fonctionnel pour la base de données et les services du projet
   (application si pertinent selon la stack), compose par
   environnement, `.env.dist` aligné sur les variables du

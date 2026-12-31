@@ -51,9 +51,9 @@ seulement les catalogues utiles. Ne rien générer à ce stade.
 
 ## Questions d'initialisation obligatoires
 
-Liste canonique numérotée 1 à 22 : section « Questions
+Liste canonique : section « Questions
 d'initialisation obligatoires » de `BOOTSTRAP.md`, qui fait foi.
-Ne pas la recopier ici ; s'y référer par les numéros. Si le brief
+Ne pas la recopier ici ; s'y référer par le nom de chaque question. Si le brief
 y répond déjà, ne pas reposer la question. S'il est muet, poser
 les questions concernées — regroupées en questions courtes —
 avant de générer, car ce sont des décisions structurantes non
@@ -67,7 +67,7 @@ commande de chargement documentée ; comptes fictifs de dev
 `john@doe.com` (admin), `bob@doe.com` (user), `jane@doe.com`
 (contributrice), mot de passe de dev documenté, jamais en
 production. Projet généré complet : workflow CI/CD GitHub Actions présent,
-`docker/` **obligatoire, jamais absent ni vide** : compose fonctionnel base de données et services (application si pertinent), `.env.dist` aligné, commande de démarrage dans le README, vérification que la base démarre ; pas de question, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée). `.env.dist`, fichier de routage lisible — ou écart explicite signalé pour chaque autre élément absent. Pas de dossier vide
+`docker/` **obligatoire, jamais absent ni vide** : compose fonctionnel base de données et services (application si pertinent), `.env.dist` aligné, commande de démarrage dans le README, vérification que la base démarre ; pas de question, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée), et sans objet pour une bibliothèque, une CLI distribuée ou un statique sans build serveur (voir `BOOTSTRAP.md`, clauses « sans objet »). `.env.dist`, fichier de routage lisible — ou écart explicite signalé pour chaque autre élément absent. Pas de dossier vide
 livré sans explication. **Vérification bloquante avant de
 terminer** : SCSS source présent (`assets/scss/main.scss`), script `build:css` fonctionnel et exécuté, aucun CSS manuscrit dans `public/` (compilé = artefact, `.gitignore` par défaut ; exception petit projet statique décidé à l'initialisation) ; icônes installées — librairie présente dans le
 manifeste front, lockfile généré, build SCSS qui passe, icône de
@@ -102,7 +102,9 @@ explicite d'attendre.
 
 Génération non destructive : jamais d'écrasement sans validation
 explicite, diff montré, rapport créés / préservés / non générés,
-provenance tracée dans `.ai/installed-resources.md`, `.gitignore`
+provenance tracée dans le manifeste unique
+(`.github/agentic-resources.lock.json` avec Copilot,
+`.ai/agentic-resources.lock.json` sinon), `.gitignore`
 de référence avant le premier commit, ajout Git sélectif. Puis
 installation des dépendances, développement complet du périmètre
 demandé, tests exécutés, instructions de démarrage. Ne pas
@@ -124,7 +126,13 @@ réponse, reprendre sans revalider l'ensemble.
   ne transforme pas non plus un plan présenté en point d'arrêt
   quand le brief est complet et le développement demandé.
 - N'invente ni fait, ni date, ni version.
-- Ne publie, ne déploie, ne pousse rien sans validation explicite.
+- Dans l'exécution d'un brief complet, le commit
+  d'initialisation sur `dev`, le push de `dev` et la création
+  des issues GitHub se font sans feu vert séparé (voir
+  `BOOTSTRAP.md`, section « Branches, déploiement, commit
+  initial »). Publication `stage`/`main`, merge `main` et tout
+  déploiement de production restent sur validation explicite
+  du porteur.
 
 ## Corrections bloquantes — structure et complétude (retour de test)
 

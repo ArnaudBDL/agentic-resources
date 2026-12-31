@@ -54,9 +54,14 @@ copies vont du référentiel local vers le projet cible : avant de
 commencer un développement, une génération ou une refonte,
 l'agent s'assure qu'il a bien récupéré **dans le projet** les
 bonnes copies d'instructions et les bons skills, ceux pertinents
-pour ce projet, aux emplacements natifs. Copie manquante ou
-mauvaise : il la récupère ou la corrige depuis le référentiel
-local, puis exécute — sans bloquer ni poser de question.
+pour ce projet, aux emplacements natifs. Copie manquante,
+conforme ou périmée mais non modifiée localement : il la
+récupère ou la corrige automatiquement depuis le référentiel
+local, puis exécute — sans bloquer ni poser de question. Copie
+personnalisée localement : jamais d'écrasement silencieux, la
+correction demande validation (voir
+`policies/non-destructive-generation.md`) ; le reste de
+l'exécution continue sans bloquer.
 L'agent ne vérifie pas l'état du dépôt `agentic-resources` :
 cet état n'est jamais bloquant et aucun contrôle de fraîcheur
 ne s'applique. Seule une impossibilité réelle de récupérer ou
@@ -337,7 +342,7 @@ commande de chargement documentée ; comptes fictifs de dev
 `john@doe.com` (admin), `bob@doe.com` (user), `jane@doe.com`
 (contributrice), mot de passe de dev documenté, jamais en
 production. Projet généré complet : workflow CI/CD GitHub Actions présent,
-`docker/` **obligatoire, jamais absent ni vide** : compose fonctionnel base de données et services (application si pertinent), `.env.dist` aligné, commande de démarrage dans le README, vérification que la base démarre ; pas de question, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée). `.env.dist`, fichier de routage lisible — ou écart explicite signalé pour chaque autre élément absent. Pas de dossier vide
+`docker/` **obligatoire, jamais absent ni vide** : compose fonctionnel base de données et services (application si pertinent), `.env.dist` aligné, commande de démarrage dans le README, vérification que la base démarre ; pas de question, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée), et sans objet pour une bibliothèque, une CLI distribuée ou un statique sans build serveur (clause « sans objet » ci-dessous). `.env.dist`, fichier de routage lisible — ou écart explicite signalé pour chaque autre élément absent. Pas de dossier vide
 livré sans explication. **Vérification bloquante avant de
 terminer** : SCSS source présent (`app/assets/scss/main.scss`), script `build:css` fonctionnel et exécuté, aucun CSS manuscrit dans `app/public/` (compilé = artefact, `.gitignore` par défaut ; exception petit projet statique décidé à l'initialisation) ; icônes installées — librairie présente dans le
 manifeste front, lockfile généré, build SCSS `app/assets/` →
@@ -458,7 +463,9 @@ information doit apparaître ailleurs, on renvoie à sa source.
 - `skills/methodology/framing-interview/` : l'interview de cadrage.
 - `skills/resource-installer/` : installe et adapte les ressources
   sélectionnées aux formats natifs, vérifie, trace la provenance
-  dans `.ai/installed-resources.md`.
+  dans le manifeste unique de provenance
+  (`.github/agentic-resources.lock.json` avec Copilot,
+  `.ai/agentic-resources.lock.json` sinon).
 - `policies/human-in-the-loop.md` fait foi pour les validations
   humaines ; `policies/non-destructive-generation.md` pour le
   non-écrasement.
@@ -513,9 +520,11 @@ profil ; sinon l'initialisation n'est pas terminée.
 9. **Bonnes copies d'instructions et bons skills récupérés dans
    le projet** : ceux pertinents pour ce projet, copiés depuis le
    référentiel local vers le projet généré (`.github/agents/`,
-   `.github/skills/` ou emplacements natifs). Copie manquante ou
-   mauvaise : l'agent la récupère ou la corrige puis exécute,
-   sans bloquer ni poser de question ; l'état du dépôt
+   `.github/skills/` ou emplacements natifs). Copie manquante,
+   conforme ou périmée non modifiée : correction automatique
+   puis exécution, sans bloquer ni poser de question ; copie
+   personnalisée : validation avant tout remplacement, jamais
+   d'écrasement silencieux ; l'état du dépôt
    `agentic-resources` n'est pas vérifié, jamais bloquant.
 10. **Tests découpés par domaine/fonctionnalité**, miroir du code,
     jamais tous en un seul fichier.

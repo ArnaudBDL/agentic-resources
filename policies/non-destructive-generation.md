@@ -88,6 +88,15 @@ avec une personnalisation locale, la synchronisation préserve la
 version locale et demande une décision ; elle ne tranche jamais
 seule.
 
+Précision sur les copies d'instructions et de skills dans le
+projet (auto-évaluation avant exécution, `BOOTSTRAP.md`) : une
+copie manquante, conforme ou périmée mais **non modifiée
+localement** peut être récupérée ou corrigée automatiquement
+depuis le référentiel local, sans validation — ce n'est pas un
+écrasement de travail local. Une copie **personnalisée** relève
+des règles ci-dessus : validation explicite avant remplacement,
+jamais d'écrasement silencieux.
+
 ### 6. Écritures traçables
 
 Les fichiers générés sont écrits de façon à pouvoir être relus,

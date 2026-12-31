@@ -133,13 +133,20 @@ ces modifications dans agentic-resources.
 
 ## 7. Suivi des installations
 
-Maintenir un manifeste des ressources installées.
+Maintenir **un seul** manifeste de provenance des ressources
+installées : c'est la source unique de vérité sur ce qui a été
+copié dans le projet, sa révision source et ses adaptations
+locales. Aucun autre fichier de provenance à côté (voir
+`conventions/general/copilot-projection.md`, point
+« Provenance », qui renvoie ici).
 
-### GitHub Copilot
+### Emplacement selon l'outil IA retenu
 
-Utiliser :
+- **Copilot** : `.github/agentic-resources.lock.json`
+- **Autre IA** : `.ai/agentic-resources.lock.json`
 
-`.github/agentic-resources.lock.json`
+Même nom, même structure, un seul emplacement : celui des
+copies locales du projet.
 
 Structure :
 

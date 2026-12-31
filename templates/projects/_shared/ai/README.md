@@ -7,7 +7,9 @@ endroits natifs (`AGENTS.md`, `.github/instructions/`,
 
 - `context.md` : état courant confirmé / non confirmé.
 - `framing.md` : cadrage 5 temps, arbitrages, questions ouvertes.
-- `installed-resources.md` : provenance des ressources installées.
+- Manifeste de provenance unique : `agentic-resources.lock.json`,
+  dans `.github/` avec Copilot, dans `.ai/` avec une autre IA
+  (définition : `skills/resource-installer/SKILL.md`).
 - `stack.yml` : profil machine (schéma `project-profile`), à la
   racine de `.ai/`, gabarit dans `../stack.yml`.
 

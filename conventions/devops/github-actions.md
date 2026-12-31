@@ -15,8 +15,9 @@ un déclencheur clair et qu'aucun déploiement ne parte par accident.
 
 ## Statut et renvois (défaut maison adaptable)
 
-Le flux décrit ici (`dev` -> `stage` -> `main` -> tag `v*`,
-`stage` = préproduction, tag = production) est le défaut maison
+Le flux décrit ici (`feature/*` -> `dev` -> `stage` -> `main`,
+`stage` = environnement de test, `main` = publication /
+production) est le défaut maison
 adaptable pour un nouveau projet sans modèle de branches établi.
 Si un projet a déjà un modèle réel différent, le modèle du projet
 prime et on adapte : la méthode d'adaptation est le skill
@@ -50,13 +51,22 @@ Le déclencheur fait partie du contrat de déploiement :
 | Cible | Déclencheur | Sens |
 |---|---|---|
 | Intégration | push / pull request | vérifier, ne rien déployer |
-| Préproduction | push sur la branche `stage` | déployer ce qui vient d'être mergé |
-| Production | tag versionné `v*` | déployer une version identifiée |
+| Développement | push sur la branche `dev` | mettre à jour l'environnement dev |
+| Test | push sur la branche `stage` | déployer la copie de la finale à tester |
+| Production | push sur la branche `main` | publier l'application finale |
 
-- La production ne se déploie jamais sur un simple push de branche :
-  le tag versionné est l'acte de release.
-- Le flux de branches associé : `dev` → merge dans `stage` →
-  test en préproduction → merge dans `main` → tag `vX.Y.Z`.
+- La production se déploie au push sur `main` : `main` est la
+  publication, et le merge sur `main` n'a lieu qu'après
+  validation sur `stage` et feu vert du porteur (voir
+  `BOOTSTRAP.md`, section « Branches, déploiement, commit
+  initial »). Le feu vert est en amont, dans le merge, pas dans
+  un geste supplémentaire après.
+- Le tag versionné `vX.Y.Z` est réservé aux releases
+  versionnées (SemVer, changelog) ; il identifie une version,
+  il n'est pas une condition de déploiement.
+- Le flux de branches associé : `feature/<nom>` → merge dans
+  `dev` → merge dans `stage` → validation → merge dans `main`
+  par le porteur → push `main` en production.
 - Aucun déclencheur implicite ou trop large (`on: [push]` sans filtre)
   pour un workflow qui déploie.
 
@@ -85,20 +95,20 @@ Le déclencheur fait partie du contrat de déploiement :
 - Le mécanisme de déploiement suit le skill dédié
   (clone propre, bascule atomique, ancienne version conservée
   jusqu'à validation).
-- Journaliser la version déployée (tag ou commit) dans la sortie.
+- Journaliser la version déployée (commit, et tag de release quand il existe) dans la sortie.
 
 ## Échecs et reprise
 
 - Un workflow en échec laisse l'environnement dans l'état précédent :
   pas de déploiement à moitié appliqué.
 - Ne pas relancer en boucle un déploiement en échec sans avoir
-  compris la cause ; corriger par un nouveau commit ou un nouveau tag.
+  compris la cause ; corriger par un nouveau commit.
 - Toute correction passe par Git : jamais de modification directe
   sur le serveur pour « débloquer » un déploiement.
 
 ## Documentation
 
-- Le flux complet (branches, merges, tag, déclencheurs) est documenté
+- Le flux complet (branches, merges, déclencheurs, tags de release) est documenté
   dans la documentation du projet, pas seulement dans les workflows.
 - Chaque nouveau workflow est ajouté à cette documentation
   dans le même commit.

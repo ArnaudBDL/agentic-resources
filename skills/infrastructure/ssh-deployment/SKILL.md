@@ -1,6 +1,6 @@
 ---
 name: ssh-deployment
-description: déployer une application sur un serveur via SSH avec clone propre, bascule atomique et retour arrière. utiliser pour créer ou adapter un déploiement stage ou production déclenché par une branche ou un tag.
+description: déployer une application sur un serveur via SSH avec clone propre, bascule atomique et retour arrière. utiliser pour créer ou adapter un déploiement stage ou production déclenché par le push de sa branche.
 ---
 
 # SSH Deployment
@@ -28,8 +28,11 @@ suivent `policies/security/secrets-hygiene.md`.
 Selon le projet :
 
 - l'environnement cible (stage, production) et son déclencheur :
-  push sur une branche pour la préproduction, tag versionné `v*`
-  pour la production ;
+  push sur sa branche : `dev` pour l'environnement dev, `stage`
+  pour l'environnement de test, `main` pour la production
+  (merge sur `main` par le porteur après validation sur `stage`
+  et feu vert ; le tag versionné identifie une release, il ne
+  conditionne pas le déploiement) ;
 - l'hôte, l'utilisateur et la clé SSH, fournis par les secrets
   de la plateforme CI/CD, jamais en clair dans le dépôt ;
 - le chemin de déploiement sur le serveur, organisé par projet
@@ -44,7 +47,7 @@ Selon le projet :
 ### 1. Identifier exactement la version déployée
 
 - Déployer un commit identifié : branche nommée pour la préproduction,
-  tag versionné pour la production.
+  push sur `main` pour la production.
 - Ne jamais déployer un état local non commité ni une branche
   « au hasard » : le serveur doit pouvoir dire quelle version tourne.
 - Journaliser la version déployée (tag ou commit) dans la sortie

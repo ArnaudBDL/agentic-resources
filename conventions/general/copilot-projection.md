@@ -80,11 +80,13 @@ documentation VS Code « Agent Skills », « Agent Skills reference »,
    n'est pas attendre une validation : brief complet + demande de
    développer = présentation brève puis exécution enchaînée
    (installation, génération, développement, tests).
-9. **Provenance.** Le projet conserve la trace de ce qui a été
-   installé (ressource, version ou commit de la bibliothèque, date,
-   adaptations locales) dans `.ai/` — par exemple
-   `.ai/installed-resources.md`. Hors de `.github/`, qui appartient
-   à la plateforme.
+9. **Provenance.** Une seule source de vérité : le manifeste de
+   provenance des ressources installées, défini par
+   `skills/resource-installer/SKILL.md` (section « Suivi des
+   installations »). Il est placé selon l'outil IA retenu :
+   `.github/agentic-resources.lock.json` avec Copilot,
+   `.ai/agentic-resources.lock.json` avec une autre IA. Aucun
+   second fichier de provenance à côté.
 
 ## Point d'entrée : projet vierge ou existant
 
@@ -124,19 +126,22 @@ agents, skills et instructions retenus — ceux pertinents pour ce
 projet — sont **copiés dans le projet généré**, aux emplacements
 natifs (`.github/agents/`, `.github/skills/` ou emplacements
 natifs de l'assistant visé), adaptés au projet, provenance
-tracée dans `.ai/`. Avant d'exécuter, l'agent s'assure qu'il a
-bien récupéré les bonnes copies ; copie manquante ou mauvaise :
-il la récupère ou la corrige, puis exécute, sans bloquer ni
-poser de question. L'état du dépôt `agentic-resources` n'est
+tracée dans le manifeste unique (voir point 9 ci-dessus). Avant d'exécuter, l'agent s'assure qu'il a
+bien récupéré les bonnes copies ; copie manquante, conforme ou
+périmée non modifiée : il la récupère ou la corrige
+automatiquement, puis exécute, sans bloquer ni poser de
+question ; copie personnalisée : validation avant remplacement,
+jamais d'écrasement silencieux (voir
+`policies/non-destructive-generation.md`). L'état du dépôt `agentic-resources` n'est
 pas vérifié, jamais bloquant, sans contrôle de fraîcheur ;
 seule une impossibilité réelle de récupérer/corriger une copie
 pertinente est documentée. Même exigence : `.github/workflows/`
 CI/CD présent dès la génération, jamais absent.
 
-## Outil IA du projet : Copilot ou autre IA (question 17)
+## Outil IA du projet : Copilot ou autre IA (question « Outil IA »)
 
 L'outil IA se demande à l'initialisation (`BOOTSTRAP.md`,
-question 17) ; la réponse décide de l'emplacement des copies
+question « Outil IA ») ; la réponse décide de l'emplacement des copies
 locales :
 
 - **Copilot** : agents, skills et instructions dans `.github/`
@@ -150,8 +155,11 @@ locales :
   GitHub Actions, quel que soit l'outil IA.
 
 Ne jamais dupliquer les mêmes copies dans `.github/` et `.ai/` :
-un seul emplacement, celui de l'outil retenu, provenance tracée
-dans `.ai/installed-resources.md`.
+un seul emplacement, celui de l'outil retenu, et un seul
+manifeste de provenance, au même emplacement que les copies :
+`.github/agentic-resources.lock.json` avec Copilot,
+`.ai/agentic-resources.lock.json` sinon (définition :
+`skills/resource-installer/SKILL.md`).
 
 ## Gabarit Copilot : renvoi, pas de copie
 
