@@ -1055,6 +1055,10 @@ resources:
       (catalogue, stock, suppliers/dropshipping, checkout,
       payment, orders, invoicing, delivery, transactional emails,
       e-commerce admin) per the e-commerce convention.
+      Aligned on the recent rules: CI projected to root,
+      Bootstrap SCSS theme/cookie/language components,
+      app/.env.dist split, FR/EN by domain, error pages,
+      checklist 144-165 and BOOTSTRAP 1-22 (draft).
     path: templates/projects/web-application/react-vite/README.md
     tags:
       - starter

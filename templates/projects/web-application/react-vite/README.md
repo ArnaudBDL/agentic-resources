@@ -35,7 +35,7 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
 - Layouts : header, top bar, sidebar, footer, breadcrumb, menu mobile offcanvas, barre de navigation basse, drawer, loader — pièces autonomes du layout, jamais dans une feature.
 - Navigation mobile : responsive obligatoire ; menu offcanvas par défaut (tiroir latéral, Échap et clic extérieur ferment, focus piégé puis rendu au bouton, défilement du fond bloqué) et, selon l'application, barre de navigation basse (actions principales au pouce, safe-area, contenu réservé via has-bottom-nav). Choix à l'initialisation ou selon le type d'application ; les deux peuvent coexister (barre = principal, offcanvas = reste) ; retirer la barre basse si offcanvas seul. Déclinaison : app/src/layouts/{Header,OffcanvasMenu,BottomNav}.tsx, navigation déclarée une fois dans layouts/navigation.ts, état dans App.tsx, styles dans src/styles/main.scss.
 - Icônes : question à l'initialisation si le brief est muet, Tabler Icons en principale par défaut (Remix Icon — licence propre depuis v4.9, usage logo interdit, ≤ 4.8 Apache 2.0 —, Lucide, Phosphor en alternatives selon le style) ; une seule bibliothèque principale, SVG plutôt que police, tree-shaking par imports ciblés par icône (`import { IconHome } from '@tabler/icons-react'`), décorative `aria-hidden`, libellé sur le contrôle, jetons SCSS $icon-*, outline inactif / filled actif, jamais d'icône seule sans texte ni aria-label (convention librairie d'icônes). Déclinaison : dépendance `@tabler/icons-react` en placeholder "<version>" dans package.json.
-- Principes de code : SOLID et DRY sans dogme (règle de trois, source unique de vérité), bonnes pratiques SCSS (convention principes de code). SCSS source obligatoire dans `assets/scss/` (point d'entrée `assets/scss/main.scss`), compilé vers `public/css/` (ou le répertoire servi de la stack) par `build:css` exécuté ; jamais de CSS écrit à la main dans `public/` — le compilé est un artefact, `.gitignore` par défaut, commité avec en-tête « généré, ne pas éditer » seulement si hébergement sans build (décision tracée) ; exception petit projet statique décidé à l'initialisation.
+- Principes de code : SOLID et DRY sans dogme (règle de trois, source unique de vérité), bonnes pratiques SCSS (convention principes de code). SCSS source obligatoire (exception framework React/Vite) dans `app/src/styles/main.scss` + partials, compilé par Vite vers le répertoire servi ; jamais de CSS écrit à la main dans le servi — le compilé est un artefact, `.gitignore` par défaut, commité avec en-tête « généré, ne pas éditer » seulement si hébergement sans build (décision tracée) ; exception petit projet statique décidé à l'initialisation.
 - Composants partagés : modal, toast, alerte, accordéon, carousel — dans shared/, réutilisés tels quels par toutes les features.
 - Une feature ne redéfinit ni un layout ni un composant partagé ; elle compose.
 - Chaque composant a une responsabilité, un fichier principal, ses styles SCSS associés.
@@ -70,11 +70,78 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
   (lint, tests, build) créé avec le projet ; exception seulement si le
   brief tranche explicitement contre la CI (décision tracée).
 
-- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : composant `shared/components/head/` paramétré par route (title, description, canonical, OpenGraph, Twitter Card, JSON-LD) via le gestionnaire de head retenu à l'interview, valeurs par défaut du site en un seul endroit ; **attention** : SPA seule = contenu absent du HTML servi, donc prérendu ou SSR des pages publiques dès qu'il y a un enjeu SEO/GEO (décision tracée sinon) ; `sitemap.xml` **généré au build** depuis les routes publiques, `robots.txt` à la racine servie. Convention : `conventions/general/seo-geo.md`.
+- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot autorisés, **robots d'entraînement refusés par défaut**, réversible ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : composant `shared/components/head/` paramétré par route (title, description, canonical, OpenGraph, Twitter Card, JSON-LD) via le gestionnaire de head retenu à l'interview, valeurs par défaut du site en un seul endroit ; **attention** : SPA seule = contenu absent du HTML servi, donc prérendu ou SSR des pages publiques dès qu'il y a un enjeu SEO/GEO (décision tracée sinon) ; `sitemap.xml` **généré au build** depuis les routes publiques, `robots.txt` à la racine servie. Convention : `conventions/general/seo-geo.md`.
 
-- **Admin et manager** : Admin et manager : un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; question à l'initialisation si le brief est muet, défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur (convention `conventions/general/admin-manager.md`).
+- **Admin et manager** : **Admin = administration globale, accès complet ; manager = accès métier limité.** Un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; **question regroupée obligatoire si le brief est muet** (BOOTSTRAP 6), défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur (convention `conventions/general/admin-manager.md`).
 - **Docker obligatoire** : Docker obligatoire dès la génération : `docker/` à la racine, jamais absent ni vide, compose fonctionnel pour la base de données et les services du projet (et l'application si pertinent selon la stack), `.env.dist` aligné, commande de démarrage documentée dans le README du projet généré, vérification que la base démarre ; pas de question d'initialisation, défaut présent, exception seulement si le brief tranche explicitement contre Docker (décision tracée).
 - **E-commerce (si le projet est un e-commerce)** : question à l'initialisation si le brief est muet ; si oui, cadrage stock propre ou dropshipping, fournisseurs/API fournisseur, prestataire de paiement, livraison, TVA/pays, puis socle complet (catalogue/variantes/prix TTC/promotions, stocks et réservations, panier, checkout, paiement 3D Secure sans carte stockée, commandes, facturation et avoirs, retours et rétractation UE, comptes clients, e-mails transactionnels avec mémo anti-phishing, admin e-commerce, recherche/filtres, avis réels, SEO produit et catalogues Meta/TikTok/Google Merchant, CGV/RGPD, fraude de base, métriques). Déclinaison : features catalogue / panier / checkout / compte séparées, admin e-commerce distincte, prix et totaux recalculés par l'API, le front affiche seulement. Convention : `conventions/general/ecommerce.md`.
+
+- **Bootstrap SCSS, thème, consentement** : Bootstrap SCSS par
+  défaut (Tailwind option déclarée, jamais les deux), import
+  `app/src/styles/main.scss` surcharges avant import ;
+  sélecteur dark/light/système header
+  (`app/src/shared/components/ThemeSelector.tsx`, défaut
+  système, `data-bs-theme`) ; cookie consent par défaut
+  (`CookieConsent.tsx`, aucun pixel avant accord) ; sélecteur
+  de langue FR/EN header. Conventions frontend-experience,
+  scss-architecture, seo-geo.
+- **CI/env/structure** : `.github/workflows/ci.yml` projetée à
+  la racine (feature → dev → stage → main) ; `.env.dist`
+  projeté en `app/.env.dist` séparé de `docker/.env.dist`
+  (valeurs Vite non secrètes seulement) ; compose `.yml`
+  uniquement ; `layouts/` pluriel ; `public/` plat
+  (css/scripts/images/font/audio/video si nécessaire) ;
+  config déclarative typée, routes domaine.action.
+- **i18n/erreurs/données** : `translations/<domaine>.fr.yml` /
+  `.en.yml` ; pages erreurs 401/403/404/405/500 (+CSRF si
+  cookie) `app/src/pages/errors/` ; migrations/fixtures/seeds
+  au backend (`app/database/` par domaine), sans objet si
+  front seul tracé. SEO : prerender/SSR pages publiques ou
+  décision tracée, sitemap/robots générés au build.
+
+## Socle front / back / sécurité — checklist du starter
+
+Prose et points de contrôle seulement : squelette draft, chaque
+fonction se construit au projet. Détail dans les conventions,
+jamais recopié : `conventions/general/frontend-experience.md`,
+`conventions/general/backend-services.md`,
+`conventions/general/security.md`,
+`conventions/identity/authentication.md`,
+`conventions/general/multilingual-application.md`.
+
+- [ ] **Questions d'initialisation 1 à 22** si brief muet, ordre
+  canonique `BOOTSTRAP.md` (dont admin global/manager limité
+  question regroupée, recherche, notifications, PWA, protection
+  des données, passkeys) — référencées, jamais recopiées.
+- [ ] **Langue** FR/EN sélecteur header, URL préfixée, choix
+  mémorisé, `hreflang` ; **recherche** question 18
+  (autocomplétion, plein texte base d'abord).
+- [ ] **Listes** pagination/filtres/tri dans l'URL ; états
+  chargement/vide/erreur.
+- [ ] **Upload** validation serveur, stockage isolé, miniatures/
+  variantes, `srcset`.
+- [ ] **Notifications** question 19, **PWA** question 20 :
+  seulement si retenues.
+- [ ] **Accessibilité** socle : contrastes deux thèmes, focus,
+  labels/`aria-*`, cibles tactiles, `prefers-reduced-motion`.
+- [ ] **Comptes** : login e-mail unique, champs un à un,
+  indicateur de force, 2FA TOTP, Google/Apple d'office sans
+  doublon silencieux, passkeys question 22, mémo anti-phishing
+  dans les e-mails, mot de passe compromis k-anonymat, Argon2id
+  là où la stack le permet (écart tracé sinon).
+- [ ] **Données personnelles** question 21, défaut oui si
+  comptes : chiffrement champ par champ clé hors base, index
+  aveugle HMAC e-mail, minimisation.
+- [ ] **Back** : file de tâches/cron, journal d'audit,
+  sauvegardes chiffrées hors serveur testées, PDF à la volée
+  données figées, API versionnée/webhooks signés si demandés
+  (question 4), plein texte base d'abord.
+- [ ] **Sécurité** : en-têtes, sessions durcies, CSRF/nonces,
+  rate limit/anti-bot auth, tests IDOR/capacités, CI audit +
+  scan secrets, SPF/DKIM/DMARC si e-mails, `security.txt` +
+  procédure d'incident.
+- [ ] **Inventaire front/back** validé une à une, revue
+  d'interface après la technique, maquette inventoriée.
 
 ## Décisions à trancher à l'interview
 - Navigation mobile : offcanvas seul (défaut), barre basse seule, ou les deux, selon le type d'application ?
