@@ -62,6 +62,50 @@ docs/     documentation légère : aide-mémoire des commandes, décisions MADR
   (lint, tests, build) créé avec le projet ; exception seulement si le
   brief tranche explicitement contre la CI (décision tracée).
 
+
+## Socle front / back / sécurité — checklist du starter
+
+Prose et points de contrôle seulement, squelette draft. Détail
+dans les conventions, jamais recopié :
+`conventions/general/frontend-experience.md`,
+`conventions/general/backend-services.md`,
+`conventions/general/security.md`,
+`conventions/identity/authentication.md`,
+`conventions/general/multilingual-application.md`. Clause
+« sans objet » selon le type de projet (BOOTSTRAP).
+
+- [ ] **Questions d'initialisation 1 à 22** si brief muet, ordre
+  canonique `BOOTSTRAP.md` (dont admin global/manager limité en
+  question regroupée si comptes/back-office, recherche,
+  notifications, PWA, protection des données, passkeys) —
+  référencées, jamais recopiées.
+- [ ] **CI** `.github/workflows/ci.yml` projetée à la racine
+  (feature → `dev` → `stage` → `main`, install reproductible,
+  lint/vet, tests par domaine, audit, scan secrets à brancher,
+  publication sur feu vert humain) ; compose `.yml` uniquement
+  si service Docker ; `layouts/` pluriel et `public/` plat
+  seulement si interface servie.
+
+- [ ] **Sans objet worker** : interface, Bootstrap/thème/cookie,
+  SEO/GEO, PWA, sélecteur de langue, admin/manager (portés par
+  l'application qui émet les tâches) ; messages/logs FR/EN si
+  exposés à l'utilisateur.
+- [ ] **Service** : `app/.env.dist` séparé de `docker/.env.dist`,
+  compose `.yml` uniquement, config déclarative, migrations/
+  fixtures/seeds `app/database/` par domaine si base propre.
+- [ ] **Tâches** : file durable, idempotence, reprises bornées
+  avec backoff, dead-letter, cron applicatif documenté, arrêt
+  propre, journal d'audit des actions sensibles, notifications
+  et PDF figés générés ici si le projet les demande.
+- [ ] **Données** : protection question 21 si personnelles
+  (chiffrement champ par champ, minimisation, secrets Argon2id),
+  sauvegardes chiffrées hors serveur testées, uploads traités
+  en stockage isolé avec miniatures/variantes.
+- [ ] **Sécurité** : aucun secret dans les payloads journalisés,
+  rate limit des dépendances externes, webhooks entrants
+  signés vérifiés, CI audit + scan secrets, SPF/DKIM/DMARC si
+  e-mails émis, procédure d'incident.
+
 ## Décisions à trancher à l'interview
 - File retenue et garanties de livraison
 - Idempotence et clé par tâche
