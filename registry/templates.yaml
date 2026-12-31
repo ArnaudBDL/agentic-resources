@@ -536,6 +536,10 @@ resources:
       listening server, error and validation middlewares, .env.dist
       without values and npm scripts; dependency versions are chosen
       at the initialization interview.
+      Aligned on the recent rules (CI projected to root,
+      front/back/security checklist 144-165 adapted to this
+      project type, BOOTSTRAP questions 1-22 referenced,
+      prose only, draft skeleton).
     path: templates/projects/rest-api/expressjs/README.md
     tags:
       - template
