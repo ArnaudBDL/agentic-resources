@@ -869,6 +869,10 @@ resources:
       first, with explicit subcommands, documented exit codes and injectable
       input/output for testing. Draft, untested, versions are placeholders
       chosen at the framing interview.
+      Aligned on the recent rules (CI projected to root,
+      front/back/security checklist 144-165 adapted to this
+      project type, BOOTSTRAP questions 1-22 referenced,
+      prose only, draft skeleton).
     path: templates/projects/cli-application/go/README.md
     tags:
       - go
