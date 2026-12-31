@@ -12,13 +12,15 @@ agentic-resources, dont le clone local se trouve à :
 
 ## D'abord, regarder
 
-0. Vérifier automatiquement les copies locales utilisées (clone
-   local de la bibliothèque et projet cible) : branche et tête,
-   retard/avance sur le distant, modifications locales non
-   commitées, fichiers non suivis. Synchroniser sans risque ou
-   signaler l'écart avant d'écrire ; jamais de travail sur une
-   copie périmée en silence. Écart bloquant : arrêt documenté et
-   question courte.
+0. S'assurer automatiquement d'avoir bien récupéré dans le
+   projet les bonnes copies d'instructions et les bons skills,
+   ceux pertinents pour ce projet (copies du référentiel local
+   vers le projet cible). Copie manquante ou mauvaise : la
+   récupérer ou la corriger, puis exécuter, sans bloquer ni
+   poser de question. L'état du dépôt de la bibliothèque n'est
+   pas vérifié, jamais bloquant, sans contrôle de fraîcheur ;
+   seule une impossibilité réelle de récupérer/corriger est
+   documentée.
 1. Examiner le dossier ouvert : vierge, ou déjà des fichiers ?
 2. Lire dans la bibliothèque, et seulement cela d'abord :
    `BOOTSTRAP.md`, `registry/index.yaml`, puis les catalogues des

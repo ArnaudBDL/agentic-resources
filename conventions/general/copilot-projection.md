@@ -117,13 +117,18 @@ pré-équipé.
 - Les décisions : `docs/adr/NNNN-titre.md` au format MADR.
 - Les secrets : jamais, dans aucun fichier projeté.
 
-## Copie locale obligatoire, vérification bloquante (complément)
+## Copies dans le projet : auto-évaluation avant exécution (complément)
 
-Les agents et skills Copilot retenus sont **copiés en local dans
-le projet généré**, aux emplacements natifs (`.github/agents/`,
-`.github/skills/` ou emplacements natifs de l'assistant visé),
-adaptés au projet, provenance tracée dans `.ai/`. Une simple
-référence à la bibliothèque, ou des agents/skills absents du
-projet généré, est un **défaut bloquant** à la vérification.
-Même exigence : `.github/workflows/` CI/CD présent dès la
-génération, jamais absent.
+Les copies vont du référentiel local vers le projet cible. Les
+agents, skills et instructions retenus — ceux pertinents pour ce
+projet — sont **copiés dans le projet généré**, aux emplacements
+natifs (`.github/agents/`, `.github/skills/` ou emplacements
+natifs de l'assistant visé), adaptés au projet, provenance
+tracée dans `.ai/`. Avant d'exécuter, l'agent s'assure qu'il a
+bien récupéré les bonnes copies ; copie manquante ou mauvaise :
+il la récupère ou la corrige, puis exécute, sans bloquer ni
+poser de question. L'état du dépôt `agentic-resources` n'est
+pas vérifié, jamais bloquant, sans contrôle de fraîcheur ;
+seule une impossibilité réelle de récupérer/corriger une copie
+pertinente est documentée. Même exigence : `.github/workflows/`
+CI/CD présent dès la génération, jamais absent.

@@ -68,16 +68,17 @@ N'annoncer une famille que si elle contient au moins une ressource.
   si le brief est muet et qu'un doute réel existe. `.ai/` = dossier de travail de l'agent ; ce que Copilot
   charge vit aux endroits natifs (`AGENTS.md` court, instructions
   scopées `applyTo`, skills/agents natifs).
-- Vérification des copies locales : avant un développement, une
-  génération ou une refonte, l'agent vérifie automatiquement les
-  copies locales utilisées (clone local d'`agentic-resources` et
-  projet cible) : branche et tête, retard/avance sur le distant,
-  modifications locales non commitées, fichiers non suivis. Il
-  synchronise sans risque ou signale l'écart avant d'écrire ;
-  jamais de travail sur une copie périmée en silence. Écart
-  bloquant (conflit, modifications locales incompatibles) : arrêt
-  documenté et question. Copie périmée non signalée = bloquant à
-  la checklist (`policies/human-in-the-loop.md`).
+- Auto-évaluation des copies dans le projet : les copies vont du
+  référentiel local vers le projet cible. Avant un développement,
+  une génération ou une refonte, l'agent s'assure automatiquement
+  qu'il a bien récupéré dans le projet les bonnes copies
+  d'instructions et les bons skills, ceux pertinents pour ce
+  projet. Copie manquante ou mauvaise : il la récupère ou la
+  corrige, puis exécute, sans bloquer ni poser de question.
+  L'état du dépôt `agentic-resources` n'est pas vérifié, jamais
+  bloquant, sans contrôle de fraîcheur ; seule une impossibilité
+  réelle de récupérer/corriger est documentée
+  (`policies/human-in-the-loop.md`).
 - Génération non destructive : jamais d'écrasement sans validation
   explicite, plan et diff présentés avant application, rapport
   créés / préservés / non générés.

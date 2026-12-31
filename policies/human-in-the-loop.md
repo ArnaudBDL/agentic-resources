@@ -32,26 +32,21 @@ Les agents doivent :
 Une confirmation humaine ne permet pas de contourner une restriction
 de l'environnement ou une policy obligatoire.
 
-## Vérification des copies locales avant développement ou refonte
+## Auto-évaluation des copies dans le projet avant exécution
 
+Les copies vont du référentiel local vers le projet cible.
 Avant de commencer un développement, une génération ou une
-refonte, l'agent vérifie **automatiquement** — sans attendre
-qu'on le lui demande — l'état des copies locales qu'il va
-utiliser : le clone local du référentiel `agentic-resources` et
-le projet cible, quand ils existent. Pour chacune : branche
-courante et tête (commit), retard ou avance par rapport au
-distant, modifications locales non commitées, fichiers non
-suivis. Il synchronise ce qui peut l'être sans risque (récupérer
-le distant, mettre à jour une copie propre) ou signale l'écart
-avant d'écrire. **Jamais de travail sur une copie périmée en
-silence.** Si l'écart est bloquant — conflit, modifications
-locales incompatibles avec la tâche, divergence qui exige un
-choix humain — c'est un cas de blocage légitime : arrêt
-documenté (constat copie par copie) et question courte, avant
-toute écriture ; après la réponse, reprise sans revalider
-l'ensemble. Le résultat de la vérification se dit dans le compte
-rendu. Une copie périmée non signalée est un défaut bloquant à
-la checklist.
+refonte, l'agent s'assure **automatiquement** — sans attendre
+qu'on le lui demande — qu'il a bien récupéré dans le projet les
+bonnes copies d'instructions et les bons skills, ceux
+pertinents pour ce projet, aux emplacements natifs. Copie
+manquante ou mauvaise : il la récupère ou la corrige depuis le
+référentiel local, puis exécute, sans bloquer ni poser de
+question. L'agent ne vérifie pas l'état du dépôt
+`agentic-resources` : cet état n'est jamais bloquant et aucun
+contrôle de fraîcheur ne s'applique. Seule une impossibilité
+réelle de récupérer ou corriger une copie pertinente est
+documentée, et alors seulement signalée.
 
 ## Brief complet et demande d'exécution
 
@@ -85,11 +80,11 @@ L'agent ne bloque et ne demande une validation que si :
   publication, déploiement) ;
 - elle écraserait ou supprimerait de l'existant ;
 - elle exige un secret ou un paiement réel ;
-- une copie locale à utiliser (clone `agentic-resources`, projet
-  cible) est périmée ou divergente de façon bloquante (conflit,
-  modifications locales incompatibles) — vérification automatique
-  avant développement ou refonte, jamais de travail en silence
-  sur une copie périmée (voir section ci-dessus).
+- une copie d'instructions ou un skill pertinent pour le projet
+  est réellement impossible à récupérer ou corriger depuis le
+  référentiel local — impossibilité documentée ; sinon
+  récupération/correction puis exécution, sans question (voir
+  section ci-dessus).
 
 Dans ces cas : question courte et ciblée, puis reprise de
 l'exécution dès la réponse, sans revalider l'ensemble du plan. Un

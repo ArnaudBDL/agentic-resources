@@ -47,26 +47,21 @@ tout ce qui crée sans écraser, validation seulement pour écraser,
 supprimer ou trancher un conflit, rapport créés / préservés / non
 générés.
 
-## Vérification des copies locales avant développement ou refonte
+## Auto-évaluation des copies dans le projet avant exécution
 
-Règle imposée, automatique, sans attendre qu'on la demande : avant
-de commencer un développement, une génération ou une refonte,
-l'agent vérifie l'état des copies locales qu'il va utiliser — le
-clone local du référentiel `agentic-resources` et le projet cible
-(quand ils existent) : branche courante et tête (commit), retard
-ou avance par rapport au distant, modifications locales non
-commitées, fichiers non suivis. Il synchronise ce qui peut l'être
-sans risque (récupérer le distant, se mettre à jour quand la copie
-est propre) ou signale l'écart avant d'écrire. **Jamais de travail
-sur une copie périmée en silence** : ni règles lues dans un clone
-de bibliothèque en retard, ni code développé sur un projet cible
-qui a bougé ailleurs. Si l'écart est bloquant — conflit,
-modifications locales incompatibles avec la tâche, divergence non
-résoluble sans choix humain — arrêt documenté (ce qui a été
-constaté, copie par copie) et question courte avant toute
-écriture. La vérification et son résultat (copies à jour, ou écart
-synchronisé / signalé) se disent dans le compte rendu ; une copie
-périmée non signalée est un défaut bloquant (checklist-verifier).
+Règle imposée, automatique, sans attendre qu'on la demande. Les
+copies vont du référentiel local vers le projet cible : avant de
+commencer un développement, une génération ou une refonte,
+l'agent s'assure qu'il a bien récupéré **dans le projet** les
+bonnes copies d'instructions et les bons skills, ceux pertinents
+pour ce projet, aux emplacements natifs. Copie manquante ou
+mauvaise : il la récupère ou la corrige depuis le référentiel
+local, puis exécute — sans bloquer ni poser de question.
+L'agent ne vérifie pas l'état du dépôt `agentic-resources` :
+cet état n'est jamais bloquant et aucun contrôle de fraîcheur
+ne s'applique. Seule une impossibilité réelle de récupérer ou
+corriger une copie pertinente est documentée, et alors
+seulement signalée.
 
 ## Règle d'exécution
 

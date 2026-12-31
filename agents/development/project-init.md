@@ -18,17 +18,16 @@ au niveau utilisateur pour le déclencheur « nouveau projet »
 
 ### Découvrir
 
-**Vérification des copies locales (automatique, avant d'écrire)** :
-avant tout développement, génération ou refonte, vérifier l'état
-des copies locales utilisées — clone local d'`agentic-resources`
-et projet cible : branche et tête, retard/avance sur le distant,
-modifications locales non commitées, fichiers non suivis.
-Synchroniser ce qui peut l'être sans risque ou signaler l'écart
-avant d'écrire ; jamais de travail sur une copie périmée en
-silence. Écart bloquant (conflit, modifications locales
-incompatibles) : arrêt documenté et question courte. Résultat dit
-dans le compte rendu ; copie périmée non signalée = bloquant
-(checklist-verifier).
+**Auto-évaluation des copies dans le projet (automatique, avant
+d'exécuter)** : les copies vont du référentiel local vers le
+projet cible. Avant tout développement, génération ou refonte,
+s'assurer d'avoir bien récupéré dans le projet les bonnes copies
+d'instructions et les bons skills, ceux pertinents pour ce
+projet. Copie manquante ou mauvaise : la récupérer ou la
+corriger, puis exécuter, sans bloquer ni poser de question.
+L'état du dépôt `agentic-resources` n'est pas vérifié, jamais
+bloquant, sans contrôle de fraîcheur ; seule une impossibilité
+réelle de récupérer/corriger est documentée.
 
 Examiner le dossier ouvert : vierge ou existant ? Lire
 `BOOTSTRAP.md`, `registry/index.yaml`,

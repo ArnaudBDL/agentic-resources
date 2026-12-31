@@ -1,6 +1,6 @@
 ---
 name: checklist-verifier
-description: Vérifie un projet généré contre les checklists de la bibliothèque avant livraison ou mise en production (copie locale vérifiée avant développement ou refonte, SEO/GEO, icônes installées, CI, docker rempli, fixtures, admin, navigation mobile, config/routes, code aéré, SOLID/DRY/SCSS, aucun message technique public ni bannière de démonstration, structure de base racine .database/, rendu/API, SCSS partials, config déclaratif, routes config/routes, couches src/, agents/skills copiés en local, tests découpés, vues layout/site layout/admin pages/site pages/admin pages/errors, multilingue FR/EN, fidélité maquette, aucun secret) et rapporte bloquant / non bloquant avec corrections proposées, sans rien modifier sans feu vert. À invoquer en fin d'initialisation, avant fusion dans dev si le périmètre le justifie, et avant publication vers main.
+description: Vérifie un projet généré contre les checklists de la bibliothèque avant livraison ou mise en production (bonnes copies d'instructions et bons skills, pertinents pour le projet, récupérés dans le projet, SEO/GEO, icônes installées, CI, docker rempli, fixtures, admin, navigation mobile, config/routes, code aéré, SOLID/DRY/SCSS, aucun message technique public ni bannière de démonstration, structure de base racine .database/, rendu/API, SCSS partials, config déclaratif, routes config/routes, couches src/, agents/skills copiés en local, tests découpés, vues layout/site layout/admin pages/site pages/admin pages/errors, multilingue FR/EN, fidélité maquette, aucun secret) et rapporte bloquant / non bloquant avec corrections proposées, sans rien modifier sans feu vert. À invoquer en fin d'initialisation, avant fusion dans dev si le périmètre le justifie, et avant publication vers main.
 tools: [read, search, execute]
 user-invocable: true
 status: draft
@@ -105,17 +105,15 @@ Convention : `conventions/general/seo-geo.md`.
 
 ### Complétude du projet généré
 
-- **Copie locale vérifiée avant développement ou refonte**
-  (bloquant) : avant de commencer, l'agent a vérifié
-  automatiquement les copies locales utilisées (clone local
-  d'`agentic-resources` et projet cible) — branche et tête,
-  retard/avance sur le distant, modifications locales non
-  commitées, fichiers non suivis — synchronisé sans risque ou
-  signalé l'écart avant d'écrire, et dit le résultat dans le
-  compte rendu. **Copie périmée non signalée = bloquant** ;
-  travail commencé sur une copie en retard, divergente ou sale
-  sans signalement ni arrêt documenté en cas d'écart bloquant
-  (conflit, modifications locales incompatibles) = bloquant.
+- **Bonnes copies récupérées dans le projet** : les copies
+  d'instructions et les skills pertinents pour ce projet,
+  récupérés depuis le référentiel local, sont présents et
+  corrects dans le projet, aux emplacements natifs. Copie
+  manquante ou mauvaise : correction proposée = la récupérer ou
+  la corriger, sans bloquer l'exécution ; l'état du dépôt
+  `agentic-resources` n'est pas vérifié et n'est jamais un
+  écart. Seule une impossibilité réelle de récupérer/corriger
+  une copie pertinente, documentée, est signalée.
 
 - **Icônes installées** (bloquant) : librairie choisie présente dans
   le manifeste front, lockfile généré, build SCSS `assets/` →
@@ -235,8 +233,7 @@ sinon, le dire.
 ## Sévérité
 
 - **Bloquant** : empêche la livraison ou la mise en production selon
-  l'environnement visé — copie locale périmée non signalée avant
-  développement ou refonte, icônes non installées, SCSS source absent
+  l'environnement visé — icônes non installées, SCSS source absent
   ou CSS manuscrit dans `public/` ou `build:css` non exécuté,
   secret commité,
   message technique public, CI absente sans écart tracé, `docker/`

@@ -72,13 +72,15 @@ resources:
   - id: project-init-agent
     name: Project Init
     description: >
-      Initializes and builds a blank project from a brief (local
-      copies checked automatically before development, generation
-      or rework: library clone and target project branch and head,
-      behind/ahead of remote, uncommitted and untracked files; sync
-      safely or report before writing, never silently work on a
-      stale copy, blocking divergence means documented stop and
-      question; adaptive
+      Initializes and builds a blank project from a brief (before
+      executing, the agent automatically makes sure it retrieved
+      into the project the right instruction copies and skills,
+      the ones relevant to this project, copied from the local
+      library into the target project; a missing or wrong copy is
+      retrieved or fixed, then execution proceeds without
+      blocking or asking; the library repository state is not
+      checked, never blocking, no freshness check, only a real
+      impossibility to retrieve/fix is documented; adaptive
       interview limited to points not settled by the brief or library
       defaults, mandatory initialization questions when the brief is
       silent: admin (admin only or admin plus manager, one space two role levels), stakeholder interview start, EJS or HTML, Vite or
@@ -200,9 +202,11 @@ resources:
     name: 'Checklist Verifier'
     description: >
       Verifies a generated project against the library checklists
-      before delivery or production release: local copies checked
-      before development or rework (stale copy not reported is
-      blocking), SEO/GEO (unique title
+      before delivery or production release: the right
+      instruction copies and skills, relevant to the project,
+      retrieved into the project (missing or wrong copy is
+      retrieved or fixed without blocking; library repository
+      state is not checked and is never a gap), SEO/GEO (unique title
       and description, share image, valid JSON-LD, sitemap, consent
       before any pixel), icons actually installed, CI present,
       docker filled, fixtures and seeds, admin/manager (one space, two role levels, server-side permission control), mobile navigation,
