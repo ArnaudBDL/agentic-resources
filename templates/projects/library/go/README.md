@@ -62,6 +62,47 @@ go vet ./...
   (lint, tests, build) créé avec le projet ; exception seulement si le
   brief tranche explicitement contre la CI (décision tracée).
 
+
+## Socle front / back / sécurité — checklist du starter
+
+Prose et points de contrôle seulement, squelette draft. Détail
+dans les conventions, jamais recopié :
+`conventions/general/frontend-experience.md`,
+`conventions/general/backend-services.md`,
+`conventions/general/security.md`,
+`conventions/identity/authentication.md`,
+`conventions/general/multilingual-application.md`. Clause
+« sans objet » selon le type de projet (BOOTSTRAP).
+
+- [ ] **Questions d'initialisation 1 à 22** si brief muet, ordre
+  canonique `BOOTSTRAP.md` (dont admin global/manager limité en
+  question regroupée si comptes/back-office, recherche,
+  notifications, PWA, protection des données, passkeys) —
+  référencées, jamais recopiées.
+- [ ] **CI** `.github/workflows/ci.yml` projetée à la racine
+  (feature → `dev` → `stage` → `main`, install reproductible,
+  lint/vet, tests par domaine, audit, scan secrets à brancher,
+  publication sur feu vert humain) ; compose `.yml` uniquement
+  si service Docker ; `layouts/` pluriel et `public/` plat
+  seulement si interface servie.
+
+- [ ] **Sans objet bibliothèque** : interface, Bootstrap/thème/
+  cookie, SEO/GEO, PWA, admin/manager, migrations/fixtures et
+  `public/` ; exemples génériques sans secret ni donnée réelle,
+  messages FR/EN externalisés seulement si la bibliothèque
+  produit des textes utilisateur.
+- [ ] **Contrat public** : API versionnée SemVer, changements
+  cassants annoncés, dépréciations datées, documentation et
+  exemples testés ; webhooks/API réseau seulement si la
+  bibliothèque en expose, alors signés/versionnés.
+- [ ] **Données** : ne jamais journaliser de secret ni de donnée
+  personnelle, minimisation, chiffrement/hachage délégués aux
+  conventions sécurité/authentification si la bibliothèque les
+  manipule (question 21 si applicable).
+- [ ] **Sécurité** : CI audit + scan secrets, provenance des
+  artefacts publiés, dépendances minimales épinglées par
+  lockfile, procédure de divulgation de vulnérabilité.
+
 ## Décisions à trancher à l'interview
 - Consommateurs et stabilité d'API attendue
 - Politique SemVer et dépréciations
