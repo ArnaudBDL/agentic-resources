@@ -1807,3 +1807,224 @@ resources:
       - legacy-migration-workflow
     status: draft
     maturity: experimental
+
+  - id: professions-liberales-companion-template
+    name: 'Companion — Professions libérales à clientèle à forte valeur'
+    description: >
+      Sector companion: boundaries, professional ethics/advertising checks, confidentiality, qualification. Generic examples only.
+    path: templates/documentation/domain-specs/professions-liberales/companion.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: professions-liberales-acquisition-qualification-template
+    name: 'Professions libérales — Acquisition et qualification (socle)'
+    description: >
+      Transverse acquisition/qualification base of the offer: form, anti-curiosity filtering, appointments, reminders, follow-ups, measurement, consent.
+    path: templates/documentation/domain-specs/professions-liberales/acquisition-qualification.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: professions-liberales-module-simulateur-qualifiant-template
+    name: 'Module — Simulateur qualifiant'
+    description: >
+      Qualifying simulator module: indicative ranges, dated regulatory parameters validated by the firm, handover to qualification.
+    path: templates/documentation/domain-specs/professions-liberales/modules/simulateur-qualifiant.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: professions-liberales-module-coffre-espace-pieces-template
+    name: 'Module — Coffre / espace pièces client'
+    description: >
+      Confidential client document vault module: nominative access, expected-documents checklist, IDOR authorization tests.
+    path: templates/documentation/domain-specs/professions-liberales/modules/coffre-espace-pieces.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: professions-liberales-module-intake-dossier-template
+    name: 'Module — Intake dossier'
+    description: >
+      Structured case intake module: stepped collection, completeness tracking, gentle follow-ups.
+    path: templates/documentation/domain-specs/professions-liberales/modules/intake-dossier.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: professions-liberales-module-galerie-privee-projet-template
+    name: 'Module — Galerie privée de projet'
+    description: >
+      Private project gallery module: nominative/signed access, dated progress photos, public portfolio kept separate.
+    path: templates/documentation/domain-specs/professions-liberales/modules/galerie-privee-projet.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: professions-liberales-module-estimation-catalogue-template
+    name: 'Module — Estimation et catalogue'
+    description: >
+      Online estimation and catalogue module: indicative ranges, consented alerts, payment via referenced e-commerce layer.
+    path: templates/documentation/domain-specs/professions-liberales/modules/estimation-catalogue.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: professions-liberales-cgp-companion-template
+    name: 'Companion — Professions libérales : CGP'
+    description: >
+      Wealth-management advisor declination: simulators, patrimonial qualification, regulatory mentions to verify.
+    path: templates/documentation/domain-specs/professions-liberales/cgp/companion.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: professions-liberales-avocats-companion-template
+    name: 'Companion — Professions libérales : Avocats'
+    description: >
+      Lawyer declination: reinforced document vault, domain-filtered appointments, ordinal advertising rules to verify.
+    path: templates/documentation/domain-specs/professions-liberales/avocats/companion.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: professions-liberales-architectes-companion-template
+    name: 'Companion — Professions libérales : Architectes'
+    description: >
+      Architect declination: portfolio, budget/surface/deadline qualification, private site-progress gallery.
+    path: templates/documentation/domain-specs/professions-liberales/architectes/companion.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: professions-liberales-experts-comptables-companion-template
+    name: 'Companion — Professions libérales : Experts-comptables'
+    description: >
+      Accountant declination: executive review appointments, document collection, dashboards without double entry.
+    path: templates/documentation/domain-specs/professions-liberales/experts-comptables/companion.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: professions-liberales-commissaires-priseurs-companion-template
+    name: 'Companion — Professions libérales : Commissaires-priseurs'
+    description: >
+      Auctioneer declination: sale catalogues, online estimations, auction alerts, regulatory rules to verify.
+    path: templates/documentation/domain-specs/professions-liberales/commissaires-priseurs/companion.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
+
+  - id: professions-liberales-offre-commerciale-template
+    name: 'Professions libérales — Gabarit d''offre commerciale / devis'
+    description: >
+      Quote template for the base offer and modules; all prices are {{...}} variables, never fixed in the library.
+    path: templates/documentation/domain-specs/professions-liberales/offre-commerciale.md
+    tags:
+      - templates
+      - domain
+      - professions-liberales
+    technologies: []
+    capabilities:
+      - domain-framing
+    dependencies:
+      - documentation-convention
+    status: draft
+    maturity: experimental
