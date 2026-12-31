@@ -1,0 +1,17 @@
+# CI des la generation, projetee a la racine (.github/workflows/).
+# feature -> dev -> stage -> main, publication sur feu vert humain.
+name: CI
+on: {push: {branches: [dev, stage, main]}, pull_request: null}
+permissions: {contents: read}
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '<version>', cache: npm, cache-dependency-path: app/package-lock.json}
+      - {name: Install, working-directory: app, run: npm ci}
+      - {name: Lint, working-directory: app, run: npm run lint}
+      - {name: Test par domaine, working-directory: app, run: npm test}
+      - {name: Audit, working-directory: app, run: npm audit --audit-level=critical}
+      # TODO projet : scan de secrets avant deploiement/publication.
