@@ -40,18 +40,18 @@ multi-applications justifié au cadrage.
    est un défaut de génération bloquant ; seule exception, un brief
    qui tranche explicitement contre Docker, décision tracée dans le
    plan et le README.
-7. **Projet complet dès la génération.** Workflow CI/CD GitHub
+4. **Projet complet dès la génération.** Workflow CI/CD GitHub
    Actions présent, `docker/` rempli (ci-dessus), `.env.dist`,
    fichier de routage lisible, instructions de démarrage vérifiées —
    ou écart explicite signalé pour chaque élément absent.
-4. **`.ai/` n'est pas un emplacement de chargement.** Contexte,
+5. **`.ai/` n'est pas un emplacement de chargement.** Contexte,
    cadrage, notes et provenance y vivent ; `AGENTS.md`,
    `.github/instructions/`, `.github/agents/` et
    `.github/skills/` portent ce que l'assistant charge.
-5. **Les ressources communes restent dans la bibliothèque.** Le
+6. **Les ressources communes restent dans la bibliothèque.** Le
    projet reçoit une projection adaptée ; toute adaptation locale
    est documentée comme telle, avec sa provenance dans `.ai/`.
-6. **Aucun secret à la racine ni ailleurs dans le dépôt** :
+7. **Aucun secret à la racine ni ailleurs dans le dépôt** :
    variables d'environnement et `.env.dist` (nom imposé) à clés vides,
    `.gitignore` de référence avant le premier commit.
 
