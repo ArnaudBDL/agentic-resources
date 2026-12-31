@@ -1,0 +1,10 @@
+<%# Consentement cookies par defaut : aucun pixel ni mesure avant
+    accord explicite, refus aussi simple qu'accepter, choix
+    memorise (assets/scripts/cookie-consent.js). Sans mesure ni
+    publicite retenues a l'initialisation, retirer le composant. %>
+<div class="cookie-consent" data-cookie-consent hidden role="region"
+     aria-label="Consentement aux cookies">
+  <p>Nous utilisons des cookies de mesure uniquement avec votre accord.</p>
+  <button type="button" data-consent-accept>Accepter</button>
+  <button type="button" data-consent-refuse>Refuser</button>
+</div>

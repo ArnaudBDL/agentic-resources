@@ -15,6 +15,37 @@ module.exports = [
     controller: "homepage.index",
   },
   {
+    // SEO/GEO : generes depuis ce tableau et le catalogue en base,
+    // jamais de fichier statique qui vieillit.
+    method: "GET",
+    path: "/sitemap.xml",
+    name: "seo.sitemap",
+    surface: "site",
+    guards: [],
+    controller: "seo.sitemap",
+  },
+  {
+    method: "GET",
+    path: "/robots.txt",
+    name: "seo.robots",
+    surface: "site",
+    guards: [],
+    controller: "seo.robots",
+  },
+  {
+    // Manager = acces metier limite (quotidien), meme espace que
+    // l'admin, menus filtres par permission, controle serveur.
+    // Question regroupee a l'initialisation si le brief est muet :
+    // admin seule ou admin + manager (BOOTSTRAP question 6).
+    method: "GET",
+    path: "/manager",
+    name: "dashboard.manager",
+    surface: "admin",
+    guards: ["auth", "manager"],
+    controller: "dashboard.index",
+  },
+  {
+    // Admin = administration globale, acces complet.
     method: "GET",
     path: "/admin",
     name: "dashboard.index",

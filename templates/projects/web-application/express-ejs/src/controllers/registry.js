@@ -5,6 +5,8 @@
 const controllers = {
   "homepage.index": require("./site/homepage").index,
   "dashboard.index": require("./admin/dashboard").index,
+  "seo.sitemap": require("./site/seo").sitemap,
+  "seo.robots": require("./site/seo").robots,
 };
 
 // Resout une reference "domaine.action" ou echoue explicitement.

@@ -12,4 +12,21 @@
     <a href="/aide">Aide</a>
     <a href="/connexion">Se connecter</a>
   </nav>
+  <%# Selecteur de langue FR/EN (multilingue impose si interface,
+      langue par defaut configurable, francais par defaut) :
+      liens reels vers la meme page dans l'autre langue,
+      hreflang aligne dans le composant head. %>
+  <nav class="site-header__lang" aria-label="Langue">
+    <a href="?lang=fr" hreflang="fr" lang="fr">FR</a>
+    <a href="?lang=en" hreflang="en" lang="en">EN</a>
+  </nav>
+  <%# Selecteur de theme dark / light / systeme (defaut systeme) %>
+  <label class="site-header__theme">
+    <span class="visually-hidden">Theme</span>
+    <select data-theme-select aria-label="Theme">
+      <option value="system">Systeme</option>
+      <option value="light">Clair</option>
+      <option value="dark">Sombre</option>
+    </select>
+  </label>
 </header>

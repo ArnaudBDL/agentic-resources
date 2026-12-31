@@ -1,0 +1,55 @@
+# Integration continue — presente des la generation du projet.
+# Projection : ce fichier se place a la racine du projet genere,
+# dans .github/workflows/ (le starter vit dans app/), jamais dans
+# app/.github/. Branches : feature -> dev -> stage -> main,
+# publication seulement sur feu vert humain (pas de deploiement ici).
+# Aucun secret en clair : secrets GitHub, permissions minimales.
+# Versions : remplacer <version> par les versions retenues a
+# l'initialisation (LTS/stable proposees, annoncees dans le plan).
+name: CI
+
+on:
+  push:
+    branches: [dev, stage, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      # Recuperation du code
+      - uses: actions/checkout@v4
+
+      # Node (version LTS retenue a l'initialisation)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '<version>'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      # Installation reproductible depuis le lockfile
+      - name: Install
+        working-directory: app
+        run: npm ci
+
+      # Analyse statique (mode check, sans correction automatique)
+      - name: Lint
+        working-directory: app
+        run: npm run lint
+
+      # Tests, decoupes par domaine en miroir du code
+      - name: Test
+        working-directory: app
+        run: npm test
+
+      # Securite CI : audit des dependances (bloquant sur critique,
+      # a durcir selon le niveau ASVS/NIST du projet)
+      - name: Audit dependances
+        working-directory: app
+        run: npm audit --audit-level=critical
+
+      # TODO projet : scan de secrets (historique et diff) avec
+      # l'outil retenu a l'initialisation, avant tout deploiement.

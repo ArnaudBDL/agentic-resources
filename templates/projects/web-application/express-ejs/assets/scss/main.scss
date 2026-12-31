@@ -1,7 +1,33 @@
-// Source SCSS : vit dans assets/scss/, compilée vers public/css/
-// par Vite ou Webpack (choix à l'initialisation).
-$color-text: #1a1a1a;
-body { margin: 0; font-family: system-ui, sans-serif; color: $color-text; }
+// Source SCSS : vit dans assets/scss/, compilee vers public/css/
+// par Vite ou Webpack (choix a l'initialisation), ou build:css.
+// Bootstrap SCSS par defaut (Tailwind = option declaree a
+// l'initialisation, jamais les deux) : surcharges de variables
+// AVANT l'import, partials du projet apres. Theme dark/light/
+// systeme via data-bs-theme sur <html> (selecteur dans le header,
+// assets/scripts/theme.js) : les jetons ci-dessous declinent les
+// deux themes, aucun composant ne code une couleur en dur.
+$primary: #2456c8;
+@import "bootstrap/scss/bootstrap";
+
+:root, [data-bs-theme="light"] {
+  --app-bg: #ffffff; --app-surface: #f6f7f9;
+  --app-text: #1a1a1a; --app-muted: #5b6068; --app-border: #d9dce1;
+}
+[data-bs-theme="dark"] {
+  --app-bg: #121417; --app-surface: #1b1e23;
+  --app-text: #eceef1; --app-muted: #a7adb8; --app-border: #2c3038;
+}
+body { background: var(--app-bg); color: var(--app-text); }
+
+// Bandeau de consentement cookies (voir composant dedie) :
+// aucun pixel/mesure avant accord, refus aussi simple qu'accepter.
+.cookie-consent {
+  position: fixed; inset: auto 1rem 1rem 1rem; z-index: 70;
+  padding: 1rem; border: 1px solid var(--app-border);
+  border-radius: .5rem; background: var(--app-surface);
+  color: var(--app-text);
+  &[hidden] { display: none; }
+}
 .toast { position: fixed; right: 1rem; bottom: 1rem; padding: .75rem 1rem; }
 
 // --- Navigation mobile (responsive obligatoire) ---

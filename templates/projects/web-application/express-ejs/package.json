@@ -7,13 +7,16 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "fixtures:load": "node database/fixtures/load.js",
-    "build:css": "sass assets/scss/main.scss public/css/main.css"
+    "build:css": "sass --load-path=node_modules assets/scss/main.scss public/css/main.css",
+    "lint": "echo \"TODO lint du projet (mode check)\"",
+    "test": "echo \"TODO suite de tests du projet, decoupee par domaine\""
   },
   "dependencies": {
     "express": "<version>",
     "ejs": "<version>",
     "express-session": "<version>",
     "dotenv": "<version>",
+    "bootstrap": "<version>",
     "@tabler/icons": "<version>"
   },
   "devDependencies": { "sass": "<version>" }

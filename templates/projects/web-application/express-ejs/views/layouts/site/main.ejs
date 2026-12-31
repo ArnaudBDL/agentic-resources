@@ -1,25 +1,28 @@
 <!DOCTYPE html>
-<html lang="fr">
+<%# lang = langue active (selecteur FR/EN, defaut configurable) ;
+    data-bs-theme pose par assets/scripts/theme.js (dark/light/
+    systeme), valeur initiale light sans JS. %>
+<html lang="<%= typeof locale !== 'undefined' ? locale : 'fr' %>" data-bs-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %></title>
-  <link rel="stylesheet" href="/css/main.css">
+  <%- include('../../components/head/head') %>
 </head>
-<%# has-bottom-nav réserve la place de la barre basse mobile ;
+<%# has-bottom-nav reserve la place de la barre basse mobile ;
     retirer la classe si le choix est offcanvas seul. %>
 <body class="has-bottom-nav">
   <%# Habillage du site : header/footer appartiennent au layout.
-      Navigation mobile : offcanvas par défaut, barre basse
-      selon l'application (choix à l'initialisation). %>
+      Navigation mobile : offcanvas par defaut, barre basse
+      selon l'application (choix a l'initialisation). %>
   <%- include('header') %>
   <%- include('offcanvas-menu') %>
   <main><%- body %></main>
   <%- include('footer') %>
   <%- include('bottom-nav') %>
   <%- include('../../components/toast/toast') %>
-  <%# Script source dans assets/scripts/, copié/compilé vers
-      public/js/ par Vite ou Webpack (choix à l'initialisation). %>
+  <%- include('../../components/cookie-consent/cookie-consent') %>
+  <%# Scripts sources dans assets/scripts/, copies/compiles vers
+      public/js/ par Vite ou Webpack (choix a l'initialisation). %>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/cookie-consent.js" defer></script>
   <script src="/js/mobile-nav.js" defer></script>
 </body>
 </html>

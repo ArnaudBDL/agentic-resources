@@ -13,7 +13,9 @@ front serait excessif.
 ## Arborescence du squelette
 
 ```text
-package.json  .env.dist
+.github/workflows/ci.yml      (projeté à la racine du projet créé)
+package.json  .env.dist       (projeté en app/.env.dist, séparé de
+                               docker/.env.dist : une variable, un fichier)
 config/{config.js,routes.js}
 database/migrations/          (hors src/)
 assets/scss/main.scss         (sources, compilées vers public/)
@@ -23,7 +25,8 @@ views/pages/site/<page>/      (dont homepage/)
 views/pages/admin/<page>/     views/pages/errors/
 views/layouts/site/            views/layouts/admin/
   (header, offcanvas-menu, bottom-nav, footer / offcanvas admin)
-assets/scripts/mobile-nav.js  (source, copié vers public/js/)
+assets/scripts/{mobile-nav,theme,cookie-consent}.js  (sources, copiées vers public/js/)
+views/components/{head,cookie-consent,toast}/
 public/                       (servi/compilé uniquement)
 ```
 
@@ -52,10 +55,16 @@ public/                       (servi/compilé uniquement)
   `has-bottom-nav`). Choix à l'initialisation ou selon le type
   d'application ; les deux peuvent coexister (barre = principal,
   offcanvas = reste) ; retirer `bottom-nav` si offcanvas seul.
-- **Admin par défaut** : on part du principe qu'il en faut une,
-  l'agent évalue et demande à l'initialisation si elle est
-  nécessaire ; le squelette montre les deux espaces, retirer l'admin
-  si la réponse est non (décision tracée).
+- **Admin par défaut, manager en question regroupée** : on part du
+  principe qu'il faut une admin, l'agent évalue et demande à
+  l'initialisation si elle est nécessaire, et **admin seule ou
+  admin + manager** si le brief est muet (BOOTSTRAP question 6).
+  **Admin = administration globale, accès complet ; manager =
+  accès métier limité** au quotidien, même espace, menus filtrés
+  par permission, contrôle serveur — jamais deux applications.
+  Le squelette montre les deux routes (`/admin` garde `admin`,
+  `/manager` garde `manager`) ; retirer ce qui n'est pas retenu
+  (décision tracée). Convention `conventions/general/admin-manager.md`.
 - Migrations SQL dans `database/migrations/` (hors `src/`,
   `database/seeds/` si besoin), nommage générique provisoire en
   attendant la syntaxe maison du mainteneur.
@@ -72,14 +81,24 @@ public/                       (servi/compilé uniquement)
   (admin), `bob@doe.com` (user), `jane@doe.com` (contributrice),
   mot de passe de dev `dev-password` documenté, jamais en production.
 - Projet généré complet : workflow CI/CD GitHub Actions présent dès
-  la génération, `docker/` obligatoire rempli (base de données
+  la génération (`.github/workflows/ci.yml` du squelette, projeté à
+  la racine du projet créé : branches feature → `dev` → `stage` →
+  `main`, install reproductible, lint, tests par domaine, audit de
+  dépendances, scan de secrets à brancher ; publication seulement
+  sur feu vert humain), `docker/` obligatoire rempli (base de données
   démarrable, compose par environnement) ; exception seulement si
   le brief tranche explicitement contre Docker ou la CI (décision
   tracée).
 - Messages flash en session, rendus en toast par le partial dédié,
   consommés une seule fois puis effacés.
-- Sessions : cookie `httpOnly`, `sameSite=lax`, `secure` en production,
-  secret lu depuis l'environnement, jamais commité.
+- Sessions durcies : cookie `httpOnly`, `sameSite=lax`, `secure` en
+  production, durée bornée, nom neutre, régénération d'identifiant à
+  la connexion, appareils connectés listables/révocables, alerte
+  nouvelle connexion ; secret lu depuis l'environnement, jamais
+  commité. En-têtes de sécurité dans `src/app.js` dès le squelette
+  (CSP, anti-iframe, referrer, nosniff, HSTS en production).
+  Conventions `conventions/general/security.md`,
+  `conventions/identity/authentication.md`.
 - **CSRF — TODO explicite, bloquant avant production** : brancher une
   protection CSRF sur tous les formulaires POST/PUT/DELETE (jeton par
   session vérifié par middleware) et ajouter le champ caché dans chaque
@@ -146,16 +165,84 @@ npm start          # production
 npm run build:css  # compilation SCSS
 ```
 
-- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot vs entraînement, choix explicite du client ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison : composant `views/components/head/` inclus par `views/layouts/site/`, paramétré par page (title, description, canonical, image de partage, JSON-LD passés par le contrôleur), valeurs par défaut du site dans `config/` ; routes `GET /sitemap.xml` et `GET /robots.txt` **générées** depuis `config/routes.js` et le catalogue en base, jamais de fichier statique qui vieillit. Convention : `conventions/general/seo-geo.md`.
+- **SEO/GEO et partage** : question à l'initialisation si le brief est muet et pages publiques (niveau SEO/GEO, **base par défaut** ; robots IA recherche type OAI-SearchBot/PerplexityBot autorisés, **robots d'entraînement refusés par défaut** si le client n'a pas décidé, réversible ; publicité Meta/TikTok/Google, mesure GA4, consentement UE avant tout pixel, refus mémorisé ; sans préférence, base sans mesure ni publicité, identifiants par l'environnement). Socle toujours : title/description uniques par page, canonical, OpenGraph complet image 1200 × 630 (par défaut + par page/produit), Twitter Card `summary_large_image`, JSON-LD Organization/WebSite/BreadcrumbList puis par type de page, jamais mensonger, favicon/manifest, contenu dans le HTML servi. Déclinaison présente dans le squelette : composant `views/components/head/head.ejs` inclus par `views/layouts/site/main.ejs`, paramétré par page (title, description, canonical, image de partage, JSON-LD passés par le contrôleur), valeurs par défaut du site dans `config/` ; routes `GET /sitemap.xml` et `GET /robots.txt` **générées** (`src/controllers/site/seo.js`, robots d'entraînement refusés par défaut) depuis `config/routes.js` et le catalogue en base, jamais de fichier statique qui vieillit. Convention : `conventions/general/seo-geo.md`.
 
-- **Admin et manager** : Admin et manager : un seul espace, deux niveaux de rôles (manager = métier du quotidien limité — commandes/statuts, catalogue courant, stocks, clients, rapports simples ; admin = CRUD complets toutes entités, workflows/transitions, rôles/permissions, fournisseurs/synchronisations, zones/frais, promotions, paramètres, journaux d'audit, imports/exports), menus filtrés par permission, contrôle serveur, jamais deux applications séparées ; question à l'initialisation si le brief est muet, défaut les deux dès utilisateurs métier non techniques, admin seule petit projet mono-utilisateur (convention `conventions/general/admin-manager.md`).
+- **Bootstrap SCSS, thème, consentement** : Bootstrap SCSS par défaut (Tailwind = option déclarée à l'initialisation, jamais les deux), import dans `assets/scss/main.scss` surcharges avant import ; **sélecteur de thème dark/light/système** dans le header (`assets/scripts/theme.js`, défaut système, choix mémorisé, `data-bs-theme`) ; **consentement cookies par défaut** (`views/components/cookie-consent/`, `assets/scripts/cookie-consent.js`) : aucun pixel ni mesure avant accord, refus aussi simple et mémorisé, identifiants par l'environnement. Conventions `conventions/general/frontend-experience.md`, `conventions/general/scss-architecture.md`, `conventions/general/seo-geo.md`.
 - **SCSS source obligatoire** : SCSS source obligatoire dans `assets/scss/` (point d'entrée `assets/scss/main.scss`), compilé vers `public/css/` (ou le répertoire servi de la stack) par `build:css` exécuté ; jamais de CSS écrit à la main dans `public/` — le compilé est un artefact, `.gitignore` par défaut, commité avec en-tête « généré, ne pas éditer » seulement si hébergement sans build (décision tracée) ; exception petit projet statique décidé à l'initialisation.
 - **E-commerce (si le projet est un e-commerce)** : question à l'initialisation si le brief est muet ; si oui, cadrage stock propre ou dropshipping, fournisseurs/API fournisseur, prestataire de paiement, livraison, TVA/pays, puis socle complet (catalogue/variantes/prix TTC/promotions, stocks et réservations, panier, checkout, paiement 3D Secure sans carte stockée, commandes, facturation et avoirs, retours et rétractation UE, comptes clients, e-mails transactionnels avec mémo anti-phishing, admin e-commerce, recherche/filtres, avis réels, SEO produit et catalogues Meta/TikTok/Google Merchant, CGV/RGPD, fraude de base, métriques). Déclinaison : domaines catalogue / panier / checkout / commandes / paiement séparés dans `src/`, pages site et admin e-commerce dans le découpage de vues imposé, fixtures catalogue en base. Convention : `conventions/general/ecommerce.md`.
 
+## Socle front / back / sécurité — checklist du starter
+
+Prose et points de contrôle seulement : le starter reste un
+squelette draft, chaque fonction se construit au projet selon le
+brief et les réponses d'initialisation. Détail qui fait foi dans
+les conventions, jamais recopié ici :
+`conventions/general/frontend-experience.md`,
+`conventions/general/backend-services.md`,
+`conventions/general/security.md`,
+`conventions/identity/authentication.md`. Clause « sans objet »
+du type de projet applicable (BOOTSTRAP).
+
+- [ ] **Questions d'initialisation 1 à 22** posées si le brief est
+  muet, dans l'ordre canonique de `BOOTSTRAP.md` (type/stack,
+  mono/multi, rendu, API, e-commerce, admin/manager, comptes,
+  EJS/HTML, bundler/SCSS, navigation mobile, icônes, langue,
+  SEO/GEO, référence graphique, métiers, construire/accompagner,
+  outil IA, recherche, notifications, PWA, protection des
+  données, passkeys) — liste référencée, jamais recopiée ici.
+- [ ] **Sélecteur de langue** FR/EN dans le header si interface
+  (multilingue imposé, français par défaut configurable, textes
+  externalisés `translations/<domaine>.fr.yml` / `.en.yml`,
+  `hreflang` aligné) ; **recherche** si contenu cherchable
+  (question 18, autocomplétion, plein texte par l'index de la
+  base d'abord).
+- [ ] **Listes** : pagination, filtres et tri dans l'URL,
+  partageables et rejouables ; états chargement / vide / erreur
+  sur chaque liste et formulaire.
+- [ ] **Upload** si fichiers : validation type/taille, stockage
+  isolé hors webroot exécutable, miniatures et variantes,
+  `srcset` responsive, jamais le fichier d'origine servi tel quel.
+- [ ] **Notifications in-app** si comptes (question 19) et
+  **PWA** (question 20) : seulement si retenues, jamais imposées.
+- [ ] **Accessibilité** socle non optionnel : contrastes des deux
+  thèmes, focus visible et piégé dans les tiroirs/modales,
+  labels et `aria-*`, cibles tactiles, `prefers-reduced-motion`.
+- [ ] **Comptes** si retenus : login = e-mail unique, champs
+  demandés un à un (question 7), indicateur de force du mot de
+  passe, **2FA TOTP**, **connexion Google et Apple d'office**
+  (pas de doublon silencieux avec un compte e-mail existant),
+  **passkeys** selon question 22, mémo anti-phishing sur
+  l'utilisateur repris dans les e-mails, mot de passe compromis
+  vérifié en k-anonymat, Argon2id pour les secrets.
+- [ ] **Protection des données personnelles** (question 21,
+  défaut oui si comptes) : secrets hachés Argon2id, données
+  relues chiffrées champ par champ clé hors base, index aveugle
+  HMAC pour la recherche par e-mail, minimisation.
+- [ ] **Back** : file de tâches et cron applicatif si traitements
+  longs/périodiques, journal d'audit des actions sensibles,
+  sauvegardes chiffrées hors serveur (transférables
+  Dropbox/FTP/Google Drive) testées en restauration, PDF générés
+  à la volée depuis des données figées à l'émission, API publique
+  versionnée et webhooks sortants signés seulement si demandés
+  (question 4), recherche plein texte par la base d'abord.
+- [ ] **Sécurité** : en-têtes et sessions durcies (présents dans
+  le squelette), CSRF bloquant avant production, rate limit /
+  anti-bot sur connexion/inscription/reset, tests d'autorisation
+  IDOR (un utilisateur ne voit jamais les données d'un autre),
+  CI audit + scan de secrets, SPF/DKIM/DMARC si e-mails,
+  `security.txt` et procédure d'incident avant production.
+- [ ] **Inventaire front/back** des fonctionnalités validé une à
+  une à l'initialisation, puis revue d'interface après la partie
+  technique ; maquette fournie inventoriée avant le front.
+
 ## Décisions à trancher à l'interview
 
-- Versions Node / Express / EJS : `<version>` à remplacer.
-- Admin nécessaire ? EJS ou HTML ? Vite ou Webpack ?
+- Versions Node / Express / EJS / Bootstrap : `<version>` à
+  remplacer (LTS/stable proposées, annoncées dans le plan).
+- Questions BOOTSTRAP 1 à 22 si le brief est muet (dont admin
+  seule ou admin + manager, recherche, notifications, PWA,
+  protection des données, passkeys) ; EJS ou HTML, Vite ou
+  Webpack, Bootstrap (défaut) ou Tailwind déclaré.
 - Navigation mobile : offcanvas seul (défaut), barre basse seule,
   ou les deux, selon le type d'application ?
 - Librairie d'icônes : Tabler Icons (défaut), Remix Icon, Lucide
@@ -170,8 +257,12 @@ npm run build:css  # compilation SCSS
 ## Vérification avant premier commit
 
 - [ ] Tous les `<version>` remplacés, lockfile généré et commité.
-- [ ] `.env` réel hors dépôt, `.env.dist` clés vides seulement.
-- [ ] Branche `dev` créée, `main` réservée à la publication.
+- [ ] `app/.env` réel hors dépôt, `app/.env.dist` et
+  `docker/.env.dist` séparés, clés vides seulement, une variable
+  un seul fichier.
+- [ ] `.github/workflows/ci.yml` à la racine du projet créé,
+  branches `dev` et `stage` créées, `main` réservée à la
+  publication sur feu vert.
 - [ ] Aide-mémoire commandes créé dans `docs/`.
 - [ ] Application démarre en local et page/endpoint de démonstration répond.
 - [ ] Aucun secret, aucun identifiant réel dans les fichiers générés.
