@@ -1775,3 +1775,35 @@ resources:
       - documentation-convention
     status: draft
     maturity: experimental
+
+  - id: legacy-inventory-template
+    name: 'Inventaire legacy'
+    description: >
+      Legacy inventory template: real stack, dependencies, integrations, data, access holders without secret values.
+    path: templates/documentation/architecture/legacy-inventory.md
+    tags:
+      - templates
+      - legacy
+    technologies: []
+    capabilities:
+      - legacy-analysis
+    dependencies:
+      - legacy-migration-workflow
+    status: draft
+    maturity: experimental
+
+  - id: legacy-risk-plan-template
+    name: 'Risques et plan legacy'
+    description: >
+      Legacy risk and migration plan template: risks, reversible slices, rollback, human-approved cutover.
+    path: templates/documentation/architecture/legacy-risk-plan.md
+    tags:
+      - templates
+      - legacy
+    technologies: []
+    capabilities:
+      - legacy-analysis
+    dependencies:
+      - legacy-migration-workflow
+    status: draft
+    maturity: experimental

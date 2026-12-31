@@ -353,3 +353,20 @@ resources:
     status: draft
     maturity: experimental
 
+
+  - id: legacy-migration-workflow
+    name: 'Migration legacy'
+    description: >
+      Legacy takeover workflow: inventory, extracted business rules, characterization tests, risk plan, reversible slices, human gates.
+    path: workflows/development/legacy-migration.md
+    tags:
+      - workflows
+      - legacy
+    technologies: []
+    capabilities:
+      - legacy-migration
+    dependencies:
+      - project-reframing-workflow
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
