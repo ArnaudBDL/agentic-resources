@@ -46,3 +46,20 @@ resources:
     status: draft
     maturity: experimental
 
+
+  - id: evaluation-template-evaluation
+    name: 'Gabarit d’évaluation'
+    description: >
+      Copyable evaluation template: scenarios written upfront, kept evidence, human verdict before promotion.
+    path: evaluations/templates/gabarit-evaluation.md
+    tags:
+      - evaluation
+      - templates
+    technologies: []
+    capabilities:
+      - resource-evaluation
+    dependencies:
+      - resource-validation-policy
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental

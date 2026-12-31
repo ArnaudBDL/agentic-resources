@@ -956,3 +956,42 @@ resources:
     status: draft
     maturity: experimental
 
+
+  - id: angular-testing-skill
+    name: 'Tests Angular'
+    description: >
+      Writes and runs Angular tests (components, services, guards, interceptors) split by domain, runner chosen at the interview.
+    path: skills/testing/angular/SKILL.md
+    tags:
+      - testing
+      - angular
+    technologies:
+      - angular
+      - typescript
+    capabilities:
+      - unit-testing
+      - integration-testing
+    dependencies:
+      - testing-strategy-workflow
+      - angular-convention
+    status: draft
+    maturity: experimental
+
+  - id: go-testing-skill
+    name: 'Tests Go'
+    description: >
+      Writes and runs Go tests: table-driven unit tests, httptest handlers, race detector, integration with ephemeral database.
+    path: skills/testing/go/SKILL.md
+    tags:
+      - testing
+      - go
+    technologies:
+      - go
+    capabilities:
+      - unit-testing
+      - integration-testing
+    dependencies:
+      - testing-strategy-workflow
+      - go-convention
+    status: draft
+    maturity: experimental

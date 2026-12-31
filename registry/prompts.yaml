@@ -40,3 +40,39 @@ resources:
     status: draft
     maturity: experimental
 
+
+  - id: prompt-engineering-prompt
+    name: 'Ingénierie de prompt'
+    description: >
+      Method for writing verifiable prompts: bounded inputs, explicit constraints, observable acceptance criteria, honest fallback.
+    path: prompts/templates/prompt-engineering.md
+    tags:
+      - prompts
+      - method
+    technologies: []
+    capabilities:
+      - prompt-authoring
+    dependencies:
+      - prompt-template-prompt
+      - human-in-the-loop-policy
+    status: draft
+    maturity: experimental
+
+  - id: copilot-prompts-prompt
+    name: 'Prompts Copilot / VS Code'
+    description: >
+      Declines prompt method into editor prompt files as regenerable projections of the neutral library resource.
+    path: prompts/templates/copilot-prompts.md
+    tags:
+      - prompts
+      - copilot
+    technologies:
+      - github-copilot
+    capabilities:
+      - prompt-authoring
+      - copilot-projection
+    dependencies:
+      - prompt-engineering-prompt
+      - copilot-projection-convention
+    status: draft
+    maturity: experimental
