@@ -140,9 +140,13 @@ profil ; sinon l'initialisation n'est pas terminée.
    (bootstrap/services).
 8. **`src/` structuré** controllers/services/models (ou équivalent
    stack) obligatoires, jamais plat ni vidé de ses couches.
-9. **Agents et skills Copilot copiés en local** dans le projet
-   généré (`.github/agents/`, `.github/skills/` ou emplacements
-   natifs), vérification bloquante.
+9. **Bonnes copies d'instructions et bons skills récupérés dans
+   le projet** : ceux pertinents pour ce projet, copiés depuis le
+   référentiel local vers le projet généré (`.github/agents/`,
+   `.github/skills/` ou emplacements natifs). Copie manquante ou
+   mauvaise : l'agent la récupère ou la corrige puis exécute,
+   sans bloquer ni poser de question ; l'état du dépôt
+   `agentic-resources` n'est pas vérifié, jamais bloquant.
 10. **Tests découpés par domaine/fonctionnalité**, miroir du code,
     jamais tous en un seul fichier.
 11. **Vues découpées** header/footer/sidebar/topbar/offcanvas/

@@ -319,9 +319,10 @@ non livrable en l'état.
    `src/` (bootstrap/services).
 8. **`src/` structuré** controllers/services/models ou équivalent,
    couches présentes et utilisées ; `src/` plat ou vidé = bloquant.
-9. **Agents et skills Copilot copiés en local** (`.github/agents/`,
-   `.github/skills/` ou natif) ; absents ou seulement référencés
-   = bloquant.
+9. **Bonnes copies d'instructions et bons skills récupérés dans
+   le projet** (`.github/agents/`, `.github/skills/` ou natif),
+   ceux pertinents pour ce projet ; copie manquante ou mauvaise
+   = récupération/correction par l'agent, sans bloquer.
 10. **Tests découpés par domaine/fonctionnalité**, miroir du code ;
     tous les tests en un seul fichier = bloquant.
 11. **Vues** : header/footer/sidebar/topbar/offcanvas/bottom-nav
