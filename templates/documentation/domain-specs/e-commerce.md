@@ -23,7 +23,22 @@ administration ce que l'utilisateur peut faire et voir
 Agent de construction : `ecommerce-builder`
 (`agents/development/ecommerce-builder.md`) ; vitrine :
 skill `ecommerce-storefront` ; fournisseurs/dropshipping :
-skill `supplier-dropshipping`.
+skill `supplier-dropshipping` ; opérations d'administration :
+skill `ecommerce-admin-operations` ; extensions : skill
+`ecommerce-extensions` ; validation téléphone/adresse/TVA :
+skill `contact-and-business-validation` et déclinaison par stack.
+
+Conventions dédiées e-commerce, séparées des ressources
+génériques préexistantes : `conventions/ecommerce/admin-operations.md`,
+`conventions/ecommerce/marketing-and-channels.md`,
+`conventions/ecommerce/custom-data.md`,
+`conventions/ecommerce/markets-and-b2b.md`,
+`conventions/ecommerce/extensions-model.md` (neuf familles,
+chaque élément = une extension distincte, socle pour l'universel
+et extension pour le tiers nommé),
+`conventions/ecommerce/accounting-core.md`,
+`conventions/validation/contact-and-business-validation.md`
+(API gratuites uniquement).
 
 ## Contenu
 
@@ -70,3 +85,15 @@ dans le profil du projet.
 - Paiement : prestataires, plusieurs fois, cryptomonnaie ?
   Modes de paiement enregistrés activés dès le départ ?
 - TVA, pays de vente, zones et frais de livraison ?
+- Extensions retenues, famille par famille (paiements, canaux
+  Facebook/Instagram/Google/Amazon, fournisseurs, transporteurs,
+  WhatsApp API Meta directe, chatbot IA, avis tiers, antifraude
+  avancé, connecteurs comptables nommés, Matomo) ? Aucune par
+  défaut sans choix tracé ; Messenger écarté, pas de caisse
+  magasin dans un premier temps.
+- Options activables : cartes cadeaux, marchés par pays, B2B,
+  crédit boutique, validation d'adresse au checkout ?
+- Comptabilité : export/FEC/Factur-X/TVA/rapprochement du socle
+  suffisent-ils, ou connecteur logiciel nommé ?
+- Pays de vente pour la validation téléphone/adresse/TVA
+  (API gratuites uniquement) ?

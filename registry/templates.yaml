@@ -1769,6 +1769,10 @@ resources:
       - ecommerce-builder-agent
       - ecommerce-storefront-skill
       - supplier-dropshipping-skill
+      - ecommerce-admin-operations-skill
+      - ecommerce-extensions-skill
+      - contact-and-business-validation-skill
+      - ecommerce-extensions-model-convention
     status: draft
     maturity: experimental
 

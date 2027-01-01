@@ -25,7 +25,11 @@ la convention e-commerce (`ecommerce-convention`,
 
 - `ecommerce-storefront-skill` — vitrine et parcours d'achat ;
 - `supplier-dropshipping-skill` — fournisseurs et API dropshipping ;
-- `catalog-cart-skill` — modèle catalogue/panier quand la stack est PHP.
+- `catalog-cart-skill` — modèle catalogue/panier quand la stack est PHP ;
+- `ecommerce-admin-operations-skill` — opérations d'administration avancées ;
+- `ecommerce-extensions-skill` — une extension distincte par tiers nommé ;
+- `contact-and-business-validation-skill` et sa déclinaison par stack —
+  validation téléphone/adresse/TVA du socle, API gratuites uniquement.
 
 Socles référencés, jamais recopiés : expérience front
 (`frontend-experience-convention`), services back
@@ -107,9 +111,28 @@ Brief complet qui tranche déjà : ne pas reposer, enchaîner.
    fournisseur, alerte multi-envois, règle de livraison gratuite active).
 7. **E-mails** : tous les parcours de la convention, mémo anti-phishing
    dans chaque e-mail sans exception, alerte stock aux administrateurs.
-8. **Marketing et mesure** : codes promo, top bar et newsletter réglés
-   en admin, suivi du tunnel de vente, analyses comportementales et
-   d'achat, test A/B sur fiche produit — consentement avant tout pixel.
+8. **Opérations d'administration** : skill
+   `ecommerce-admin-operations-skill` (commandes provisoires et lien de
+   paiement, édition avant transmission, abandons, segments, remises
+   enrichies, automatisations, stocks fins, expédition configurable,
+   retours libre-service, antifraude et notation de fiabilité
+   fournisseur, pilotage recherche, rapports et attribution, CSV et
+   actions en masse, permissions fines, journal d'activité), champs
+   personnalisés protégés, marchés et B2B si activés, comptabilité du
+   socle (export, FEC, Factur-X, TVA, rapprochement).
+9. **Marketing, canaux et extensions** : envoi intégré, éditeur
+   d'e-mails visuel avec bloc mémo verrouillé, cartes cadeaux si
+   activées, canaux Facebook/Instagram/Google/Amazon et WhatsApp API
+   Meta directe en extensions distinctes (Messenger écarté, pas de
+   caisse magasin), avis natifs modérés ou plateforme tierce en
+   extension, SEO/GEO/test A/B/Google Analytics dans le socle, Matomo
+   et chatbot IA en extensions ; chaque tiers nommé = une extension
+   distincte, jamais activée par défaut sans choix tracé.
+10. **Validation du socle** : téléphone, adresse et TVA/numéro
+    d'entreprise par pays, API gratuites uniquement, suggestion
+    d'adresse sans blocage définitif au checkout.
+11. **Mesure** : suivi du tunnel de vente, analyses comportementales et
+    d'achat, test A/B sur fiche produit — consentement avant tout pixel.
 
 ## 3. Vérifications
 

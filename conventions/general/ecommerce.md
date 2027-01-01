@@ -69,6 +69,14 @@ cadrage, modifiables sans redéploiement) :
 | Modes de paiement enregistrés | activés / désactivés (prévus dès les specs) |
 | Test A/B fiche produit | variantes à comparer |
 | 2FA clients | optionnelle (obligatoire pour les administrateurs) |
+| Cartes cadeaux natives | activées / désactivées |
+| Validation d'adresse au checkout | activée / désactivée (suggestion sans blocage définitif) |
+| Marchés par pays | activés / désactivés (option) |
+| Module B2B | activé / désactivé (modèle de données prévu) |
+| Crédit boutique en remboursement | activé / désactivé (moyen d'origine toujours possible) |
+| Choix de livraison proposé | modes affichés, ordre, défaut — réglés en admin |
+| Relances de checkout abandonné | délais, nombre, canal — consentement respecté |
+| Extensions activées | une par tiers nommé, choix tracé de la boutique |
 
 **Garde-fous non configurables** — aucune option ne les désactive :
 modération des avis avant publication ; produits associés toujours
@@ -76,7 +84,12 @@ validés par un administrateur (suggestions automatiques à valider
 ou choix manuel) ; e-mail obligatoire aux administrateurs sous le
 seuil de stock ; alerte obligatoire à l'utilisateur en cas
 d'envois multiples ; compte créé au checkout ; mémo anti-phishing
-dans chaque e-mail sans exception ; kits/bundles composés en admin.
+dans chaque e-mail sans exception, bloc mémo verrouillé et non
+supprimable dans l'éditeur d'e-mails visuel ; kits/bundles
+composés en admin ; champ personnalisé similaire à un existant
+impossible à recréer (anti-doublon par similarité) ; aucune
+automatisation ne désactive un garde-fou ; pas de canal
+Messenger, pas de caisse de magasin dans un premier temps.
 
 ## Vitrine et parcours d'achat
 
@@ -623,6 +636,80 @@ l'initialisation si le brief est muet.
   SEO produit et catalogues publicitaires, clés API en `.env`)
   avant livraison ou mise en production.
 
+## Opérations avancées, marketing, extensions, validation
+
+Ressources dédiées e-commerce, séparées des ressources
+génériques préexistantes (référencées, jamais fusionnées) :
+
+- **Opérations d'administration** :
+  `conventions/ecommerce/admin-operations.md` — commandes
+  provisoires et lien de paiement (mémo dans l'e-mail), édition
+  de commande avant transmission fournisseur puis annulation ou
+  commande complémentaire, checkouts abandonnés et relances
+  consenties, segments clients dynamiques réutilisés partout,
+  remises enrichies (automatiques, acheter X obtenir Y, segment,
+  cumul configurable, limites, lien/QR), automatisations
+  déclencheur-conditions-actions avec garde-fous hors moteur,
+  états de stock fins par fournisseur (disponible, réservé,
+  entrant, indisponible), modèle d'expédition propre avec choix
+  de livraison configurable en admin, retours libre-service
+  (règles admin, échanges, crédit boutique activable,
+  remboursement moyen d'origine toujours possible), antifraude
+  avant transmission et **notation de fiabilité des
+  fournisseurs** (mauvaise note à chaque alerte, score visible
+  avec ses événements), pilotage de la recherche (top recherches,
+  sans résultat, boosts admin), rapports personnalisables et
+  attribution dernier clic, import-export CSV et actions en
+  masse dès la première version, permissions fines par
+  domaine/action au-delà d'admin/manager, journal d'activité
+  admin visible, filtrable et non modifiable. Assemblage : skill
+  `ecommerce-admin-operations`.
+- **Marketing et canaux** :
+  `conventions/ecommerce/marketing-and-channels.md` — envoi
+  marketing intégré (campagnes, scénarios, consentement),
+  **campagnes WhatsApp via l'API Meta directe** en extension
+  nommée (**Messenger écarté**, aucun canal Messenger),
+  **éditeur d'e-mails visuel WYSIWYG** avec bloc mémo
+  anti-phishing verrouillé non supprimable, cartes cadeaux
+  natives activables, canaux **Facebook, Instagram, Google et
+  Amazon** à intégrer en extensions distinctes reliées au
+  SEO/GEO (flux, données structurées, visibilité IA), **pas de
+  caisse de magasin dans un premier temps**, avis natifs modérés
+  avec plateforme tierce possible en extension, SEO/GEO/test A/B
+  et Google Analytics dans le socle, Matomo en extension,
+  chatbot IA en extension marketing.
+- **Données personnalisées protégées** :
+  `conventions/ecommerce/custom-data.md` — champs typés avec
+  contrôle du type, **type verrouillable** une fois créé,
+  donnée **immuable ou non** définie à la création,
+  **anti-doublon par similarité** (faute d'orthographe, accent,
+  pluriel, syntaxe proche : création bloquée, champs proches
+  affichés).
+- **Marchés et B2B** : `conventions/ecommerce/markets-and-b2b.md`
+  — modèle marchés par pays en option activable, B2B modèle
+  prévu et module activable.
+- **Modèle d'extensions** :
+  `conventions/ecommerce/extensions-model.md` — plateforme de
+  base + extensions, **chaque élément cité = une extension
+  distincte**, règle : socle pour l'universel, extension pour le
+  tiers nommé ; catalogue des neuf familles (paiements, canaux
+  de vente, fournisseurs/dropshipping, livraison/transporteurs,
+  marketing/communication, avis/confiance, validation/données,
+  comptabilité/facturation, analyse/mesure). Assemblage : skill
+  `ecommerce-extensions`.
+- **Comptabilité du socle** :
+  `conventions/ecommerce/accounting-core.md` — export, FEC,
+  Factur-X, TVA et rapprochement dans le socle ; connecteurs
+  logiciels comptables nommés en extensions.
+- **Validation téléphone/adresse/TVA** :
+  `conventions/validation/contact-and-business-validation.md` —
+  intégrée au socle, **API gratuites uniquement**
+  (libphonenumber, libaddressinput et bases officielles
+  gratuites, python-stdnum et VIES), validation d'adresse au
+  checkout activable en admin avec suggestion sans blocage
+  définitif, skills par stack et jeux de tests par pays.
+
+
 ## Critères de validation
 
 - Parcours complet testé en mode test pour **chaque** prestataire
@@ -648,3 +735,12 @@ l'initialisation si le brief est muet.
 - Livraison gratuite : les deux règles testées, textes affichés
   conformes à la règle active, y compris en multi-fournisseurs ;
   modes de livraison proposés issus de l'API fournisseur.
+
+- Opérations avancées et extensions vérifiées selon les critères
+  de leurs conventions dédiées : lien de paiement avec mémo,
+  édition bornée par la transmission fournisseur, relances
+  consenties, segments dynamiques, anti-doublon des champs
+  personnalisés, bloc mémo verrouillé dans l'éditeur d'e-mails,
+  notation de fiabilité fournisseur à jour, extension désactivée
+  sans casser la boutique, validation téléphone/adresse/TVA par
+  pays avec des API gratuites uniquement.

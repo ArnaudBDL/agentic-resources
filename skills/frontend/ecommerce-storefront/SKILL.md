@@ -143,6 +143,19 @@ ni les prix, ni le stock, ni le paiement.
 - Socle accessibilité du front imposé : clavier complet, focus visible,
   contrastes en thème clair et sombre, libellés lecteurs d'écran.
 
+## Recherche pilotée, avis, canaux
+
+- La recherche vitrine consomme le pilotage admin (boosts,
+  synonymes) sans casser la pertinence ; les termes sans résultat
+  remontent en admin (`conventions/ecommerce/admin-operations.md`).
+- Avis affichés : module natif modéré, ou plateforme tierce si la
+  boutique a activé son extension — dans les deux cas, avis réels
+  et modérés avant publication
+  (`conventions/ecommerce/marketing-and-channels.md`).
+- Les canaux externes (Facebook, Instagram, Google, Amazon)
+  consomment le même catalogue réel que la vitrine ; aucun second
+  catalogue divergent, aucune caisse de magasin.
+
 ## Vérification
 
 - Chaque réglage admin (top bar, navigation fixe, modale, mini-panier,

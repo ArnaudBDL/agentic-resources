@@ -1179,3 +1179,239 @@ resources:
       - backend-services-convention
     status: draft
     maturity: experimental
+
+  - id: ecommerce-admin-operations-convention
+    name: 'E-commerce — opérations d''administration'
+    description: >
+      Dedicated e-commerce admin operations, kept separate from
+      pre-existing generic resources: draft orders with secure
+      payment link (anti-phishing memo in the email), order editing
+      before supplier transmission then cancellation or
+      complementary order, abandoned checkouts with consented
+      configurable recovery, dynamic customer segments reused by
+      discounts, campaigns, automations and analytics, enriched
+      discounts (automatic, buy X get Y, segment, configurable
+      combining, limits, shareable link and QR), generic
+      trigger-conditions-actions automations with guardrails outside
+      the engine, fine stock states per supplier (available,
+      reserved, incoming, unavailable), own shipping model with
+      admin-configurable delivery choice, self-service returns
+      (admin rules, exchanges, optional store credit, original
+      payment method always possible), anti-fraud scoring before
+      supplier transmission, payment disputes and supplier
+      reliability rating (bad mark on every alert, visible score
+      with its journaled events), search steering (top searches,
+      no-result terms, admin boosts), customizable reports and
+      last-click attribution, CSV import-export with preview and
+      error report plus bulk actions from the first version, fine
+      permissions by domain and action beyond admin/manager, and a
+      visible, filterable, non-editable admin activity log.
+    path: conventions/ecommerce/admin-operations.md
+    tags:
+      - ecommerce
+      - admin
+      - orders
+      - segments
+      - discounts
+      - automations
+      - suppliers
+    technologies: []
+    capabilities:
+      - ecommerce-admin-operations
+      - order-management
+      - customer-segmentation
+      - supplier-reliability
+    dependencies:
+      - ecommerce-convention
+      - anti-phishing-memo-convention
+      - admin-manager-convention
+    status: draft
+    maturity: experimental
+
+  - id: ecommerce-marketing-and-channels-convention
+    name: 'E-commerce — marketing, e-mails et canaux'
+    description: >
+      Dedicated e-commerce marketing and sales channels, kept
+      separate from pre-existing generic resources: integrated
+      email sending (campaigns to dynamic segments, welcome and
+      abandonment scenarios, consent and one-click unsubscribe,
+      anti-phishing memo in every email), WhatsApp campaigns via
+      the direct Meta API as a named extension (Messenger ruled
+      out, no Messenger channel), visual WYSIWYG email-structure
+      editor in admin with a locked, non-removable anti-phishing
+      memo block, native gift cards activatable in admin, Facebook,
+      Instagram, Google and Amazon channels to integrate as
+      distinct extensions tied to SEO/GEO product feeds, structured
+      data and AI visibility, no in-store checkout (POS) for now,
+      native moderated reviews with a third-party review platform
+      possible as an extension, SEO/GEO/A-B testing and Google
+      Analytics in the core, Matomo as an optional extension, AI
+      chatbot as a marketing extension.
+    path: conventions/ecommerce/marketing-and-channels.md
+    tags:
+      - ecommerce
+      - marketing
+      - whatsapp
+      - email
+      - channels
+      - reviews
+    technologies: []
+    capabilities:
+      - ecommerce-marketing
+      - sales-channels
+      - email-editing
+    dependencies:
+      - ecommerce-convention
+      - ecommerce-admin-operations-convention
+      - anti-phishing-memo-convention
+      - seo-geo-convention
+    status: draft
+    maturity: experimental
+
+  - id: ecommerce-custom-data-convention
+    name: 'E-commerce — données personnalisées protégées'
+    description: >
+      Protected custom data for e-commerce: admin-defined typed
+      fields on platform objects and reusable custom objects, type
+      chosen from a closed list and checked server-side on every
+      write, type lockable once created, data declared immutable or
+      not at creation time, and anti-duplicate by similarity — a
+      field similar to an existing one (spelling mistake, accent,
+      plural, slightly different syntax) cannot be recreated,
+      creation is blocked with the close fields displayed.
+    path: conventions/ecommerce/custom-data.md
+    tags:
+      - ecommerce
+      - custom-data
+      - catalogue
+    technologies: []
+    capabilities:
+      - custom-fields
+      - data-quality
+    dependencies:
+      - ecommerce-convention
+    status: draft
+    maturity: experimental
+
+  - id: ecommerce-markets-and-b2b-convention
+    name: 'E-commerce — marchés par pays et B2B'
+    description: >
+      Markets-by-country model as an admin-activatable option
+      (currency and prices, languages, domain, catalogue, taxes and
+      duties per market, shipping rates required before opening a
+      market) and B2B with the data model provided in the core and
+      the module activatable in admin (companies, contacts and
+      permissions, payment terms, VAT exemption or reverse charge
+      on a validated VAT number, per-company catalogues and volume
+      pricing).
+    path: conventions/ecommerce/markets-and-b2b.md
+    tags:
+      - ecommerce
+      - markets
+      - b2b
+      - international
+    technologies: []
+    capabilities:
+      - markets
+      - b2b-commerce
+    dependencies:
+      - ecommerce-convention
+      - ecommerce-admin-operations-convention
+      - contact-and-business-validation-convention
+    status: draft
+    maturity: experimental
+
+  - id: ecommerce-extensions-model-convention
+    name: 'E-commerce — modèle d''extensions'
+    description: >
+      E-commerce extension model: base platform plus extensions,
+      each cited element is a distinct extension, core for the
+      universal and extension for the named third party; extension
+      contract (manifest, admin activation, separate permissions,
+      core extension points, secrets out of the repository, verified
+      idempotent webhooks, journal and retries, clean deactivation)
+      and catalogue of the nine families — payments, sales channels,
+      suppliers/dropshipping, delivery/carriers,
+      marketing/communication, reviews/trust, validation/data,
+      accounting/invoicing, analytics/measurement — with the
+      validated core-versus-extension splits (validation and
+      accounting mostly in the core, named connectors as extensions;
+      SEO/GEO/A-B testing/Google Analytics in the core, Matomo as an
+      extension; AI chatbot as a marketing extension; Messenger
+      ruled out, no in-store checkout for now).
+    path: conventions/ecommerce/extensions-model.md
+    tags:
+      - ecommerce
+      - extensions
+      - integrations
+    technologies: []
+    capabilities:
+      - extension-model
+      - third-party-integration
+    dependencies:
+      - ecommerce-convention
+      - ecommerce-admin-operations-convention
+      - ecommerce-marketing-and-channels-convention
+      - ecommerce-custom-data-convention
+      - ecommerce-accounting-core-convention
+      - contact-and-business-validation-convention
+    status: draft
+    maturity: experimental
+
+  - id: ecommerce-accounting-core-convention
+    name: 'E-commerce — comptabilité et facturation du socle'
+    description: >
+      Accounting and invoicing mostly in the e-commerce core:
+      invoices and credit notes, electronic invoicing including
+      Factur-X when applicable, VAT rules and period summaries,
+      generic accounting export, FEC generation with coherence
+      checks, settlement reconciliation with discrepancies flagged
+      in admin, closed periods never rewritten; named accounting
+      software connectors and imposed third-party e-invoicing
+      platforms as distinct extensions.
+    path: conventions/ecommerce/accounting-core.md
+    tags:
+      - ecommerce
+      - accounting
+      - invoicing
+      - vat
+    technologies: []
+    capabilities:
+      - accounting-export
+      - electronic-invoicing
+      - reconciliation
+    dependencies:
+      - ecommerce-convention
+      - contact-and-business-validation-convention
+    status: draft
+    maturity: experimental
+
+  - id: contact-and-business-validation-convention
+    name: 'Validation téléphone, adresse et numéro d''entreprise'
+    description: >
+      Phone, postal address and VAT/company-number validation by
+      country, integrated in the platform core rather than as
+      extensions, free APIs and libraries only: libphonenumber for
+      phone format, line type and E.164 normalisation,
+      libaddressinput and free official bases for per-country
+      address formats and postcode/locality coherence with a
+      suggestion without definitive blocking at checkout,
+      python-stdnum formats and check digits plus the free official
+      VIES service for EU VAT existence, reverse charge only on a
+      verified number; per-stack skills and per-country test
+      vectors, VIES always simulated in tests.
+    path: conventions/validation/contact-and-business-validation.md
+    tags:
+      - validation
+      - phone
+      - address
+      - vat
+      - ecommerce
+    technologies: []
+    capabilities:
+      - contact-validation
+      - address-validation
+      - vat-validation
+    dependencies: []
+    status: draft
+    maturity: experimental

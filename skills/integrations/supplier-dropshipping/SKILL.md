@@ -95,6 +95,20 @@ des retours vis-à-vis du client.
   le seuil défini en admin (garde-fou de la convention), stock propre
   comme stock fournisseur synchronisé.
 
+## États de stock fins et notation de fiabilité
+
+- États par variante et par fournisseur : disponible, réservé,
+  entrant, indisponible — synchronisés, jamais saisis en double
+  (`conventions/ecommerce/admin-operations.md`).
+- **Notation de fiabilité** : chaque alerte levée (fraude
+  suspectée, retard, rupture annoncée disponible, colis perdu,
+  retour anormal, litige) donne une mauvaise note au fournisseur
+  dans l'admin ; score calculé depuis les événements journalisés,
+  visible avec leur détail sur la fiche fournisseur. Le score
+  informe la boutique, il ne bloque pas tout seul sans règle
+  écrite en admin. Extension distincte au catalogue des
+  extensions (famille fournisseurs/dropshipping).
+
 ## Vérification
 
 - Fournisseur de test : import sans doublon, synchronisation stock/prix
@@ -105,3 +119,5 @@ des retours vis-à-vis du client.
   gratuite testées l'une après l'autre, textes affichés conformes.
 - Commande transmise, suivi remonté, échec de transmission signalé et
   rejoué sans double envoi.
+- Alerte fournisseur simulée : mauvaise note et événement visibles
+  sur la fiche fournisseur, score recalculé.

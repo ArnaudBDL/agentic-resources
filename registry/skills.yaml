@@ -1026,6 +1026,8 @@ resources:
       - ecommerce-convention
       - frontend-experience-convention
       - seo-geo-convention
+      - ecommerce-admin-operations-convention
+      - ecommerce-marketing-and-channels-convention
     status: draft
     maturity: experimental
 
@@ -1059,5 +1061,189 @@ resources:
       - ecommerce-convention
       - backend-services-convention
       - rest-api-skill
+      - ecommerce-admin-operations-convention
+      - ecommerce-extensions-model-convention
+    status: draft
+    maturity: experimental
+
+  - id: ecommerce-admin-operations-skill
+    name: 'Opérations d''administration e-commerce'
+    description: >
+      Build the advanced admin operations of a generic e-commerce
+      shop on any stack: draft orders and payment link, order
+      editing bounded by supplier transmission, abandoned checkouts
+      and consented recovery, dynamic customer segments, enriched
+      discounts, trigger-conditions-actions automations, fine stock
+      states per supplier, admin-configurable shipping choice,
+      self-service returns, anti-fraud and supplier reliability
+      rating, search steering, reports and last-click attribution,
+      CSV import-export with preview and error report, bulk actions,
+      fine permissions, non-editable activity log.
+    path: skills/ecommerce/ecommerce-admin-operations/SKILL.md
+    tags:
+      - ecommerce
+      - admin
+      - orders
+      - automations
+    technologies: []
+    capabilities:
+      - ecommerce-admin-operations
+    dependencies:
+      - ecommerce-admin-operations-convention
+      - ecommerce-convention
+    status: draft
+    maturity: experimental
+
+  - id: ecommerce-extensions-skill
+    name: 'Extension e-commerce distincte'
+    description: >
+      Define and wire one distinct e-commerce extension for each
+      named third party on any stack: manifest, admin activation,
+      separate permissions, adapter behind the family common
+      interface, secrets out of the repository, verified idempotent
+      webhooks, journal and retries, clean deactivation without
+      breaking the shop, core guardrails left intact; nine families
+      from payments to analytics.
+    path: skills/ecommerce/ecommerce-extensions/SKILL.md
+    tags:
+      - ecommerce
+      - extensions
+      - integrations
+    technologies: []
+    capabilities:
+      - extension-building
+      - third-party-integration
+    dependencies:
+      - ecommerce-extensions-model-convention
+      - ecommerce-convention
+    status: draft
+    maturity: experimental
+
+  - id: contact-and-business-validation-skill
+    name: 'Validation téléphone, adresse, TVA/entreprise — branchement'
+    description: >
+      Wire phone, postal address and VAT/company-number validation
+      by country into a journey (checkout, account, B2B) on any
+      stack, free APIs and libraries only: libphonenumber,
+      libaddressinput and free official bases, python-stdnum and
+      VIES; country first, client-side input help, server-side
+      validation always, address suggestion without definitive
+      blocking, E.164 storage, reverse charge only on a verified
+      number; per-country test vectors with VIES simulated.
+    path: skills/validation/contact-and-business-validation/SKILL.md
+    tags:
+      - validation
+      - phone
+      - address
+      - vat
+      - ecommerce
+    technologies: []
+    capabilities:
+      - contact-validation
+      - address-validation
+      - vat-validation
+    dependencies:
+      - contact-and-business-validation-convention
+    status: draft
+    maturity: experimental
+
+  - id: php-contact-validation-skill
+    name: 'Validation téléphone, adresse, TVA/entreprise — PHP'
+    description: >
+      PHP declination of phone, postal address and VAT/company-number
+      validation by country, free libraries only: maintained
+      libphonenumber port for PHP, libaddressinput data port, per-
+      country number formats and check digits, VIES for EU VAT
+      existence; per-country test vectors, VIES simulated in tests.
+    path: skills/validation/php-contact-validation/SKILL.md
+    tags:
+      - validation
+      - php
+      - phone
+      - address
+      - vat
+    technologies:
+      - php
+    capabilities:
+      - contact-validation
+    dependencies:
+      - contact-and-business-validation-convention
+      - contact-and-business-validation-skill
+    status: draft
+    maturity: experimental
+
+  - id: node-contact-validation-skill
+    name: 'Validation téléphone, adresse, TVA/entreprise — Node.js'
+    description: >
+      Node.js/TypeScript declination of phone, postal address and
+      VAT/company-number validation by country, free libraries only:
+      libphonenumber-js, libaddressinput data, per-country number
+      formats and check digits, VIES for EU VAT existence;
+      per-country test vectors, VIES simulated in tests.
+    path: skills/validation/node-contact-validation/SKILL.md
+    tags:
+      - validation
+      - nodejs
+      - phone
+      - address
+      - vat
+    technologies:
+      - nodejs
+      - typescript
+    capabilities:
+      - contact-validation
+    dependencies:
+      - contact-and-business-validation-convention
+      - contact-and-business-validation-skill
+    status: draft
+    maturity: experimental
+
+  - id: python-contact-validation-skill
+    name: 'Validation téléphone, adresse, TVA/entreprise — Python'
+    description: >
+      Python declination of phone, postal address and VAT/company-
+      number validation by country, free libraries only:
+      phonenumbers, i18naddress, python-stdnum directly, VIES for EU
+      VAT existence; per-country test vectors, VIES simulated in
+      tests.
+    path: skills/validation/python-contact-validation/SKILL.md
+    tags:
+      - validation
+      - python
+      - phone
+      - address
+      - vat
+    technologies:
+      - python
+    capabilities:
+      - contact-validation
+    dependencies:
+      - contact-and-business-validation-convention
+      - contact-and-business-validation-skill
+    status: draft
+    maturity: experimental
+
+  - id: go-contact-validation-skill
+    name: 'Validation téléphone, adresse, TVA/entreprise — Go'
+    description: >
+      Go declination of phone, postal address and VAT/company-number
+      validation by country, free libraries only: maintained
+      libphonenumber port for Go, libaddressinput data, per-country
+      number formats and check digits, VIES for EU VAT existence;
+      per-country test vectors, VIES simulated in tests.
+    path: skills/validation/go-contact-validation/SKILL.md
+    tags:
+      - validation
+      - go
+      - phone
+      - address
+      - vat
+    technologies:
+      - go
+    capabilities:
+      - contact-validation
+    dependencies:
+      - contact-and-business-validation-convention
+      - contact-and-business-validation-skill
     status: draft
     maturity: experimental

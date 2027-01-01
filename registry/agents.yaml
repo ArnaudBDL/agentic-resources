@@ -99,6 +99,10 @@ resources:
       - ecommerce-convention
       - ecommerce-storefront-skill
       - supplier-dropshipping-skill
+      - ecommerce-admin-operations-skill
+      - ecommerce-extensions-skill
+      - contact-and-business-validation-skill
+      - ecommerce-extensions-model-convention
       - frontend-experience-convention
       - backend-services-convention
       - seo-geo-convention
