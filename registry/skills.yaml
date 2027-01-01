@@ -995,3 +995,69 @@ resources:
       - go-convention
     status: draft
     maturity: experimental
+
+  - id: ecommerce-storefront-skill
+    name: 'Vitrine e-commerce générique'
+    description: >
+      Build the storefront and purchase journey of a generic
+      e-commerce shop on any stack: global structure (announcement
+      top bar, navigation and mega menu, footer), home carousel and
+      pinned-or-automatic product sections, grid catalogue with
+      per-category facet filters, product card (photo carousel or
+      second photo on hover, manual-or-threshold badges, quick
+      view), product page (type-adapted selectors, stock and
+      back-in-stock alert, moderated reviews, admin-validated
+      related products, per-category comparator, linked blog
+      articles, admin-composed kits), distraction-free cart,
+      configurable mini-cart, wishlist, customer account, mobile
+      off-canvas and sticky add-to-cart; every option set in
+      administration, never by the visitor.
+    path: skills/frontend/ecommerce-storefront/SKILL.md
+    tags:
+      - ecommerce
+      - frontend
+      - storefront
+      - catalogue
+    technologies: []
+    capabilities:
+      - storefront-building
+      - catalogue-display
+    dependencies:
+      - ecommerce-convention
+      - frontend-experience-convention
+      - seo-geo-convention
+    status: draft
+    maturity: experimental
+
+  - id: supplier-dropshipping-skill
+    name: 'Fournisseurs et dropshipping par API'
+    description: >
+      Integrate e-commerce suppliers and API dropshipping on any
+      stack: supplier records and SKU mapping, catalogue import
+      without duplicates, stock and price synchronisation with
+      journaled gaps, delivery modes, fees and lead times fetched
+      from the supplier API at purchase time (home, relay point or
+      whatever the supplier actually declares), mandatory warning
+      before payment when one cart splits into several shipments,
+      two admin-configurable free-delivery rules with several
+      suppliers (threshold per shipment or shop absorbs), order
+      forwarding and parcel tracking per shipment, mandatory
+      low-stock email to administrators.
+    path: skills/integrations/supplier-dropshipping/SKILL.md
+    tags:
+      - ecommerce
+      - dropshipping
+      - suppliers
+      - integrations
+      - delivery
+    technologies: []
+    capabilities:
+      - supplier-integration
+      - dropshipping
+      - delivery-quoting
+    dependencies:
+      - ecommerce-convention
+      - backend-services-convention
+      - rest-api-skill
+    status: draft
+    maturity: experimental

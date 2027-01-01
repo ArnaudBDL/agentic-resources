@@ -233,6 +233,27 @@ sinon, le dire.
   Merchant généré depuis le catalogue réel si publicité retenue.
 - Clés API fournisseurs et prestataires dans `.env`, jamais
   commitées ; synchronisations stock/prix tracées et rejouables.
+- Principe directeur : chaque option de parcours est un réglage
+  d'administration effectif (top bar, navigation fixe, modale
+  newsletter, mode de checkout étape par étape ou bloc unique,
+  mini-panier, photos des cartes, sections d'accueil
+  épinglées/automatiques, badges manuels/automatiques selon
+  seuil, filtres et comparateur par catégorie, langues/devises,
+  modes de paiement enregistrés) ; aucun élément distrayant au
+  panier ni au checkout.
+- Garde-fous non configurables vérifiés réglages au plus
+  permissif : avis publiés seulement après modération, produits
+  associés seulement validés en admin (suggestions ou choix
+  manuel), e-mail aux administrateurs sous le seuil de stock,
+  compte et mémo anti-phishing créés au checkout, mémo dans
+  chaque e-mail, kits composés en admin.
+- Livraison : modes/frais/délais issus de l'API fournisseur,
+  alerte obligatoire avant paiement en cas d'envois multiples,
+  règle de livraison gratuite active (seuil par envoi ou boutique
+  qui absorbe) cohérente avec les textes affichés.
+- Admin complet : fournisseurs, marketing, tunnel de vente,
+  analyses comportementales et d'achat, test A/B fiche produit ;
+  blog lié aux produits dans les deux sens si éditorial retenu.
 
 ## Sévérité
 

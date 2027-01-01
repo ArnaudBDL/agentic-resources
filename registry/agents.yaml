@@ -69,6 +69,48 @@ resources:
       - human-in-the-loop-policy
     status: draft
     maturity: experimental
+
+  - id: ecommerce-builder-agent
+    name: E-commerce Builder
+    description: >
+      Builds and evolves a generic e-commerce store on any stack
+      following the e-commerce convention: the shop decides in
+      administration what the user may do and see (configurable
+      options table, non-configurable guardrails), generic platform
+      first then per-shop adaptation, full storefront and purchase
+      journey, checkout with account and anti-phishing memo created
+      at checkout, multi-provider payment, suppliers and API
+      dropshipping, complete admin (catalogue, orders, suppliers,
+      marketing, sales funnel, behaviour and purchase analytics,
+      product-page A/B testing); human validation before production
+      or real payment.
+    path: agents/development/ecommerce-builder.md
+    tags:
+      - ecommerce
+      - initialization
+      - storefront
+      - dropshipping
+    technologies: []
+    capabilities:
+      - ecommerce-project-building
+      - storefront-building
+      - supplier-integration
+    dependencies:
+      - ecommerce-convention
+      - ecommerce-storefront-skill
+      - supplier-dropshipping-skill
+      - frontend-experience-convention
+      - backend-services-convention
+      - seo-geo-convention
+      - admin-manager-convention
+      - authentication-convention
+      - user-account-scope-convention
+      - anti-phishing-memo-convention
+      - human-in-the-loop-policy
+      - non-destructive-generation-policy
+      - secrets-hygiene-policy
+    status: draft
+    maturity: experimental
   - id: project-init-agent
     name: Project Init
     description: >

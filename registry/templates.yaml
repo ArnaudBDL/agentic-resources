@@ -1747,16 +1747,28 @@ resources:
   - id: domain-spec-e-commerce-template
     name: 'Companion — E-commerce'
     description: >
-      Sector companion template: boundaries, gaps to close, recommended deliverables, DoR checklist, anti-patterns. Generic examples only.
+      Sector companion: generic platform first then per-shop
+      adaptation (product attributes, filters, product-page type,
+      kits, editorial content, tone, visual identity), the shop
+      decides in administration what the user may do and see,
+      client-specific gaps, DoR checklist, anti-patterns and
+      domain initialization questions; references the e-commerce
+      convention, the ecommerce-builder agent and the storefront
+      and supplier-dropshipping skills without copying them.
+      Generic examples only.
     path: templates/documentation/domain-specs/e-commerce.md
     tags:
       - templates
       - domain
+      - ecommerce
     technologies: []
     capabilities:
       - domain-framing
     dependencies:
       - ecommerce-convention
+      - ecommerce-builder-agent
+      - ecommerce-storefront-skill
+      - supplier-dropshipping-skill
     status: draft
     maturity: experimental
 

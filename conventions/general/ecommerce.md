@@ -36,6 +36,104 @@ adresse e-mail unique, mémo anti-phishing dans tous les e-mails,
 convention SEO/GEO au niveau e-commerce, aucun secret commité,
 SOLID/DRY/SCSS, code aéré et commenté simplement.
 
+## Principe directeur : la boutique décide
+
+**Jamais un utilisateur ne décide pour la boutique.** C'est la
+boutique qui décide, en administration, ce que l'utilisateur peut
+faire et voir. Toute option d'interface ou de parcours ci-dessous
+est donc un **réglage d'administration**, pas un choix laissé au
+visiteur. La plateforme est générique d'abord ; l'interface, les
+attributs produit, les filtres, le type de fiche, le contenu
+éditorial, le ton et l'identité visuelle s'adaptent ensuite à
+chaque boutique, sans changer le socle.
+
+Options configurables en admin (valeurs de départ tracées au
+cadrage, modifiables sans redéploiement) :
+
+| Option | Valeurs possibles |
+|---|---|
+| Top bar d'annonce | activée / désactivée + contenu |
+| Barre de navigation | fixe / non fixe |
+| Modale newsletter à l'arrivée | activée / désactivée |
+| Mode de checkout | étape par étape / un seul bloc |
+| Mini-panier | confirmation discrète / panneau coulissant / modale |
+| Photos des cartes produit | carrousel sur la carte / seconde photo au survol |
+| Sections d'accueil | produits épinglés / automatiques, par section |
+| Badges produit | manuels / automatiques selon seuil |
+| Filtres affichés | choix par catégorie |
+| Comparateur | activé / désactivé par catégorie |
+| Règle de livraison gratuite | seuil par envoi/fournisseur / boutique qui absorbe |
+| Seuil de livraison gratuite | montant |
+| Seuil d'alerte stock | quantité (e-mail aux administrateurs obligatoire) |
+| Langue(s) et devise(s) | configurables, activables ; sélecteurs affichés si activés |
+| Modes de paiement enregistrés | activés / désactivés (prévus dès les specs) |
+| Test A/B fiche produit | variantes à comparer |
+| 2FA clients | optionnelle (obligatoire pour les administrateurs) |
+
+**Garde-fous non configurables** — aucune option ne les désactive :
+modération des avis avant publication ; produits associés toujours
+validés par un administrateur (suggestions automatiques à valider
+ou choix manuel) ; e-mail obligatoire aux administrateurs sous le
+seuil de stock ; alerte obligatoire à l'utilisateur en cas
+d'envois multiples ; compte créé au checkout ; mémo anti-phishing
+dans chaque e-mail sans exception ; kits/bundles composés en admin.
+
+## Vitrine et parcours d'achat
+
+Détail d'assemblage : skill `ecommerce-storefront`
+(`skills/frontend/ecommerce-storefront/SKILL.md`). Socle front
+imposé référencé, non recopié : recherche autocomplétée,
+pagination/filtres/tri en URL, accessibilité, états
+chargement/vide/erreur, images responsive
+(`frontend-experience.md`).
+
+- **Structure globale** : top bar d'annonce, navigation (logo,
+  méga menu catégories, recherche à côté du menu ; à droite
+  recherche, panier, favoris, compte), fil d'Ariane, bouton retour
+  en haut, modale newsletter si activée, footer complet (marque,
+  menu détaillé, newsletter, rappel de livraison gratuite selon la
+  règle active, paiement sécurisé et moyens acceptés, copyright,
+  pages légales et d'aide). Pages système : 404, maintenance,
+  déconnexion ; légales, FAQ/guide/support, à propos, contact.
+- **Accueil** : carousel des produits mis en avant, sections de
+  produits (nouveautés, collections, meilleures ventes,
+  promotions) composées et ordonnées en admin, produits épinglés
+  ou automatiques par section.
+- **Catalogue** : grille paginée, catégories à filtres à facettes
+  (prix, marque, attributs métier ; choix des filtres par
+  catégorie en admin), tri ; recherche tolérante aux fautes, le
+  plus pertinent mis en avant plus produits associés/équivalents ;
+  états vides soignés (panier, wishlist, recherche, catégorie).
+- **Carte produit** : photo, nom, prix et prix barré, badges,
+  disponibilité, ajout au panier au survol avec équivalent tactile
+  et clavier ; présentation des photos et badges selon les
+  réglages admin ; aperçu rapide sans quitter la liste.
+- **Fiche produit** : galerie, sélecteurs adaptés au type de
+  produit (taille, couleur, quantité, attributs métier), variante
+  mettant à jour prix/disponibilité/galerie, stock affiché et
+  alerte retour en stock, avis modérés, produits associés validés,
+  récemment vus, comparateur si activé pour la catégorie, articles
+  de blog liés.
+- **Panier et wishlist** : page panier sans aucun élément
+  distrayant (règle du tunnel : panier et checkout ne servent qu'à
+  terminer l'achat), mini-panier selon le réglage admin, wishlist
+  avec ajout au panier. On parcourt et on remplit un panier sans
+  compte ; le compte est créé au checkout.
+- **Compte client** : commande en cours en évidence à l'arrivée,
+  dernières commandes et rachat, suivi et retours, adresses,
+  facturation et factures, modes de paiement enregistrés si
+  activés, notifications gérables, wishlist, avis, alertes stock.
+- **Blog/conseils** : point d'entrée SEO du site ; liaison
+  articles ↔ produits dans les deux sens (achat depuis l'article,
+  articles liés sur la fiche), associations définies en admin.
+- **Mobile** : menu off-canvas, filtres coulissants, bouton
+  d'ajout au panier fixe sur la fiche produit.
+
+Parcours type : accueil ou blog → catégorie ou recherche → fiche
+produit → panier → checkout (compte créé si absent) → paiement →
+confirmation et facture → suivi dans le compte → avis modéré /
+rachat.
+
 ## Catalogue produits
 
 - **Produit** : nom, slug stable, description courte et longue,
@@ -57,6 +155,11 @@ SOLID/DRY/SCSS, code aéré et commenté simplement.
   et type de client (particulier/professionnel, autoliquidation si
   applicable) décidées au cadrage ; le calcul est centralisé dans un
   seul service, testé, jamais recalculé différemment à chaque écran.
+- **Kits et bundles** : produits groupés composés **en admin**
+  (composition, prix du kit, présentation) ; l'utilisateur achète
+  le kit tel que la boutique l'a composé, il ne compose pas à la
+  place de la boutique. Stock et disponibilité du kit déduits de
+  ses composants selon une règle écrite.
 - **Promotions et codes promo** : remises produit, panier, livraison
   offerte ; codes avec conditions (montant minimum, période, nombre
   d'utilisations, produits concernés), cumul ou non explicite,
@@ -73,7 +176,9 @@ SOLID/DRY/SCSS, code aéré et commenté simplement.
   libérée si le paiement échoue ou expire) pour ne pas vendre deux
   fois la dernière pièce ; la décrémentation définitive suit le
   paiement confirmé, jamais le clic.
-- **Alertes** de stock bas configurables, **ruptures** affichées
+- **Alertes** de stock bas : **e-mail obligatoire aux
+  administrateurs** quand le stock passe sous le seuil défini en
+  admin (garde-fou, pas une option) ; **ruptures** affichées
   honnêtement (produit visible mais non achetable, ou masqué selon
   décision tracée, jamais achetable puis annulé en silence).
 - **Mouvements de stock** journalisés (entrée, sortie, ajustement,
@@ -128,10 +233,17 @@ SOLID/DRY/SCSS, code aéré et commenté simplement.
 
 ## Checkout
 
-- Parcours court, étapes claires (coordonnées, livraison, paiement,
-  confirmation), achat **sans compte obligatoire** (invité) avec
-  proposition de création de compte après l'achat, sauf décision
-  contraire tracée.
+- Parcours court et **sans aucun élément distrayant** ; mode
+  **configurable en admin : étape par étape ou un seul bloc**
+  (coordonnées, livraison, paiement), récapitulatif visible en
+  permanence dans les deux cas.
+- Arrivée et panier sans compte possibles, mais **le compte est
+  créé au checkout**, avec création du mémo anti-phishing à cette
+  occasion : pas de commande anonyme, chaque commande est
+  rattachée à un compte identifié et chaque e-mail peut porter le
+  mémo. Stock et prix revérifiés au moment de la commande, avant
+  paiement ; confirmation à l'écran et par e-mail, facture
+  accessible dans le compte.
 - Récapitulatif complet avant paiement : produits, quantités, prix
   TTC, livraison, TVA, total, délai estimé, lien CGV et droit de
   rétractation.
@@ -285,6 +397,22 @@ SOLID/DRY/SCSS, code aéré et commenté simplement.
   transporteur ; livraison offerte au-delà d'un seuil si décidé ;
   frais affichés tôt (page produit ou panier), pas découverts au
   dernier écran.
+- **Dropshipping** : chaque fournisseur déclare ses modes de
+  livraison ; l'application **interroge l'API du fournisseur**
+  pour récupérer modes, frais et délais, proposés automatiquement
+  à l'achat (domicile, point relais ou autre : ce que chaque
+  fournisseur propose réellement, jamais un mode supposé).
+  Détail : skill `supplier-dropshipping`.
+- **Envois multiples** : un même panier peut donner lieu à
+  plusieurs modes/envois (plusieurs fournisseurs) ; **alerte
+  obligatoire à l'utilisateur avant de payer**, envois et frais
+  détaillés par envoi (garde-fou).
+- **Livraison gratuite en multi-envois** : l'annonce « livraison
+  gratuite dès X » ne vaut pas telle quelle. Deux règles, **toutes
+  deux configurables en admin** : **seuil de gratuité par
+  envoi/fournisseur**, ou **la boutique absorbe** les frais
+  au-delà du seuil global. Le texte affiché (top bar, footer,
+  panier, checkout) correspond à la règle active.
 - **Transporteurs** intégrés ou manuels selon le projet : étiquettes,
   numéro de suivi remonté au client par e-mail et dans son compte,
   délais estimés honnêtes, points relais si proposés.
@@ -304,8 +432,11 @@ SOLID/DRY/SCSS, code aéré et commenté simplement.
   e-mails, inscription légère, genre optionnel selon l'application.
 - **Carnet d'adresses** : adresses de livraison et de facturation
   distinctes, adresse par défaut, validation des formats par pays.
-- Espace client : commandes et statuts, factures, retours, adresses,
-  préférences de consentement ; aucune donnée d'un client visible
+- Espace client : commande en cours en évidence, commandes et
+  statuts, rachat, factures, retours, adresses, modes de paiement
+  enregistrés si activés en admin (prévus dès les specs, pas
+  forcément activés au départ), notifications et préférences de
+  consentement ; aucune donnée d'un client visible
   par un autre, contrôle d'autorisation côté serveur.
 
 ## E-mails transactionnels
@@ -352,6 +483,29 @@ l'initialisation si le brief est muet.
   leurs journaux d'écarts, commandes envoyées et suivis.
 - **Promotions et codes promo**, zones et frais de livraison,
   transporteurs.
+- **Configuration de la boutique** : tous les réglages du tableau
+  des options (top bar, navigation fixe, modale newsletter, mode
+  de checkout, mini-panier, photos des cartes, sections
+  d'accueil épinglées/automatiques, badges manuels/automatiques
+  selon seuil, filtres et comparateur par catégorie, règle et
+  seuil de livraison gratuite, seuil d'alerte stock, langues et
+  devises, modes de paiement enregistrés), kits/bundles, pages de
+  contenu et liaisons articles ↔ produits.
+- **Marketing** : codes promo et règles de promotion, top bar,
+  modale et newsletter, sections d'accueil et badges.
+- **Tunnel de vente** : suivi et optimisation du parcours panier
+  → checkout → paiement → confirmation.
+- **Analyses** : comportement des utilisateurs sur le site
+  (parcours, pages, abandons), comportements et habitudes d'achat
+  (produits, paniers, récurrences), données de vente et de
+  catalogue au service des décisions de la boutique ; mesure
+  consentie, chiffres issus des commandes réelles.
+- **Test A/B sur une fiche produit** : deux variantes comparées
+  sur le comportement et l'achat, arbitrage par la boutique en
+  admin.
+- **Modération et validations** : avis avant publication,
+  produits associés (suggestions à valider, choix manuel) —
+  garde-fous, pas des options.
 - **Rapports** : ventes par période et par produit, panier moyen,
   taux de conversion, retours et remboursements, produits en
   rupture ; chiffres issus des commandes réelles, pas d'estimations
@@ -375,8 +529,14 @@ l'initialisation si le brief est muet.
 ## Avis clients
 
 - Avis **réels** uniquement, liés à un achat quand c'est possible
-  (« achat vérifié » seulement si c'est vrai), modération écrite
-  (spam, propos illicites), jamais d'avis inventés ni achetés.
+  (« achat vérifié » seulement si c'est vrai), **modération
+  obligatoire avant publication** (garde-fou : aucune option de
+  publication directe ; spam et propos illicites écartés), jamais
+  d'avis inventés ni achetés.
+- **Produits associés / complémentaires** : forcément passés entre
+  les mains d'un administrateur — **suggestions automatiques à
+  valider** en admin et **choix manuel** ; rien ne s'affiche sans
+  validation (garde-fou).
 - Note moyenne et nombre d'avis affichés seulement s'ils existent ;
   JSON-LD `Review` / `AggregateRating` fidèle aux avis affichés.
 - Réponses du marchand possibles, avis négatifs non supprimés pour
@@ -480,3 +640,11 @@ l'initialisation si le brief est muet.
   aucune carte stockée ni transitant par le serveur.
 - SEO produit et flux catalogues générés depuis les données réelles,
   consentement avant tout pixel, événements d'achat dédupliqués.
+- Chaque réglage d'administration change effectivement la
+  vitrine ; chaque garde-fou tient réglages au plus permissif
+  (avis non publié sans modération, associé non validé invisible,
+  alerte multi-envois avant paiement, e-mail stock sous seuil,
+  compte et mémo créés au checkout, mémo dans chaque e-mail).
+- Livraison gratuite : les deux règles testées, textes affichés
+  conformes à la règle active, y compris en multi-fournisseurs ;
+  modes de livraison proposés issus de l'API fournisseur.

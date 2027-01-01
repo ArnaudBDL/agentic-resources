@@ -420,7 +420,30 @@ resources:
       product SEO and Meta/TikTok/Google Merchant catalogues;
       compliance (terms of sale, VAT-inclusive prices, EU
       withdrawal, GDPR, electronic invoicing); baseline security and
-      fraud prevention; metrics. Declined in every web starter and
+      fraud prevention; metrics; directing principle that the shop
+      decides in administration what the user may do and see, with
+      a table of admin-configurable options (top bar, fixed
+      navigation, newsletter modal, checkout mode step-by-step or
+      single block, mini-cart behaviour, product-card photos,
+      pinned-or-automatic home sections, manual-or-threshold
+      badges, per-category filters and comparator, free-delivery
+      rule and threshold, low-stock threshold, languages and
+      currencies, saved payment methods, product-page A/B test)
+      and non-configurable guardrails (review moderation before
+      publication, admin-validated related products with automatic
+      suggestions, mandatory low-stock email to administrators,
+      mandatory multi-shipment warning, account and anti-phishing
+      memo created at checkout, memo in every email,
+      admin-composed kits); generic storefront and purchase journey
+      (mega menu, featured carousel, grid catalogue, product card
+      and quick view, type-adapted product page, wishlist,
+      customer account with reorder, product-linked blog as SEO
+      entry point, mobile); dropshipping delivery modes, fees and
+      lead times fetched from the supplier API at purchase time,
+      two configurable free-delivery rules in multi-shipment carts;
+      complete admin including suppliers, marketing, sales funnel,
+      user-behaviour and purchase-habit analytics and product-page
+      A/B testing. Declined in every web starter and
       checked by the checklist-verifier agent.
     path: conventions/general/ecommerce.md
     tags:
@@ -446,6 +469,8 @@ resources:
       - user-identity-convention
       - anti-phishing-memo-convention
       - authentication-convention
+      - frontend-experience-convention
+      - backend-services-convention
     status: draft
     maturity: experimental
 
