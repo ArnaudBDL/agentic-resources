@@ -17,3 +17,6 @@ Thumbs.db
 !.env.*.dist
 !.env.*.sample
 !.env.*.template
+
+# Obsidian vault files
+.obsidian/
